@@ -188,6 +188,17 @@ pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarPolicyJni_recover
 }
 
 #[unsafe(no_mangle)]
+pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarPolicyJni_recoveryHostStillClosing(
+    mut env: JNIEnv,
+    _: JClass,
+    code: jint,
+    message: JString,
+) -> jboolean {
+    let message = native_api::string(&mut env, &message).unwrap_or_default();
+    jbool(recovery::host_still_closing(code, &message))
+}
+
+#[unsafe(no_mangle)]
 pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarPolicyJni_recoveryGaveUpCause(
     mut env: JNIEnv,
     _: JClass,

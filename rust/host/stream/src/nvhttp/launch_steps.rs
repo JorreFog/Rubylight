@@ -114,7 +114,8 @@ pub const WEBRTC_HELD_BY_OTHER: &str = "Another device is streaming over WebRTC"
 pub const RESUME_GAME_CHANGED: &str = "The game running on this PC changed";
 pub const NOTHING_TO_RESUME: &str = "no application or remote monitor to resume";
 /// A launch refused because the streams it replaces have not finished closing; a retry
-/// a few seconds later usually works.
+/// a few seconds later usually works. Nightjar's automatic recovery reads these words to try
+/// again: `nightjar_policy::recovery::host_still_closing`.
 pub const STILL_CLOSING: &str = "The previous stream is still closing. Try again in a few seconds.";
 /// Whether `device` started or took over the running game, also a background one.
 pub(super) fn plays_game(h: &Shared, device: &str) -> bool {

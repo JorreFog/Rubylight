@@ -1,0 +1,16 @@
+{
+  "source": "StreamRecoveryPolicyTest.onlyTheStillClosingRefusalOfAPcRetries",
+  "rust": "recovery::StreamRecoveryPolicy",
+  "java": "com.limelight.policy.RecoveryPolicyTrace",
+  "new": null,
+  "calls": [
+    {"call": "host_still_closing", "args": [503, "The previous stream is still closing. Try again in a few seconds."], "expect": true},
+    {"call": "host_still_closing", "args": [503, " The previous stream is still closing. Try again in a few seconds.\n"], "expect": true},
+    {"call": "host_still_closing", "args": [500, "The previous stream is still closing. Try again in a few seconds."], "expect": false},
+    {"call": "host_still_closing", "args": [503, "The previous stream is still closing."], "expect": false},
+    {"call": "host_still_closing", "args": [503, "Encoder failure"], "expect": false},
+    {"call": "host_still_closing", "args": [503, "no application or remote monitor to resume"], "expect": false},
+    {"call": "host_still_closing", "args": [503, ""], "expect": false},
+    {"call": "transient_startup", "args": ["Game", 0, 503], "expect": false}
+  ]
+}

@@ -308,6 +308,13 @@ pub(crate) fn connect(
                 cause: None,
             });
         }
+        Err(HttpError::Status { code, message })
+            if nightjar_policy::recovery::host_still_closing(code, &message) =>
+        {
+            eprintln!("nightjar: the PC is still closing the previous stream ({code})");
+            let refusal = refused(failure_text::refused_text(code, &message));
+            return Err(super::retried_while_closing(refusal));
+        }
         Ok(Some(mut launched)) => {
             // Shown once the stream runs; an automatic reconnect does not show it again.
             if let Some(warning) = launched.warning.take().filter(|_| !auto_reconnect) {

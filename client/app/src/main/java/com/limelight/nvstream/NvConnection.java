@@ -90,6 +90,8 @@ public class NvConnection {
     volatile ComputerDetails hostDetails = new ComputerDetails();
     // Keep the reason alongside its localized text. Several preflight refusals share code zero.
     private volatile int startupFailureMessage;
+    // The PC refused this start only because the stream before it is still closing.
+    volatile boolean refusedWhileClosing;
     private volatile PermissionCache permissionCache;
     NvHTTP http;
     NvHTTP foundationAbrHttp;
@@ -308,6 +310,9 @@ public class NvConnection {
 
     public ComputerDetails getHostDetails() { return hostDetails; }
     public int getStartupFailureMessage() { return startupFailureMessage; }
+
+    /** Whether the PC refused this start only because the previous stream is still closing: a recovery tries again. */
+    public boolean wasRefusedWhileClosing() { return refusedWhileClosing; }
 
     void reportStartupFailure(@androidx.annotation.StringRes int messageId) {
         reportStartupFailure(messageId, appContext.getString(messageId));

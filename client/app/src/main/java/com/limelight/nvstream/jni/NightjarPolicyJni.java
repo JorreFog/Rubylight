@@ -201,6 +201,7 @@ public final class NightjarPolicyJni {
     public static native boolean recoveryTransientTermination(int code);
     public static native boolean recoveryTransportTermination(int code);
     public static native boolean recoveryTransientStartup(String stage, int portFlags, int error);
+    public static native boolean recoveryHostStillClosing(int code, String message);
     public static native boolean recoveryReconnectsAtOnce(boolean cannotContinue, boolean metered, boolean mobileAllowed,
                                                           boolean autoReconnect, int networkGraceMs);
     public static native String recoveryGaveUpCause(String lastFailure, String unreachable);

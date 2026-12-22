@@ -441,6 +441,21 @@ fn a_refused_join_says_what_happened_in_our_words() {
 }
 
 #[test]
+fn a_refusal_while_the_old_stream_closes_is_retried_and_named_when_the_recovery_gives_up() {
+    use nightjar_policy::recovery::HOST_STILL_CLOSING;
+    let refusal = ConnectError::from("refused");
+    assert!(!refusal.retryable, "any other refusal is final");
+    let closing = retried_while_closing(refusal);
+    assert!(closing.retryable);
+    // What a start without a recovery shows.
+    assert_eq!(closing.message, "refused");
+    assert_eq!(
+        recovery_gave_up(closing.cause),
+        format!("{HOST_STILL_CLOSING}\n\n{RECOVERY_STOPPED}")
+    );
+}
+
+#[test]
 fn a_join_goes_to_the_pc_whatever_it_hides_and_a_plain_resume_does_not() {
     use nightjar_core::http::{Error, StreamMove};
     // The PC reports no game to a device that does not own it, and its note still says moved.

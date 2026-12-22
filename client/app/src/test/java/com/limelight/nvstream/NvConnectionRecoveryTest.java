@@ -58,6 +58,19 @@ public class NvConnectionRecoveryTest {
         assertEquals(1, FakeHost.probes);
     }
 
+    @Test public void onlyARefusalWhileThePreviousStreamClosesIsMarkedForARetry() throws Exception {
+        FakeHost.probed = FakeHost.initial;
+        String closing = "The previous stream is still closing. Try again in a few seconds.";
+        for (String words : new String[] {closing, "Encoder failure"}) {
+            FakeHost.resumeFailure = new HostHttpResponseException(503, words);
+            NvConnection connection = connection(true);
+            Result result = start(connection);
+            assertEquals(List.of(503), result.failures);
+            assertEquals(words, words.equals(closing), connection.wasRefusedWhileClosing());
+            assertTrue(result.messages.toString(), result.messages.get(0).contains(words));
+        }
+    }
+
     @Test public void unsuccessfulResumeResponseAlsoChecksWhetherTheGameExited() throws Exception {
         assertGraceful(start(true));
         assertEquals(List.of("resume"), FakeHost.requests);

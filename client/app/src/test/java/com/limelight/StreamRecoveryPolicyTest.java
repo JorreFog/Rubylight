@@ -150,6 +150,15 @@ public class StreamRecoveryPolicyTest {
         assertFalse(NightjarPolicyJni.recoveryTransientStartup("Video Game", 0x0003, 403));
     }
 
+    @Test public void onlyTheStillClosingRefusalOfAPcRetries() {
+        String closing = "The previous stream is still closing. Try again in a few seconds.";
+        assertTrue(NightjarPolicyJni.recoveryHostStillClosing(503, closing));
+        assertFalse(NightjarPolicyJni.recoveryHostStillClosing(500, closing));
+        assertFalse(NightjarPolicyJni.recoveryHostStillClosing(503, "Encoder failure"));
+        assertFalse(NightjarPolicyJni.recoveryHostStillClosing(503, ""));
+        assertFalse(NightjarPolicyJni.recoveryHostStillClosing(503, null));
+    }
+
     @Test public void invalidPersistedStateCannotOverflowOrRunAfterAClockReset() {
         assertEquals(-1, NightjarPolicyJni.recoveryNextDelay(Integer.MAX_VALUE, 1000, 2000, -1)[0]);
         assertEquals(-1, NightjarPolicyJni.recoveryNextDelay(1, 90000, 1000, -1)[0]);

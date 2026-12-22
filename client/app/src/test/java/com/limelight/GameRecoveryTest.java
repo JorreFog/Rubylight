@@ -236,6 +236,61 @@ public class GameRecoveryTest {
         }
     }
 
+    /** Only an automatic recovery tries again while the PC closes the old stream; other refusals and the user's own start show. */
+    @Test
+    @Config(shadows = RecoveryBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
+    public void aRecoveryRetriesWhileThePcClosesTheOldStreamAndAFreshStartShowsIt() {
+        for (boolean recovering : new boolean[] {true, false}) {
+            for (boolean closing : new boolean[] {true, false}) {
+                String condition = "recovering " + recovering + ", closing " + closing;
+                Game game = recoveryGame();
+                long started = SystemClock.elapsedRealtime();
+                if (recovering) {
+                    game.setIntent(new Intent().putExtra("RecoveryAttempts", 1).putExtra("RecoveryStarted", started));
+                    setBudget(game, 1, started);
+                }
+                game.conn = new MuteConnection() {
+                    @Override public boolean wasRefusedWhileClosing() { return closing; }
+                };
+                game.connected = false;
+                game.connecting = true;
+                try {
+                    game.stageFailed("Game", 0, 503);
+                    boolean retries = recovering && closing;
+                    assertEquals(condition, retries, game.pendingRecovery != null);
+                    assertEquals(condition, recovering ? (closing ? 2 : 1) : 0, game.recoveryAttempts);
+                    assertEquals(condition, retries, game.streamMenu == null);
+                } finally {
+                    cleanupRecovery(game);
+                }
+            }
+        }
+    }
+
+    /** A PC that never finishes closing ends the recovery with its budget, and the dialog offers Reconnect. */
+    @Test
+    @Config(shadows = RecoveryBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
+    public void aPcThatNeverFinishesClosingEndsTheRecovery() {
+        Game game = recoveryGame();
+        long started = SystemClock.elapsedRealtime();
+        game.setIntent(new Intent().putExtra("RecoveryAttempts", 5).putExtra("RecoveryStarted", started));
+        setBudget(game, 5, started);
+        game.conn = new MuteConnection() {
+            @Override public boolean wasRefusedWhileClosing() { return true; }
+        };
+        game.connected = false;
+        game.connecting = true;
+        try {
+            game.stageFailed("Game", 0, 503);
+            assertNull(game.pendingRecovery);
+            assertNotNull(game.streamMenu);
+            assertTrue(game.streamMenu.<android.widget.TextView>findViewById(R.id.conn_error_message).getText().toString()
+                    .contains(game.getString(R.string.stream_recovery_stopped)));
+        } finally {
+            cleanupRecovery(game);
+        }
+    }
+
     @Test
     @Config(shadows = RecoveryBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
     public void nativeStartupTimeoutQueuesNextRecoveryWithoutAConnectivityProbe() {

@@ -34,6 +34,7 @@ import com.limelight.nvstream.http.NvHTTP;
 import com.limelight.nvstream.http.PairingManager;
 import com.limelight.nvstream.jni.CurtainBridge;
 import com.limelight.nvstream.jni.MoonBridge;
+import com.limelight.nvstream.jni.NightjarPolicyJni;
 import com.limelight.nvstream.jni.NightjarSessionJni;
 import com.limelight.preferences.HostDisplayChoice;
 import com.limelight.preferences.PreferenceConfiguration;
@@ -717,6 +718,7 @@ final class NvConnectionPreflight {
                 e.printStackTrace();
                 NvConnectionLaunch.LaunchFailure failure = NvConnectionLaunch.launchFailure(appContext, e);
                 conn.reportStartupFailure(failure.messageId, failure.text);
+                conn.refusedWhileClosing = NightjarPolicyJni.recoveryHostStillClosing(e.getErrorCode(), e.getErrorMessage());
                 context.connListener.stageFailed(appName, 0, e.getErrorCode());
             }
         } catch (XmlPullParserException | IOException | RuntimeException e) {

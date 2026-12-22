@@ -538,6 +538,11 @@ async fn assert_reconnect_reports_busy_on_teardown_timeout(
         )),
         "{response}"
     );
+    // The words Nightjar's automatic recovery knows this refusal by, and tries again after.
+    assert!(nightjar_policy::recovery::host_still_closing(
+        503,
+        butterpollo_stream::nvhttp::STILL_CLOSING
+    ));
     assert_eq!(
         xml(&response, if resume { "resume" } else { "gamesession" }),
         "0"

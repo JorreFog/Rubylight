@@ -35,7 +35,8 @@ final class GameTerminationFlow {
         conn.streamFailed = true;
         final boolean packedRefused = NightjarSessionJni.isPacked444Refused(errorCode);
         final boolean transientRecoveryFailure = !packedRefused && game.streamRecovery.isRecoveryAttempt()
-                && NightjarPolicyJni.recoveryTransientStartup(stage, portFlags, errorCode);
+                && (NightjarPolicyJni.recoveryTransientStartup(stage, portFlags, errorCode)
+                        || (game.conn != null && game.conn.wasRefusedWhileClosing()));
         final int portTestResult = portFlags == 0 || transientRecoveryFailure || packedRefused
                 || !conntestAuto(game)
                 ? MoonBridge.ML_TEST_RESULT_INCONCLUSIVE

@@ -141,6 +141,16 @@ fn start_cause(stage: Stage) -> Option<&'static str> {
     }
 }
 
+/// A refusal of a PC that is still closing the previous stream (`host_still_closing`): a recovery
+/// tries again, and names this if it gives up. A start without a recovery shows the refusal.
+fn retried_while_closing(refusal: ConnectError) -> ConnectError {
+    ConnectError {
+        retryable: true,
+        cause: Some(nightjar_policy::recovery::HOST_STILL_CLOSING),
+        ..refusal
+    }
+}
+
 fn map_connect_error(e: nightjar_core::connect::ConnectError) -> ConnectError {
     let cause = e.http_cause.map(|c| match c {
         HttpCauseKey::TimedOut => en("The PC did not answer in time."),

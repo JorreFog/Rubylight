@@ -57,4 +57,8 @@ public final class RecoveryPolicyTrace {
     public static boolean transientStartup(String stage, int portFlags, int error) {
         return NightjarPolicyJni.recoveryTransientStartup(stage, portFlags, error);
     }
+
+    public static boolean hostStillClosing(int code, String message) {
+        return NightjarPolicyJni.recoveryHostStillClosing(code, message);
+    }
 }

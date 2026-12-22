@@ -272,6 +272,20 @@ pub fn transient_startup(stage: Option<&str>, port_flags: i32, error: i32) -> bo
             || (port_flags != 0 && !stage.to_lowercase().contains("video")))
 }
 
+/// The PC's words, with status 503, for a start refused because the stream before it has not
+/// finished closing (`butterpollo_stream::nvhttp::STILL_CLOSING`). They change on both sides together:
+/// the host's reconnect tests compare them.
+pub const HOST_STILL_CLOSING: &str =
+    "The previous stream is still closing. Try again in a few seconds.";
+
+/// Whether the PC refused a start only because the previous stream is still closing. A recovery
+/// tries again: the PC frees the stream by itself. The status alone does not say so (a PC without
+/// an encoder, or one that is updating, answers 503 too), so its words are read as
+/// `continue_here::resume_refusal` reads the others. A start the user made shows the refusal.
+pub fn host_still_closing(code: i32, message: &str) -> bool {
+    code == 503 && message.trim() == HOST_STILL_CLOSING
+}
+
 /// Between two route checks while the PC is not reachable (Android's `NetworkReturnRecovery`).
 pub const ROUTE_RETRY_MS: u64 = 500;
 /// One route check's connect timeout: below [`ROUTE_RETRY_MS`], so checks keep their pace.
@@ -440,6 +454,8 @@ fn classify(method: &str, args: &Value) -> Option<Result<Value, String>> {
             .map(|code| transport_termination(code).into()),
         "transient_startup" => Args::new(args, 3)
             .and_then(|a| Ok(transient_startup(a.text(0)?, a.int(1)?, a.int(2)?).into())),
+        "host_still_closing" => Args::new(args, 2)
+            .and_then(|a| Ok(host_still_closing(a.int(0)?, a.text(1)?.unwrap_or("")).into())),
         "after_user_trip" => Args::new(args, 4).and_then(|a| {
             let p =
                 StreamRecoveryPolicy::after_user_trip(a.int(0)?, a.int(1)?, a.int(2)?, a.int(3)?);
@@ -687,5 +703,40 @@ mod network_grace_tests {
         assert!(!can_remember_resume(
             true, true, true, false, false, false, false, 42, true, false
         ));
+    }
+}
+
+#[cfg(test)]
+mod still_closing_tests {
+    use super::*;
+
+    /// A PC that frees the old stream `closes_at_ms` after the drop and lets a start wait 5 s for
+    /// it, as the host does: when the resume got through, or when the recovery gave up.
+    fn resume_against_a_closing_pc(closes_at_ms: u64) -> Result<u64, u64> {
+        const HOST_WAIT_MS: u64 = 5_000;
+        let mut backoff = Backoff::default();
+        let mut now = 0;
+        backoff.begin(now);
+        while let Some(delay) = backoff.next_delay(now) {
+            now += delay;
+            if now + HOST_WAIT_MS >= closes_at_ms {
+                return Ok(now.max(closes_at_ms));
+            }
+            now += HOST_WAIT_MS;
+            assert!(host_still_closing(503, HOST_STILL_CLOSING));
+        }
+        Err(now)
+    }
+
+    #[test]
+    fn a_recovery_outlasts_a_pc_that_is_still_closing_but_not_its_minute() {
+        // Closed within the first attempt's wait at the PC, then only after several refusals.
+        for closes_at_ms in [3_000, 9_000, 20_000, 40_000] {
+            let resumed = resume_against_a_closing_pc(closes_at_ms).expect("the PC closed in time");
+            assert!(resumed < WINDOW_MS, "{closes_at_ms}: {resumed}");
+        }
+        // One that never closes ends the recovery within the same minute as any other failure.
+        let gave_up = resume_against_a_closing_pc(u64::MAX / 2).expect_err("it never closes");
+        assert!(gave_up < WINDOW_MS, "{gave_up}");
     }
 }
