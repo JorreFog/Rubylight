@@ -1,0 +1,434 @@
+//! The path check, token expiry, refusals and closing of the second path.
+use super::*;
+use rubylight_protocol::multilink::vectors;
+
+const RIKEY: [u8; 16] = vectors::RIKEY;
+const MAIN: &str = "192.0.2.10";
+
+fn address(text: &str) -> SocketAddr {
+    text.parse().unwrap()
+}
+
+fn second() -> SocketAddr {
+    address("198.51.100.7:40000")
+}
+
+/// A client that seals with its own seq, and the host's table with counted "random" numbers.
+struct Rig {
+    table: Table<u8>,
+    sealer: PacketSealer,
+    keys: Keys,
+    seq: u32,
+    now: Instant,
+    facts: Facts,
+}
+
+impl Rig {
+    fn new() -> Self {
+        let mut next = 100;
+        let mut table = Table::with_random(move || {
+            next += 1;
+            next
+        });
+        table.insert(1, &RIKEY);
+        let keys = Keys::derive(&RIKEY);
+        Self {
+            table,
+            sealer: PacketSealer::new(&keys.key),
+            keys,
+            seq: 0,
+            now: Instant::now(),
+            facts: Facts {
+                main: MAIN.parse().unwrap(),
+                enabled: true,
+                counts: Counts::default(),
+            },
+        }
+    }
+
+    fn sealed(&mut self, payload: Payload) -> [u8; DATAGRAM_BYTES] {
+        self.seq += 1;
+        seal(&self.sealer, self.keys.session_tag, self.seq, payload)
+    }
+
+    fn raw(&mut self, from: SocketAddr, data: &[u8]) -> Result<Action<u8>, Refusal> {
+        // Enough time for the rate windows not to matter unless a test holds the clock.
+        let facts = self.facts;
+        self.table
+            .on_datagram(self.now, from, data, |_| Some(facts))
+    }
+
+    fn send(&mut self, from: SocketAddr, payload: Payload) -> Result<Action<u8>, Refusal> {
+        let data = self.sealed(payload);
+        self.raw(from, &data)
+    }
+
+    fn read(&self, datagram: &[u8]) -> Payload {
+        open(&self.sealer, &Datagram::decode(datagram).unwrap()).unwrap()
+    }
+
+    fn challenge(&mut self, from: SocketAddr) -> u64 {
+        let Ok(Action::Reply { to, datagram }) = self.send(from, Payload::Open { nonce_c: 9 })
+        else {
+            panic!("no challenge");
+        };
+        assert_eq!(to, from);
+        let Payload::Challenge {
+            nonce_c: 9,
+            challenge,
+        } = self.read(&datagram)
+        else {
+            panic!("not a challenge");
+        };
+        challenge
+    }
+
+    /// Opens the path at `from` and returns the first token.
+    fn open(&mut self, from: SocketAddr) -> u32 {
+        let challenge = self.challenge(from);
+        assert_eq!(
+            self.send(from, Payload::Confirm { challenge }),
+            Ok(Action::Open {
+                id: 1,
+                peer: from,
+                challenge
+            })
+        );
+        let accept = self
+            .table
+            .opened(self.now, &1, from, challenge, Some((5000, 5001)))
+            .unwrap();
+        let Payload::Accept {
+            video_port: 5000,
+            audio_port: 5001,
+            token,
+            ..
+        } = self.read(&accept)
+        else {
+            panic!("not an accept");
+        };
+        token
+    }
+
+    /// Sends a KEEPALIVE and returns the next token.
+    fn keepalive(&mut self, token: u32) -> u32 {
+        let result = self.send(
+            second(),
+            Payload::Keepalive {
+                token,
+                received: 5,
+                first: 2,
+                main: 7,
+            },
+        );
+        let Ok(Action::Health {
+            to,
+            datagram,
+            health,
+            ..
+        }) = result
+        else {
+            panic!("{result:?}");
+        };
+        assert_eq!(to, second());
+        assert_eq!((health.received, health.first, health.main), (5, 2, 7));
+        let Payload::Status {
+            echo_seq, token, ..
+        } = self.read(&datagram)
+        else {
+            panic!("not a status");
+        };
+        assert_eq!(echo_seq, self.seq);
+        token
+    }
+
+    fn sweep(&mut self) -> Vec<Action<u8>> {
+        let facts = self.facts;
+        self.table.sweep(self.now, |_| Some(facts))
+    }
+
+    fn closed(&self, action: &Action<u8>) -> u32 {
+        let (Action::Reply { datagram, .. }
+        | Action::Close {
+            datagram: Some(datagram),
+            ..
+        }) = action
+        else {
+            panic!("{action:?}");
+        };
+        let Payload::Closed { reason } = self.read(datagram) else {
+            panic!("not closed");
+        };
+        reason
+    }
+}
+
+#[test]
+fn seals_the_known_answers() {
+    let keys = Keys::derive(&vectors::RIKEY);
+    assert_eq!(
+        (keys.key, keys.session_tag),
+        (vectors::KEY, vectors::SESSION_TAG)
+    );
+    let sealer = PacketSealer::new(&keys.key);
+    for (seq, payload, wire) in [
+        (1, vectors::OPEN, vectors::OPEN_DATAGRAM),
+        (2, vectors::ACCEPT, vectors::ACCEPT_DATAGRAM),
+        (3, vectors::KEEPALIVE, vectors::KEEPALIVE_DATAGRAM),
+    ] {
+        assert_eq!(seal(&sealer, keys.session_tag, seq, payload), wire);
+        assert_eq!(
+            open(&sealer, &Datagram::decode(&wire).unwrap()),
+            Some(payload)
+        );
+    }
+}
+
+#[test]
+fn a_path_opens_only_with_the_challenge_from_the_address_it_went_to() {
+    let mut rig = Rig::new();
+    let challenge = rig.challenge(second());
+    assert_eq!(
+        rig.challenge(second()),
+        challenge,
+        "a repeated OPEN hears the same challenge"
+    );
+    let victim = address("203.0.113.9:40000");
+    let other_port = address("198.51.100.7:40001");
+    for from in [victim, other_port] {
+        assert_eq!(
+            rig.send(from, Payload::Confirm { challenge }),
+            Err(Refusal::NoPending)
+        );
+    }
+    let wrong = challenge + 1;
+    assert_eq!(
+        rig.send(second(), Payload::Confirm { challenge: wrong }),
+        Err(Refusal::Challenge)
+    );
+    assert!(matches!(
+        rig.send(second(), Payload::Confirm { challenge }),
+        Ok(Action::Open { .. })
+    ));
+}
+
+#[test]
+fn a_challenge_expires() {
+    let mut rig = Rig::new();
+    let challenge = rig.challenge(second());
+    rig.now += PENDING_LIFETIME;
+    assert_eq!(
+        rig.send(second(), Payload::Confirm { challenge }),
+        Err(Refusal::NoPending)
+    );
+}
+
+#[test]
+fn a_lost_accept_is_said_again_without_opening_twice() {
+    let mut rig = Rig::new();
+    rig.open(second());
+    let challenge = rig.table.entries[0].path.as_ref().unwrap().challenge;
+    let Ok(Action::Reply { datagram, .. }) = rig.send(second(), Payload::Confirm { challenge })
+    else {
+        panic!("no accept");
+    };
+    assert!(matches!(
+        rig.read(&datagram),
+        Payload::Accept {
+            video_port: 5000,
+            ..
+        }
+    ));
+}
+
+#[test]
+fn forged_replayed_and_foreign_datagrams_are_dropped() {
+    let mut rig = Rig::new();
+    let opening = rig.sealed(Payload::Open { nonce_c: 1 });
+    let mut forged = opening;
+    forged[40] ^= 1;
+    assert_eq!(rig.raw(second(), &forged), Err(Refusal::Authentication));
+    let mut other_seq = opening;
+    other_seq[16] = 9;
+    assert_eq!(rig.raw(second(), &other_seq), Err(Refusal::Authentication));
+    assert!(rig.raw(second(), &opening).is_ok());
+    assert_eq!(
+        rig.raw(address("203.0.113.9:1"), &opening),
+        Err(Refusal::Replay),
+        "a captured OPEN from a spoofed address"
+    );
+    let mut unknown = opening;
+    unknown[8] ^= 1;
+    assert_eq!(rig.raw(second(), &unknown), Err(Refusal::UnknownSession));
+    assert!(matches!(
+        rig.raw(second(), &opening[..51]),
+        Err(Refusal::Decode(_))
+    ));
+    assert_eq!(
+        rig.send(
+            second(),
+            Payload::Challenge {
+                nonce_c: 1,
+                challenge: 1
+            }
+        ),
+        Err(Refusal::Direction)
+    );
+}
+
+#[test]
+fn requests_are_rate_limited() {
+    let mut rig = Rig::new();
+    let accepted = (0..100)
+        .filter(|_| rig.send(second(), Payload::Open { nonce_c: 1 }).is_ok())
+        .count();
+    assert_eq!(accepted as u32, SESSION_PER_SECOND);
+    rig.now += Duration::from_secs(1);
+    assert!(rig.send(second(), Payload::Open { nonce_c: 1 }).is_ok());
+}
+
+#[test]
+fn returned_tokens_keep_the_path_open_and_silence_ends_it() {
+    let mut rig = Rig::new();
+    let mut token = rig.open(second());
+    for _ in 0..40 {
+        rig.now += Duration::from_millis(250);
+        token = rig.keepalive(token);
+        assert!(rig.sweep().is_empty());
+    }
+    rig.now += PATH_LIFETIME - Duration::from_millis(251);
+    assert!(rig.sweep().is_empty());
+    rig.now += Duration::from_millis(251);
+    assert_eq!(
+        rig.sweep(),
+        [Action::Close {
+            id: 1,
+            to: second(),
+            datagram: None,
+            reason: reason::NOT_OPEN
+        }]
+    );
+    assert!(rig.sweep().is_empty());
+    let late = rig
+        .send(
+            second(),
+            Payload::Keepalive {
+                token,
+                received: 0,
+                first: 0,
+                main: 0,
+            },
+        )
+        .unwrap();
+    assert_eq!(rig.closed(&late), reason::NOT_OPEN);
+}
+
+/// A sender that no longer receives (or never did, behind a spoofed address) has no new
+/// tokens to return: its keepalives alone do not hold the path open.
+#[test]
+fn keepalives_without_fresh_tokens_do_not_extend_the_path() {
+    let mut rig = Rig::new();
+    let token = rig.open(second());
+    for step in 0..11 {
+        rig.now += Duration::from_millis(250);
+        rig.keepalive(if step % 2 == 0 { token } else { 0xBAD });
+        assert!(rig.sweep().is_empty(), "step {step}");
+    }
+    rig.now += Duration::from_millis(250);
+    assert_eq!(rig.sweep().len(), 1);
+}
+
+#[test]
+fn close_the_setting_and_a_roam_onto_the_path_end_it() {
+    let mut rig = Rig::new();
+    rig.open(second());
+    let elsewhere = rig.send(address("203.0.113.9:1"), Payload::Close).unwrap();
+    assert!(
+        matches!(elsewhere, Action::Reply { .. }),
+        "only the path's address closes it"
+    );
+    let asked = rig.send(second(), Payload::Close).unwrap();
+    assert!(matches!(asked, Action::Close { .. }));
+    assert_eq!(rig.closed(&asked), reason::ASKED);
+
+    rig.open(second());
+    rig.facts.enabled = false;
+    let off = rig.sweep();
+    assert_eq!(rig.closed(&off[0]), reason::DISABLED);
+    let refused = rig.send(second(), Payload::Open { nonce_c: 1 }).unwrap();
+    assert_eq!(rig.closed(&refused), reason::DISABLED);
+    rig.facts.enabled = true;
+
+    rig.now += Duration::from_secs(1);
+    rig.open(second());
+    rig.facts.main = "203.0.113.20".parse().unwrap();
+    assert!(
+        rig.sweep().is_empty(),
+        "a roam to a third address changes nothing"
+    );
+    rig.facts.main = "::ffff:198.51.100.7".parse().unwrap();
+    let roamed = rig.sweep();
+    assert_eq!(rig.closed(&roamed[0]), reason::MAIN_PATH);
+    let refused = rig.send(second(), Payload::Open { nonce_c: 1 }).unwrap();
+    assert_eq!(rig.closed(&refused), reason::MAIN_PATH);
+}
+
+#[test]
+fn a_confirmed_new_address_replaces_the_open_one() {
+    let mut rig = Rig::new();
+    let token = rig.open(second());
+    let third = address("203.0.113.9:50000");
+    rig.challenge(third);
+    rig.keepalive(token);
+    rig.open(third);
+    let old = rig
+        .send(
+            second(),
+            Payload::Keepalive {
+                token,
+                received: 0,
+                first: 0,
+                main: 0,
+            },
+        )
+        .unwrap();
+    assert_eq!(rig.closed(&old), reason::NOT_OPEN);
+    assert!(rig.sweep().is_empty());
+}
+
+#[test]
+fn a_failed_setup_is_told_and_a_gone_session_is_not() {
+    let mut rig = Rig::new();
+    let failed = rig.table.opened(rig.now, &1, second(), 1, None).unwrap();
+    assert_eq!(
+        rig.read(&failed),
+        Payload::Closed {
+            reason: reason::FAILED
+        }
+    );
+    rig.open(second());
+    let gone = rig.table.sweep(rig.now, |_| None);
+    assert!(matches!(gone[0], Action::Close { datagram: None, .. }));
+    let data = rig.sealed(Payload::Open { nonce_c: 1 });
+    assert_eq!(
+        rig.table.on_datagram(rig.now, second(), &data, |_| None),
+        Err(Refusal::UnknownSession)
+    );
+}
+
+#[test]
+fn seqs_outlive_a_reconnect_and_end_with_the_launch() {
+    let mut rig = Rig::new();
+    let first = rig.sealed(Payload::Open { nonce_c: 1 });
+    assert!(rig.raw(second(), &first).is_ok());
+    let host_seq = rig.table.entries[0].host_seq;
+    rig.table.insert(1, &RIKEY);
+    rig.table.insert(2, &RIKEY);
+    assert_eq!(rig.table.entries.len(), 1);
+    assert_eq!(rig.raw(second(), &first), Err(Refusal::Replay));
+    assert_eq!(rig.table.entries[0].host_seq, host_seq);
+    rig.table.retain_launches([&RIKEY]);
+    assert!(!rig.table.is_empty());
+    rig.table.retain_launches([]);
+    assert!(rig.table.is_empty());
+}

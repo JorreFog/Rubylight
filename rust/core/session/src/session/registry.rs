@@ -468,6 +468,7 @@ mod tests {
             preparing: Default::default(),
             transport: Transport::GameStream,
             roaming_offered: Default::default(),
+            multilink_offered: Default::default(),
             claimed_until: None,
             nucleus: None,
             held: None,

@@ -40,6 +40,7 @@ fn pending_idr_is_served_within_the_short_poll_instead_of_a_stream_period() -> R
             preparing: Default::default(),
             transport: Default::default(),
             roaming_offered: Default::default(),
+            multilink_offered: Default::default(),
             claimed_until: None,
             nucleus: None,
             held: None,

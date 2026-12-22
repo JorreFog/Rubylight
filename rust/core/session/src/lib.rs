@@ -39,6 +39,7 @@ pub mod mcp_bridge;
 pub mod mic;
 pub mod migration;
 pub mod multiclient;
+pub mod multilink;
 pub mod native;
 pub mod network_path;
 pub mod nucleus;

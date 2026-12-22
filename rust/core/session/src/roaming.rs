@@ -147,19 +147,19 @@ pub enum Action<K> {
 
 /// Requests counted in one-second windows.
 #[derive(Clone, Copy, Debug)]
-struct Window {
+pub(crate) struct Window {
     start: Option<Instant>,
     count: u32,
 }
 
 impl Window {
-    const fn new() -> Self {
+    pub(crate) const fn new() -> Self {
         Self {
             start: None,
             count: 0,
         }
     }
-    fn admit(&mut self, now: Instant, limit: u32) -> bool {
+    pub(crate) fn admit(&mut self, now: Instant, limit: u32) -> bool {
         if self
             .start
             .is_none_or(|start| now.saturating_duration_since(start) >= Duration::from_secs(1))

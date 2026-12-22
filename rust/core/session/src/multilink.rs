@@ -1,0 +1,532 @@
+//! Multi-link on the host: who may receive a copy of a session's media
+//! (`rubylight_protocol::multilink`, Nightjar's `docs/protocol/multi-link.md`).
+//!
+//! A client opens a second path from another address. As with [`crate::roaming`], only a
+//! CONFIRM from exactly that address with the challenge sent to it opens the path. An open
+//! path stays open only while the client returns tokens sent to it, so an address that
+//! stops receiving stops being sent to. [`Table`] decides; it holds no sockets. The
+//! control worker feeds it every datagram with the magic and carries out the [`Action`].
+//! Every answer is one datagram of the request's size, to an authenticated, fresh and
+//! rate-limited request.
+//!
+//! [`MediaCopy`] is what the media senders see of an open path.
+use crate::roaming::{GLOBAL_PER_SECOND, PENDING_LIFETIME, PREAUTH_PER_SECOND, Window};
+use butterpollo_crypto::crypto::{PacketSealer, ecb_block};
+use rubylight_protocol::multilink::{
+    DecodeError, KEY_BLOCK, Kind, PAYLOAD_BYTES, SESSION_TAG_BYTES, TAG_BLOCK, reason,
+};
+use std::collections::VecDeque;
+use std::net::{IpAddr, SocketAddr};
+use std::time::{Duration, Instant};
+
+pub use rubylight_protocol::multilink::{
+    DATAGRAM_BYTES, Datagram, Header, Payload, SDP_ATTRIBUTE, is_multilink,
+};
+
+/// Authentic datagrams handled per session and second. The client sends at most four
+/// KEEPALIVEs and four of OPEN or CONFIRM.
+pub const SESSION_PER_SECOND: u32 = 20;
+/// How long a returned token keeps the path open, from when the host issued it.
+pub const PATH_LIFETIME: Duration =
+    Duration::from_millis(rubylight_protocol::multilink::PATH_LIFETIME_MS);
+/// Tokens remembered per path: more than [`SESSION_PER_SECOND`] issues in [`PATH_LIFETIME`].
+const TOKENS: usize = 64;
+
+/// The media senders' view of an open second path. Neither call waits for the network.
+pub trait MediaCopy: Send + Sync {
+    /// Queues a copy of a batch of `stride`-byte video datagrams, or drops it when full.
+    fn video(&self, datagrams: &[u8], stride: usize);
+    /// Sends a copy of one audio datagram, or drops it when the socket is full.
+    fn audio(&self, datagram: &[u8]);
+    fn counts(&self) -> Counts;
+    /// What the client last reported of this path.
+    fn health(&self) -> Health;
+}
+
+/// Copies on one path since it opened.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Counts {
+    pub sent: u64,
+    /// Not sent: the queue or the socket was full, or the path had no route.
+    pub dropped: u64,
+}
+
+/// The client's counters (`Payload::Keepalive`); they wrap.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Health {
+    pub received: u32,
+    /// Copies that arrived before the main path's, or without one.
+    pub first: u32,
+    pub main: u32,
+}
+
+/// The multi-link key and session tag of one launch's `rikey`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Keys {
+    pub key: [u8; 16],
+    pub session_tag: [u8; SESSION_TAG_BYTES],
+}
+
+impl Keys {
+    pub fn derive(rikey: &[u8; 16]) -> Self {
+        let mut session_tag = [0; SESSION_TAG_BYTES];
+        session_tag.copy_from_slice(&ecb_block(rikey, TAG_BLOCK)[..SESSION_TAG_BYTES]);
+        Self {
+            key: ecb_block(rikey, KEY_BLOCK),
+            session_tag,
+        }
+    }
+}
+
+/// Seals `payload` as the sender's datagram `seq`.
+pub fn seal(
+    sealer: &PacketSealer,
+    session_tag: [u8; SESSION_TAG_BYTES],
+    seq: u32,
+    payload: Payload,
+) -> [u8; DATAGRAM_BYTES] {
+    let header = Header {
+        kind: payload.kind(),
+        session_tag,
+        seq,
+    };
+    let mut ciphertext = payload.encode();
+    let gcm_tag = sealer
+        .seal_aad(&header.nonce(), &header.aad(), &mut ciphertext)
+        .expect("AES-GCM encryption failed");
+    Datagram {
+        header,
+        gcm_tag,
+        ciphertext,
+    }
+    .encode()
+}
+
+/// Opens a decoded datagram; `None` when the GCM tag fails or the padding is not zero.
+pub fn open(sealer: &PacketSealer, datagram: &Datagram) -> Option<Payload> {
+    let mut plaintext: [u8; PAYLOAD_BYTES] = datagram.ciphertext;
+    sealer
+        .open_aad(
+            &datagram.header.nonce(),
+            &datagram.header.aad(),
+            &datagram.gcm_tag,
+            &mut plaintext,
+        )
+        .then(|| Payload::decode(datagram.header.kind, &plaintext))
+        .flatten()
+}
+
+/// Why a datagram was dropped. A dropped datagram is never answered.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Refusal {
+    /// The clear header is malformed.
+    Decode(DecodeError),
+    /// A type only a host sends.
+    Direction,
+    /// No session has this tag, or it is stopping.
+    UnknownSession,
+    GlobalRate,
+    SessionRate,
+    /// The GCM tag does not verify or the padding is not zero.
+    Authentication,
+    /// Seq not above the last one seen from the client.
+    Replay,
+    /// CONFIRM without a pending OPEN from this very address, or after it expired.
+    NoPending,
+    /// CONFIRM with another challenge than the one sent.
+    Challenge,
+    /// The host's seq would wrap; it never reuses a nonce.
+    SeqExhausted,
+}
+
+/// What the table must know of a session to decide.
+#[derive(Clone, Copy, Debug)]
+pub struct Facts {
+    /// The IP the main path uses.
+    pub main: IpAddr,
+    /// The host's setting.
+    pub enabled: bool,
+    pub counts: Counts,
+}
+
+/// What the caller does with an accepted datagram.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Action<K> {
+    /// Send `datagram` to `to`.
+    Reply {
+        to: SocketAddr,
+        datagram: [u8; DATAGRAM_BYTES],
+    },
+    /// `peer` proved itself: set the path up, then call [`Table::opened`] and send what it
+    /// returns. Replaces any path the session has.
+    Open {
+        id: K,
+        peer: SocketAddr,
+        challenge: u64,
+    },
+    /// As `Reply`, for a KEEPALIVE on the open path.
+    Health {
+        id: K,
+        to: SocketAddr,
+        datagram: [u8; DATAGRAM_BYTES],
+        health: Health,
+    },
+    /// Stop the session's copies, then send `datagram`, if any.
+    Close {
+        id: K,
+        to: SocketAddr,
+        datagram: Option<[u8; DATAGRAM_BYTES]>,
+        /// One of [`reason`].
+        reason: u32,
+    },
+}
+
+#[derive(Clone, Copy)]
+struct Pending {
+    peer: SocketAddr,
+    nonce_c: u64,
+    challenge: u64,
+    expires: Instant,
+}
+
+struct Path {
+    peer: SocketAddr,
+    challenge: u64,
+    ports: (u16, u16),
+    /// Tokens sent to `peer` and not yet returned, oldest first.
+    tokens: VecDeque<(Instant, u32)>,
+    /// [`PATH_LIFETIME`] after the newest returned token was issued.
+    until: Instant,
+}
+
+impl Path {
+    fn issue(&mut self, now: Instant, token: u32) -> u32 {
+        if self.tokens.len() >= TOKENS {
+            self.tokens.pop_front();
+        }
+        self.tokens.push_back((now, token));
+        token
+    }
+
+    fn returned(&mut self, token: u32) {
+        if let Some(at) = self.tokens.iter().position(|(_, sent)| *sent == token) {
+            self.until = self.tokens[at].0 + PATH_LIFETIME;
+            self.tokens.drain(..=at);
+        }
+    }
+}
+
+struct Entry<K> {
+    id: K,
+    keys: Keys,
+    sealer: PacketSealer,
+    client_seq: u32,
+    host_seq: u32,
+    pending: Option<Pending>,
+    path: Option<Path>,
+    preauth: Window,
+    window: Window,
+}
+
+impl<K> Entry<K> {
+    fn answer(&mut self, payload: Payload) -> Result<[u8; DATAGRAM_BYTES], Refusal> {
+        self.host_seq = self.host_seq.checked_add(1).ok_or(Refusal::SeqExhausted)?;
+        Ok(seal(
+            &self.sealer,
+            self.keys.session_tag,
+            self.host_seq,
+            payload,
+        ))
+    }
+}
+
+/// The second paths of every session offered one. It outlives the control worker, and an
+/// entry lives as long as its launch key, so neither side ever repeats a seq under a key.
+pub struct Table<K> {
+    entries: Vec<Entry<K>>,
+    window: Window,
+    random: Box<dyn FnMut() -> u64 + Send>,
+}
+
+impl<K: Clone + PartialEq> Default for Table<K> {
+    fn default() -> Self {
+        Self::with_random(|| u64::from_le_bytes(butterpollo_crypto::crypto::random()))
+    }
+}
+
+impl<K: Clone + PartialEq> Table<K> {
+    /// A table whose challenges and tokens come from `random`.
+    pub fn with_random(random: impl FnMut() -> u64 + Send + 'static) -> Self {
+        Self {
+            entries: Vec::new(),
+            window: Window::new(),
+            random: Box::new(random),
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+
+    /// Accepts multi-link for session `id`. A key seen before keeps its seqs.
+    pub fn insert(&mut self, id: K, rikey: &[u8; 16]) {
+        let keys = Keys::derive(rikey);
+        if let Some(entry) = self.entries.iter_mut().find(|entry| entry.keys == keys) {
+            if entry.id != id {
+                entry.id = id;
+                entry.pending = None;
+                entry.path = None;
+            }
+            return;
+        }
+        self.entries.push(Entry {
+            id,
+            sealer: PacketSealer::new(&keys.key),
+            keys,
+            client_seq: 0,
+            host_seq: 0,
+            pending: None,
+            path: None,
+            preauth: Window::new(),
+            window: Window::new(),
+        });
+    }
+
+    /// Forgets every launch key not among `rikeys`: its launch ended for good.
+    pub fn retain_launches<'a>(&mut self, rikeys: impl IntoIterator<Item = &'a [u8; 16]>) {
+        let keys: Vec<Keys> = rikeys.into_iter().map(Keys::derive).collect();
+        self.entries.retain(|entry| keys.contains(&entry.keys));
+    }
+
+    /// Handles one datagram that starts with the magic. `facts` says what the table must
+    /// know of a session, or `None` when it is gone or stopping.
+    pub fn on_datagram(
+        &mut self,
+        now: Instant,
+        from: SocketAddr,
+        data: &[u8],
+        facts: impl FnOnce(&K) -> Option<Facts>,
+    ) -> Result<Action<K>, Refusal> {
+        let datagram = Datagram::decode(data).map_err(Refusal::Decode)?;
+        if !matches!(
+            datagram.header.kind,
+            Kind::Open | Kind::Confirm | Kind::Keepalive | Kind::Close
+        ) {
+            return Err(Refusal::Direction);
+        }
+        let entry = self
+            .entries
+            .iter_mut()
+            .find(|entry| entry.keys.session_tag == datagram.header.session_tag)
+            .ok_or(Refusal::UnknownSession)?;
+        // Bound the GCM work before anything is authenticated, as roaming does.
+        if !entry.preauth.admit(now, PREAUTH_PER_SECOND) {
+            return Err(Refusal::SessionRate);
+        }
+        if !self.window.admit(now, GLOBAL_PER_SECOND) {
+            return Err(Refusal::GlobalRate);
+        }
+        let payload = open(&entry.sealer, &datagram).ok_or(Refusal::Authentication)?;
+        if datagram.header.seq <= entry.client_seq {
+            return Err(Refusal::Replay);
+        }
+        entry.client_seq = datagram.header.seq;
+        if !entry.window.admit(now, SESSION_PER_SECOND) {
+            return Err(Refusal::SessionRate);
+        }
+        let facts = facts(&entry.id).ok_or(Refusal::UnknownSession)?;
+        let here = entry
+            .path
+            .as_ref()
+            .is_some_and(|path| path.peer == from && now < path.until);
+        let refused = if payload == Payload::Close {
+            Some(reason::ASKED)
+        } else if !facts.enabled {
+            Some(reason::DISABLED)
+        } else if facts.main.to_canonical() == from.ip().to_canonical() {
+            Some(reason::MAIN_PATH)
+        } else if matches!(payload, Payload::Keepalive { .. }) && !here {
+            Some(reason::NOT_OPEN)
+        } else {
+            None
+        };
+        if let Some(reason) = refused {
+            let datagram = entry.answer(Payload::Closed { reason })?;
+            if entry.pending.is_some_and(|pending| pending.peer == from) {
+                entry.pending = None;
+            }
+            // Only the path's own address closes it here; `sweep` handles the rest.
+            if !here {
+                return Ok(Action::Reply { to: from, datagram });
+            }
+            entry.path = None;
+            return Ok(Action::Close {
+                id: entry.id.clone(),
+                to: from,
+                datagram: Some(datagram),
+                reason,
+            });
+        }
+        match payload {
+            Payload::Open { nonce_c } => {
+                // Repeated OPENs hear the same challenge, which a slow CONFIRM answers.
+                let pending = match entry.pending {
+                    Some(pending)
+                        if pending.peer == from
+                            && pending.nonce_c == nonce_c
+                            && now < pending.expires =>
+                    {
+                        pending
+                    }
+                    _ => Pending {
+                        peer: from,
+                        nonce_c,
+                        challenge: (self.random)(),
+                        expires: now + PENDING_LIFETIME,
+                    },
+                };
+                let datagram = entry.answer(Payload::Challenge {
+                    nonce_c,
+                    challenge: pending.challenge,
+                })?;
+                entry.pending = Some(pending);
+                Ok(Action::Reply { to: from, datagram })
+            }
+            Payload::Confirm { challenge } => {
+                // Its ACCEPT was lost: say it again.
+                if here
+                    && let Some(path) = &mut entry.path
+                    && path.challenge == challenge
+                {
+                    let token = path.issue(now, (self.random)() as u32);
+                    let (video_port, audio_port) = path.ports;
+                    let datagram = entry.answer(Payload::Accept {
+                        challenge,
+                        video_port,
+                        audio_port,
+                        token,
+                    })?;
+                    return Ok(Action::Reply { to: from, datagram });
+                }
+                let pending = entry
+                    .pending
+                    .filter(|pending| pending.peer == from && now < pending.expires)
+                    .ok_or(Refusal::NoPending)?;
+                if pending.challenge != challenge {
+                    return Err(Refusal::Challenge);
+                }
+                entry.pending = None;
+                Ok(Action::Open {
+                    id: entry.id.clone(),
+                    peer: from,
+                    challenge,
+                })
+            }
+            Payload::Keepalive {
+                token,
+                received,
+                first,
+                main,
+            } => {
+                let next = (self.random)() as u32;
+                if let Some(path) = &mut entry.path {
+                    path.returned(token);
+                    path.issue(now, next);
+                }
+                let datagram = entry.answer(Payload::Status {
+                    echo_seq: datagram.header.seq,
+                    token: next,
+                    sent: facts.counts.sent as u32,
+                    dropped: facts.counts.dropped as u32,
+                })?;
+                Ok(Action::Health {
+                    id: entry.id.clone(),
+                    to: from,
+                    datagram,
+                    health: Health {
+                        received,
+                        first,
+                        main,
+                    },
+                })
+            }
+            _ => Err(Refusal::Direction),
+        }
+    }
+
+    /// The caller set up the path of an [`Action::Open`] with these source ports (video,
+    /// audio), or could not. Returns the ACCEPT or CLOSED to send to `peer`.
+    pub fn opened(
+        &mut self,
+        now: Instant,
+        id: &K,
+        peer: SocketAddr,
+        challenge: u64,
+        ports: Option<(u16, u16)>,
+    ) -> Option<[u8; DATAGRAM_BYTES]> {
+        let token = (self.random)() as u32;
+        let entry = self.entries.iter_mut().find(|entry| entry.id == *id)?;
+        let Some(ports) = ports else {
+            entry.path = None;
+            return entry
+                .answer(Payload::Closed {
+                    reason: reason::FAILED,
+                })
+                .ok();
+        };
+        let datagram = entry
+            .answer(Payload::Accept {
+                challenge,
+                video_port: ports.0,
+                audio_port: ports.1,
+                token,
+            })
+            .ok()?;
+        let mut path = Path {
+            peer,
+            challenge,
+            ports,
+            tokens: VecDeque::new(),
+            until: now + PATH_LIFETIME,
+        };
+        path.issue(now, token);
+        entry.path = Some(path);
+        Some(datagram)
+    }
+
+    /// Closes the paths that expired, whose session went, whose setting was turned off, or
+    /// whose IP the main path moved to. Only the last two are told.
+    pub fn sweep(
+        &mut self,
+        now: Instant,
+        mut facts: impl FnMut(&K) -> Option<Facts>,
+    ) -> Vec<Action<K>> {
+        let mut closed = Vec::new();
+        for entry in &mut self.entries {
+            let Some(path) = &entry.path else { continue };
+            let (peer, expired) = (path.peer, now >= path.until);
+            let (reason, tell) = match facts(&entry.id) {
+                _ if expired => (reason::NOT_OPEN, false),
+                None => (reason::NOT_OPEN, false),
+                Some(facts) if !facts.enabled => (reason::DISABLED, true),
+                Some(facts) if facts.main.to_canonical() == peer.ip().to_canonical() => {
+                    (reason::MAIN_PATH, true)
+                }
+                Some(_) => continue,
+            };
+            entry.path = None;
+            closed.push(Action::Close {
+                id: entry.id.clone(),
+                to: peer,
+                datagram: tell
+                    .then(|| entry.answer(Payload::Closed { reason }).ok())
+                    .flatten(),
+                reason,
+            });
+        }
+        closed
+    }
+}
+
+#[cfg(test)]
+mod tests;

@@ -67,6 +67,8 @@ pub struct Launch<P = (), A = ()> {
     pub transport: Transport,
     /// The DESCRIBE answer offered client roaming (`crate::roaming::SDP_ATTRIBUTE`).
     pub roaming_offered: Arc<AtomicBool>,
+    /// The DESCRIBE answer offered multi-link (`crate::multilink::SDP_ATTRIBUTE`).
+    pub multilink_offered: Arc<AtomicBool>,
     /// Until when an RTSP handshake holds this launch past its 30 s
     /// ([`Sessions::claim`]); `None` until its first RTSP request.
     pub claimed_until: Option<Instant>,
@@ -114,6 +116,7 @@ impl<P, A> Clone for Launch<P, A> {
             preparing: self.preparing.clone(),
             transport: self.transport,
             roaming_offered: self.roaming_offered.clone(),
+            multilink_offered: self.multilink_offered.clone(),
             claimed_until: self.claimed_until,
             nucleus: self.nucleus,
             held: self.held.clone(),

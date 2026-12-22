@@ -400,6 +400,10 @@ pub struct Session<P = (), A = ()> {
     /// Wakes the active video/PyroWave transport thread immediately when `wifi_keepawake_ms`
     /// transitions from 0 to active mid-stream.
     keepawake_wake: std::sync::Mutex<Option<Arc<dyn Fn() + Send + Sync>>>,
+    /// The client's second network path, while one is open (`crate::multilink`).
+    second_path: std::sync::RwLock<Option<Arc<dyn crate::multilink::MediaCopy>>>,
+    /// Whether `second_path` holds one, so a send without it costs one atomic read.
+    second_path_open: AtomicBool,
 }
 /// The client's address after its roams.
 struct Roam {
@@ -553,6 +557,8 @@ impl<P, A> Session<P, A> {
             audio_redundancy_sent_packets: AtomicU64::new(0),
             wifi_keepawake_ms: AtomicU16::new(wifi_keepawake_ms),
             keepawake_wake: std::sync::Mutex::new(None),
+            second_path: std::sync::RwLock::new(None),
+            second_path_open: AtomicBool::new(false),
         })
     }
     /// Derived 32-byte ChaCha20-Poly1305 session key when the client negotiated
@@ -686,6 +692,27 @@ impl<P, A> Session<P, A> {
             .keepawake_wake
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = waker;
+    }
+    /// Opens, replaces or (`None`) ends the copies on a second path.
+    pub fn set_second_path(&self, path: Option<Arc<dyn crate::multilink::MediaCopy>>) {
+        let mut current = self
+            .second_path
+            .write()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        self.second_path_open
+            .store(path.is_some(), Ordering::Release);
+        *current = path;
+    }
+    /// The open second path. A media sender gives it every datagram it sends, encrypted as
+    /// the main path gets it. Only the main path counts for pacing and rate control.
+    pub fn second_path(&self) -> Option<Arc<dyn crate::multilink::MediaCopy>> {
+        if !self.second_path_open.load(Ordering::Acquire) {
+            return None;
+        }
+        self.second_path
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
     }
     /// The client's video now takes the path it roamed to: what pacing learned about
     /// the old path no longer holds. The automatic pacing estimate starts over and

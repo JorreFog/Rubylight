@@ -815,6 +815,7 @@ mod tests {
             preparing: Default::default(),
             transport,
             roaming_offered: Default::default(),
+            multilink_offered: Default::default(),
             claimed_until: None,
             nucleus: None,
             held: None,
