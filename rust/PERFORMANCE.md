@@ -7,6 +7,7 @@ This is the dated measurement record. For a guided comparison, start with the [p
 | Find a result | Recorded evidence |
 | --- | --- |
 | Nightjar PyroWave on Apple silicon | [December 16, contributor measurements on an M6 at 4K120](../client/docs/pyrowave-decode.md#apple-silicon-with-native-metal) · CPU, KosmicKrisp and native Metal across two client builds |
+| Each game frame sent once, as it arrives: frames held back, lost and repeated in ten replayed 60 fps sessions and in twenty runs on the RX 7900 XT, beside a second animated window, with hitches, at exactly 60 and 120 fps, 8.0.1 against the change | [December 22, each game frame once, as it arrives](#december-22-each-game-frame-once-as-it-arrives) |
 | AMF keyframe recovery while waiting for the next capture | [December 16, AMF output wakes](#december-16-amf-output-wakes) |
 | Packet workers that wake after all chunks have been taken | [December 16, packet worker waits](#december-16-packet-worker-waits) |
 | Enthusiast host performance (dual-mode IddCx 1.11 D3D12 copy-engine virtual display, AMD/D3D12 realtime priority retest, parallel AVX-512+GFNI/AVX2 FEC + `PacketSlab` GSO, PyroWave realtime Vulkan + adaptive depth, and NVENC SDK 13.0) | [December 8, enthusiast host performance](#december-8-enthusiast-host-performance-d3d12-copy-engine-vdd-amd-realtime-priority-parallel-transport-pyrowave-and-nvenc-sdk-130) |
@@ -90,6 +91,94 @@ This is the dated measurement record. For a guided comparison, start with the [p
 | PyroWave encode overlap, send buffer, Nightjar receive path | [November 10, PyroWave at 1.4 Gbps](#november-10-pyrowave-at-14-gbps-to-a-780m-laptop) |
 | Temporal upscaler for Nightjar (SGSR 2 adaptation), not landed | [November 16, temporal upscaler](#november-16-a-temporal-upscaler-for-nightjar-measured-offline-not-landed) |
 | A capped path and a busy PC | [November 17, a capped path holds its learned rate](#november-17-a-capped-path-holds-its-learned-rate-and-a-busy-pc-is-not-the-network) |
+
+## December 22, each game frame once, as it arrives
+
+Two things held back the frames of a game that runs at or below the
+stream's rate. The host sent the last picture again whenever the game had
+none ready for a slot, and such a repeat took the slot, the encoder and the
+link of the frame that came right after it. And it paid for every picture
+from a credit that refilled 1 % faster than the stream: a game that hitched
+and caught up, or whose frames missed a refresh of a faster display now and
+then, waited for credit with each frame, for seconds.
+
+Now each new picture of such a source goes out as it arrives, at least 0.45
+periods after the one before. Nothing is sent again until a picture is
+60 ms late. A source counts as faster than the stream only if its last 16
+pictures say so and either the pictures of the last second do too or it has
+used up a reserve of eight frames. Then a clock at the stream's rate decides,
+or the source's own rhythm where the capture shows one.
+
+On Windows 11 26H2 a third cause showed up on the test PC. With a 60 fps
+video in a second window, Windows Graphics Capture handed over every picture
+with a new game frame twice, 60 % of the second ones with the same
+timestamp. The host took an equal timestamp for a gap in the capture and
+forgot the game's rhythm each time.
+
+**Replays.** The capture sequences of ten user sessions at 60 fps (279,000
+frames, 5 to 16 minutes each) and of runs on the test PCs, sent through the real pacing code of `98337b0964` and of this change. Late means
+that a frame waited more than 3 ms after the host had it. The replay
+reproduced four traced hardware runs almost frame by frame (12 of 12 late
+frames, 414 against 407).
+
+| Session | Late before | p95 wait before | Late after | p95 wait after | Lost before / after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| l731 | 3.2 % | 0.05 ms | 0 % | 0.05 ms | 1 / 0 |
+| a76 | 4.0 % | 1.1 ms | 0 % | 0.05 ms | 3 / 0 |
+| a797 | 4.3 % | 2.0 ms | 0 % | 0.05 ms | 2 / 0 |
+| a76n | 6.0 % | 4.2 ms | 0.01 % | 0.05 ms | 1 / 0 |
+| fg797 | 8.8 % | 6.3 ms | 0 % | 0.05 ms | 2 / 0 |
+| a742 | 11.3 % | 7.3 ms | 0 % | 0.05 ms | 11 / 0 |
+| smo75 | 14.9 % | 8.3 ms | 0.10 % | 0.05 ms | 44 / 0 |
+| ll75 | 17.0 % | 8.7 ms | 0.01 % | 0.05 ms | 40 / 0 |
+| stock797 | 26.5 % | 9.3 ms | 0 % | 0.05 ms | 11 / 0 |
+| bal75 | 33.4 % | 11.1 ms | 0.18 % | 0.05 ms | 131 / 2 |
+
+With a 1000 Hz pointer added to the first minute of `bal75`, captured with
+Desktop Duplication from a 120 Hz display: 14.9 % late before, 0.3 % after;
+from a 60 Hz display 76 % and 2.2 %.
+
+**Hardware.** RX 7900 XT, Windows 11 26H2 (build 26300), a 5120x1440
+display at 240 Hz, isolated release builds of `230e666265` (executable
+SHA-256 AC72E4328E24) and of this change (408940E40C8A). Windows Graphics
+Capture, HEVC 1920x1080 at 30 Mbps, a D3D11 receiver on the same PC. Five
+cases of four 15 s runs in ABBA order, the first 3 s left out, means of the
+two runs per build, about 720 pictures each (1,435 at 120 fps):
+
+| Case | Late, before / after | p95 wait | Lost | Repeated | p95 age, drawn to decoded |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 59.9 fps, drifting across the refresh | 40 % / 0 % | 10.5 / 0.06 ms | 2 / 0 | 0 / 0 | 17.3 / 7.0 ms |
+| the same beside a second window at 60 fps | 51 % / 0 % | 13.9 / 0.06 ms | 162 / 0 | 167 / 0 | 18.5 / 9.5 ms |
+| the same with a 42 ms hitch every 0.8 s | 54 % / 0 % | 12.7 / 0.06 ms | 20 / 0 | 0 / 0 | 19.4 / 7.0 ms |
+| exactly 60 fps | 0 % / 0 % | 0.06 / 0.06 ms | 0 / 0 | 0 / 0 | 6.9 / 7.0 ms |
+| 120 fps on a 120 fps stream | 0 % / 0 % | 0.06 / 0.06 ms | 0 / 0 | 0 / 0 | 6.7 / 6.7 ms |
+
+On a 60 Hz display that takes the newest picture at each refresh, the second
+case repeats a picture 848 times a minute before and 49 times after.
+
+```text
+python rust/release/e2e.py --codec hevc --mode 1920x1080x60 --seconds 15 --skip-first 3 --bitrate 30000
+  --motion-script jitter:16.69,16.69 --record --hw-decoder d3d11va --config minimum_fps_target=0
+BUTTERPOLLO_E2E_RUST_LOG=info,pacing=trace, second window: BUTTERPOLLO_TEST_MOTION_REPAINTER=beside:60
+```
+
+About 90 made-up sequences look for the limits: hitches of 40 to 400 ms with
+fast and slow catch-up, typing that turns into scrolling, menus at 144 and
+300 fps before a game at 60, a video or a chat window beside the game,
+pointers at 125 to 1000 Hz, 24 to 500 fps. The stream stays at its rate in
+all of them. The reserve lets at most eight extra frames out after a pause,
+where the client had none to show.
+
+Known limits, as before this change or better:
+
+- Before Windows 11 24H2 the capture does not say which window changed. A
+  picture that Windows composes again without a new frame then looks like a
+  new one (59.94 fps on a 120 Hz display with hitches: 25 % late, 46 %
+  before).
+- A pointer at 240 Hz or more that Windows Graphics Capture draws into the
+  picture beside a 30 fps game still delays its frames.
+- When a window in front of the game updates several times in a row, the
+  game's frames wait up to 12 ms for a third of a second.
 
 ## December 16, AMF output wakes
 
