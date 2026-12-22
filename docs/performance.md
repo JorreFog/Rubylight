@@ -33,7 +33,7 @@ Every row links to the method and the raw numbers in the [full record](../rust/P
 
 ### VRR capture age
 
-With variable refresh, a game that runs faster than the stream can reach the encoder up to a game frame old. The pacer therefore waits for the game's next frame when it is at least 2 ms away. The runs below used HEVC, 2560x720, a 60 fps stream, the VRR hint on, and a scripted game at three rates, A (without the wait) against B (default), ABBA, two runs each.
+With variable refresh, a game that runs faster than the stream can reach the encoder up to a game frame old. Since 3.0 the host waits for a fresher frame; since 8.0.2 it sends the picture closest to each even slot as it arrives. The runs below are from 3.0. They used HEVC, 2560x720, a 60 fps stream, the VRR hint on, and a scripted game at three rates, A (without the wait) against B (default), ABBA, two runs each.
 
 | Game | Age at the encoder, median A / B | Present to sent, median A / B |
 | --- | --- | --- |
@@ -281,9 +281,9 @@ Smaller changes take a few tens of microseconds off every input packet (the netw
 
 ## WGC capture and pacing
 
-**Automatic** capture uses direct driver push on Rubylight's virtual displays and WGC on other displays, and supported Radeon streams use compute by default. Guarded source-phase pacing waits for a predicted fresh update when the capture history supports it.
+**Automatic** capture uses direct driver push on Rubylight's virtual displays and WGC on other displays, and supported Radeon streams use compute by default. A game faster than the stream is taken at even slots, placed where its pictures are freshest.
 
-In an earlier controlled local 720p60 AV1 comparison, guarded pacing delivered **59.862–60.000 fresh pictures/s**, versus **57.650**, and reduced estimated source-presentation-to-software-decode age by about **3.8 ms on average**. The default-path SDR check recorded **59.999 fresh pictures/s**.
+In an earlier controlled local 720p60 AV1 comparison, a first form of this pacing delivered **59.862–60.000 fresh pictures/s**, versus **57.650**, and reduced estimated source-presentation-to-software-decode age by about **3.8 ms on average**. The default-path SDR check recorded **59.999 fresh pictures/s**.
 
 These WGC results use a different fixture from the DDX comparisons above. The full record includes slower sources, 120 FPS operation, helper recovery and GPU saturation.
 

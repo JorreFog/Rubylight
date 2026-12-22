@@ -106,8 +106,9 @@ Now each new picture of such a source goes out as it arrives, at least 0.45
 periods after the one before. Nothing is sent again until a picture is
 60 ms late. A source counts as faster than the stream only if its last 16
 pictures say so and either the pictures of the last second do too or it has
-used up a reserve of eight frames. Then a clock at the stream's rate decides,
-or the source's own rhythm where the capture shows one.
+used up a reserve of eight frames. Then the newest picture goes out at even
+slots, placed where the source's pictures are youngest; on a VRR display it is
+the picture closest to each slot, as it arrives.
 
 On Windows 11 26H2 a third cause showed up on the test PC. With a 60 fps
 video in a second window, Windows Graphics Capture handed over every picture

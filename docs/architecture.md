@@ -86,7 +86,7 @@ The service starts a hidden capture worker as the signed-in user, giving WGC acc
 
 WGC startup failures select Desktop Duplication. The implementation also falls back for lock/UAC desktops and retries WGC on return to the normal desktop. While Windows is locked, the stream's display is set up, kept and restored from the lock screen's desktop, so you can stream the sign-in screen and unlock the PC remotely.
 
-WGC requests an explicit zero minimum update interval where Windows supports it. Guarded source-phase pacing waits briefly for a predicted fresh update when capture history is stable and faster than the stream target. Irregular or slower sources use ordinary pacing. [Capture settings](configuration.md) expose the diagnostic overrides.
+WGC requests an explicit zero minimum update interval where Windows supports it. A game at or below the stream's rate is encoded as its pictures arrive. A faster one is taken at even slots, placed where its pictures are freshest. [Capture settings](configuration.md) expose the diagnostic overrides.
 
 ## Native HDR and full-resolution colour
 
