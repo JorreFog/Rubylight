@@ -65,6 +65,9 @@ public class InvitesTest {
                         + "a direct internet path: the PC did not answer in time."));
         assertEquals(context.getString(R.string.invite_network_blocks), Invites.errorText(context,
                 "a direct internet path: this device's network blocks UDP to the internet"));
+        String off = "Pairing is turned off on this PC. In the Rubylight console, open Devices and choose Allow pairing.";
+        assertEquals("the PC's own reason, quoted in the app's language", context.getString(R.string.pair_pc_says, off),
+                Invites.errorText(context, "The PC says: “" + off + "”"));
         assertEquals("No path reached the PC", Invites.errorText(context, "No path reached the PC"));
     }
 

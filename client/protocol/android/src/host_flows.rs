@@ -212,6 +212,7 @@ pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarPolicyJni_classif
         InviteErrorKind::Refused => 2,
         InviteErrorKind::InternetOff => 3,
         InviteErrorKind::KnownPc => 4,
+        InviteErrorKind::PcSays => 8,
         // The PC was not reached, so the invite is not spent: what to do before opening it again.
         InviteErrorKind::Other => match nightjar_core::internet::path_failure(&text) {
             PathFailure::PcSilent => 6,

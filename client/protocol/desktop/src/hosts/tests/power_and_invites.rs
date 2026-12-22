@@ -142,6 +142,15 @@ fn the_engines_invite_errors_are_the_ones_translated() {
         invite_error("the PC did not answer", PathFailure::Unknown),
         "the PC did not answer"
     );
+    // The PC's own reason is quoted in the app's language, whatever it says about a path.
+    let reason = "Pairing is turned off on this PC. Turn it on there, then try again.";
+    let said = nightjar_policy::hosts::invite_refused_because(reason);
+    crate::strings::with_lang(crate::strings::Lang::De, || {
+        assert_eq!(
+            invite_error(&said, PathFailure::PcSilent),
+            format!("Der PC sagt: „{reason}“")
+        );
+    });
     // A friend whose invite did not reach the PC reads what to do, not every path that was tried.
     for reason in [
         nightjar_core::internet::path_failure(

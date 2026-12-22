@@ -7,8 +7,9 @@
 //! The PC pairs an invited device as a guest only: it may join the game being played when the
 //! player lets it in, and nothing else, until the invite's time ends.
 
-use crate::http::{ClientIdentity, Error, HostClient, InternetPlay, PairResult};
+use crate::http::{ClientIdentity, Error, HostClient, InternetPlay, PairFailure, PairResult};
 use crate::internet::{self, InternetPath};
+use nightjar_policy::hosts::{PairFailureKind, invite_refused_because, pc_pairing_reason};
 use rubylight_protocol::{invite_uri::InviteUri, pairing_uri::PairingUri};
 use rubylight_traverse::invite::{PASSPHRASE, pairing_pin, rendezvous_secret};
 use serde_json::json;
@@ -115,13 +116,23 @@ fn pairing(link: &InviteUri, address: SocketAddr) -> PairingUri {
     }
 }
 
-fn pair_error(error: &Error) -> String {
-    match error {
-        Error::CertificateMismatch => {
+/// Why the pairing for an invite ended as `result`, with the PC's own `words`
+/// ([`HostClient::take_pairing_refusal`]). They count when they say what to do, as when pairing is
+/// turned off there. "No one-time code is live" is about the invite, and [`REFUSED`] says it better.
+fn not_paired(result: &Result<PairResult, Error>, words: Option<String>) -> String {
+    let reason = words.and_then(|words| pc_pairing_reason(PairFailureKind::Declined, &words));
+    if let Some(reason) = reason.filter(|reason| reason.complete) {
+        return invite_refused_because(&reason.text);
+    }
+    match result {
+        Ok(PairResult::AlreadyInProgress) => {
+            "Another device is pairing with this PC. Try the invite again in a minute.".to_owned()
+        }
+        Ok(PairResult::Failed(PairFailure::ServerSignature)) | Err(Error::CertificateMismatch) => {
             "The PC that answered is not the one that made this invite".to_owned()
         }
-        Error::Status { code: 400, .. } => REFUSED.to_owned(),
-        other => format!("Pairing over the internet failed: {other}"),
+        Ok(_) | Err(Error::Status { code: 400, .. }) => REFUSED.to_owned(),
+        Err(other) => format!("Pairing over the internet failed: {other}"),
     }
 }
 
@@ -261,15 +272,7 @@ fn redeem_over(
         Ok(PairResult::Paired {
             server_certificate_pem,
         }) => server_certificate_pem,
-        Ok(PairResult::PinWrong) => return Err(REFUSED.to_owned()),
-        Ok(PairResult::AlreadyInProgress) => {
-            return Err(
-                "Another device is pairing with this PC. Try the invite again in a minute."
-                    .to_owned(),
-            );
-        }
-        Ok(PairResult::Failed(failure)) => return Err(format!("Pairing failed: {failure:?}")),
-        Err(error) => return Err(pair_error(&error)),
+        failed => return Err(not_paired(&failed, client.take_pairing_refusal())),
     };
     let paired = HostClient::new(&address.ip().to_string(), address.port(), identity)
         .map_err(|e| e.to_string())?
@@ -453,14 +456,33 @@ mod tests {
 
     #[test]
     fn refusals_read_in_plain_words() {
-        assert_eq!(
-            pair_error(&Error::Status {
+        use crate::http::PairStep;
+        let spent = "no one-time pairing code is live: it was used or has expired; show a new one on the PC";
+        let off = "Pairing is turned off on this PC. In the Rubylight console, open Devices and choose Allow pairing.";
+        let declined = PairFailure::Declined(PairStep::ServerCertificate);
+        // The two handshakes refuse in their own way, with the same words.
+        for refused in [
+            Ok(PairResult::Failed(declined)),
+            Err(Error::Status {
                 code: 400,
-                message: "no one-time pairing code is live".into()
+                message: "Bad Request".into(),
             }),
-            REFUSED
-        );
-        assert!(pair_error(&Error::CertificateMismatch).contains("not the one"));
+        ] {
+            for words in [None, Some(spent), Some("invalid one-time PIN")] {
+                assert_eq!(not_paired(&refused, words.map(Into::into)), REFUSED);
+            }
+            assert_eq!(
+                not_paired(&refused, Some(off.into())),
+                format!("The PC says: “{off}”")
+            );
+        }
+        assert_eq!(not_paired(&Ok(PairResult::PinWrong), None), REFUSED);
+        for impostor in [
+            Ok(PairResult::Failed(PairFailure::ServerSignature)),
+            Err(Error::CertificateMismatch),
+        ] {
+            assert!(not_paired(&impostor, None).contains("not the one"));
+        }
         let summary = summary(&link(), 2_000_000_001);
         assert_eq!(summary["name"], "Den PC");
         assert_eq!(summary["expired"], true);

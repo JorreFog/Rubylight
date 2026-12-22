@@ -499,6 +499,13 @@ fn pairing_and_invite_policies_sanitize_classify_and_track_generations() {
     );
 
     assert_eq!(classify_invite_error(KNOWN_PC), InviteErrorKind::KnownPc);
+    let said = super::invite_refused_because("Not today. Ask again tomorrow.");
+    assert_eq!(classify_invite_error(&said), InviteErrorKind::PcSays);
+    assert_eq!(
+        super::invite_pc_reason(&said),
+        Some("Not today. Ask again tomorrow.")
+    );
+    assert_eq!(super::invite_pc_reason("The PC says nothing"), None);
     assert!(invite_claims_known_pc(Some([1u8; 32]), [2u8; 32]));
     assert!(!invite_claims_known_pc(Some([1u8; 32]), [1u8; 32]));
     assert!(!invite_claims_known_pc(None, [1u8; 32]));

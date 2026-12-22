@@ -18,6 +18,20 @@ pub const INTERNET_OFF: &str =
 pub const KNOWN_PC: &str =
     "This invite is for a PC that is already on your list with another certificate.";
 
+/// Around the PC's own words in the engine's error string for an invite it refused.
+const PC_SAYS: (&str, &str) = ("The PC says: “", "”");
+
+/// The engine's error string for an invite the PC refused for `reason`, the text of a
+/// [`PcReason`](super::PcReason): always a quote, as anyone can write it.
+pub fn invite_refused_because(reason: &str) -> String {
+    format!("{}{reason}{}", PC_SAYS.0, PC_SAYS.1)
+}
+
+/// The PC's own words in an engine error string, for a client to quote in its language.
+pub fn invite_pc_reason(msg: &str) -> Option<&str> {
+    msg.strip_prefix(PC_SAYS.0)?.strip_suffix(PC_SAYS.1)
+}
+
 /// Typed invite error category mapped to localized strings by each client UI.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum InviteErrorKind {
@@ -27,6 +41,8 @@ pub enum InviteErrorKind {
     InternetOff = 3,
     KnownPc = 4,
     Other = 5,
+    /// The PC's own words, see [`invite_pc_reason`].
+    PcSays = 6,
 }
 
 /// Classifies an invite error message into a known [`InviteErrorKind`].
@@ -37,6 +53,7 @@ pub fn classify_invite_error(msg: &str) -> InviteErrorKind {
         REFUSED => InviteErrorKind::Refused,
         INTERNET_OFF => InviteErrorKind::InternetOff,
         KNOWN_PC => InviteErrorKind::KnownPc,
+        _ if invite_pc_reason(msg).is_some() => InviteErrorKind::PcSays,
         _ => InviteErrorKind::Other,
     }
 }

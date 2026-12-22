@@ -10,7 +10,7 @@ use nightjar_policy::away::{Advice, PathFailure, Readiness};
 use nightjar_policy::game_info::cache::Facts;
 use nightjar_policy::game_info::job::Game as FactsGame;
 use nightjar_policy::game_info::names;
-use nightjar_policy::hosts::{PairFailureKind, pc_pairing_reason};
+use nightjar_policy::hosts::{PairFailureKind, invite_pc_reason, pc_pairing_reason};
 use nightjar_policy::http::native_api::library::Library;
 use nightjar_policy::http::native_api::session::Session;
 use nightjar_policy::http::{
@@ -826,6 +826,9 @@ pub const CAMERA_NOT_ALLOWED: &str = en(
 /// `failure` is what `error` says about the way to the PC. An invite whose PC was not reached is
 /// not spent, so these say what to do before opening it again.
 pub fn invite_error(error: &str, failure: PathFailure) -> String {
+    if let Some(reason) = invite_pc_reason(error) {
+        return trf("The PC says: “{}”", &[&reason]);
+    }
     const KNOWN: [&str; 4] = [
         en("This is not a Nightjar invite link"),
         en("This invite has expired. Ask for a new one."),

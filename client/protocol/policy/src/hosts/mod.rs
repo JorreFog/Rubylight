@@ -18,7 +18,8 @@ pub use address::{
 };
 pub use invite::{
     EXPIRED, INTERNET_OFF, InviteErrorKind, KNOWN_PC, NOT_AN_INVITE, REFUSED,
-    classify_invite_error, invite_claims_known_pc, is_tunnel_address,
+    classify_invite_error, invite_claims_known_pc, invite_pc_reason, invite_refused_because,
+    is_tunnel_address,
 };
 pub use meta::{
     ALL_PACKED_MODES, HostCapabilitiesSnapshot, HostNotice, HostNoticesState, HostPackedEntry,
