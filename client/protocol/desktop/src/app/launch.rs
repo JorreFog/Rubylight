@@ -803,6 +803,22 @@ impl App {
             host.record.app_settings(&app.uuid, app.id),
             cli_options.is_some_and(|options| options.multi_controller.is_some()),
         );
+        let hdr_auto = hdr_is_auto(
+            &settings,
+            [
+                self.launcher
+                    .profiles
+                    .profile(
+                        self.launcher
+                            .network
+                            .kind(&self.launcher.profiles.home_wifi),
+                    )
+                    .map(|profile| &profile.settings),
+                host.record.settings.as_ref(),
+                host.record.app_settings(&app.uuid, app.id),
+            ],
+            cli_options.is_some_and(|options| options.hdr.is_some()),
+        );
         if mic_only || app.role(small) == nightjar_core::http::AppRole::InputOnly {
             input_only_settings(&mut settings);
         }
@@ -956,7 +972,7 @@ impl App {
         // Non-Unix platforms (Windows) use D3D11 directly rather than switching to SDL's GPU renderer.
         #[cfg(not(unix))]
         let (packed_without_gpu, kms_planes) = (false, false);
-        self.hdr_note = false;
+        self.hdr_note = None;
         let hdr_output = sdl::hdr_available(self.renderer)
             || (settings.hdr && kms_planes && kms_display_hdr(self.window));
         // The window's HDR report can come a moment after it is shown. The start waits for it
@@ -975,7 +991,9 @@ impl App {
             return;
         }
         self.hdr_wait = None;
-        match handheld::hdr_stream(settings.hdr, hdr_output, handheld::gamescope()) {
+        let gamescope = handheld::gamescope();
+        let kms_auto = hdr_auto && kms::active();
+        match handheld::hdr_stream(settings.hdr, hdr_output, gamescope, kms_auto) {
             handheld::HdrStream::Refuse => {
                 let why = sdl::output_decision().and_then(Result::err).map_or(
                     "the compositor reports no HDR for this window",
@@ -983,6 +1001,8 @@ impl App {
                 );
                 eprintln!("nightjar: HDR asked for, refused: {why}");
                 let advice = match sdl::hdr_refusal(self.renderer) {
+                    // No desktop here to turn HDR on in.
+                    _ if kms::active() => kms_no_hdr(kms_renderer_work(&settings), kms_planes),
                     handheld::HdrRefusal::TurnHdrOn => {
                         tr("Turn HDR on for this display, then start the stream again.").to_owned()
                     }
@@ -1014,7 +1034,12 @@ impl App {
                     .map_or("no HDR output", handheld::SdrReason::says);
                 eprintln!("nightjar: HDR asked for, streaming in SDR: {why}");
                 settings.hdr = false;
-                self.hdr_note = true;
+                self.hdr_note = Some(if gamescope {
+                    tr(HDR_OFF_NOTE).to_owned()
+                } else {
+                    let why = kms_no_hdr(kms_renderer_work(&settings), kms_planes);
+                    trf("HDR is off for this stream. {}", &[&why])
+                });
             }
             handheld::HdrStream::Hdr | handheld::HdrStream::Sdr => {}
         }
@@ -1429,7 +1454,7 @@ pub(crate) fn mic_only_app() -> nightjar_core::http::App {
     }
 }
 
-pub(crate) use crate::app_types::{ControllersFrom, controllers_line};
+pub(crate) use crate::app_types::{ControllersFrom, controllers_line, hdr_is_auto};
 #[cfg(test)]
 pub(crate) use crate::app_types::{ControllersOffNotice, controllers_notice};
 

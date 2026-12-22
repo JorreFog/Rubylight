@@ -1406,6 +1406,18 @@ pub(crate) fn kms_planned(_settings: &config::Settings, _renderer: *mut SDL_Rend
     false
 }
 
+/// What in `settings` keeps a stream off video planes, by its row's name
+/// (`kms_scanout::renderer_work`).
+#[cfg(target_os = "linux")]
+pub(crate) fn kms_renderer_work(settings: &config::Settings) -> Option<&'static str> {
+    stream::kms_scanout::renderer_work(settings)
+}
+
+#[cfg(not(target_os = "linux"))]
+pub(crate) fn kms_renderer_work(_settings: &config::Settings) -> Option<&'static str> {
+    None
+}
+
 /// Whether the display Nightjar draws straight to takes HDR10 (`kms_scanout::display_hdr`).
 #[cfg(target_os = "linux")]
 pub(crate) fn kms_display_hdr(window: *mut SDL_Window) -> bool {

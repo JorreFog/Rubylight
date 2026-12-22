@@ -76,6 +76,15 @@ impl ControllersFrom {
     }
 }
 
+/// Whether a stream's HDR is the Recommended page's Auto. HDR turned on by hand is not: the switch
+/// under Video (which takes the Recommended choice off Auto), a profile's, PC's or game's own
+/// switch (`layers`), or `--hdr` (`command_line`).
+pub fn hdr_is_auto(settings: &Settings, layers: [Option<&Overrides>; 3], command_line: bool) -> bool {
+    settings.simple_hdr == nightjar_policy::simple_profile::Hdr::Auto
+        && !command_line
+        && !layers.into_iter().flatten().any(|own| own.has(&["hdr"]))
+}
+
 /// The launch's `controllers:` log line: the choice, where it was made, the controllers connected
 /// now and the gamepad mask the launch tells the PC.
 pub fn controllers_line(settings: &Settings, from: &ControllersFrom, connected: &[&str], mask: u32) -> String {

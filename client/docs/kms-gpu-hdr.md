@@ -88,8 +88,9 @@ nightjar: renderer "gpu": swapchain offers scRGB no, HDR10 yes; ...; output SDR,
 ```
 
 An HDR stream then plays on video planes with the Automatic renderer. Where the stream needs the GPU
-renderer too (the Renderer setting at GPU, or 4:4:4, PyroWave or upscaling with HDR), the start is
-refused with that reason.
+renderer too (the Renderer setting at GPU, or 4:4:4, PyroWave or upscaling with HDR), HDR at **Auto**
+plays in SDR and the start says why. HDR turned on by hand (under Video, in a profile, for a PC or
+game, or with `--hdr`) is refused with that reason.
 
 `NIGHTJAR_KMS_GPU_HDR=1` turns it on whatever the driver, for a Mesa with the fix; `0` turns it off.
 With it on, an HDR stream's renderer logs `output HDR as HDR10 PQ (BT.2020, ST 2084)` and the

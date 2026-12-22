@@ -3024,3 +3024,7 @@
 ["Share", "Paylaş"]
 ["Open folder", "Klasörü aç"]
 ["Could not open the folder", "Klasör açılamadı"]
+["HDR is off for this stream. {}", "HDR bu yayında kapalı. {}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{} için GPU oluşturucusu gerekir ve onun burada HDR çıkışı yok."]
+["HDR10 is not available on this display.", "HDR10 bu ekranda kullanılamıyor."]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "GPU oluşturucusunun burada HDR çıkışı yok. HDR için Oluşturucu ayarını Otomatik yapın."]

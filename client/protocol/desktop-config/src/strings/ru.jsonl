@@ -3024,3 +3024,7 @@
 ["Share", "Поделиться"]
 ["Open folder", "Открыть папку"]
 ["Could not open the folder", "Не удалось открыть папку"]
+["HDR is off for this stream. {}", "HDR отключён для этого потока. {}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{} нужен GPU-рендерер, у которого здесь нет вывода HDR."]
+["HDR10 is not available on this display.", "HDR10 недоступен на этом экране."]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "У GPU-рендерера здесь нет вывода HDR. Для HDR установите для параметра «Рендерер» значение «Автоматически»."]

@@ -3024,3 +3024,7 @@
 ["Share", "Partager"]
 ["Open folder", "Ouvrir le dossier"]
 ["Could not open the folder", "Impossible d’ouvrir le dossier"]
+["HDR is off for this stream. {}", "Le HDR est désactivé pour ce flux. {}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{} nécessite le rendu GPU, qui n’a pas de sortie HDR ici."]
+["HDR10 is not available on this display.", "Le HDR10 n’est pas disponible sur cet écran."]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "Le rendu GPU n’a pas de sortie HDR ici. Réglez Rendu sur Automatique pour le HDR."]

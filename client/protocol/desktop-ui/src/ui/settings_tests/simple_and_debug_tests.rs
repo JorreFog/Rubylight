@@ -842,6 +842,48 @@ fn recommended_row_reset_reapplies_simple_profile_without_corrupting_to_custom()
     );
 }
 
+/// Straight to the display, HDR at Auto goes on in SDR where HDR cannot be shown; HDR turned on
+/// under Video is refused with the reason, so the switch must leave Auto.
+#[test]
+fn hdr_turned_on_under_video_is_not_recommendeds_auto() {
+    use crate::ui::settings::{SimpleRow, simple_apply_row, simple_effective_hdr};
+    let press_hdr = |f: &mut Frames| {
+        let bounds = f
+            .access
+            .as_ref()
+            .expect("AccessKit is on")
+            .nodes
+            .iter()
+            .find(|(_, n)| n.role() == egui::Role::Switch && n.label() == Some("HDR"))
+            .map(|(_, n)| n.bounds().expect("laid out"))
+            .expect("the row's switch");
+        let at = pos2(
+            ((bounds.x0 + bounds.x1) / 2.0) as f32,
+            ((bounds.y0 + bounds.y1) / 2.0) as f32,
+        );
+        f.click_at(at, egui::PointerButton::Primary);
+        f.settle();
+    };
+    let mut f = settings_read_with(Settings::default());
+    assert_eq!(f.l.settings.simple_hdr, simple::Hdr::Auto);
+    press_hdr(&mut f);
+    assert!(f.l.settings.hdr);
+    assert_eq!(f.l.settings.simple_hdr, simple::Hdr::Off);
+    // Recommended still shows what the stream does, and choosing Auto there is Auto again.
+    let display = Display {
+        width: 1920,
+        height: 1080,
+        refresh_hz: 60.0,
+        refresh_reported: true,
+    };
+    let caps = simple_caps(&display, true, false);
+    assert_eq!(simple_effective_hdr(&f.l.settings), simple::Hdr::Auto);
+    let auto = simple::Choices::default();
+    simple_apply_row(&mut f.l.settings, &display, &caps, auto, SimpleRow::Hdr);
+    assert!(f.l.settings.hdr);
+    assert_eq!(f.l.settings.simple_hdr, simple::Hdr::Auto);
+}
+
 #[test]
 fn settings_search_finds_recommended_rows_from_any_section_only_on_main_settings() {
     let mut f = settings_with(Settings::default());

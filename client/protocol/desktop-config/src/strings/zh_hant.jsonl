@@ -3024,3 +3024,7 @@
 ["Share", "分享"]
 ["Open folder", "開啟資料夾"]
 ["Could not open the folder", "無法開啟資料夾"]
+["HDR is off for this stream. {}", "此串流已關閉 HDR。{}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{} 需要 GPU 渲染器，而它在此沒有 HDR 輸出。"]
+["HDR10 is not available on this display.", "此顯示器上無法使用 HDR10。"]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "GPU 渲染器在此沒有 HDR 輸出。要使用 HDR，請將渲染器設為自動。"]

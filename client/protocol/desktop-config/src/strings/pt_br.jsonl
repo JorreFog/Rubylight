@@ -3024,3 +3024,7 @@
 ["Share", "Compartilhar"]
 ["Open folder", "Abrir pasta"]
 ["Could not open the folder", "Não foi possível abrir a pasta"]
+["HDR is off for this stream. {}", "O HDR está desativado nesta transmissão. {}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{} precisa do renderizador da GPU, que não tem saída HDR aqui."]
+["HDR10 is not available on this display.", "O HDR10 não está disponível nesta tela."]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "O renderizador da GPU não tem saída HDR aqui. Defina Renderizador como Automático para usar HDR."]

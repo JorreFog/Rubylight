@@ -3024,3 +3024,7 @@
 ["Share", "공유"]
 ["Open folder", "폴더 열기"]
 ["Could not open the folder", "폴더를 열 수 없습니다"]
+["HDR is off for this stream. {}", "이 스트림에서는 HDR이 꺼졌습니다. {}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{}에는 GPU 렌더러가 필요하지만 여기서는 GPU 렌더러에 HDR 출력이 없습니다."]
+["HDR10 is not available on this display.", "이 디스플레이에서는 HDR10을 사용할 수 없습니다."]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "여기서는 GPU 렌더러에 HDR 출력이 없습니다. HDR을 사용하려면 렌더러를 자동으로 설정하세요."]

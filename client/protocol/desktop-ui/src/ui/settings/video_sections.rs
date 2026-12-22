@@ -511,7 +511,15 @@ pub(super) fn draw_video_sections(
         &["hdr"],
         "HDR",
         "Enables HDR for brighter highlights and wider color. Requires an HDR display and HDR enabled on the PC.",
-        |ui, s| toggle(ui, &mut s.hdr),
+        |ui, s| {
+            let response = toggle(ui, &mut s.hdr);
+            // Turned on by hand is more than Recommended's Auto: a stream that cannot show HDR
+            // says why instead of going on in SDR (`app_types::hdr_is_auto`).
+            if response.changed() && s.hdr {
+                s.simple_hdr = simple::Hdr::Off;
+            }
+            response
+        },
     );
     if rows.ios {
         rows.when(s.hdr);

@@ -571,12 +571,14 @@ pub fn describe_levels(white: f32, headroom: f32, drawn: Option<f32>) -> String 
 
 /// An HDR stream asked for where the output is SDR: outside gamescope the launcher refuses it as
 /// before (the desktop can turn HDR on); under gamescope the stream plays in SDR with a note,
-/// so a controller-only session never ends at a dialog it cannot fix.
-pub fn hdr_stream(asked: bool, output_hdr: bool, gamescope: bool) -> HdrStream {
+/// so a controller-only session never ends at a dialog it cannot fix. So does HDR at Auto
+/// straight to the display (`kms_auto`, 2026-12-22), where no desktop can turn HDR on; HDR
+/// turned on by hand is still refused there, with the reason.
+pub fn hdr_stream(asked: bool, output_hdr: bool, gamescope: bool, kms_auto: bool) -> HdrStream {
     match (asked, output_hdr) {
         (false, _) => HdrStream::Sdr,
         (true, true) => HdrStream::Hdr,
-        (true, false) if gamescope => HdrStream::SdrWithNote,
+        (true, false) if gamescope || kms_auto => HdrStream::SdrWithNote,
         (true, false) => HdrStream::Refuse,
     }
 }

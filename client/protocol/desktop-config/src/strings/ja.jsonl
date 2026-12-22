@@ -3024,3 +3024,7 @@
 ["Share", "共有"]
 ["Open folder", "フォルダーを開く"]
 ["Could not open the folder", "フォルダーを開けませんでした"]
+["HDR is off for this stream. {}", "このストリームではHDRはオフです。{}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{}にはGPUレンダラーが必要ですが、ここではGPUレンダラーのHDR出力を利用できません。"]
+["HDR10 is not available on this display.", "このディスプレイではHDR10を利用できません。"]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "ここではGPUレンダラーのHDR出力を利用できません。HDRを使うにはレンダラーを自動に設定してください。"]

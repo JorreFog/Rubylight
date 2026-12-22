@@ -3024,3 +3024,7 @@
 ["Share", "Chia sẻ"]
 ["Open folder", "Mở thư mục"]
 ["Could not open the folder", "Không thể mở thư mục"]
+["HDR is off for this stream. {}", "HDR đã tắt cho luồng này. {}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{} cần trình kết xuất GPU, vốn không có đầu ra HDR ở đây."]
+["HDR10 is not available on this display.", "HDR10 không khả dụng trên màn hình này."]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "Trình kết xuất GPU không có đầu ra HDR ở đây. Đặt Trình kết xuất thành Tự động để dùng HDR."]

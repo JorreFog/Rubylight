@@ -190,8 +190,9 @@ struct App {
     quit_requested: bool,
     /// Under gamescope, hidden while a controller is in use outside streams.
     pointer: handheld::Pointer,
-    /// The stream being started plays in SDR although HDR was asked for (gamescope without HDR): its start says so.
-    hdr_note: bool,
+    /// Why the stream being started plays in SDR although HDR was asked for (gamescope without HDR,
+    /// or HDR at Auto straight to the display): its start says so.
+    hdr_note: Option<String>,
     /// The launcher keeps the screen awake for a while after controller input or a stream.
     screen_awake: sdl::LauncherAwake,
     /// What the stream being started plays without, straight to the display without the GPU renderer
@@ -1225,7 +1226,7 @@ fn init_app_inner(
         ui_feedback: ui_feedback::UiFeedbackPlayer::new(),
         quit_requested: false,
         pointer: handheld::Pointer::new(handheld::gamescope()),
-        hdr_note: false,
+        hdr_note: None,
         screen_awake: sdl::LauncherAwake::default(),
         kms_notes: Vec::new(),
         packed_note: None,

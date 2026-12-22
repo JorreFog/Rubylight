@@ -845,6 +845,55 @@ fn under_gamescope_a_stream_starts_with_start_back_and_the_hdr_note() {
 }
 
 #[test]
+fn an_hdr_stream_straight_to_the_display_says_what_keeps_it_in_sdr() {
+    assert_eq!(
+        kms_no_hdr(Some("PyroWave"), false),
+        "PyroWave needs the GPU renderer, which has no HDR output here."
+    );
+    assert_eq!(
+        kms_no_hdr(None, true),
+        "HDR10 is not available on this display."
+    );
+    assert_eq!(
+        kms_no_hdr(None, false),
+        "The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR."
+    );
+}
+
+#[test]
+fn hdr_is_auto_only_while_nobody_turned_it_on_by_hand() {
+    use nightjar_policy::simple_profile::Hdr;
+    let auto = config::Settings {
+        hdr: true,
+        ..Default::default()
+    };
+    let by_hand = config::Settings {
+        simple_hdr: Hdr::Off,
+        ..auto.clone()
+    };
+    let own = layer(&auto, &["hdr"]);
+    let unrelated = layer(&auto, &["fps", "simple_hdr"]);
+    assert!(hdr_is_auto(&auto, [None, None, None], false));
+    assert!(hdr_is_auto(
+        &auto,
+        [Some(&unrelated), None, Some(&unrelated)],
+        false
+    ));
+    assert!(
+        !hdr_is_auto(&by_hand, [None, None, None], false),
+        "the switch under Video"
+    );
+    for layers in [
+        [Some(&own), None, None],
+        [None, Some(&own), None],
+        [None, None, Some(&own)],
+    ] {
+        assert!(!hdr_is_auto(&auto, layers, false), "a layer's own switch");
+    }
+    assert!(!hdr_is_auto(&auto, [None, None, None], true), "--hdr");
+}
+
+#[test]
 fn a_launch_logs_what_asked_for_it() {
     assert_eq!(
         launch_line(LaunchFrom::Launcher, 5, false, false),

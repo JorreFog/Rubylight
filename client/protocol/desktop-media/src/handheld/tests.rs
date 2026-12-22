@@ -370,11 +370,18 @@ fn a_window_hdr_report_says_the_compositors_levels_and_what_is_drawn() {
 
 #[test]
 fn an_hdr_stream_without_hdr_output_plays_sdr_with_a_note_only_under_gamescope() {
-    assert_eq!(hdr_stream(true, true, true), HdrStream::Hdr);
-    assert_eq!(hdr_stream(true, false, true), HdrStream::SdrWithNote);
-    assert_eq!(hdr_stream(true, false, false), HdrStream::Refuse, "the desktop's dialog stays");
-    assert_eq!(hdr_stream(false, false, true), HdrStream::Sdr);
-    assert_eq!(hdr_stream(false, true, false), HdrStream::Sdr);
+    assert_eq!(hdr_stream(true, true, true, false), HdrStream::Hdr);
+    assert_eq!(hdr_stream(true, false, true, false), HdrStream::SdrWithNote);
+    assert_eq!(hdr_stream(true, false, false, false), HdrStream::Refuse, "the desktop's dialog stays");
+    assert_eq!(hdr_stream(false, false, true, false), HdrStream::Sdr);
+    assert_eq!(hdr_stream(false, true, false, false), HdrStream::Sdr);
+}
+
+#[test]
+fn hdr_at_auto_straight_to_the_display_plays_sdr_with_a_note() {
+    assert_eq!(hdr_stream(true, false, false, true), HdrStream::SdrWithNote, "PyroWave or an upscaler on a tty");
+    assert_eq!(hdr_stream(true, true, false, true), HdrStream::Hdr, "Auto keeps HDR where it can be shown");
+    assert_eq!(hdr_stream(false, false, false, true), HdrStream::Sdr);
 }
 
 #[test]

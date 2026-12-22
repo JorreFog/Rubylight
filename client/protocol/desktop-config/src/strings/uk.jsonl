@@ -3024,3 +3024,7 @@
 ["Share", "Поділитися"]
 ["Open folder", "Відкрити папку"]
 ["Could not open the folder", "Не вдалося відкрити папку"]
+["HDR is off for this stream. {}", "HDR вимкнено для цього потоку. {}"]
+["{} needs the GPU renderer, which has no HDR output here.", "{} потребує GPU-рендерера, який тут не має виведення HDR."]
+["HDR10 is not available on this display.", "HDR10 недоступний на цьому екрані."]
+["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "GPU-рендерер тут не має виведення HDR. Для HDR установіть для параметра «Рендерер» значення «Автоматично»."]
