@@ -90,7 +90,8 @@ pub fn swap_facts(window: *mut SDL_Window) -> crate::stream::wl_scanout::SwapFac
 }
 
 /// Draws the launcher on a PQ renderer at the white the compositor shows as its own SDR white
-/// (`stream::wl_scanout::launcher_color_scale`; `launcher`: no stream on screen, which keeps 1.0),
+/// (`stream::wl_scanout::launcher_color_scale`; `launcher`: no stream on screen, which keeps 1.0,
+/// or one that lost HDR, [`stream_white`]),
 /// and lets Nightjar's HDR description follow the output. Whether the scale changed, so the frame
 /// is drawn again.
 #[cfg(target_os = "linux")]
@@ -116,6 +117,41 @@ pub fn launcher_white(renderer: *mut SDL_Renderer, launcher: bool) -> bool {
             return false;
         }
         SDL_SetRenderColorScale(renderer, want)
+    }
+}
+
+/// Draws an HDR stream whose output stopped showing HDR (`lost`) at the white the launcher is
+/// drawn at ([`launcher_white`]): its PQ swapchain stays, where the window's SDR white is not the
+/// one the surface declares, and the picture came out darker or brighter than the desktop. Back
+/// at 1.0 once HDR is back. Whether the scale changed.
+#[cfg(target_os = "linux")]
+pub fn stream_white(renderer: *mut SDL_Renderer, lost: bool) -> bool {
+    let mut have = 1.0;
+    // SAFETY: a live renderer on the thread that draws with it, or null, which SDL refuses.
+    if !lost && (unsafe { !SDL_GetRenderColorScale(renderer, &mut have) } || have == 1.0) {
+        return false;
+    }
+    launcher_white(renderer, lost)
+}
+
+#[cfg(all(test, target_os = "linux"))]
+#[test]
+fn a_stream_with_hdr_back_leaves_the_launchers_white() {
+    // SAFETY: SDL calls on a surface and renderer made and used on this thread.
+    unsafe {
+        let surface = SDL_CreateSurface(8, 8, SDL_PIXELFORMAT_RGBA32);
+        let renderer = SDL_CreateSoftwareRenderer(surface);
+        assert!(!renderer.is_null(), "{}", super::error());
+        assert!(!stream_white(renderer, false), "nothing to put back");
+        assert!(SDL_SetRenderColorScale(renderer, 2.5));
+        assert!(stream_white(renderer, false), "drawn again");
+        let mut scale = 0.0;
+        assert!(SDL_GetRenderColorScale(renderer, &mut scale));
+        assert_eq!(scale, 1.0);
+        // This renderer has no PQ output, where the stream's white is right already.
+        assert!(!stream_white(renderer, true));
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroySurface(surface);
     }
 }
 

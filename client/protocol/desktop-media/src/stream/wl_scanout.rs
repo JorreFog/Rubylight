@@ -539,9 +539,10 @@ pub const PQ_DEFAULT_REFERENCE_NITS: f32 = 203.0;
 /// (`described_reference`, nits): the driver's (Mesa's) is the protocol's default of 203 nits, as
 /// is Nightjar's when the brightness follows the desktop, and the compositor maps it to its own,
 /// so what the launcher drew comes out scaled by reference/203, right only at 203 nits. The
-/// launcher (`launcher`: no stream on screen) therefore draws its white at the described
-/// reference, which the compositor shows as its own; where Nightjar's description declares the
-/// output's own reference that is 1.0. The stream keeps 1.0 and looks as its description says.
+/// launcher (`launcher`: no stream on screen, or an HDR stream whose output stopped showing HDR,
+/// drawn in SDR) therefore draws its white at the described reference, which the compositor shows
+/// as its own; where Nightjar's description declares the output's own reference that is 1.0. Any
+/// other stream keeps 1.0 and looks as its description says.
 /// Gamescope sets its levels itself. 1.0 for an unknown white, at most a factor of 10 either way.
 pub fn launcher_color_scale(
     pq_output: bool,

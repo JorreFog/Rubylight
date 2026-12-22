@@ -888,6 +888,11 @@ impl Streaming {
                 });
                 self.needs_redraw = true;
             }
+            #[cfg(target_os = "linux")]
+            {
+                let lost = self.hdr_output.is_some_and(|output| !output.shown);
+                self.needs_redraw |= crate::sdl::stream_white(renderer, lost);
+            }
         }
         self.sync_vrr(renderer, false);
         if !self.phase_lock_enabled() {
