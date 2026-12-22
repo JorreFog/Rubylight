@@ -2084,6 +2084,8 @@ jobs:
         with:
           name: release-provenance
           path: provenance/provenance.json
+          # A rerun of one job runs this one again, and a tag promotes only a single provenance.
+          overwrite: true
           retention-days: 7
           if-no-files-found: error
       - name: Generate the webOS 4.4 release manifest
@@ -2568,6 +2570,7 @@ jobs:
           name: homebrew-cask
           path: homebrew/Casks/nightjar.rb
           if-no-files-found: error
+          overwrite: true
       - name: Check that the release is still current before refreshing feeds
         if: inputs.refresh_repositories && env.PUBLISH_PAGES == 'true'
         env:

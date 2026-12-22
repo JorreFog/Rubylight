@@ -2096,6 +2096,13 @@ class NightjarAutomationScripts(unittest.TestCase):
         self.assertNotIn('Certum', bare)
         self.assertIn('the desktop, iOS/iPadOS and TV packages (Windows installer and zip; Linux .deb, .rpm, AppImage, Flatpak and tar.gz; LG webOS .ipk) are not signed.', bare)
 
+    def test_a_rerun_replaces_what_the_release_job_uploaded(self):
+        jobs = yaml.safe_load((ci.ROOT / 'client/.github/workflows/release.yml').read_text(encoding='utf-8'))['jobs']
+        for job, artifact in (('release', 'release-provenance'), ('pages-repos', 'homebrew-cask')):
+            upload = next(s for s in jobs[job]['steps'] if s.get('with', {}).get('name') == artifact
+                          and s['uses'].startswith('actions/upload-artifact@'))
+            self.assertIs(upload['with'].get('overwrite'), True, artifact)
+
     def test_release_extracts_full_release_notes_with_play_fallback(self):
         release = yaml.safe_load((ci.ROOT / 'client/.github/workflows/release.yml').read_text(encoding='utf-8'))
         steps = release['jobs']['release']['steps']
