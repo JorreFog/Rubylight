@@ -75,6 +75,17 @@ Nightjar's self-hosted Flatpak repository provides Discover updates today; Flath
 
 Optionally give it artwork in the game's **Properties**. A PC or game can also start directly: put `--host <PC> --app <game>` after `io.github.ramazankara.nightjar` in the **Launch Options**.
 
+## MoonDeck
+
+[MoonDeck](https://github.com/FrogTheFrog/moondeck) is a Decky Loader plugin that starts your PC's Steam games from the Deck. It starts Moonlight unless you tell it otherwise. With a Rubylight PC, set it up with [Rubylight's MoonDeck guide](https://github.com/RamazanKara/Rubylight/blob/main/docs/configuration.md#moondeck).
+
+Nightjar understands the command line MoonDeck uses ([details](FRONTENDS.md#windows-and-linux)). To have MoonDeck start Nightjar instead:
+
+1. Pair the PC in Nightjar, saved under the same name as in MoonDeck.
+2. In MoonDeck's Moonlight settings, turn on **Use custom Moonlight executable** and choose `/home/deck/.local/share/flatpak/exports/bin/io.github.ramazankara.nightjar`. That is where the install above puts it.
+
+We have not tried the two together on a Steam Deck. MoonDeck closes a stream by looking for Moonlight, so it may not close Nightjar; disconnect from the Control Center (**Start+Back**) then.
+
 ## Game Mode controls
 
 Nightjar opens fullscreen without a window border. The controller drives everything:
