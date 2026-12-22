@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 
 use nightjar_core::http::{
     AppRole, Feature, GUESTS_POLL_MS, GuestAction, HostClient, InviteCreate, InviteCreated,
-    SessionGuests,
+    NativeCapabilities, SessionGuests,
 };
 
 use crate::strings::trf;
@@ -192,6 +192,12 @@ fn is_permanent_guests_error(err: &nightjar_core::http::Error) -> bool {
     )
 }
 
+/// The answer that ends the reads before the first one, on a PC that lists neither joins nor
+/// invites. `guest_join` is off on a new PC, and an invited friend waits for the player there too.
+fn nothing_to_read(caps: &NativeCapabilities) -> Option<GuestsAnswer> {
+    (!caps.has_guests_to_read()).then_some(GuestsAnswer::NotOffered)
+}
+
 /// The names of the join requests not announced yet; only the device that answers them sees them.
 fn announcements(read: &SessionGuests, announced: &mut Vec<u32>) -> Vec<String> {
     let new: Vec<_> = read
@@ -242,8 +248,8 @@ impl Streaming {
                         Ok(caps) => {
                             shared
                                 .notify(Notice::Guests(GuestsAnswer::MayInvite(caps.may_invite())));
-                            if !caps.has_guests_to_read() {
-                                return shared.notify(Notice::Guests(GuestsAnswer::NotOffered));
+                            if let Some(answer) = nothing_to_read(&caps) {
+                                return shared.notify(Notice::Guests(answer));
                             }
                         }
                         Err(e) if is_permanent_guests_error(&e) => {
@@ -464,17 +470,21 @@ mod tests {
 
     #[test]
     fn a_pc_that_only_makes_invites_still_asks_about_the_friend_who_comes() {
-        // guest_join is off on a new PC, and an invited friend waits for the player there too.
-        let read_from = |features: &str| {
-            let caps: nightjar_core::http::NativeCapabilities = serde_json::from_str(&format!(
+        let reads_on = |features: &str| {
+            let caps: NativeCapabilities = serde_json::from_str(&format!(
                 r#"{{"api_version":1,"host":{{"name":"PC","version":"8.0.2","unique_id":"uid"}},"features":[{features}],"permissions":{{"list":true,"view":true,"launch":true,"host_control":false}}}}"#
             ))
             .expect("the answer parses");
-            caps.has_guests_to_read()
+            let now = Instant::now();
+            let mut guests = Guests::default();
+            if let Some(answer) = nothing_to_read(&caps) {
+                guests.answered(answer, now);
+            }
+            guests.due(now)
         };
-        assert!(read_from(r#""session.guest-invites""#));
-        assert!(read_from(r#""session.guests""#));
-        assert!(!read_from(r#""library""#));
+        assert!(reads_on(r#""session.guest-invites""#));
+        assert!(reads_on(r#""session.guests""#));
+        assert!(!reads_on(r#""library""#));
     }
 
     #[test]

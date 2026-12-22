@@ -346,3 +346,46 @@ fn gate_does_not_let_third_device_bypass_via_continue_here_claim() {
         "third device must be gated as a guest during another device's Continue Here claim, got {gate_c:?}"
     );
 }
+
+#[test]
+fn another_start_ends_the_join_the_device_waits_for() {
+    let f = crate::state::test_support::Fixture::new();
+    f.host
+        .config
+        .write()
+        .unwrap()
+        .values
+        .insert(policy::JOIN_SETTING.into(), "ask".into());
+    let app = serde_json::from_value(serde_json::json!({"name": "Desktop"})).unwrap();
+    let mut running = crate::process::launch(&f.host, &app, &Default::default()).unwrap();
+    running.owner = "owner".into();
+    *f.host.current_app.lock().unwrap() = Some(running);
+    let mut phone = f.client(u32::MAX);
+    phone.uuid = "phone".into();
+    let guests = &f.host.device_guests;
+    let gate = |joins_game, plain| {
+        let join = Join {
+            client: &phone,
+            joins_game,
+            plain,
+        };
+        guests.gate(&f.host, &join)
+    };
+
+    std::thread::scope(|scope| {
+        let join = scope.spawn(|| gate(true, true));
+        let deadline = Instant::now() + Duration::from_secs(10);
+        while guests.view(&f.host).waiting.is_empty() {
+            assert!(!join.is_finished(), "the join waits for the owner");
+            assert!(Instant::now() < deadline, "the owner is asked");
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        // Input only runs beside a game: the device still wants to join.
+        assert_eq!(gate(false, false), Ok(Gate::NotGuest));
+        assert_eq!(guests.view(&f.host).waiting.len(), 1);
+        // The PC hears nothing of a cancelled join. The device's next start tells it.
+        assert_eq!(gate(false, true), Ok(Gate::NotGuest));
+        assert!(guests.view(&f.host).waiting.is_empty());
+        assert_eq!(join.join().unwrap(), Err(Refusal::Unanswered));
+    });
+}

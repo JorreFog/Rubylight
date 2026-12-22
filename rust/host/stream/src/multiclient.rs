@@ -449,6 +449,11 @@ impl DeviceGuests {
     /// [`APPROVAL_WAIT`] for the owner's answer, and other launches, the owner's among them, go on
     /// meanwhile.
     pub fn gate(&self, h: &Shared, join: &Join) -> Result<Gate, Refusal> {
+        // Without this its old join would stay on the owner's screen, and the device would read
+        // that this start waits to be let in.
+        if join.plain && !join.joins_game {
+            self.withdraw(device_uuid(&join.client.uuid));
+        }
         let config = h.config_snapshot();
         // A device paired from an invite only ever joins the game being played, as a guest with
         // its invite's permission. It asks even when `guest_join` is off, and joins immediately
@@ -598,6 +603,23 @@ impl DeviceGuests {
                 .unwrap_or_else(PoisonError::into_inner)
                 .0;
         }
+    }
+
+    /// Ends the join `device` waits for, and the wait with it: the PC does not notice that the
+    /// device's launch was cancelled.
+    fn withdraw(&self, device: &str) {
+        let Some(id) = locked(&self.state).withdraw(device) else {
+            return;
+        };
+        locked(&self.waiters).remove(&id);
+        self.answered.notify_all();
+        self.wake_sweeper();
+        tracing::info!(request = id, "join given up for another start");
+    }
+
+    /// Why guest `id` has no place any more, for its launch ([`Self::guest_live`] was false).
+    pub(crate) fn place_lost(&self, id: u32, client: &Client) -> Refusal {
+        locked(&self.state).place_lost(id, device_uuid(&client.uuid))
     }
 
     /// Syncs guest state against the running game and returns whether guest `id` still has a live

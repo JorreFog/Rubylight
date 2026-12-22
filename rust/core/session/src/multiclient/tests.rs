@@ -508,6 +508,7 @@ fn refusals_have_their_client_text_and_status() {
         Refusal::Unanswered,
         Refusal::GameEnded,
         Refusal::Revoked,
+        Refusal::Kicked,
         Refusal::InvitedJoinsOnly,
     ] {
         assert!(!refusal.message().is_empty());
@@ -538,6 +539,54 @@ fn joined_requires_an_active_game_and_existing_guest() {
     assert!(guests.follow_game(None).is_empty());
     assert!(!guests.joined(id, "launch-after-end"));
     assert!(!guests.streaming());
+}
+
+#[test]
+fn a_launch_that_lost_its_guest_place_says_whether_the_player_or_the_game_ended_it() {
+    let start = Instant::now();
+    let mut guests = playing();
+    let let_in = |guests: &mut Guests| {
+        let id = ask(guests, "phone", start);
+        assert!(guests.approve(id, Permission::Controller, None, NOW));
+        id
+    };
+    let kicked = let_in(&mut guests);
+    guests.kick(kicked).unwrap();
+    assert_eq!(guests.place_lost(kicked, "phone"), Refusal::Kicked);
+
+    // A kick lets the device ask again; a block does not.
+    let revoked = let_in(&mut guests);
+    guests.revoke(revoked).unwrap();
+    assert_eq!(guests.place_lost(revoked, "phone"), Refusal::Revoked);
+
+    let _ = guests.follow_game(Some(("game-2", "owner")));
+    assert_eq!(guests.place_lost(revoked, "phone"), Refusal::GameEnded);
+    let next = let_in(&mut guests);
+    guests.kick(next).unwrap();
+    assert_eq!(guests.place_lost(next, "phone"), Refusal::Kicked);
+    let _ = guests.follow_game(None);
+    assert_eq!(guests.place_lost(next, "phone"), Refusal::GameEnded);
+}
+
+#[test]
+fn a_device_gives_up_only_its_own_open_join() {
+    let start = Instant::now();
+    let mut guests = playing();
+    let phone = ask(&mut guests, "phone", start);
+    let tablet = ask(&mut guests, "tablet", start);
+    let version = guests.version();
+    assert_eq!(guests.withdraw("tv"), None);
+    assert_eq!(guests.version(), version);
+    assert_eq!(guests.withdraw("phone"), Some(phone));
+    assert_ne!(guests.version(), version);
+    assert_eq!(guests.waiting().map(|r| r.id).collect::<Vec<_>>(), [tablet]);
+    // An answer that is there already stays for the launch that waits for it.
+    assert!(guests.approve(tablet, Permission::Controller, None, NOW));
+    assert_eq!(guests.withdraw("tablet"), None);
+    assert!(matches!(
+        guests.outcome(tablet, start),
+        Admission::Granted { .. }
+    ));
 }
 
 #[test]

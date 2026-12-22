@@ -152,6 +152,8 @@ pub enum Refusal {
     GameEnded,
     /// The owner revoked this device's place in this game.
     Revoked,
+    /// The owner kicked the guest while its launch was still being prepared.
+    Kicked,
     /// A device paired from an invite (`crate::invites`) asked for anything but joining the game
     /// someone plays: no game runs, another app, or a stream of another kind.
     InvitedJoinsOnly,
@@ -167,6 +169,7 @@ impl Refusal {
             Self::Unanswered => JOIN_UNANSWERED,
             Self::GameEnded => GAME_ENDED,
             Self::Revoked => REVOKED,
+            Self::Kicked => KICKED,
             Self::InvitedJoinsOnly => INVITED_JOINS_ONLY,
         }
     }
@@ -175,7 +178,7 @@ impl Refusal {
     pub fn status(self) -> u16 {
         match self {
             Self::Full => 503,
-            Self::Denied | Self::Revoked => 403,
+            Self::Denied | Self::Revoked | Self::Kicked => 403,
             Self::Unanswered => 408,
             Self::GameEnded | Self::InvitedJoinsOnly => 409,
         }
@@ -259,6 +262,8 @@ pub struct Guests {
     /// drained by [`Self::expire`] so the host still stops their streams.
     expired_launches: Vec<String>,
     next_id: u32,
+    /// The last id given out before the running game: a higher one is this game's.
+    last_id_before: u32,
     /// Counts every change, so a client polling the list can tell it changed.
     version: u64,
 }
@@ -310,6 +315,7 @@ impl Guests {
                 .collect();
             self.requests.clear();
             self.revoked.clear();
+            self.last_id_before = self.next_id;
             self.game = game.map(|(generation, _)| generation.to_owned());
             self.owner = game.map(|(_, owner)| owner.to_owned());
             self.changed();
@@ -597,6 +603,29 @@ impl Guests {
 
     pub fn get(&self, id: u32) -> Option<&Guest> {
         self.guests.iter().find(|g| g.id == id)
+    }
+
+    /// Why guest `id`, let in earlier as `device`, has no place any more: what the launch that
+    /// finds it gone tells the client.
+    pub fn place_lost(&self, id: u32, device: &str) -> Refusal {
+        if self.game.is_none() || id <= self.last_id_before {
+            Refusal::GameEnded
+        } else if self.revoked.iter().any(|d| d == device) {
+            Refusal::Revoked
+        } else {
+            Refusal::Kicked
+        }
+    }
+
+    /// `device` gives up the join it waits for, as it starts something else. Returns the request.
+    pub fn withdraw(&mut self, device: &str) -> Option<u32> {
+        let index = self
+            .requests
+            .iter()
+            .position(|r| r.device == device && r.answer.is_none())?;
+        let request = self.requests.remove(index);
+        self.changed();
+        Some(request.id)
     }
 
     /// Ends guest `id`'s stream and its place: a new join from that device goes through the

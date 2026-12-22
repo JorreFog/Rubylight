@@ -261,7 +261,8 @@ pub fn start(h: Shared, connection: Connection, args: Args, resume: bool) -> Res
         if let Some(id) = guest
             && !h.device_guests.guest_live(&h, id)
         {
-            return Err(LaunchFailure(403, butterpollo_session::multiclient::REVOKED).into());
+            let lost = h.device_guests.place_lost(id, &client);
+            return Err(LaunchFailure(lost.status(), lost.message()).into());
         }
         let key: [u8; 16] = hex::decode(args.get("rikey").context("missing stream key")?)?
             .try_into()
@@ -350,7 +351,8 @@ pub fn start(h: Shared, connection: Connection, args: Args, resume: bool) -> Res
             h.device_guests.unplug_guest_pad(&h, id);
             h.controller_sessions
                 .unplug(&crate::controller_sessions::key(&launch));
-            return Err(LaunchFailure(403, butterpollo_session::multiclient::REVOKED).into());
+            let lost = h.device_guests.place_lost(id, &launch.client);
+            return Err(LaunchFailure(lost.status(), lost.message()).into());
         }
         let url = rtsp_url(scheme, connection.local.ip(), rtsp_port);
         Ok(started(&launch, control, reply, url))

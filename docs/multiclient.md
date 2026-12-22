@@ -28,10 +28,11 @@ A join is refused with a reason the client shows:
 - "This game has as many guests as it takes" (at most 4 guests at once)
 - "The game ended before you could join"
 - "The player does not let you join this game"
+- "The player removed you from the game" (kicked while the stream was still starting)
 
 Moonlight clients show the text in their launch error. Nightjar says it in the player's language with what to do next (`guest_notice` in `client/protocol/policy/src/http/session_guests.rs` reads these words, so they stay as they are).
 
-Meanwhile the guest's Nightjar says that it waits for the person playing (`asking` in the native API's SessionGuests). Nightjar waits up to 120 seconds for a join answer. Moonlight clients that give up on a launch sooner than 45 seconds show their own timeout instead. In that case, answer sooner or switch to **Let in without asking**.
+Meanwhile the guest's Nightjar says that it waits for the person playing (`asking` in the native API's SessionGuests). Nightjar waits up to 120 seconds for a join answer. Moonlight clients that give up on a launch sooner than 45 seconds show their own timeout instead. In that case, answer sooner or switch to **Let in without asking**. A device that starts something else meanwhile gives up its request.
 
 ## Invite a friend over the internet
 
