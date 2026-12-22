@@ -42,6 +42,7 @@ final class GameLifecycle {
     // The newest stream's screen, whose state the engine's one mute follows. A reconnect's hand-off
     // destroys the old screen only after the new one started, so the old one must leave the mute alone.
     private static GameLifecycle soundOwner;
+    private static final long SOUND_BACK_CHECK_MS = 100;
     // The engine's one mute as the stream screens last set it, for tests: unlike backgroundMuted it outlives a screen.
     static boolean engineMuted;
     // The other two reasons the stream's sound is silenced, combined with focus loss in
@@ -454,8 +455,23 @@ final class GameLifecycle {
         if (callMuted || audioFocusMuted) {
             callMuted = false;
             audioFocusMuted = false;
-            applyAudioFrontState(lastInFront);
+            if (!tearingDown) applyAudioFrontState(lastInFront);
         }
+    }
+
+    /**
+     * The engine's sound is back for the next stream. This one may play on for seconds while a controller or a USB
+     * device is released, so after a call silenced it that waits until {@code latest} for the stream's end.
+     */
+    private void giveSoundBack(long latest) {
+        Thread stopping = game.connectionStopThread;
+        if (stopping != null && stopping.isAlive() && android.os.SystemClock.uptimeMillis() < latest) {
+            lastInFront = true;
+            mainHandler.postDelayed(() -> giveSoundBack(latest), SOUND_BACK_CHECK_MS);
+            return;
+        }
+        applyAudioFrontState(true);
+        if (soundOwner == this) soundOwner = null;
     }
 
     private void onAudioFocusChange(int change) {
@@ -675,9 +691,9 @@ final class GameLifecycle {
         // A message still waiting for its turn would show over the screen after the stream.
         game.messages.dropWaiting();
         game.streamConnection.stopConnection();
+        boolean silentForCall = callSilencesSound();
         stopCallAudioWatch(true);
-        applyAudioFrontState(true);
-        if (soundOwner == this) soundOwner = null;
+        giveSoundBack(silentForCall ? android.os.SystemClock.uptimeMillis() + GameConnection.STOP_REPORT_MS : 0);
         if (game.keyboardInput != null) game.keyboardInput.cancelShortcutReleases();
         game.streamConnection.dropAllCovers();
         game.streamConnection.clearVideoActive();
