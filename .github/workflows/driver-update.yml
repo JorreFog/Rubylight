@@ -27,7 +27,7 @@ permissions:
 env:
   PACKAGE_RUN: '50992356604'
   # A run's number; empty builds the probe; any other word goes without it.
-  PROBE_RUN: 'later'
+  PROBE_RUN: ''
 jobs:
   find:
     if: github.event_name != 'push'
@@ -159,16 +159,17 @@ jobs:
             ~/AppData/Local/ButterpolloRust/sdk/pyrowave-a32b05e0
             ~/AppData/Local/ButterpolloRust/sdk/ffmpeg-8.1.3
           key: rust-sdk-v8-pyro-a32b05e0-patched-${{ hashFiles('rust/codec-patches/pyrowave/*.patch', 'rust/tools/build_pyrowave.sh', 'rust/tools/build_ffmpeg.sh') }}-ffmpeg-8.1.3
-      - id: keys
+      - id: shaders
         if: ${{ !steps.have.outputs.skip }}
-        run: |
-          python .github/actions/setup-windows-rust/cache_keys.py shaders
-          (python .github/actions/setup-windows-rust/cache_keys.py rust) -replace '^key=', 'rust=' >> $env:GITHUB_OUTPUT
+        run: python .github/actions/setup-windows-rust/cache_keys.py shaders
+      - id: rust
+        if: ${{ !steps.have.outputs.skip }}
+        run: python .github/actions/setup-windows-rust/cache_keys.py rust
       - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         if: ${{ !steps.have.outputs.skip }}
         with:
           path: ~/AppData/Local/ButterpolloRust/shader-cache
-          key: rust-shaders-v2-${{ steps.keys.outputs.key }}
+          key: rust-shaders-v2-${{ steps.shaders.outputs.key }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         if: ${{ !steps.have.outputs.skip }}
         with:
@@ -176,7 +177,7 @@ jobs:
             . -> ../../_temp/butterpollo-rust-target
             rust/drivers/rubylight-vdisplay -> target
             rust/drivers/rubylight-vgamepad -> target
-          key: profile-${{ steps.keys.outputs.rust }}-${{ hashFiles('rust/drivers/rubylight-*/Cargo.toml', 'rust/drivers/rubylight-*/rust-toolchain.toml', 'rust/drivers/rubylight-*/.cargo/config.toml', 'rust/drivers/rubylight-vdisplay/fetch-iddcx.ps1') }}
+          key: profile-${{ steps.rust.outputs.key }}-${{ hashFiles('rust/drivers/rubylight-*/Cargo.toml', 'rust/drivers/rubylight-*/rust-toolchain.toml', 'rust/drivers/rubylight-*/.cargo/config.toml', 'rust/drivers/rubylight-vdisplay/fetch-iddcx.ps1') }}
           save-if: false
       - name: Build the probe
         if: ${{ !steps.have.outputs.skip }}

@@ -196,7 +196,9 @@ def as_system(command, timeout=600):
     folder = pathlib.Path(tempfile.mkdtemp(prefix='rubylight-system-', dir=r'C:\Windows\Temp'))
     code, script, task = folder / 'code.txt', folder / 'run.cmd', f'rubylight-test-{secrets.token_hex(4)}'
     # start /wait also waits for a program without a console, such as setup, and passes its exit code on.
-    script.write_text(f'@echo off\r\nstart "" /b /wait {subprocess.list2cmdline(map(str, command))}\r\n'
+    # Every word is quoted: list2cmdline leaves an & bare, where cmd starts a new command.
+    line = ' '.join(f'"{word}"' for word in map(str, command))
+    script.write_text(f'@echo off\r\nstart "" /b /wait {line}\r\n'
                       # The redirection comes first: "echo 0> file" would redirect handle 0 and write nothing.
                       f'> "{code}.tmp" echo %errorlevel%\r\nmove /y "{code}.tmp" "{code}" >nul\r\n', encoding='ascii')
     run(['schtasks', '/create', '/f', '/tn', task, '/ru', 'SYSTEM', '/rl', 'HIGHEST', '/sc', 'once', '/st', '00:00',
