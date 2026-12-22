@@ -216,10 +216,12 @@ impl Hosts {
 
     /// Whether this PC currently offers paired Work controller workspace sync: online, paired,
     /// and its latest native capabilities list `workstation.workspaces.v1` with live View
-    /// streams. Other gaming grants alone never enable it.
+    /// streams. Other gaming grants alone never enable it, and neither does a device without windows
+    /// for it.
     pub fn offers_workstation_workspaces(&self, id: u64) -> bool {
         self.get(id).is_some_and(|host| {
-            host.reach == Reach::Online
+            nightjar_desktop_ui::device::HAS_WINDOWS
+                && host.reach == Reach::Online
                 && host.paired()
                 && host.native.work_offered
                 && host.native.error.is_none()
@@ -295,7 +297,8 @@ impl Hosts {
     /// (`Feature::WorkstationControl`) with live View streams permission.
     pub fn offers_workstation_control(&self, id: u64) -> bool {
         self.get(id).is_some_and(|host| {
-            host.reach == Reach::Online
+            nightjar_desktop_ui::device::HAS_WINDOWS
+                && host.reach == Reach::Online
                 && host.paired()
                 && host.native.work_offered
                 && host.native.error.is_none()

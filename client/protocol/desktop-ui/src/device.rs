@@ -12,5 +12,8 @@ pub const HAS_MICROPHONE: bool = !cfg!(target_os = "tvos");
 /// Whether a web page can open here: an Apple TV has no browser, so its guides are the Help page
 /// and a PC's web UI is an address to open elsewhere.
 pub const HAS_BROWSER: bool = !cfg!(target_os = "tvos");
+/// Windows beside the app's own, which Work opens for every program: SDL gives an iPhone, iPad or
+/// Apple TV one window per screen and refuses the next.
+pub const HAS_WINDOWS: bool = !cfg!(any(target_os = "ios", target_os = "tvos"));
 /// Driven from a keyboard often enough that its shortcuts are worth listing.
 pub const KEYBOARD_FIRST: bool = !cfg!(target_os = "tvos");
