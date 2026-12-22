@@ -717,6 +717,10 @@ impl ControlClient {
                 self.host.peer_mut(self.peer).disconnect_now(0);
                 self.host.flush();
                 *lock(&self.shared.rtt) = None;
+                let line = lock(&self.shared.input).lost_line(Instant::now());
+                if let Some(line) = line {
+                    self.config.warn.say(&line);
+                }
                 return Outcome::Terminated(error);
             }
             self.update_rtt();

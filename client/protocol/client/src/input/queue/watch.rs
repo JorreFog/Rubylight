@@ -138,6 +138,8 @@ pub(super) enum Miss {
     QueueFull,
     /// The PC was silent: it gets the state of now once it answers, not what happened meanwhile.
     PcSilent,
+    /// The connection ended with the input still queued.
+    ConnectionEnded,
 }
 
 #[derive(Default)]
@@ -227,6 +229,7 @@ impl InputWatch {
             let why = match why {
                 Miss::QueueFull => "the send queue was full",
                 Miss::PcSilent => "the PC did not answer",
+                Miss::ConnectionEnded => "the connection had ended",
             };
             line.push_str(&format!(
                 "; last missed: {kind}, {why}, {:.1} s ago",

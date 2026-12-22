@@ -249,6 +249,53 @@ fn input_is_held_while_the_host_is_silent_during_a_grace_period() {
     assert_eq!(running.join().unwrap(), Outcome::Stopped);
 }
 
+/// nightjar#346: a connection that is lost takes the last count of missed input with it, unless it
+/// is told before the control thread ends.
+#[test]
+fn input_missed_before_the_connection_was_lost_is_all_told() {
+    let mut host = TestHost::new();
+    let warnings = Arc::new(Mutex::new(Vec::<String>::new()));
+    let told = warnings.clone();
+    let config = DriverConfig {
+        network_grace: Duration::from_millis(10_500),
+        warn: Warn::new(move |line| told.lock().unwrap().push(line.to_owned())),
+        ..config(&host)
+    };
+    let connecting =
+        thread::spawn(move || connect(config, caps(), &KEY, SessionOptions::default()).unwrap());
+    while !connecting.is_finished() {
+        host.pump();
+        thread::sleep(Duration::from_millis(1));
+    }
+    let (client, handle) = connecting.join().unwrap();
+    let running = thread::spawn(move || client.run(|_| {}));
+    host.until("start", |h| h.has(0x0200));
+
+    let deadline = Instant::now() + Duration::from_secs(5);
+    while !handle.contact_lost() {
+        assert!(Instant::now() < deadline, "contact never lost");
+        thread::sleep(Duration::from_millis(20));
+    }
+    // The first is told at once, the others wait for the space between two lines.
+    for _ in 0..3 {
+        handle.with_input(|input| input.send_keyboard(0x42, true, 0, 0).unwrap());
+        thread::sleep(Duration::from_millis(100));
+    }
+    let deadline = Instant::now() + Duration::from_secs(30);
+    while !running.is_finished() {
+        assert!(Instant::now() < deadline, "the silent host never times out");
+        thread::sleep(Duration::from_millis(20));
+    }
+    assert!(matches!(running.join().unwrap(), Outcome::Terminated(_)));
+    let missed: u32 = warnings
+        .lock()
+        .unwrap()
+        .iter()
+        .filter_map(|line| line.strip_prefix("Input: 0 late, ")?.split(' ').next()?.parse::<u32>().ok())
+        .sum();
+    assert_eq!(missed, 3, "{:?}", warnings.lock().unwrap());
+}
+
 /// nightjar#97: while ENet's reliable window is full, controller states merge in the input
 /// queue instead of waiting inside ENet, so the host gets the newest state once the window
 /// opens rather than every stale one in a burst.

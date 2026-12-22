@@ -475,6 +475,15 @@ impl InputQueue {
         self.watch.line(now, ending)
     }
 
+    /// [`Self::watch_line`] for a connection that ended by itself: what is still queued never
+    /// reaches the PC, and no later line says so.
+    pub(crate) fn lost_line(&mut self, now: Instant) -> Option<String> {
+        for entry in self.entries.iter() {
+            self.watch.missed(entry_kind(entry), Miss::ConnectionEnded, now);
+        }
+        self.watch.line(now, true)
+    }
+
     /// Whether input is held back for a silent host.
     pub fn is_holding(&self) -> bool {
         self.holding
