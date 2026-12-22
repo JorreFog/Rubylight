@@ -1,2 +1,2 @@
 ## desktop
-- On LG TVs with webOS 4.4, you can install the separate **arm-webos44.ipk** when the release has one. The TV update feed stays for webOS 5 and later.
+- LG TVs from 2018 and 2019 (webOS 4) have a Nightjar package and a Homebrew Channel address of their own: `https://ramazankara.github.io/nightjar/webos44/repo.json`. It is tested on webOS 4.4. The package from the usual address is for webOS 5 and later and closes at once on these TVs without a message. If it is installed there, uninstall it first.
