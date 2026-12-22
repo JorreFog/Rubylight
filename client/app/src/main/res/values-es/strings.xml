@@ -1125,7 +1125,7 @@
     <string name="stream_bitrate_kept">La próxima transmisión empieza con %1$s</string>
     <string name="pair_pc_says">El PC dice: «%1$s»</string>
     <string name="continue_here_explains_too">«Continuar aquí» pasa el juego a este dispositivo y termina la transmisión en %1$s. «Transmitir aquí también» lo muestra en los dos dispositivos.</string>
-    <string name="continue_here_explains_join">«Continuar aquí» pasa el juego a este dispositivo y termina la transmisión en %1$s. Con «Unirse» juegas a la vez; puede que antes tengan que dejarte entrar en %1$s.</string>
+    <string name="continue_here_explains_join">«Continuar aquí» pasa el juego a este dispositivo y termina la transmisión en %1$s. «Unirse» lo muestra en los dos dispositivos; puede que antes tengan que dejarte entrar en %1$s.</string>
     <string name="launch_confirm_played_elsewhere">%1$s se está jugando en %2$s. Esa transmisión terminará y se perderá el progreso no guardado.</string>
     <string name="title_av1_low_latency">Opciones de baja latencia AV1</string>
     <string name="summary_av1_low_latency">Controla los indicadores de baja latencia para decodificadores AV1. Automático los omite cuando un decodificador se ha bloqueado con ellos; elige Desactivado si AV1 tiene sonido pero no imagen.</string>

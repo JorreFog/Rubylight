@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "你只能加入有人正在這部電腦上玩的遊戲。請讓對方啟動遊戲，然後在此處選取它。"]
 ["Waiting for the person playing to let you in…", "正在等待正在玩的人允許你加入…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "「在此繼續」會將遊戲移到這部裝置，並結束 {} 上的串流。「也在此串流」會在兩部裝置上同時顯示。"]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "「在此繼續」會將遊戲移到這部裝置，並結束 {0} 上的串流。選擇「加入」可以一起玩，可能需要先在 {0} 上允許你加入。"]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0} 正在 {1} 上執行。該串流將結束，未儲存的進度會遺失。"]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "畫面在電腦上停住了，電腦正在重新啟動畫面。如果半分鐘後仍不動，請重新連線。"]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "此串流顯示的螢幕在電腦上消失了。電腦正在等它恢復。如果沒有恢復，請重新連線。"]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "這不是有效的配對碼。請在電腦上顯示一個新的 QR 碼，然後重新掃描。"]
 ["This QR code is not a pairing code from a PC.", "此 QR 碼不是電腦的配對碼。"]
 ["The camera could not start. Type the PC’s address instead.", "相機無法啟動。請改為輸入電腦的位址。"]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "「在此繼續」會將遊戲移到這部裝置，並結束 {0} 上的串流。選擇「加入」會在兩部裝置上同時顯示遊戲，可能需要先在 {0} 上允許你加入。"]

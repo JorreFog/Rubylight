@@ -1125,7 +1125,7 @@
     <string name="stream_bitrate_kept">Le prochain stream démarre avec %1$s</string>
     <string name="pair_pc_says">Le PC indique : « %1$s »</string>
     <string name="continue_here_explains_too">« Continuer ici » transfère le jeu sur cet appareil et arrête le stream sur %1$s. « Diffuser aussi ici » l’affiche sur les deux appareils.</string>
-    <string name="continue_here_explains_join">« Continuer ici » transfère le jeu sur cet appareil et arrête le stream sur %1$s. « Rejoindre » vous permet de jouer en même temps ; il faudra peut-être d’abord vous accepter sur %1$s.</string>
+    <string name="continue_here_explains_join">« Continuer ici » transfère le jeu sur cet appareil et arrête le stream sur %1$s. « Rejoindre » l’affiche sur les deux appareils ; il faudra peut-être d’abord vous accepter sur %1$s.</string>
     <string name="launch_confirm_played_elsewhere">%1$s est en cours sur %2$s. Ce stream s’arrêtera et la progression non enregistrée sera perdue.</string>
     <string name="title_av1_low_latency">Options AV1 à faible latence</string>
     <string name="summary_av1_low_latency">Contrôle les indicateurs faible latence des décodeurs AV1. Auto les omet dès qu’un décodeur s’est bloqué avec eux ; choisissez Désactivé si AV1 a du son mais pas d’image.</string>

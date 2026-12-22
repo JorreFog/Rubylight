@@ -136,7 +136,7 @@ impl Launcher {
                     dialog_title(ui, trf("{} is playing on {}", &[&name, &device]));
                     let what = if join {
                         trf(
-                            "Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.",
+                            "Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.",
                             &[&device],
                         )
                     } else {

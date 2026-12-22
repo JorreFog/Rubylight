@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "Du kannst nur einem Spiel beitreten, das jemand auf diesem PC spielt. Bitte darum, eins zu starten, und wähle es dann hier aus."]
 ["Waiting for the person playing to let you in…", "Warte darauf, dass die Person, die spielt, dich reinlässt…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "„Hier fortsetzen“ holt das Spiel auf dieses Gerät und beendet den Stream auf {}. „Auch hier streamen“ zeigt es auf beiden Geräten."]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "„Hier fortsetzen“ holt das Spiel auf dieses Gerät und beendet den Stream auf {0}. Mit „Beitreten“ spielst du mit; eventuell musst du auf {0} erst reingelassen werden."]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0} läuft auf {1}. Dieser Stream endet, und nicht gespeicherter Fortschritt geht verloren."]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "Das Bild ist auf dem PC stehen geblieben, und der PC startet es neu. Bewegt es sich nach einer halben Minute nicht, verbinde dich neu."]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "Der Bildschirm, den dieser Stream zeigt, ist auf dem PC verschwunden. Der PC wartet, bis er wieder da ist. Kommt er nicht zurück, verbinde dich neu."]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "Das ist kein gültiger Kopplungscode. Zeige am PC einen neuen QR-Code an und scanne ihn erneut."]
 ["This QR code is not a pairing code from a PC.", "Dieser QR-Code ist kein Kopplungscode eines PCs."]
 ["The camera could not start. Type the PC’s address instead.", "Die Kamera konnte nicht starten. Gib stattdessen die Adresse des PCs ein."]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "„Hier fortsetzen“ holt das Spiel auf dieses Gerät und beendet den Stream auf {0}. „Beitreten“ zeigt es auf beiden Geräten; eventuell musst du auf {0} erst reingelassen werden."]

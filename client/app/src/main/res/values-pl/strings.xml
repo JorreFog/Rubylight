@@ -1129,7 +1129,7 @@
     <string name="stream_bitrate_kept">Następna transmisja zacznie się z %1$s</string>
     <string name="pair_pc_says">Komputer podaje: „%1$s”</string>
     <string name="continue_here_explains_too">„Kontynuuj tutaj” przenosi grę na to urządzenie i kończy strumień na %1$s. „Przesyłaj także tutaj” pokazuje ją na obu urządzeniach.</string>
-    <string name="continue_here_explains_join">„Kontynuuj tutaj” przenosi grę na to urządzenie i kończy strumień na %1$s. „Dołącz” pozwala grać razem; najpierw może być potrzebna zgoda na %1$s.</string>
+    <string name="continue_here_explains_join">„Kontynuuj tutaj” przenosi grę na to urządzenie i kończy strumień na %1$s. „Dołącz” pokazuje ją na obu urządzeniach; najpierw może być potrzebna zgoda na %1$s.</string>
     <string name="launch_confirm_played_elsewhere">%1$s jest uruchomione na %2$s. Tamten strumień się zakończy, a niezapisane postępy przepadną.</string>
     <string name="title_av1_low_latency">Flagi niskich opóźnień AV1</string>
     <string name="summary_av1_low_latency">Steruje flagami niskiego opóźnienia dla dekoderów AV1. Automatycznie pomija je, gdy dekoder się z nimi zawiesił; wybierz Wył., jeśli AV1 ma dźwięk, ale nie ma obrazu.</string>

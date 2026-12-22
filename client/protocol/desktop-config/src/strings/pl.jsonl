@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "Możesz dołączyć tylko do gry, w którą ktoś gra na tym komputerze. Poproś o uruchomienie gry, a potem wybierz ją tutaj."]
 ["Waiting for the person playing to let you in…", "Oczekiwanie, aż osoba, która gra, cię wpuści…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "„Kontynuuj tutaj” przenosi grę na to urządzenie i kończy strumień na {}. „Przesyłaj także tutaj” pokazuje ją na obu urządzeniach."]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "„Kontynuuj tutaj” przenosi grę na to urządzenie i kończy strumień na {0}. „Dołącz” pozwala grać razem; najpierw może być potrzebna zgoda na {0}."]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0} jest uruchomione na {1}. Tamten strumień się zakończy, a niezapisane postępy przepadną."]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "Obraz zatrzymał się na komputerze, a komputer uruchamia go ponownie. Jeśli po pół minuty nadal stoi, połącz ponownie."]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "Ekran pokazywany w tej transmisji zniknął na komputerze. Komputer czeka na jego powrót. Jeśli nie wróci, połącz ponownie."]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "To nie jest prawidłowy kod parowania. Pokaż nowy kod QR na komputerze i zeskanuj go ponownie."]
 ["This QR code is not a pairing code from a PC.", "Ten kod QR nie jest kodem parowania komputera."]
 ["The camera could not start. Type the PC’s address instead.", "Aparat nie mógł się uruchomić. Wpisz zamiast tego adres komputera."]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "„Kontynuuj tutaj” przenosi grę na to urządzenie i kończy strumień na {0}. „Dołącz” pokazuje ją na obu urządzeniach; najpierw może być potrzebna zgoda na {0}."]

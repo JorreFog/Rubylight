@@ -1123,7 +1123,7 @@
     <string name="stream_bitrate_kept">次のストリームは %1$s で開始します</string>
     <string name="pair_pc_says">PC からのメッセージ: 「%1$s」</string>
     <string name="continue_here_explains_too">「ここで続ける」を選ぶと、ゲームがこのデバイスに移り、%1$s の配信は終了します。「ここでも配信」を選ぶと、両方のデバイスに表示されます。</string>
-    <string name="continue_here_explains_join">「ここで続ける」を選ぶと、ゲームがこのデバイスに移り、%1$s の配信は終了します。「参加」を選ぶと一緒にプレイできます。先に %1$s で参加の許可が必要な場合があります。</string>
+    <string name="continue_here_explains_join">「ここで続ける」を選ぶと、ゲームがこのデバイスに移り、%1$s の配信は終了します。「参加」を選ぶと両方のデバイスに表示されます。先に %1$s で参加の許可が必要な場合があります。</string>
     <string name="launch_confirm_played_elsewhere">%1$s は %2$s でプレイ中です。その配信は終了し、保存していない進行状況は失われます。</string>
     <string name="title_av1_low_latency">AV1 の低遅延フラグ</string>
     <string name="summary_av1_low_latency">AV1 デコーダーの低遅延フラグを制御します。自動は、フラグで停止したデコーダーには以後使用しません。AV1 で音は出るのに映像が出ない場合はオフにしてください。</string>

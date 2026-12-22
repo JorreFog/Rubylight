@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "Вы можете присоединиться только к игре, в которую кто-то играет на этом ПК. Попросите запустить игру, затем выберите её здесь."]
 ["Waiting for the person playing to let you in…", "Ожидание, пока тот, кто играет, впустит вас…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "«Продолжить здесь» переносит игру на это устройство и завершает трансляцию на {}. «Транслировать и здесь» показывает её на обоих устройствах."]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "«Продолжить здесь» переносит игру на это устройство и завершает трансляцию на {0}. «Присоединиться» позволяет играть вместе; возможно, сначала вас должны впустить на {0}."]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0} запущена на {1}. Та трансляция завершится, а несохранённый прогресс будет потерян."]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "Изображение остановилось на ПК, и ПК запускает его снова. Если через полминуты оно не сдвинется, переподключитесь."]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "Экран, который показывает эта трансляция, пропал на ПК. ПК ждёт его возвращения. Если он не вернётся, переподключитесь."]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "Это не действительный код сопряжения. Покажите новый QR-код на ПК и отсканируйте его снова."]
 ["This QR code is not a pairing code from a PC.", "Этот QR-код не является кодом сопряжения ПК."]
 ["The camera could not start. Type the PC’s address instead.", "Камера не смогла запуститься. Введите вместо этого адрес ПК."]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "«Продолжить здесь» переносит игру на это устройство и завершает трансляцию на {0}. «Присоединиться» показывает её на обоих устройствах; возможно, сначала вас должны впустить на {0}."]

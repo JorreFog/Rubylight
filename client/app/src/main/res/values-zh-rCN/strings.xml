@@ -1123,7 +1123,7 @@
     <string name="stream_bitrate_kept">下次串流以 %1$s 开始</string>
     <string name="pair_pc_says">电脑提示：“%1$s”</string>
     <string name="continue_here_explains_too">“在此继续”会将游戏转到此设备，并结束 %1$s 上的串流。“也在此串流”会在两台设备上同时显示。</string>
-    <string name="continue_here_explains_join">“在此继续”会将游戏转到此设备，并结束 %1$s 上的串流。选择“加入”可以一起玩，可能需要先在 %1$s 上允许你加入。</string>
+    <string name="continue_here_explains_join">“在此继续”会将游戏转到此设备，并结束 %1$s 上的串流。选择“加入”会在两台设备上同时显示游戏，可能需要先在 %1$s 上允许你加入。</string>
     <string name="launch_confirm_played_elsewhere">%1$s 正在 %2$s 上运行。该串流将结束，未保存的进度会丢失。</string>
     <string name="title_av1_low_latency">AV1 低延迟标志</string>
     <string name="summary_av1_low_latency">控制 AV1 解码器的低延迟标志。若解码器曾因此卡死，自动会不再使用这些标志；若 AV1 有声音但没有画面，请选择关闭。</string>

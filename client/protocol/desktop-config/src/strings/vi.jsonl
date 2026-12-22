@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "Bạn chỉ có thể tham gia trò chơi mà ai đó đang chơi trên PC này. Hãy nhờ họ bắt đầu một trò chơi rồi chọn trò chơi đó tại đây."]
 ["Waiting for the person playing to let you in…", "Đang chờ người đang chơi cho bạn vào…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "“Tiếp tục tại đây” chuyển trò chơi sang thiết bị này và kết thúc stream trên {}. “Cũng phát tại đây” hiển thị trò chơi trên cả hai thiết bị."]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "“Tiếp tục tại đây” chuyển trò chơi sang thiết bị này và kết thúc stream trên {0}. “Tham gia” cho phép bạn chơi cùng; có thể bạn cần được cho vào trên {0} trước."]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0} đang chơi trên {1}. Stream đó sẽ kết thúc và tiến trình chưa lưu sẽ mất."]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "Hình ảnh đã dừng trên PC và PC đang khởi động lại hình. Nếu hình vẫn đứng yên sau nửa phút, hãy kết nối lại."]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "Màn hình mà luồng này hiển thị đã biến mất trên PC. PC đang chờ màn hình trở lại. Nếu không thấy, hãy kết nối lại."]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "Đây không phải mã ghép nối hợp lệ. Hiển thị mã QR mới trên PC và quét lại."]
 ["This QR code is not a pairing code from a PC.", "Mã QR này không phải mã ghép nối từ PC."]
 ["The camera could not start. Type the PC’s address instead.", "Camera không khởi động được. Hãy nhập địa chỉ của PC thay vào đó."]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "“Tiếp tục tại đây” chuyển trò chơi sang thiết bị này và kết thúc stream trên {0}. “Tham gia” hiển thị trò chơi trên cả hai thiết bị; có thể bạn cần được cho vào trên {0} trước."]

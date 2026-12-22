@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "Solo puedes unirte a un juego que alguien esté jugando en este PC. Pide que inicien uno y selecciónalo aquí."]
 ["Waiting for the person playing to let you in…", "Esperando a que la persona que está jugando te deje entrar…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "«Continuar aquí» pasa el juego a este dispositivo y termina la transmisión en {}. «Transmitir aquí también» lo muestra en los dos dispositivos."]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "«Continuar aquí» pasa el juego a este dispositivo y termina la transmisión en {0}. Con «Unirse» juegas a la vez; puede que antes tengan que dejarte entrar en {0}."]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0} se está jugando en {1}. Esa transmisión terminará y se perderá el progreso no guardado."]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "La imagen se detuvo en el PC y el PC la está reiniciando. Si sigue quieta medio minuto, vuelve a conectar."]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "La pantalla que muestra esta transmisión desapareció en el PC. El PC espera a que vuelva. Si no vuelve, conecta de nuevo."]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "Esto no es un código de emparejamiento válido. Muestra un código QR nuevo en el PC y vuelve a escanearlo."]
 ["This QR code is not a pairing code from a PC.", "Este código QR no es un código de emparejamiento de un PC."]
 ["The camera could not start. Type the PC’s address instead.", "La cámara no ha podido iniciarse. Escribe la dirección del PC en su lugar."]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "«Continuar aquí» pasa el juego a este dispositivo y termina la transmisión en {0}. «Unirse» lo muestra en los dos dispositivos; puede que antes tengan que dejarte entrar en {0}."]

@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "参加できるのは、この PC で誰かがプレイ中のゲームだけです。ゲームを始めてもらってから、ここで選んでください。"]
 ["Waiting for the person playing to let you in…", "プレイ中の人が参加を許可するのを待っています…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "「ここで続ける」を選ぶと、ゲームがこのデバイスに移り、{} の配信は終了します。「ここでも配信」を選ぶと、両方のデバイスに表示されます。"]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "「ここで続ける」を選ぶと、ゲームがこのデバイスに移り、{0} の配信は終了します。「参加」を選ぶと一緒にプレイできます。先に {0} で参加の許可が必要な場合があります。"]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0} は {1} でプレイ中です。その配信は終了し、保存していない進行状況は失われます。"]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "PCで映像が止まり、PCが再開を試みています。30秒たっても動かない場合は、再接続してください。"]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "このストリームが映している画面がPCから見えなくなりました。PCは画面が戻るのを待っています。戻らない場合は、再接続してください。"]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "これは有効なペアリングコードではありません。PC に新しい QR コードを表示し、もう一度スキャンしてください。"]
 ["This QR code is not a pairing code from a PC.", "この QR コードは PC のペアリングコードではありません。"]
 ["The camera could not start. Type the PC’s address instead.", "カメラを開始できませんでした。代わりに PC のアドレスを入力してください。"]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "「ここで続ける」を選ぶと、ゲームがこのデバイスに移り、{0} の配信は終了します。「参加」を選ぶと両方のデバイスに表示されます。先に {0} で参加の許可が必要な場合があります。"]

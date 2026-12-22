@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "Vous ne pouvez rejoindre qu’un jeu auquel quelqu’un joue sur ce PC. Demandez qu’on en lance un, puis sélectionnez-le ici."]
 ["Waiting for the person playing to let you in…", "En attente que la personne qui joue vous laisse entrer…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "« Continuer ici » transfère le jeu sur cet appareil et arrête le stream sur {}. « Diffuser aussi ici » l’affiche sur les deux appareils."]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "« Continuer ici » transfère le jeu sur cet appareil et arrête le stream sur {0}. « Rejoindre » vous permet de jouer en même temps ; il faudra peut-être d’abord vous accepter sur {0}."]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0} est en cours sur {1}. Ce stream s’arrêtera et la progression non enregistrée sera perdue."]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "L’image s’est arrêtée sur le PC, qui la relance. Si elle reste figée une demi-minute, reconnectez-vous."]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "L’écran que montre ce stream a disparu sur le PC. Le PC attend son retour. S’il ne revient pas, reconnectez-vous."]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "Ce n’est pas un code d’association valide. Affichez un nouveau code QR sur le PC et scannez-le à nouveau."]
 ["This QR code is not a pairing code from a PC.", "Ce code QR n’est pas un code d’association d’un PC."]
 ["The camera could not start. Type the PC’s address instead.", "L’appareil photo n’a pas pu démarrer. Saisissez plutôt l’adresse du PC."]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "« Continuer ici » transfère le jeu sur cet appareil et arrête le stream sur {0}. « Rejoindre » l’affiche sur les deux appareils ; il faudra peut-être d’abord vous accepter sur {0}."]

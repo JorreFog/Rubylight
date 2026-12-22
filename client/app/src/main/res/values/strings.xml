@@ -1180,7 +1180,7 @@
     <string name="stream_bitrate_kept">The next stream starts with %1$s</string>
     <string name="pair_pc_says">The PC says: “%1$s”</string>
     <string name="continue_here_explains_too">Continue here moves the game to this device and ends the stream on %1$s. Stream here too shows it on both devices.</string>
-    <string name="continue_here_explains_join">Continue here moves the game to this device and ends the stream on %1$s. Join lets you play along, and you may have to be let in on %1$s first.</string>
+    <string name="continue_here_explains_join">Continue here moves the game to this device and ends the stream on %1$s. Join shows it on both devices, and you may have to be let in on %1$s first.</string>
     <string name="launch_confirm_played_elsewhere">%1$s is playing on %2$s. That stream ends, and unsaved progress is lost.</string>
     <string name="title_av1_low_latency">AV1 low-latency flags</string>
     <string name="summary_av1_low_latency">Controls low-latency flags for AV1 decoders. Auto leaves them out once a decoder hung with them; choose Off if AV1 has sound but no picture.</string>

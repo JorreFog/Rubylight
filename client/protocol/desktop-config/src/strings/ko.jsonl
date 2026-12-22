@@ -2964,7 +2964,6 @@
 ["You can only join a game someone is playing on this PC. Ask them to start one, then select it here.", "이 PC에서 누군가 플레이 중인 게임에만 참가할 수 있습니다. 게임을 시작해 달라고 한 후 여기에서 선택하세요."]
 ["Waiting for the person playing to let you in…", "플레이 중인 사람이 참가를 허용하기를 기다리는 중…"]
 ["Continue here moves the game to this device and ends the stream on {}. Stream here too shows it on both devices.", "‘여기서 계속’을 선택하면 게임이 이 기기로 옮겨지고 {}의 스트림은 종료됩니다. ‘여기서도 스트리밍’을 선택하면 두 기기에 모두 표시됩니다."]
-["Continue here moves the game to this device and ends the stream on {0}. Join lets you play along, and you may have to be let in on {0} first.", "‘여기서 계속’을 선택하면 게임이 이 기기로 옮겨지고 {0}의 스트림은 종료됩니다. ‘참여’를 선택하면 함께 플레이할 수 있으며, 먼저 {0}에서 허용해야 할 수도 있습니다."]
 ["{} is playing on {}. That stream ends, and unsaved progress is lost.", "{0}: {1}에서 플레이 중입니다. 해당 스트림이 종료되고 저장하지 않은 진행 상황은 사라집니다."]
 ["The picture stopped on the PC, and the PC is starting it again. If it stays still for half a minute, reconnect.", "PC에서 화면이 멈춰 PC가 다시 시작하고 있습니다. 30초가 지나도 움직이지 않으면 다시 연결하세요."]
 ["The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.", "이 스트림이 보여 주는 화면이 PC에서 사라졌습니다. PC가 화면이 돌아오기를 기다리고 있습니다. 돌아오지 않으면 다시 연결하세요."]
@@ -3021,3 +3020,4 @@
 ["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "올바른 페어링 코드가 아닙니다. PC에 새 QR 코드를 표시하고 다시 스캔하세요."]
 ["This QR code is not a pairing code from a PC.", "이 QR 코드는 PC의 페어링 코드가 아닙니다."]
 ["The camera could not start. Type the PC’s address instead.", "카메라를 시작할 수 없었습니다. 대신 PC 주소를 입력하세요."]
+["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "‘여기서 계속’을 선택하면 게임이 이 기기로 옮겨지고 {0}의 스트림은 종료됩니다. ‘참여’를 선택하면 두 기기에 모두 표시되며, 먼저 {0}에서 허용해야 할 수도 있습니다."]
