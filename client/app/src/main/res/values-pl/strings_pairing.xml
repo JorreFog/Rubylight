@@ -10,7 +10,7 @@
     <string name="guide_text">Zainstaluj i uruchom na komputerze aplikację do strumieniowania zgodną z Moonlight. Wybierz komputer w Nightjar i wpisz PIN w aplikacji na komputerze.</string>
     <string name="guide_done">OK</string>
     <string name="guide_troubleshooting">Pomoc</string>
-    <string name="pair_guide_devices">Na komputerze otwórz konsolę aplikacji do strumieniowania i wybierz „Devices”.</string>
+    <string name="pair_guide_devices">Na komputerze otwórz interfejs WWW aplikacji do strumieniowania i wybierz „Urządzenia”.</string>
     <string name="pair_guide_generic">Na komputerze otwórz aplikację do strumieniowania i znajdź prośbę o sparowanie.</string>
     <string name="pair_guide_enter">Wybierz to urządzenie i wpisz widoczny powyżej PIN.</string>
     <string name="pair_success_named">Sparowano z %1$s</string>

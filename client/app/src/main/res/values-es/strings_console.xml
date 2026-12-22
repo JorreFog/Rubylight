@@ -4,7 +4,7 @@
     <string name="console_section_favourites">Favoritos</string>
     <string name="console_section_continue">Seguir jugando</string>
     <string name="console_section_library">Biblioteca</string>
-    <string name="console_section_hosts">PCs</string>
+    <string name="console_section_hosts">PC</string>
     <string name="console_hint_options">Opciones</string>
     <string name="console_hint_open">Abrir</string>
     <string name="console_hint_key_ok">OK</string>
@@ -21,7 +21,7 @@
     <string name="console_host_saved_games">Sin conexión. Juegos guardados: %1$d</string>
     <string name="console_host_offline">Sin conexión</string>
     <string name="console_host_no_library">Juegos aún sin cargar</string>
-    <string name="console_empty_title">Todavía no hay PCs</string>
+    <string name="console_empty_title">Todavía no hay ningún PC</string>
     <string name="console_empty_body">Vincula Nightjar con un PC para ver aquí sus juegos.</string>
     <string name="console_empty_open_hosts">Ir a los PC</string>
     <string name="console_detail_profile">Ajustes de transmisión</string>
@@ -70,7 +70,7 @@
     <string name="console_filter_only_pc">Mostrar solo este PC en Inicio</string>
     <string name="console_filter_all_pcs">Mostrar todos los PC en Inicio</string>
     <string name="console_empty_wake_pc">Activar</string>
-    <string name="console_pc_off_body">Comprueba que el PC esté activo, conectado y con la app de streaming en ejecución.</string>
+    <string name="console_pc_off_body">Comprueba que el PC esté activo, conectado y con la aplicación de transmisión en ejecución.</string>
     <string name="console_pc_off_title">PC inaccesible</string>
     <string name="console_host_cached_games">Juegos guardados: %1$d</string>
 </resources>

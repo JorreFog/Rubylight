@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_auto_bitrate_help">Adapte le débit à votre connexion.\nEnregistré pour ce PC ; un réglage manuel le désactive.</string>
+    <string name="stream_auto_bitrate_help">Adapte le débit à votre connexion.\nEnregistré pour ce PC ; un réglage manuel le désactive.</string>
     <string name="stream_pyrowave_bitrate_help">Ajuste automatiquement PyroWave pour ce PC.\nUn débit manuel désactive cette option.</string>
     <string name="stream_auto_bitrate_failed">Échec temporaire de la mise à jour du débit. Nouvelle tentative automatique.</string>
-    <string name="stream_auto_bitrate_unavailable">Ce PC ne signale pas le débit du flux. Débit adaptatif est désactivé pour ce flux.</string>
-    <string name="stream_auto_bitrate_status">Débit actuel : %1$.1f Mbit/s</string>
+    <string name="stream_auto_bitrate_unavailable">Ce PC ne signale pas le débit du stream. Débit adaptatif est désactivé pour ce stream.</string>
+    <string name="stream_auto_bitrate_status">Débit actuel : %1$.1f Mbit/s</string>
     <string name="stream_bitrate_busy">PC occupé. Réessayez dans un instant.</string>
-    <string name="stream_host_abr_failed">Le PC n’a pas lancé son débit automatique : %1$s</string>
+    <string name="stream_host_abr_failed">Le PC n’a pas lancé son débit automatique : %1$s</string>
     <string name="title_auto_bitrate">Débit adaptatif</string>
     <string name="title_thermal_protection">Protection thermique</string>
-    <string name="dialog_thermal_protection">Réduit le débit et la résolution quand l’appareil chauffe (exige Débit adaptatif Agressif ou Qualité adaptative). Activez si votre appareil surchauffe.</string>
+    <string name="dialog_thermal_protection">Réduit le débit et la résolution quand l’appareil chauffe (nécessite Débit adaptatif sur « Agressif » ou Qualité adaptative). Activez si votre appareil surchauffe.</string>
     <string name="title_automatic_bitrate">Débit automatique</string>
     <string name="dialog_automatic_bitrate">Choisit automatiquement un débit adapté à votre résolution, fréquence d’images et codec. Désactivez pour définir un débit personnalisé.</string>
 </resources>

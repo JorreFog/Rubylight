@@ -4,8 +4,8 @@
     <string name="lower_bitrate_pc">Mặc định của PC</string>
     <string name="lower_bitrate_lost">Tích cực</string>
     <string name="lower_bitrate_keep">Tắt (tốc độ bit cố định)</string>
-    <string name="summary_lower_bitrate">Tắt (tốc độ bit cố định) có thể bị đứng hình khi mạng yếu. Mặc định của PC giảm tốc độ bit khi mất gói; Tích cực giảm sớm hơn để tránh giật.</string>
-    <string name="title_back_button">Nút Quay lại</string>
+    <string name="summary_lower_bitrate">Tắt (tốc độ bit cố định) có thể làm hình đứng khi mạng yếu. Mặc định của PC giảm tốc độ bit khi mất gói; Tích cực giảm sớm hơn để tránh giật.</string>
+    <string name="title_back_button">Nút Back</string>
     <string name="back_button_back">Quay lại</string>
     <string name="back_button_menu">Trung tâm điều khiển</string>
     <string name="back_button_guide">Guide</string>
@@ -13,8 +13,8 @@
     <string name="settings_choice_off">Tắt</string>
     <string name="system_keys_always">Luôn luôn</string>
     <string name="system_keys_full_screen">Khi toàn màn hình</string>
-    <string name="summary_system_keys">Gửi phím tắt hệ thống như Alt+Tab và phím Windows tới PC khi Android cho phép. Chỉ khi toàn màn hình chỉ bắt phím lúc toàn màn hình.</string>
+    <string name="summary_system_keys">Gửi phím tắt hệ thống như Alt+Tab và phím Windows tới PC nếu Android cho phép. “Khi toàn màn hình” chỉ gửi khi stream đang toàn màn hình.</string>
     <string name="roaming_not_metered">Trừ dữ liệu di động</string>
     <string name="roaming_any_network">Mọi mạng</string>
-    <string name="summary_roaming">Giữ luồng hoạt động khi chuyển mạng thay vì ngắt kết nối. Mọi mạng sẽ chuyển cả sang dữ liệu di động; cần PC hỗ trợ.</string>
+    <string name="summary_roaming">Giữ stream chạy tiếp khi chuyển mạng thay vì bị ngắt. “Mọi mạng” chuyển cả sang dữ liệu di động; cần PC hỗ trợ.</string>
 </resources>

@@ -2,22 +2,22 @@
 <resources>
     <string name="gpu_driver_title">Pilote GPU personnalisé</string>
     <string name="gpu_driver_system">Pilote GPU du système</string>
-    <string name="gpu_driver_explanation">Charge une archive ZIP de pilote Vulkan personnalisé Adreno ou Mali (MediaTek) (avec meta.json et bibliothèques arm64) pour PyroWave et le rendu Vulkan. N’utilisez que des paquets de confiance adaptés à votre GPU et version d’Android. S’applique au prochain flux pour Nightjar uniquement, et revient au pilote système en cas d’erreur de chargement ou de plantage.</string>
-    <string name="gpu_driver_unsupported">Les pilotes personnalisés nécessitent Android 10 ou version ultérieure, une appli arm64 64 bits et un GPU Adreno ou Mali (MediaTek). Cet appareil utilise le pilote GPU du système.</string>
+    <string name="gpu_driver_explanation">Charge une archive ZIP de pilote Vulkan personnalisé Adreno ou Mali (MediaTek) (avec meta.json et bibliothèques arm64) pour PyroWave et le rendu Vulkan. N’utilisez que des paquets de confiance adaptés à votre GPU et version d’Android. S’applique au prochain stream pour Nightjar uniquement, et revient au pilote système en cas d’erreur de chargement ou de plantage.</string>
+    <string name="gpu_driver_unsupported">Les pilotes personnalisés nécessitent Android 10 ou version ultérieure, une application arm64 (64 bits) et un GPU Adreno ou Mali (MediaTek). Cet appareil utilise le pilote GPU du système.</string>
     <string name="gpu_driver_system_fallback">Utilisation du pilote GPU du système après un échec du pilote personnalisé.</string>
     <string name="gpu_driver_import">Importer un pilote ZIP</string>
     <string name="gpu_driver_no_picker">Installez un sélecteur de fichiers pour importer un pilote ZIP.</string>
     <string name="gpu_driver_remove">Supprimer un pilote</string>
     <string name="gpu_driver_removed">Pilote supprimé.</string>
-    <string name="gpu_driver_imported">Importé et sélectionné : %1$s</string>
+    <string name="gpu_driver_imported">Importé et sélectionné : %1$s</string>
     <string name="gpu_driver_working">Vérification du pilote…</string>
-    <string name="gpu_driver_error">Échec de l’opération sur le pilote : %1$s</string>
-    <string name="gpu_driver_failed_open">Échec du pilote personnalisé : Android n’a pas laissé Nightjar le charger. Le pilote GPU du système est utilisé.</string>
-    <string name="gpu_driver_failed_load">Échec du pilote personnalisé : sa bibliothèque ne s’est pas chargée sur ce téléphone, souvent parce qu’elle a besoin d’une bibliothèque absente de cette version d’Android. Le pilote GPU du système est utilisé.</string>
-    <string name="gpu_driver_failed_start">Échec du pilote personnalisé : il s’est chargé mais n’a pas démarré Vulkan sur ce téléphone. Le pilote GPU du système est utilisé.</string>
-    <string name="gpu_driver_failed_no_gpu">Échec du pilote personnalisé : il s’est chargé mais n’a trouvé sur ce téléphone aucun GPU qu’il prend en charge. Le pilote GPU du système est utilisé.</string>
-    <string name="gpu_driver_failed_not_vulkan">Échec du pilote personnalisé : sa bibliothèque n’est pas un pilote Vulkan Android, peut-être compilé pour un autre système. Le pilote GPU du système est utilisé.</string>
-    <string name="gpu_driver_failed_features">Échec du pilote personnalisé : il fonctionne sur ce GPU mais il lui manque des fonctions dont PyroWave a besoin. Le pilote GPU du système est utilisé.</string>
-    <string name="gpu_driver_failed_hdr">Échec du pilote personnalisé : il n’a pas de sortie HDR pour PyroWave. Le pilote GPU du système est utilisé ; un stream SDR peut toujours utiliser le pilote personnalisé.</string>
-    <string name="gpu_driver_failed_stream">Échec du pilote personnalisé : il a passé sa vérification mais n’a pas démarré le stream. Le pilote GPU du système est utilisé.</string>
+    <string name="gpu_driver_error">Échec de l’opération sur le pilote : %1$s</string>
+    <string name="gpu_driver_failed_open">Échec du pilote personnalisé : Android n’a pas laissé Nightjar le charger. Le pilote GPU du système est utilisé.</string>
+    <string name="gpu_driver_failed_load">Échec du pilote personnalisé : sa bibliothèque ne s’est pas chargée sur ce téléphone, souvent parce qu’elle a besoin d’une bibliothèque absente de cette version d’Android. Le pilote GPU du système est utilisé.</string>
+    <string name="gpu_driver_failed_start">Échec du pilote personnalisé : il s’est chargé mais n’a pas démarré Vulkan sur ce téléphone. Le pilote GPU du système est utilisé.</string>
+    <string name="gpu_driver_failed_no_gpu">Échec du pilote personnalisé : il s’est chargé mais n’a trouvé sur ce téléphone aucun GPU qu’il prend en charge. Le pilote GPU du système est utilisé.</string>
+    <string name="gpu_driver_failed_not_vulkan">Échec du pilote personnalisé : sa bibliothèque n’est pas un pilote Vulkan Android, peut-être compilé pour un autre système. Le pilote GPU du système est utilisé.</string>
+    <string name="gpu_driver_failed_features">Échec du pilote personnalisé : il fonctionne sur ce GPU mais il lui manque des fonctions dont PyroWave a besoin. Le pilote GPU du système est utilisé.</string>
+    <string name="gpu_driver_failed_hdr">Échec du pilote personnalisé : il n’a pas de sortie HDR pour PyroWave. Le pilote GPU du système est utilisé ; un stream SDR peut toujours utiliser le pilote personnalisé.</string>
+    <string name="gpu_driver_failed_stream">Échec du pilote personnalisé : il a passé sa vérification mais n’a pas démarré le stream. Le pilote GPU du système est utilisé.</string>
 </resources>

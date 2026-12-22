@@ -2,10 +2,10 @@
 <resources>
     <!-- Controller and keyboard options -->
     <string name="title_checkbox_mouse_emulation_fixed_step">步進式控制器滑鼠</string>
-    <string name="summary_checkbox_mouse_emulation_fixed_step">在控制器滑鼠模式下，按住 X 可依固定像素步距微調游標以點選細小介面。按 Y 切換步距大小（1-128 px）。</string>
+    <string name="summary_checkbox_mouse_emulation_fixed_step">在控制器滑鼠模式下，按住 X 可讓游標以固定像素步距微幅移動，方便點選細小的介面元素。按 Y 切換步距（1-128 px）。</string>
     <string name="title_checkbox_capture_system_keys">傳送系統按鍵</string>
     <string name="title_checkbox_back_as_meta">鍵盤返回鍵傳送 Windows 鍵</string>
-    <string name="summary_checkbox_back_as_meta">將實體鍵盤的 Back 鍵對應為 Windows 鍵而非 Esc。Android 返回手勢與控制中心快速鍵仍會正常運作。</string>
+    <string name="summary_checkbox_back_as_meta">將實體鍵盤的返回鍵對應為 Windows 鍵而非 Esc。Android 返回手勢與控制中心快速鍵仍可正常使用。</string>
     <string name="title_checkbox_right_alt_as_meta">右 Alt 作為 Windows 鍵</string>
     <string name="summary_checkbox_right_alt_as_meta">將右 Alt 對應為 Windows/Command 鍵。若需要使用 AltGr 輸入特殊字元，請保持關閉。</string>
     <string name="title_checkbox_keyboard_follows_text_fields">輸入文字時自動開啟鍵盤</string>
@@ -13,11 +13,11 @@
 
     <!-- Controller test page -->
     <string name="controller_test_title">控制器測試</string>
-    <string name="controller_test_summary">即時測試按鍵、搖桿移動、扳機、震動、燈光與動態感測器。</string>
+    <string name="controller_test_summary">即時測試按鍵、搖桿、扳機、震動、燈光與體感感測器。</string>
     <string name="controller_test_open">測試控制器</string>
     <string name="controller_test_hint">按下按鈕並移動搖桿。方向鍵和 A 也能在此頁面中移動；按住 B 或 Back 一秒即可離開。</string>
     <string name="controller_test_waiting">連接控制器並按任一按鈕。</string>
-    <string name="controller_test_waiting_short">尚未偵測到控制器。</string>
+    <string name="controller_test_waiting_short">尚無控制器。</string>
     <string name="controller_test_usb_device">USB 控制器 %1$s（Nightjar USB 驅動程式）</string>
     <string name="controller_test_buttons">按鈕</string>
     <string name="controller_test_pressed">已按下：%1$s</string>
@@ -32,26 +32,26 @@
     <string name="controller_test_rumble_left_trigger">左扳機</string>
     <string name="controller_test_rumble_right_trigger">右扳機</string>
     <string name="controller_test_rumble_stop">停止</string>
-    <string name="controller_test_rumble_disabled_note">「停用震動」已開啟，因此串流時不會震動。這些測試仍會震動。</string>
+    <string name="controller_test_rumble_disabled_note">「震動」已關閉，因此串流時不會震動。這些測試仍會震動。</string>
     <string name="controller_test_lights">燈光</string>
     <string name="controller_test_light_red">紅色</string>
     <string name="controller_test_light_green">綠色</string>
     <string name="controller_test_light_blue">藍色</string>
     <string name="controller_test_light_off">關閉</string>
     <string name="controller_test_light_reset">重設</string>
-    <string name="controller_test_motion">動作感應器</string>
+    <string name="controller_test_motion">體感感測器</string>
     <string name="controller_test_motion_values">陀螺儀\n%1$s\n加速度計\n%2$s</string>
     <string name="controller_test_waiting_motion">請移動控制器</string>
     <string name="controller_test_touchpad">觸控板</string>
     <string name="controller_test_touch_none">觸碰觸控板即可查看位置。</string>
     <string name="controller_test_touch_at">手指位於水平 %1$d%%、垂直 %2$d%%</string>
     <string name="controller_test_misc">Share</string>
-    <string name="controller_test_not_available">此控制器不支援。</string>
+    <string name="controller_test_not_available">此控制器沒有這項功能。</string>
     <string name="controller_test_needs_android_12">需要 Android 12 以上版本。</string>
 
     <!-- USB Switch Pro driver -->
     <string name="title_usb_switch_pro">USB Switch Pro 驅動程式</string>
-    <string name="summary_usb_switch_pro">針對有線 Switch Pro 的陀螺儀、震動、Home 與擷取鍵使用 Nightjar USB 驅動程式。藍牙則使用標準 Android 輸入。</string>
+    <string name="summary_usb_switch_pro">有線連接 Switch Pro 控制器時，使用 Nightjar 的 USB 驅動程式支援陀螺儀、震動、Home 鍵與擷取鍵。藍牙則使用標準 Android 輸入。</string>
     <string name="usb_switch_pro_denied">沒有 USB 存取權；Switch Pro Controller 繼續使用 Android 輸入。\n請重新連接傳輸線以重試。</string>
     <string name="title_seekbar_mouse_emulation_sensitivity">控制器滑鼠靈敏度</string>
     <string name="summary_seekbar_mouse_emulation_sensitivity">控制器滑鼠模式下的游標速度。調低可讓精細瞄準更容易。</string>

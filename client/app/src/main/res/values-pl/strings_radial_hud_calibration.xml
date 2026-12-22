@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_gamepad_radial_wheel">Koło szybkich akcji (przytrzymanie Start)</string>
-    <string name="summary_gamepad_radial_wheel">Przytrzymaj Start przez ok. 0,4 sekundy, aby otworzyć 8-sektorowe koło dla Centrum sterowania, myszy, klawiatury, przełączania HUD, zrzutu ekranu, zapisywania klipu, wyciszania mikrofonu i rozłączania z anulowaniem. Krótkie naciśnięcie trafia do gry bez opóźnienia, gdy wyłączone.</string>
+    <string name="summary_gamepad_radial_wheel">Przytrzymaj Start przez ok. 0,4 sekundy, aby otworzyć koło. Możesz z niego otworzyć Centrum sterowania, zmienić tryb myszy, otworzyć klawiaturę PC, zmienić nakładkę wydajności, zrobić zrzut ekranu, zapisać klip, wyciszyć mikrofon lub rozłączyć się (z możliwością anulowania). Krótkie naciśnięcie nadal trafia do gry; gdy koło jest wyłączone, bez dodatkowego opóźnienia.</string>
     <string name="radial_wheel_control_center">Centrum\nsterowania</string>
     <string name="radial_wheel_mouse">Mysz</string>
     <string name="radial_wheel_keyboard">Klawiatura</string>
@@ -15,9 +15,9 @@
     <string name="radial_wheel_cancel">Anuluj</string>
     <string name="radial_wheel_release_to_run">Puść Start</string>
     <string name="radial_wheel_flick_hint">Wychyl drążek lub krzyżak</string>
-    <string name="radial_wheel_disconnect_cancel_hint">Naciśnij B lub stuknij, aby anulować</string>
+    <string name="radial_wheel_disconnect_cancel_hint">Naciśnij B lub dotknij, aby anulować</string>
     <string name="hud_customize_title">Dostosuj HUD wydajności</string>
-    <string name="hud_customize_summary">Wybierz styl Mini, Standardowy, Szczegółowy lub Klasyczny, przełącz metryki, zwiększ kontrast HDR lub zresetuj pozycję</string>
+    <string name="hud_customize_summary">Wybierz styl Mini, Standardowy, Szczegółowy lub Klasyczny, wybierz widoczne metryki, zwiększ kontrast HDR lub zresetuj położenie</string>
     <string name="hud_style_heading">Styl HUD</string>
     <string name="hud_style_mini">Mini</string>
     <string name="hud_style_standard">Standardowy</string>
@@ -27,22 +27,22 @@
     <string name="hud_metric_fps">FPS</string>
     <string name="hud_metric_decode">Czas dekodowania (ms)</string>
     <string name="hud_metric_capture_latency">Opóźnienie przechwytywania</string>
-    <string name="hud_metric_bitrate">Przepływność</string>
+    <string name="hud_metric_bitrate">Szybkość transmisji</string>
     <string name="hud_metric_rtt_loss">RTT i utrata klatek</string>
     <string name="hud_metric_host_hw">CPU i GPU komputera</string>
     <string name="hud_hdr_contrast">Wzmocnienie kontrastu HDR</string>
-    <string name="hud_drag_hint">Przeciągnij HUD na ekranie podczas strumienia, aby ustawić go z prowadnicami przyciągania do krawędzi i środka.</string>
-    <string name="hud_reset_position">Zresetuj przeciągniętą pozycję</string>
+    <string name="hud_drag_hint">Przeciągnij HUD po ekranie podczas strumienia, aby zmienić jego położenie; przyciąga się on do krawędzi i środka.</string>
+    <string name="hud_reset_position">Resetuj położenie</string>
     <string name="stick_calibration_title">Kalibruj drążki analogowe</string>
     <string name="stick_calibration_summary">Zmierz punkt spoczynkowy i pełny zakres wychylenia dla każdego kontrolera, aby usunąć dryf</string>
     <string name="stick_calibration_waiting">Porusz drążkiem podłączonego kontrolera, aby rozpocząć</string>
-    <string name="stick_calibration_step_center_badge">Krok 1 z 2 · Środek spoczynkowy</string>
-    <string name="stick_calibration_step_center_help">Pozostaw oba drążki w pozycji spoczynkowej, a następnie wybierz Zapisz środek.</string>
+    <string name="stick_calibration_step_center_badge">Krok 1 z 2 · Położenie spoczynkowe</string>
+    <string name="stick_calibration_step_center_help">Pozostaw oba drążki w pozycji spoczynkowej, a następnie wybierz „Zapisz środek”.</string>
     <string name="stick_calibration_step_range_badge">Krok 2 z 2 · Zakres zewnętrzny</string>
-    <string name="stick_calibration_step_range_help">Powoli obróć oba drążki pełnymi kołami wzdłuż zewnętrznej krawędzi, a następnie wybierz Zapisz kalibrację.</string>
+    <string name="stick_calibration_step_range_help">Powoli zataczaj oboma drążkami pełne koła wzdłuż zewnętrznej krawędzi, a następnie wybierz „Zapisz kalibrację”.</string>
     <string name="stick_calibration_capture_center">Zapisz środek</string>
     <string name="stick_calibration_save">Zapisz kalibrację</string>
-    <string name="stick_calibration_reset">Zresetuj kalibrację</string>
+    <string name="stick_calibration_reset">Resetuj kalibrację</string>
     <string name="stick_calibration_close">Zamknij</string>
     <string name="stick_calibration_saved">Zapisano kalibrację drążków</string>
     <string name="stick_calibration_reset_done">Zresetowano kalibrację drążków</string>

@@ -2,14 +2,14 @@
 <resources>
     <string name="title_checkbox_enable_mic">麦克风转发</string>
     <string name="summary_checkbox_enable_mic">将此设备的麦克风转发到电脑用于语音聊天。可在控制中心切换静音；需要电脑支持。</string>
-    <string name="mic_permission_denied">未获得麦克风权限，因此麦克风保持关闭。请在 Android 设置中允许该权限，即可通过电脑语音。</string>
+    <string name="mic_permission_denied">未获得麦克风权限，因此麦克风保持关闭。请在 Android 设置中允许该权限，以便通过电脑语音聊天。</string>
     <string name="mic_status_sending">麦克风：正在发送</string>
     <string name="mic_status_muted">麦克风：已静音</string>
     <string name="mic_status_not_offered">麦克风：电脑未提供</string>
     <string name="mic_status_unavailable">麦克风：不可用</string>
     <string name="mic_status_no_permission">麦克风：需要权限</string>
     <string name="title_list_mic_echo_cancel">回声消除</string>
-    <string name="summary_list_mic_echo_cancel">防止串流声音回传进麦克风形成回声。自动会在使用耳机时关闭；若仍有回声请选择开启。</string>
+    <string name="summary_list_mic_echo_cancel">防止串流声音传回麦克风形成回声。“自动”会在使用耳机时关闭；若仍有回声，请选择“开启”。</string>
     <string name="mic_echo_auto">自动</string>
     <string name="mic_echo_on">开启</string>
     <string name="mic_echo_off">关闭</string>
@@ -18,7 +18,7 @@
     <string name="title_checkbox_mic_auto_gain">自动增益</string>
     <string name="summary_checkbox_mic_auto_gain">当声音过小或过大时自动平衡麦克风音量。</string>
     <string name="title_seekbar_mic_gain">麦克风增益</string>
-    <string name="summary_seekbar_mic_gain">调整发送至电脑前的麦克风音量。</string>
+    <string name="summary_seekbar_mic_gain">调整麦克风音量后再发送到电脑。</string>
     <string name="title_checkbox_mic_button">麦克风按钮</string>
     <string name="summary_checkbox_mic_button">在串流画面上显示可拖动的悬浮按钮，一键切换麦克风静音。</string>
     <string name="mic_button_mute">静音麦克风</string>
@@ -36,7 +36,7 @@
     <string name="mic_input_usb">USB 麦克风</string>
     <string name="mic_input_bluetooth">蓝牙耳麦</string>
     <string name="title_checkbox_mic_allow_bluetooth">允许使用蓝牙耳机麦克风</string>
-    <string name="summary_checkbox_mic_allow_bluetooth">允许从经典蓝牙耳机（HFP/SCO）采集语音。启用后，经典蓝牙耳机的游戏音频会在开麦时从立体声切换为单声道通话音质；LE Audio 耳机仍保持立体声。</string>
+    <string name="summary_checkbox_mic_allow_bluetooth">允许使用经典蓝牙耳机（HFP/SCO）的麦克风。启用期间，经典蓝牙耳机的游戏音频会从立体声切换为单声道通话音质；LE Audio 耳机仍保持立体声。</string>
     <string name="stream_mic_input_menu">麦克风输入</string>
     <string name="mic_input_sheet_active">当前输入：%1$s</string>
     <string name="mic_input_sheet_not_connected">未连接</string>

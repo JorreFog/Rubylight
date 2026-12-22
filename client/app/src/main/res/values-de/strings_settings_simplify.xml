@@ -5,7 +5,7 @@
     <string name="summary_adaptive_quality_setting">Senkt Auflösung oder FPS automatisch bei Netzwerk- oder Geräteengpässen und stellt sie wieder her, sobald alles stabil läuft. Erfordert PC-Unterstützung.</string>
     <string name="settings_category_compatibility">Kompatibilität</string>
     <string name="theme_high_contrast_note">Hoher Kontrast hält die App schwarz</string>
-    <string name="title_performance_overlay">Leistungsanzeige</string>
+    <string name="title_performance_overlay">Leistungs-Overlay</string>
     <string name="overlay_off">Aus</string>
     <string name="title_theme">Design</string>
     <string name="theme_system">System</string>

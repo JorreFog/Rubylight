@@ -21,28 +21,28 @@
     <string name="touch_layout_width">Larghezza (percentuale dell’area di controllo, 4–80)</string>
     <string name="touch_layout_height">Altezza (percentuale dell’area di controllo, 4–80)</string>
     <string name="touch_layout_toggle">Tocca per tenere premuto; tocca di nuovo per rilasciare</string>
-    <string name="touch_layout_hold">Premuto finché lo tieni</string>
+    <string name="touch_layout_hold">Attivo finché lo tieni premuto</string>
     <string name="touch_layout_pressed">Premuto</string>
     <string name="touch_layout_released">Rilasciato</string>
     <string name="touch_layout_invalid">Controlla il nome, i tasti o il pulsante e che i numeri siano nel loro intervallo.</string>
-    <string name="desktop_zoom_enable">Attiva zoom con pizzico e panoramica</string>
-    <string name="desktop_zoom_disable">Disattiva zoom con pizzico e panoramica</string>
+    <string name="desktop_zoom_enable">Attiva zoom e spostamento con due dita</string>
+    <string name="desktop_zoom_disable">Disattiva zoom e spostamento con due dita</string>
     <string name="desktop_zoom_reset">Reimposta zoom</string>
     <string name="desktop_zoom_help">Pizzica con due dita per ingrandire da 0,5× a 4×; trascina con due dita per spostare liberamente l’immagine, anche sui bordi neri. Con un dito resta attiva la modalità touch selezionata. Lo scorrimento con due dita viene sostituito mentre i controlli dello zoom sono attivi.</string>
     <string name="desktop_output">Uscita video (riconnette lo stream)</string>
     <string name="desktop_output_device">Questo dispositivo</string>
-    <string name="desktop_touchpad_help">Il video è sul display esterno. Usa questo schermo come touchpad. Tastiera, pulsanti di gioco e Centro di controllo restano disponibili qui.</string>
-    <string name="desktop_pacing_fallback">Display esterno: i frame vengono mostrati appena arrivano.</string>
-    <string name="desktop_display_unavailable">Nessun display esterno può mostrare lo stream, quindi resta su questo dispositivo.</string>
-    <string name="controller_axes_title">Levette, grilletti e croce direzionale</string>
+    <string name="desktop_touchpad_help">Il video è sul schermo esterno. Usa questo schermo come touchpad. Tastiera, pulsanti di gioco e Centro di controllo restano disponibili qui.</string>
+    <string name="desktop_pacing_fallback">Schermo esterno: i fotogrammi vengono mostrati appena arrivano.</string>
+    <string name="desktop_display_unavailable">Nessuno schermo esterno può mostrare lo stream, quindi resta su questo dispositivo.</string>
+    <string name="controller_axes_title">Stick, grilletti e croce direzionale</string>
     <string name="controller_axes_configured">Mappatura personalizzata di assi o croce direzionale; si applica al prossimo stream</string>
     <string name="controller_axes_source">Input per %1$s</string>
     <string name="controller_axes_inverted">%1$s (invertito)</string>
     <string-array name="controller_axes">
-        <item>Levetta sinistra orizzontale</item>
-        <item>Levetta sinistra verticale</item>
-        <item>Levetta destra orizzontale</item>
-        <item>Levetta destra verticale</item>
+        <item>Stick sinistro orizzontale</item>
+        <item>Stick sinistro verticale</item>
+        <item>Stick destro orizzontale</item>
+        <item>Stick destro verticale</item>
         <item>Grilletto sinistro</item>
         <item>Grilletto destro</item>
         <item>Croce direzionale su</item>
@@ -62,8 +62,8 @@
         <item>Y</item>
         <item>LB</item>
         <item>RB</item>
-        <item>Pressione levetta sinistra</item>
-        <item>Pressione levetta destra</item>
+        <item>Pressione stick sinistro</item>
+        <item>Pressione stick destro</item>
         <item>Start</item>
         <item>Select</item>
         <item>Guide</item>

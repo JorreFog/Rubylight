@@ -12,12 +12,12 @@
     <string name="clipboard_image_no_host">Questo PC non può condividere immagini degli appunti</string>
     <string name="clipboard_image_forbidden">Il PC non consente a questo dispositivo di usare i suoi appunti</string>
     <string name="clipboard_image_unsupported">Il PC non è riuscito a convertire questa immagine</string>
-    <string name="stream_clipboard_not_copied">Testo non copiato: lo streaming si è chiuso</string>
-    <string name="stream_clipboard_image_not_copied">Immagine non copiata: lo streaming si è chiuso</string>
+    <string name="stream_clipboard_not_copied">Testo non copiato: lo stream si è chiuso</string>
+    <string name="stream_clipboard_image_not_copied">Immagine non copiata: lo stream si è chiuso</string>
     <string name="folders_title">Cartelle condivise</string>
     <string name="folders_on_pc">Cartelle che %1$s condivide con questo dispositivo</string>
     <string name="folders_loading">Caricamento…</string>
-    <string name="folders_pair_first">Associa prima questo PC.</string>
+    <string name="folders_pair_first">Accoppia prima questo PC.</string>
     <string name="folders_disabled">Questo PC non condivide cartelle. Condividine una nell’interfaccia web del PC e dai accesso a questo dispositivo.</string>
     <string name="folders_no_grant">Questo PC non condivide cartelle con questo dispositivo. Dagli accesso nell’interfaccia web del PC.</string>
     <string name="folders_read_only">Sola lettura</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_rumble_feel">Вибрация</string>
-    <string name="summary_list_rumble_feel">Настраивает силу вибрации. Стандартная использует вибрацию игры; Сильная усиливает слабую вибрацию на мелких моторах, Мягкая смягчает слишком сильную.</string>
+    <string name="summary_list_rumble_feel">Настраивает силу вибрации. «Стандартная» оставляет вибрацию игры как есть; «Сильная» усиливает слабую вибрацию на маленьких моторах, «Мягкая» смягчает слишком резкую.</string>
     <string name="rumble_feel_standard">Стандартная</string>
     <string name="rumble_feel_strong">Сильная</string>
     <string name="rumble_feel_subtle">Мягкая</string>

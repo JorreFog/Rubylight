@@ -5,10 +5,10 @@
     <string name="settings_display_no_upscaling">アップスケーリングなし</string>
     <string name="settings_section_audio">音声</string>
     <string name="settings_section_streaming">ストリーミング</string>
-    <string name="settings_section_streaming_summary">オーバーレイ、ピクチャーインピクチャー、ネットワーク回復</string>
+    <string name="settings_section_streaming_summary">オーバーレイ、ピクチャー イン ピクチャー、ネットワーク回復</string>
     <string name="settings_category_refresh">リフレッシュレート</string>
     <string name="settings_category_image">画質</string>
-    <string name="settings_category_pc_display">PC の表示</string>
+    <string name="settings_category_pc_display">PC のディスプレイ</string>
     <string name="settings_category_usb">USB</string>
     <string name="settings_category_keyboard">キーボード</string>
     <string name="settings_category_diagnostics">診断</string>
@@ -17,11 +17,11 @@
     <string name="settings_latency_benchmark_summary">PC に接続せず、このデバイスのローカル映像デコードと表示の遅延をベンチマークします。</string>
     <string name="upscaling_hdr_short">HDR では使用しません</string>
     <string name="upscaling_pyrowave_short">PyroWave は SGSR を使用</string>
-    <string name="settings_touch_mode_help">トラックパッド：ドラッグでカーソル移動、タップでクリック。\nトラックパッド（タッチパッド操作）：タップドラッグ、2 本指スクロール、フリック慣性を追加。\nダイレクトマウス：タップした位置をクリック。\nマルチタッチ：ネイティブのタッチ入力を送信（非対応時はダイレクトマウスにフォールバック）。\nローカルカーソル：指に追従するローカルポインターを表示し、タップでクリック。\nタッチオフ：コントローラー操作中にタッチ入力を無視します。</string>
+    <string name="settings_touch_mode_help">トラックパッド: ドラッグでカーソルを移動、タップでクリックします。\nトラックパッド（タッチパッド操作）: タップドラッグ、2 本指スクロール、フリックの慣性が加わります。\nダイレクトマウス: タップした位置をクリックします。\nマルチタッチ: タッチ入力をそのまま送信します（非対応の場合はダイレクトマウスになります）。\nローカルカーソル: 指に追従するポインターをこのデバイスに表示し、タップでクリックします。\nタッチオフ: コントローラーでプレイしている間、タッチ入力を無視します。</string>
     <string name="resolution_screen">画面サイズ（%1$s）</string>
     <string name="resolution_screen_cutout">画面サイズ、カメラの切り欠きを避ける（%1$s）</string>
     <string name="resolution_screen_portrait">画面サイズ、縦向き（%1$s）</string>
     <string name="resolution_screen_cutout_portrait">画面サイズ、縦向き、カメラの切り欠きを避ける（%1$s）</string>
     <string name="fps_screen">画面のリフレッシュレート（%1$d FPS）</string>
-    <string name="resolution_screen_percent">画面サイズの%1$s（%2$s）</string>
+    <string name="resolution_screen_percent">画面サイズの %1$s（%2$s）</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Impostazioni › Comandi › Mappatura del giroscopio (GyroProfileEditor) -->
     <string name="title_gyro_mapping">Mappatura del giroscopio</string>
-    <string name="summary_gyro_mapping">Regola assi e sensibilità della mira con movimento per ogni controller. Lascia su Standard salvo mira invertita, troppo veloce o lenta.</string>
+    <string name="summary_gyro_mapping">Regola assi e sensibilità della mira con sensore di movimento per ogni controller. Lascia Standard, a meno che la mira non si muova nel verso sbagliato o non sia troppo veloce o lenta.</string>
     <string name="gyro_mapping_device_row">%1$s: %2$s</string>
     <string name="gyro_mapping_choice_title">Giroscopio di %1$s</string>
     <string name="gyro_choice_standard">Standard</string>
@@ -19,7 +19,7 @@
     <string name="gyro_profile_delete_message">I controller che usano %1$s tornano a Standard.</string>
     <string name="gyro_profile_create_title">Nuovo profilo del giroscopio</string>
     <string name="gyro_profile_edit_title">Modifica profilo del giroscopio</string>
-    <string name="gyro_profile_help">Per ogni direzione letta da un gioco, scegli l’asse del controller che la guida e invertilo se va nel verso sbagliato. Usa ogni asse una volta. Le sensibilità accelerano o rallentano la mira col movimento.</string>
+    <string name="gyro_profile_help">Per ogni direzione letta da un gioco, scegli l’asse del controller che la guida e invertilo se va nel verso sbagliato. Usa ogni asse una volta. Le sensibilità accelerano o rallentano la mira con sensore di movimento.</string>
     <string name="gyro_profile_name">Nome del profilo</string>
     <string name="gyro_profile_name_required">Inserisci un nome</string>
     <string name="gyro_profile_axes_unique">Usa X, Y e Z una volta ciascuno.</string>
@@ -32,19 +32,19 @@
     <string name="gyro_profile_vertical">Sensibilità su e giù</string>
 
     <!-- Impostazioni › Avanzate › Diagnostica › Mostra letture di movimento (GyroDiagnosticOverlay) -->
-    <string name="title_show_gyro_diagnostics">Mostra letture di movimento</string>
-    <string name="summary_show_gyro_diagnostics">Mostra in sovrimpressione le letture live del giroscopio del controller con registrazione CSV in alto a sinistra. Attiva solo per diagnosticare la mira con movimento.</string>
-    <string name="gyro_diag_title">Letture di movimento</string>
+    <string name="title_show_gyro_diagnostics">Mostra dati di movimento</string>
+    <string name="summary_show_gyro_diagnostics">Mostra in alto a sinistra i dati del giroscopio del controller in tempo reale, con registrazione CSV. Attiva solo per risolvere problemi della mira con sensore di movimento.</string>
+    <string name="gyro_diag_title">Dati di movimento</string>
     <string name="gyro_diag_waiting">In attesa del movimento del controller…</string>
     <string name="gyro_diag_record">Registra</string>
-    <string name="gyro_diag_stop">Ferma</string>
+    <string name="gyro_diag_stop">Interrompi</string>
     <string name="gyro_diag_recording">Registrazione</string>
     <string name="gyro_diag_mapping_settings">Mappatura: impostazioni</string>
     <string name="gyro_diag_mapping_flydigi">Mappatura: Flydigi</string>
     <string name="gyro_diag_identify">Controller</string>
     <string name="gyro_diag_devices">Controller collegati</string>
     <string name="gyro_diag_share">Condividi CSV</string>
-    <string name="gyro_diag_share_title">Condividi letture di movimento</string>
+    <string name="gyro_diag_share_title">Condividi dati di movimento</string>
     <string name="gyro_diag_hide">Nascondi</string>
     <string name="gyro_diag_show">Mostra</string>
     <string name="gyro_diag_cap_reached">Registrazione interrotta a %1$d righe.</string>

@@ -6,7 +6,7 @@
     <string name="library_play">플레이</string>
     <string name="library_open">라이브러리 열기</string>
     <string name="library_loading">라이브러리를 불러오는 중…</string>
-    <string name="library_refresh">라이브러리 새로고침</string>
+    <string name="library_refresh">라이브러리 새로 고침</string>
     <string name="library_retry">다시 시도</string>
     <string name="library_show_hidden">숨긴 게임 표시</string>
     <string name="library_hide_hidden">숨긴 게임 숨기기</string>
@@ -16,12 +16,12 @@
     <string name="library_no_apps">아직 공유된 앱이 없습니다</string>
     <string name="library_offline">이 PC는 오프라인입니다. 저장된 라이브러리는 그대로 있습니다. 플레이하려면 다시 연결하세요.</string>
     <string name="library_hidden_notice">라이브러리에서 게임을 숨겼습니다</string>
-    <string name="library_undo">실행취소</string>
+    <string name="library_undo">실행 취소</string>
     <plurals name="library_results">
         <item quantity="other">게임 %2$d개 중 %1$d개</item>
     </plurals>
     <plurals name="library_showing_hidden">
         <item quantity="other">게임 %1$d개 · 숨긴 게임 포함</item>
     </plurals>
-    <string name="library_empty_hint">PC의 스트리밍 앱에서 게임이나 앱을 추가한 다음 여기에서 새로고침하세요.</string>
+    <string name="library_empty_hint">PC의 스트리밍 앱에서 게임이나 앱을 추가한 다음 여기에서 새로 고치세요.</string>
 </resources>

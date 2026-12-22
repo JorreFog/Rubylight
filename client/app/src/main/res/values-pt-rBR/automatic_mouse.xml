@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_mouse_mode_desktop_locked">Mouse: ponteiro de desktop, travado</string>
-    <string name="stream_mouse_mode_captured_locked">Mouse: capturado, travado</string>
+    <string name="stream_mouse_mode_desktop_locked">Mouse: ponteiro da área de trabalho, fixo</string>
+    <string name="stream_mouse_mode_captured_locked">Mouse: capturado, fixo</string>
     <string name="stream_mouse_mode_automatic">Mouse: automático</string>
-    <string name="stream_mouse_status_automatic_desktop">Mouse: automático, ponteiro de desktop</string>
+    <string name="stream_mouse_status_automatic_desktop">Mouse: automático, ponteiro da área de trabalho</string>
     <string name="stream_mouse_status_automatic_captured">Mouse: automático, capturado</string>
-    <string name="stream_mouse_status_desktop_locked">Mouse: ponteiro de desktop (travado)</string>
-    <string name="stream_mouse_status_captured_locked">Mouse: capturado (travado)</string>
+    <string name="stream_mouse_status_desktop_locked">Mouse: ponteiro da área de trabalho (fixo)</string>
+    <string name="stream_mouse_status_captured_locked">Mouse: capturado (fixo)</string>
     <string name="stream_mouse_status_unsupported">Mouse: capturado (este PC não consegue alternar)</string>
     <string name="stream_mouse_status_waiting">Mouse: capturado (aguardando o PC)</string>
 </resources>

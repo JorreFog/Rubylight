@@ -2,7 +2,7 @@
 <resources>
     <string name="settings_section_display">Hiển thị &amp; hình ảnh</string>
     <string name="settings_display_adaptive">Tần số quét biến thiên</string>
-    <string name="settings_display_no_upscaling">Không nâng cấp độ phân giải</string>
+    <string name="settings_display_no_upscaling">Không nâng độ phân giải</string>
     <string name="settings_section_audio">Âm thanh</string>
     <string name="settings_section_streaming">Stream</string>
     <string name="settings_section_streaming_summary">Lớp phủ, hình trong hình và khôi phục mạng</string>
@@ -14,10 +14,10 @@
     <string name="settings_category_diagnostics">Chẩn đoán</string>
     <string name="settings_needs_host_support">Cần PC hỗ trợ</string>
     <string name="settings_help_summary">Hướng dẫn thiết lập, cách ghép đôi và xử lý lỗi thường gặp.</string>
-    <string name="settings_latency_benchmark_summary">Đo độ trễ giải mã và hiển thị video cục bộ trên thiết bị này mà không cần kết nối PC.</string>
+    <string name="settings_latency_benchmark_summary">Đo độ trễ giải mã và hiển thị video ngay trên thiết bị này mà không cần kết nối với PC.</string>
     <string name="upscaling_hdr_short">Không dùng với HDR</string>
     <string name="upscaling_pyrowave_short">PyroWave dùng SGSR</string>
-    <string name="settings_touch_mode_help">Bàn di chuột: kéo để di chuyển con trỏ, chạm để nhấp.\nBàn di chuột (cử chỉ như touchpad): thêm chạm-kéo, cuộn hai ngón và quán tính vuốt.\nChuột trực tiếp: nhấp ngay nơi bạn chạm.\nCảm ứng đa điểm: gửi cảm ứng gốc (quay về Chuột trực tiếp nếu không hỗ trợ).\nCon trỏ cục bộ: vẽ con trỏ cục bộ theo ngón tay; chạm để nhấp.\nTắt cảm ứng: bỏ qua cảm ứng khi chơi bằng tay cầm.</string>
+    <string name="settings_touch_mode_help">Bàn di chuột: kéo để di chuyển con trỏ, chạm để nhấp.\nBàn di chuột (cử chỉ như touchpad): thêm chạm rồi kéo, cuộn hai ngón và quán tính khi vuốt.\nChuột trực tiếp: nhấp ngay nơi bạn chạm.\nCảm ứng đa điểm: gửi thẳng cảm ứng tới PC (dùng Chuột trực tiếp nếu không được hỗ trợ).\nCon trỏ cục bộ: vẽ con trỏ ngay trên thiết bị, đi theo ngón tay; chạm để nhấp.\nTắt cảm ứng: bỏ qua cảm ứng khi chơi bằng tay cầm.</string>
     <string name="resolution_screen">Kích thước màn hình (%1$s)</string>
     <string name="resolution_screen_cutout">Kích thước màn hình, tránh vùng khuyết camera (%1$s)</string>
     <string name="resolution_screen_portrait">Kích thước màn hình, chiều dọc (%1$s)</string>

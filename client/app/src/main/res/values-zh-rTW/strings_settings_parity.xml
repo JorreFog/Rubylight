@@ -3,13 +3,13 @@
      opens, group names, row hints and notices. -->
 <resources>
     <string name="title_sharp_color">4:4:4 全色彩</string>
-    <string name="summary_sharp_color">使用完整的 4:4:4 色彩細節，讓彩色文字與細線介面保持清晰。需要更高解碼效能與電腦支援。</string>
+    <string name="summary_sharp_color">使用完整的 4:4:4 色彩細節，讓彩色文字與細線介面保持清晰。需要更高的解碼效能與電腦支援。</string>
     <string-array name="sharp_color_names">
         <item>關閉</item>
         <item>開啟</item>
     </string-array>
     <string name="title_controllers">控制器</string>
-    <string name="summary_controllers">獨立玩家會為每個控制器分配專屬位置。單人玩家將所有控制器合併為玩家 1；關閉則停用控制器輸入。</string>
+    <string name="summary_controllers">「獨立玩家」會為每個控制器分配專屬位置。「單人玩家」將所有控制器合併為玩家 1；「關閉」則停用控制器輸入。</string>
     <string-array name="controllers_names">
         <item>關閉</item>
         <item>單人玩家</item>
@@ -26,26 +26,26 @@
         <item>繼續上次的遊戲</item>
         <item>選定的遊戲</item>
     </string-array>
-    <string name="summary_pace_calibration_row">量測並儲存適合您網路的最快安全 PyroWave 封包傳輸節奏（適合 USB 乙太網路擴充座）。需時 1-3 分鐘。</string>
+    <string name="summary_pace_calibration_row">測量並儲存適合你網路的最快安全 PyroWave 封包傳送速率（對 USB 乙太網路擴充座很有用）。需時 1-3 分鐘。</string>
     <string name="summary_network_tests">測試與電腦之間的網路延遲、抖動、封包遺失與下載速度。</string>
     <string name="settings_category_touch_mouse">觸控與滑鼠</string>
     <string name="settings_category_connection">連線</string>
     <string name="sharp_color_unavailable_pc">此電腦不支援 4:4:4 全色彩。</string>
     <string name="sharp_color_unavailable_device">此裝置不支援 4:4:4 全色彩。</string>
     <string name="sharp_color_stopped">4:4:4 全色彩已停止，正在以標準色彩重新連線。</string>
-    <string name="sharp_color_hdr_dropped">由於此電腦不支援同時使用 HDR 與 4:4:4 全色彩，改以 SDR 串流。</string>
-    <string name="hint_show_onscreen_controls">顯示觸控遊戲手把疊加層，無需實體控制器即可遊玩。調低不透明度可看清更多遊戲畫面。</string>
-    <string name="hint_mouse_speed">實體滑鼠的游標速度。觸控模式擁有獨立的速度設定。</string>
-    <string name="hint_trackpad_speed">觸控板觸控模式與螢幕觸控板的指標及視角速度。越高移動越快，但細微精準度較低。</string>
-    <string name="hint_local_cursor_speed">本地游標觸控模式下的指標速度。預設與手指移動 1:1 對應。</string>
-    <string name="hint_pc_keyboard_size">螢幕電腦鍵盤的高度。越大按鍵越寬敞，越小則能顯示更多遊戲畫面。</string>
-    <string name="hint_pc_keyboard_opacity">螢幕電腦鍵盤的透明度。數值越低，背後的遊戲畫面越清晰可見。</string>
-    <string name="hint_vibrate_osc">按下觸控按鍵時震動（需開啟系統觸控回饋），並在未連接實體控制器時以裝置震動模擬遊戲震動。</string>
-    <string name="hint_show_guide_button">在螢幕遊戲手把上新增 Guide（Home/PS）鍵。</string>
+    <string name="sharp_color_hdr_dropped">此電腦不支援同時使用 HDR 與 4:4:4 全色彩，因此改以 SDR 串流。</string>
+    <string name="hint_show_onscreen_controls">顯示虛擬手把，無需實體控制器即可遊玩。調低「不透明度」可看清更多遊戲畫面。</string>
+    <string name="hint_mouse_speed">實體滑鼠的游標速度。觸控模式有各自的速度設定。</string>
+    <string name="hint_trackpad_speed">「觸控板」觸控模式與螢幕觸控板的指標及視角速度。越高移動越快，但精細度較低。</string>
+    <string name="hint_local_cursor_speed">「本機游標」觸控模式下的指標速度。預設值與手指移動 1:1 對應。</string>
+    <string name="hint_pc_keyboard_size">螢幕上電腦鍵盤的高度。越大按鍵越大，越小則能看到更多遊戲畫面。</string>
+    <string name="hint_pc_keyboard_opacity">螢幕上電腦鍵盤的不透明度。數值越低，背後的遊戲畫面越清楚。</string>
+    <string name="hint_vibrate_osc">按下虛擬手把按鈕時震動（需開啟系統觸控回饋）；未連接實體控制器時，也會以裝置震動呈現遊戲震動。</string>
+    <string name="hint_show_guide_button">在虛擬手把上新增 Guide（Home/PS）按鈕。</string>
     <string name="hint_host_audio">在此裝置播放的同時，讓電腦喇叭也持續播放遊戲音訊。</string>
-    <string name="hint_overlay_position">效能疊加層顯示的螢幕角落。</string>
+    <string name="hint_overlay_position">效能覆蓋層所在的螢幕角落。</string>
     <string name="summary_reset_all">將所有設定重設為預設值。已配對的電腦、遊戲、設定檔與語言都會保留。</string>
-    <string name="stream_controllers_off">「控制器」在設定中已關閉，因此沒有控制器能連到 PC。</string>
-    <string name="title_compact_overlay_device_info">在精簡疊加層顯示電量與時鐘</string>
-    <string name="summary_compact_overlay_device_info">在精簡效能疊加層中顯示電池電量百分比與當地時間。</string>
+    <string name="stream_controllers_off">設定中的「控制器」已關閉，因此沒有任何控制器會連到電腦。</string>
+    <string name="title_compact_overlay_device_info">在精簡覆蓋層顯示電量與時鐘</string>
+    <string name="summary_compact_overlay_device_info">在精簡效能覆蓋層中顯示電池電量百分比與當地時間。</string>
 </resources>

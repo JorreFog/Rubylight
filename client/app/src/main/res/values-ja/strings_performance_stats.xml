@@ -3,10 +3,10 @@
     <string name="stats_decode_submission">CPU 送信: %1$s ms · 表示待ち: %2$s ms</string>
     <string name="perf_overlay_pyrowave_submit">CPU 送信時間: %1$s ms</string>
     <string name="latency_pyrowave_completed_decode">デコード完了まで</string>
-    <string name="stats_waiting">ストリームの統計情報を待機しています…</string>
+    <string name="stats_waiting">ストリームの統計情報を待っています…</string>
     <string name="stats_frame_rates">描画: %1$s FPS · 受信: %2$s FPS</string>
     <string name="stats_throughput">映像データ: %1$s Mbps · 損失: %2$s%%</string>
-    <string name="stats_wire">回線上: %1$s Mbps (FEC と音声を含む)</string>
+    <string name="stats_wire">回線上: %1$s Mbps（FEC と音声を含む）</string>
     <string name="stats_network">ネットワーク RTT: %1$s ms（±%2$s ms）</string>
     <string name="stats_host">ホストの処理: %1$s ms</string>
     <string name="stats_host_network">ホスト（送信込み）: %1$s ms</string>

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="host_profile_status_global">Todos los valores siguen los ajustes de todos los PCs.</string>
-    <string name="host_profile_status_custom">Restablece todos los valores a los ajustes de todos los PCs.</string>
+    <string name="host_profile_status_global">Todos los valores siguen los ajustes de todos los PC.</string>
+    <string name="host_profile_status_custom">Restablece todos los valores a los ajustes de todos los PC.</string>
     <string name="host_profile_width">Ancho</string>
     <string name="host_profile_height">Alto</string>
     <string name="host_profile_native">Tamaño de pantalla (sigue a esta pantalla)</string>
-    <string name="host_profile_refresh">Velocidad de fotogramas (FPS)</string>
+    <string name="host_profile_refresh">Tasa de fotogramas (FPS)</string>
     <string name="host_profile_bitrate">Tasa de bits (Mbps)</string>
     <string name="host_profile_scale">Resolución de renderizado del PC (%)</string>
     <string name="host_profile_hdr">HDR</string>
     <string name="host_profile_save">Guardar</string>
     <string name="host_profile_saved">Ajustes de transmisión del PC guardados</string>
-    <string name="host_profile_reset_done">Este PC usa ahora los ajustes de todos los PCs</string>
+    <string name="host_profile_reset_done">Este PC usa ahora los ajustes de todos los PC</string>
     <string name="host_profile_invalid_number">Introduce un número entero entre %1$d y %2$d</string>
     <string name="host_profile_invalid_refresh">Introduce de 1 a 1000 FPS con dos decimales como máximo</string>
     <string name="host_profile_invalid_bitrate">Introduce de 0,5 a 2000 Mbps</string>

@@ -4,7 +4,7 @@
     <string name="gpu_driver_system">Системный драйвер GPU</string>
     <string name="gpu_driver_explanation">Загружает пользовательский ZIP-архив драйвера Vulkan для Adreno или Mali (MediaTek) (с meta.json и библиотеками arm64) для PyroWave и рендеринга Vulkan. Используйте только проверенные пакеты, подходящие к вашему GPU и версии Android. Применяется со следующей трансляции только в Nightjar и возвращается к системному драйверу после ошибки загрузки или сбоя.</string>
     <string name="gpu_driver_unsupported">Пользовательские драйверы требуют Android 10 или новее, 64-разрядное приложение arm64 и GPU Adreno или Mali (MediaTek). На этом устройстве используется системный драйвер GPU.</string>
-    <string name="gpu_driver_system_fallback">Используется системный драйвер GPU после сбоя стороннего драйвера.</string>
+    <string name="gpu_driver_system_fallback">Используется системный драйвер GPU после сбоя пользовательского драйвера.</string>
     <string name="gpu_driver_import">Импортировать ZIP драйвера</string>
     <string name="gpu_driver_no_picker">Установите файловый менеджер, чтобы импортировать ZIP драйвера.</string>
     <string name="gpu_driver_remove">Удалить драйвер</string>
@@ -12,12 +12,12 @@
     <string name="gpu_driver_imported">Импортирован и выбран: %1$s</string>
     <string name="gpu_driver_working">Проверка драйвера…</string>
     <string name="gpu_driver_error">Ошибка операции с драйвером: %1$s</string>
-    <string name="gpu_driver_failed_open">Свой драйвер не сработал: Android не дал Nightjar его загрузить. Используется системный драйвер GPU.</string>
-    <string name="gpu_driver_failed_load">Свой драйвер не сработал: его библиотека не загрузилась на этом телефоне, часто потому, что ей нужна библиотека, которой нет в этой версии Android. Используется системный драйвер GPU.</string>
-    <string name="gpu_driver_failed_start">Свой драйвер не сработал: он загрузился, но не запустил Vulkan на этом телефоне. Используется системный драйвер GPU.</string>
-    <string name="gpu_driver_failed_no_gpu">Свой драйвер не сработал: он загрузился, но не нашёл на этом телефоне поддерживаемый GPU. Используется системный драйвер GPU.</string>
-    <string name="gpu_driver_failed_not_vulkan">Свой драйвер не сработал: его библиотека не является драйвером Vulkan для Android и, возможно, собрана для другой системы. Используется системный драйвер GPU.</string>
-    <string name="gpu_driver_failed_features">Свой драйвер не сработал: он работает на этом GPU, но в нём нет функций, нужных PyroWave. Используется системный драйвер GPU.</string>
-    <string name="gpu_driver_failed_hdr">Свой драйвер не сработал: у него нет вывода HDR для PyroWave. Используется системный драйвер GPU; трансляция в SDR по-прежнему может использовать свой драйвер.</string>
-    <string name="gpu_driver_failed_stream">Свой драйвер не сработал: он прошёл проверку, но не запустил трансляцию. Используется системный драйвер GPU.</string>
+    <string name="gpu_driver_failed_open">Пользовательский драйвер не сработал: Android не дал Nightjar его загрузить. Используется системный драйвер GPU.</string>
+    <string name="gpu_driver_failed_load">Пользовательский драйвер не сработал: его библиотека не загрузилась на этом телефоне, часто потому, что ей нужна библиотека, которой нет в этой версии Android. Используется системный драйвер GPU.</string>
+    <string name="gpu_driver_failed_start">Пользовательский драйвер не сработал: он загрузился, но не запустил Vulkan на этом телефоне. Используется системный драйвер GPU.</string>
+    <string name="gpu_driver_failed_no_gpu">Пользовательский драйвер не сработал: он загрузился, но не нашёл на этом телефоне поддерживаемый GPU. Используется системный драйвер GPU.</string>
+    <string name="gpu_driver_failed_not_vulkan">Пользовательский драйвер не сработал: его библиотека не является драйвером Vulkan для Android и, возможно, собрана для другой системы. Используется системный драйвер GPU.</string>
+    <string name="gpu_driver_failed_features">Пользовательский драйвер не сработал: он работает на этом GPU, но в нём нет функций, нужных PyroWave. Используется системный драйвер GPU.</string>
+    <string name="gpu_driver_failed_hdr">Пользовательский драйвер не сработал: у него нет вывода HDR для PyroWave. Используется системный драйвер GPU; для трансляции в SDR пользовательский драйвер по-прежнему подходит.</string>
+    <string name="gpu_driver_failed_stream">Пользовательский драйвер не сработал: он прошёл проверку, но не запустил трансляцию. Используется системный драйвер GPU.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_gamepad_radial_wheel">Rueda radial al mantener Start</string>
-    <string name="summary_gamepad_radial_wheel">Mantén Start unos 0,4 segundos para abrir una rueda rápida de 8 sectores para el Centro de control, ratón, teclado, estadísticas de rendimiento, captura de pantalla, guardar clip, silenciar micrófono y desconexión cancelable. Un toque corto sigue yendo al juego, sin retraso adicional al desactivarla.</string>
+    <string name="summary_gamepad_radial_wheel">Mantén Start unos 0,4 segundos para abrir la rueda. Puedes abrir el Centro de control, cambiar el modo del ratón, abrir el teclado de PC, cambiar la superposición de rendimiento, hacer una captura de pantalla, guardar un clip, silenciar el micrófono o desconectarte con opción de cancelar. Una pulsación corta sigue llegando al juego, y no hay retraso adicional si la rueda está desactivada.</string>
     <string name="radial_wheel_control_center">Centro de\ncontrol</string>
     <string name="radial_wheel_mouse">Ratón</string>
     <string name="radial_wheel_keyboard">Teclado</string>
@@ -33,8 +33,8 @@
     <string name="hud_hdr_contrast">Refuerzo de contraste HDR</string>
     <string name="hud_drag_hint">Arrastra el HUD en pantalla durante una transmisión para recolocarlo con guías de ajuste en bordes y centro.</string>
     <string name="hud_reset_position">Restablecer posición arrastrada</string>
-    <string name="stick_calibration_title">Calibrar joysticks analógicos</string>
-    <string name="stick_calibration_summary">Muestrea el centro en reposo y el recorrido circular completo por mando para eliminar la deriva</string>
+    <string name="stick_calibration_title">Calibrar sticks analógicos</string>
+    <string name="stick_calibration_summary">Muestrea el centro en reposo y el recorrido circular completo por mando para eliminar la deriva de los sticks</string>
     <string name="stick_calibration_waiting">Mueve un stick de un mando conectado para comenzar</string>
     <string name="stick_calibration_step_center_badge">Paso 1 de 2 · Centro en reposo</string>
     <string name="stick_calibration_step_center_help">Deja ambos sticks analógicos sin tocar en reposo y luego selecciona Capturar centro.</string>

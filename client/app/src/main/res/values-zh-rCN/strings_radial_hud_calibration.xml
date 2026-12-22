@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_gamepad_radial_wheel">长按 Start 快捷轮盘</string>
-    <string name="summary_gamepad_radial_wheel">按住 Start 约 0.4 秒打开 8 扇区快捷轮盘，快速调用控制中心、鼠标模式、键盘、性能层切换、截图、保存片段、麦克风静音及可取消断开。短按仍正常传给游戏，关闭时零额外延迟。</string>
+    <string name="summary_gamepad_radial_wheel">按住 Start 约 0.4 秒可打开轮盘。你可以打开控制中心、切换鼠标模式、打开电脑键盘、更改性能叠加层、截图、保存片段、将麦克风静音，或断开连接（可取消）。短按仍会传给游戏；轮盘关闭时不会增加延迟。</string>
     <string name="radial_wheel_control_center">控制\n中心</string>
     <string name="radial_wheel_mouse">鼠标</string>
     <string name="radial_wheel_keyboard">键盘</string>
-    <string name="radial_wheel_hud">性能层</string>
+    <string name="radial_wheel_hud">HUD</string>
     <string name="radial_wheel_win_key">Win 键</string>
-    <string name="radial_wheel_game_bar">游戏栏</string>
+    <string name="radial_wheel_game_bar">Game Bar</string>
     <string name="radial_wheel_mic_mute">麦克风静音</string>
     <string name="radial_wheel_mic_unmute">取消\n静音</string>
     <string name="radial_wheel_save_clip">保存片段</string>
@@ -24,8 +24,8 @@
     <string name="hud_style_detailed">详细</string>
     <string name="hud_style_classic">经典</string>
     <string name="hud_metrics_heading">显示指标</string>
-    <string name="hud_metric_fps">帧率 (FPS)</string>
-    <string name="hud_metric_decode">解码耗时 (ms)</string>
+    <string name="hud_metric_fps">FPS</string>
+    <string name="hud_metric_decode">解码耗时（ms）</string>
     <string name="hud_metric_capture_latency">采集延迟</string>
     <string name="hud_metric_bitrate">码率</string>
     <string name="hud_metric_rtt_loss">延迟与丢帧</string>
@@ -34,12 +34,12 @@
     <string name="hud_drag_hint">串流时可在屏幕上自由拖动 HUD，并附带边缘和居中吸附参考线。</string>
     <string name="hud_reset_position">重置拖动位置</string>
     <string name="stick_calibration_title">校准摇杆</string>
-    <string name="stick_calibration_summary">为每个手柄采样静止中心与整圈外边界范围，消除摇杆漂移</string>
+    <string name="stick_calibration_summary">为每个手柄采样摇杆的静止中心和整圈外缘范围，消除摇杆漂移</string>
     <string name="stick_calibration_waiting">请轻推已连接手柄的摇杆以开始</string>
     <string name="stick_calibration_step_center_badge">第 1 步（共 2 步）· 静止中心</string>
-    <string name="stick_calibration_step_center_help">请勿触碰左右摇杆使其保持自然回中，然后选择“采集中心点”。</string>
-    <string name="stick_calibration_step_range_badge">第 2 步（共 2 步）· 外边界范围</string>
-    <string name="stick_calibration_step_range_help">请沿边缘缓慢画满整圈转动左右摇杆，然后选择“保存校准”。</string>
+    <string name="stick_calibration_step_center_help">请松开左右摇杆，让其停在中心位置，然后选择“采集中心点”。</string>
+    <string name="stick_calibration_step_range_badge">第 2 步（共 2 步）· 外缘范围</string>
+    <string name="stick_calibration_step_range_help">请将左右摇杆沿外缘缓慢转动整圈，然后选择“保存校准”。</string>
     <string name="stick_calibration_capture_center">采集中心点</string>
     <string name="stick_calibration_save">保存校准</string>
     <string name="stick_calibration_reset">重置校准</string>

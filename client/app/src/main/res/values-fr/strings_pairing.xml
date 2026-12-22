@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pair_otp_title">Associer avec un code PIN à usage unique</string>
-    <string name="pair_otp_help">Saisissez le code PIN et la phrase secrète du PC.\nLe code PIN expire au bout de trois minutes.</string>
+    <string name="pair_otp_help">Saisissez le code PIN et la phrase secrète affichés sur le PC.\nLe code PIN expire au bout de trois minutes.</string>
     <string name="pair_otp_pin">Code PIN à usage unique</string>
     <string name="pair_otp_passphrase">Phrase secrète</string>
     <string name="pair_otp_invalid_pin">Saisissez le code PIN à quatre chiffres fourni par le PC.</string>
     <string name="pair_otp_invalid_passphrase">Saisissez la phrase secrète du PC (au moins quatre caractères).</string>
     <string name="guide_title">Se connecter à votre PC</string>
-    <string name="guide_text">Installez et lancez sur le PC une appli de streaming compatible Moonlight. Choisissez le PC dans Nightjar et saisissez le code PIN dans l’appli du PC.</string>
+    <string name="guide_text">Installez et lancez sur le PC une application de streaming compatible Moonlight. Choisissez le PC dans Nightjar et saisissez le code PIN dans l’application du PC.</string>
     <string name="guide_done">OK</string>
     <string name="guide_troubleshooting">Aide</string>
-    <string name="pair_guide_devices">Sur le PC, ouvrez la console de l’application de streaming et sélectionnez « Devices ».</string>
+    <string name="pair_guide_devices">Sur le PC, ouvrez la console de l’application de streaming et sélectionnez « Appareils ».</string>
     <string name="pair_guide_generic">Sur le PC, ouvrez l’application de streaming et cherchez la demande d’association.</string>
     <string name="pair_guide_enter">Choisissez cet appareil et saisissez le code PIN ci-dessus.</string>
     <string name="pair_success_named">Association avec %1$s réussie</string>

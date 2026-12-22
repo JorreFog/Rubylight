@@ -2,7 +2,7 @@
 <resources>
     <string name="host_display_menu">电脑显示模式</string>
     <string name="host_display_controls_virtual">由电脑显示模式控制：%1$s</string>
-    <string name="host_display_title">在 %1$s 上显示</string>
+    <string name="host_display_title">%1$s 的显示模式</string>
     <string name="host_display_default">使用电脑设置</string>
     <string name="host_display_exclusive">独占 — 仅虚拟显示器（关闭电脑显示器）</string>
     <string name="host_display_extended_primary">扩展 — 将虚拟显示器设为主显示器</string>
@@ -13,7 +13,7 @@
     <string name="host_display_save">保存显示模式</string>
     <string name="host_display_explanation">选择模式并点击“保存显示模式”，更改将在下次串流时生效。\n\n“使用电脑设置”遵循主机配置。“独占”会在串流时关闭物理显示器。“扩展”保留物理显示器开启，可选择虚拟显示器或电脑显示器作为主显示器（游戏打开位置）。分隔模式会将虚拟显示器放在光标无法到达的位置。“物理显示器”直接串流你的显示器。\n\n需要主机支持；在其他电脑上，此行为由“虚拟显示器”控制。</string>
     <string name="host_administration_menu">打开电脑的网页界面</string>
-    <string name="host_administration_help">在电脑的网页界面中管理其应用、已配对设备和串流设置。请使用网页界面自己的帐号登录；配对不会让你登录。远程访问需要可访问的网页界面端口。\n\n%1$s</string>
+    <string name="host_administration_help">在电脑的网页界面中管理其应用、已配对设备和串流设置。请使用网页界面自己的账号登录；配对不会让你登录。远程访问需要可访问的网页界面端口。\n\n%1$s</string>
     <string name="host_administration_open">在浏览器中打开</string>
     <string name="host_administration_no_browser">没有浏览器能打开电脑的网页界面。请复制其地址并在其他设备上打开。</string>
 </resources>

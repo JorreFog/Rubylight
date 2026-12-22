@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_gamepad_quit_combo">離開串流快速鍵</string>
-    <string name="summary_list_gamepad_quit_combo">按住此按鍵組合即可不開啟控制中心直接離開串流。請選擇遊戲不會使用的組合。</string>
+    <string name="summary_list_gamepad_quit_combo">按住此按鈕組合即可直接離開串流，不必開啟控制中心。請選擇遊戲不會用到的組合。</string>
     <string name="gamepad_quit_combo_off">關閉</string>
-    <string name="stream_controller_mouse">手把滑鼠</string>
-    <string name="title_list_guide_menu_hold">長按 Guide 開啟控制中心</string>
-    <string name="summary_list_guide_menu_hold">設定長按 Guide 鍵開啟控制中心所需的時間（短按會傳送給電腦）。若遊戲需要長按 Guide，請設為關閉。</string>
+    <string name="stream_controller_mouse">控制器滑鼠</string>
+    <string name="title_list_guide_menu_hold">按住 Guide 開啟控制中心</string>
+    <string name="summary_list_guide_menu_hold">設定長按 Guide 鍵多久會開啟控制中心（短按會傳送給電腦）。若遊戲需要長按 Guide，請設為「關閉」。</string>
 </resources>

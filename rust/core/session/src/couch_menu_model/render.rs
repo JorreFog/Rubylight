@@ -463,7 +463,7 @@ fn text(canvas: &mut Canvas, font: &Font, [x, y]: [u32; 2], chars: &str, ink: Rg
 }
 
 /// Parses `"A: select  B: back  Chord: close"` or single-space localized forms
-/// such as German `"Chord: beenden A: wählen B: zurück"` into `(key, action)` pairs.
+/// such as French `"Combo: fermer A: choisir B: retour"` into `(key, action)` pairs.
 fn parse_hint_segments(raw: &str) -> Vec<(Cow<'_, str>, Cow<'_, str>)> {
     let double: Vec<(Cow<'_, str>, Cow<'_, str>)> = raw
         .split("  ")

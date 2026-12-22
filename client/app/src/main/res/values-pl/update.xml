@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="host_update_available">Dostępna aktualizacja Rubylight %1$s</string>
-    <string name="host_update_stream_notice">Dostępny jest Rubylight %1$s. Zaktualizuj go w interfejsie webowym komputera, w sekcji „Settings”.</string>
+    <string name="host_update_stream_notice">Dostępny jest Rubylight %1$s. Zaktualizuj go w interfejsie WWW komputera, na stronie „Ustawienia”.</string>
     <string name="update_stream_notice">Dostępny jest Nightjar %1$s. Otwórz ustawienia Nightjar, aby go zaktualizować.</string>
     <string name="title_check_updates">Sprawdzaj aktualizacje automatycznie</string>
     <string name="summary_check_updates">Sprawdzaj aktualizacje automatycznie przy uruchomieniu bez samoczynnej instalacji.</string>
@@ -15,7 +15,7 @@
     <string name="update_action_later">Później</string>
     <string name="update_action_skip">Pomiń tę wersję</string>
     <string name="update_allow_title">Zezwól na instalowanie</string>
-    <string name="update_allow_message">Android wymaga zgody, aby ta aplikacja mogła instalować aktualizacje. Włącz ją, wróć i ponownie dotknij Aktualizuj.</string>
+    <string name="update_allow_message">Android wymaga zgody, aby ta aplikacja mogła instalować aktualizacje. Włącz ją, wróć i ponownie dotknij „Aktualizuj”.</string>
     <string name="update_allow_open">Otwórz ustawienia</string>
     <string name="update_downloading_title">Pobieranie wersji %1$s</string>
     <string name="update_downloading">Rozpoczynanie pobierania…</string>
@@ -29,10 +29,10 @@
     <string name="update_error_install_start">Nie udało się rozpocząć aktualizacji.</string>
     <string name="update_error_install">Nie udało się zainstalować aktualizacji: %1$s</string>
     <string name="update_error_install_blocked">Android nie otworzył ekranu instalacji. Spróbuj ponownie.</string>
-    <string name="host_update_pill">Aktualizuj %1$s</string>
-    <string name="host_update_pill_a11y">Zaktualizuj aplikację do strumieniowania na %1$s do %2$s</string>
-    <string name="host_update_stream_notice_in_app">Dostępna jest wersja Rubylight %1$s. Zaktualizuj w Centrum sterowania lub na karcie PC.</string>
-    <string name="host_update_stream_action">Zaktualizuj hosta do %1$s</string>
-    <string name="host_update_stream_detail">Kończy strumień i uruchamia ponownie aplikację do strumieniowania na PC</string>
-    <string name="host_update_stream_confirm">Zakończy to strumień i ponownie uruchomi aplikację do strumieniowania na PC, aby zainstalować wersję %1$s.</string>
+    <string name="host_update_pill">Aktualizuj do %1$s</string>
+    <string name="host_update_pill_a11y">Zaktualizuj aplikację do strumieniowania na %1$s do wersji %2$s</string>
+    <string name="host_update_stream_notice_in_app">Dostępna jest wersja Rubylight %1$s. Zaktualizuj ją w Centrum sterowania lub na karcie komputera.</string>
+    <string name="host_update_stream_action">Zaktualizuj Rubylight do %1$s</string>
+    <string name="host_update_stream_detail">Kończy strumień i uruchamia ponownie aplikację do strumieniowania na komputerze</string>
+    <string name="host_update_stream_confirm">Zakończy to strumień i ponownie uruchomi aplikację do strumieniowania na komputerze, aby zainstalować wersję %1$s.</string>
 </resources>

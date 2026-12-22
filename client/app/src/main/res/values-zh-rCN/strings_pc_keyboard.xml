@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pc_keyboard_title">PC 键盘</string>
+    <string name="pc_keyboard_title">电脑键盘</string>
     <string name="pc_keyboard_close">关闭键盘</string>
     <string name="pc_keyboard_layout_auto">自动</string>
     <string name="pc_keyboard_layout_us">英语（美国）</string>
     <string name="pc_keyboard_layout_de">德语（QWERTZ）</string>
     <string name="pc_keyboard_layout_title">键盘布局</string>
-    <string name="pc_keyboard_layout_summary">屏幕电脑键盘显示的键位标签。请匹配电脑的 Windows 键盘布局，以确保输入字符一致。</string>
+    <string name="pc_keyboard_layout_summary">电脑键盘上显示的键位标签。请与电脑的 Windows 键盘布局保持一致，以确保输入的字符正确。</string>
     <string name="pc_keyboard_size_title">键盘大小</string>
     <string name="pc_keyboard_opacity_title">键盘不透明度</string>
     <string name="pc_keyboard_layout_fr">法语（AZERTY）</string>

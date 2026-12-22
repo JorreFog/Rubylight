@@ -30,7 +30,7 @@
     <string name="wifi_lock_held">attivo</string>
     <string name="wifi_lock_not_held">non attivo</string>
     <string name="wifi_lock_unsupported">richiede Android 10</string>
-    <string name="wifi_warn_24">Attenzione: la banda 2,4 GHz è più lenta e affollata di 5 o 6 GHz e causa spesso scatti. Connettiti alla rete a 5 o 6 GHz del router, se presente.</string>
+    <string name="wifi_warn_24">Attenzione: la banda a 2,4 GHz è più lenta e affollata di 5 o 6 GHz e causa spesso scatti. Connettiti alla rete a 5 o 6 GHz del router, se presente.</string>
     <string name="wifi_warn_weak">Segnale debole: avvicinati al router o rimuovi gli ostacoli in mezzo.</string>
     <string name="wifi_line_rhythm">Ritmo degli scatti: circa ogni %1$s</string>
     <string name="wifi_period_seconds">%1$d s</string>

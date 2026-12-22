@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="remote_setup_title">Evden uzakta oyna</string>
-    <string name="remote_step">Adım %1$d / %2$d</string>
+    <string name="remote_step">Adım %1$d/%2$d</string>
     <string name="remote_prepare">Evde hazırlanın\n\nBu cihazı ev ağınızda bilgisayarınızla eşleştirin ve normal bir yayının çalıştığını doğrulayın. Bilgisayarı uyanık, yayın uygulamasını çalışır durumda tutun.\n\nUzaktan Wake-on-LAN için uyumlu bir yönlendirici veya evde sürekli açık bir cihaz gerekir; telefon, erişilemeyen bir bilgisayarı tek başına uyandıramaz.</string>
-    <string name="remote_vpn">Cihazlarınızı bağlayın\n\nTailscale gibi özel bir VPN, bilgisayarın web arayüzünü internete açmadan telefonunuzu ve bilgisayarınızı bağlayabilir. İki cihaza da yükleyin, kendi hesabınızla oturum açın ve bağlantılarını etkinleştirin. Mevcut VPN kurulumları da kullanılabilir.\n\nBağlantı, resmi indirme kılavuzunu açar. Bu uygulama yazılım yüklemez, hesap oluşturmaz, yönlendirici ayarlarını değiştirmez veya bağlantı noktası yönlendirmeyi etkinleştirmez.</string>
-    <string name="remote_verify">Başka bir ağdan doğrulayın\n\nAdres ekle ile bilgisayarın VPN adresini, özelleştirildiyse yayın HTTP bağlantı noktasıyla birlikte ekleyin. Kimliği eşleşirse kayıtlı bilgisayar güncellenir. Ardından buraya dönün.\n\nEv Wi-Fi’nizle bağlantıyı kesin ve mobil veri veya başka bir ağ kullanın. Test, eşleştirilmiş bilgisayarın kimliğini ve beş küçük HTTPS isteğini kontrol eder; yayın başlatmaz veya hız testi dosyası indirmez. Yalnızca evde yapılan bir test, internetten erişilebilirliği kanıtlamaz.</string>
+    <string name="remote_vpn">Cihazlarınızı bağlayın\n\nTailscale gibi özel bir VPN, bilgisayarın web arayüzünü internete açmadan telefonunuzu ve bilgisayarınızı bağlayabilir. İki cihaza da yükleyin, kendi hesabınızla oturum açın ve bağlantılarını etkinleştirin. Mevcut VPN kurulumları da kullanılabilir.\n\nBağlantı, resmi indirme kılavuzunu açar. Bu uygulama yazılım yüklemez, hesap oluşturmaz, yönlendirici ayarlarını değiştirmez veya port yönlendirmeyi etkinleştirmez.</string>
+    <string name="remote_verify">Başka bir ağdan doğrulayın\n\n“VPN veya uzak adres ekle” ile bilgisayarın VPN adresini, özelleştirildiyse yayın HTTP bağlantı noktasıyla birlikte ekleyin. Kimliği eşleşirse kayıtlı bilgisayar güncellenir. Ardından buraya dönün.\n\nEv Wi-Fi’ınızla bağlantıyı kesin ve mobil veri veya başka bir ağ kullanın. Test, eşleştirilmiş bilgisayarın kimliğini kontrol eder ve beş küçük HTTPS isteği gönderir; yayın başlatmaz veya hız testi dosyası indirmez. Yalnızca evde yapılan bir test, internetten erişilebildiğini kanıtlamaz.</string>
     <string name="remote_get_vpn">Tailscale kurulumunu aç</string>
     <string name="remote_add_address">VPN veya uzak adres ekle</string>
     <string name="remote_test">Bu bilgisayarı test et</string>
-    <string name="remote_previous">Önceki</string>
-    <string name="remote_next">Sonraki</string>
+    <string name="remote_previous">Geri</string>
+    <string name="remote_next">İleri</string>
     <string name="remote_pair_first">Önce bu bilgisayarı yerel olarak eşleştirin. Uzak adresin bilgisayarınıza ulaştığını doğrulamak için kayıtlı sertifikası ve HTTPS bağlantı noktası gerekir.</string>
     <string name="remote_pair_revoked">Bilgisayar yanıt verdi, ancak bu cihaz artık eşleştirilmiş değil. Uzaktan oynamayı test etmeden önce evde yeniden eşleştirin.</string>
-    <string name="remote_permission_denied">Eşleştirilmiş bilgisayar yanıt verdi, ancak bu cihaz yayınları görüntüleyemiyor. Bilgisayarın web arayüzünde bu cihaz için uygulama görüntüleme veya başlatmayı etkinleştirin.</string>
+    <string name="remote_permission_denied">Eşleştirilmiş bilgisayar yanıt verdi, ancak bu cihaz yayınları görüntüleyemiyor. Bilgisayarın web arayüzünde bu cihaza yayınları görüntüleme veya uygulama başlatma izni verin.</string>
     <string name="remote_running">Eşleştirilmiş bilgisayarınız kontrol ediliyor…</string>
     <string name="remote_cancelled">Test iptal edildi. Hiçbir bilgisayar veya ağ ayarı değiştirilmedi.</string>
     <string name="remote_failed">Eşleştirilmiş bilgisayar doğrulanamadı. Bilgisayarın uyanık olduğunu, yayın uygulamasının ve VPN’in çalıştığını, kayıtlı adresin ve yayın bağlantı noktalarının doğru olduğunu kontrol edin. Eşleştirme değiştiyse evde yeniden eşleştirin. Bu test, uyku modundaki bir bilgisayarı engellenmiş bir rotadan ayırt edemez.</string>

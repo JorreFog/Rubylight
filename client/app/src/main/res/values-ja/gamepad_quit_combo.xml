@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_gamepad_quit_combo">ストリーム終了ショートカット</string>
-    <string name="summary_list_gamepad_quit_combo">コントロールセンターを開かずにストリームを終了するための長押しボタン組み合わせです。ゲームで使わない組み合わせを選んでください。</string>
+    <string name="summary_list_gamepad_quit_combo">このボタンの組み合わせを長押しすると、コントロールセンターを開かずにストリームを終了します。ゲームで使わない組み合わせを選んでください。</string>
     <string name="gamepad_quit_combo_off">オフ</string>
     <string name="stream_controller_mouse">コントローラーマウス</string>
     <string name="title_list_guide_menu_hold">Guide 長押しでコントロールセンターを開く</string>

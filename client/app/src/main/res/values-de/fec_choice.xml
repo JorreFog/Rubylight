@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_fec_choice">Fehlerkorrektur (FEC)</string>
-    <string name="summary_fec_choice">Zusätzliche Wiederherstellungsdaten für verlorene Pakete (teilt sich die Videobitrate). Teste Automatisch, wenn das Bild häufig zerfällt.</string>
+    <string name="summary_fec_choice">Zusätzliche Daten, mit denen verlorene Pakete wiederhergestellt werden (gehen von der Videobitrate ab). Probiere „Automatisch“, wenn das Bild oft zerfällt.</string>
     <string name="fec_choice_host">Einstellung des PCs</string>
     <string name="fec_choice_auto">Automatisch</string>
 </resources>

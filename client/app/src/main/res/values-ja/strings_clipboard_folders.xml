@@ -6,20 +6,20 @@
     <string name="stream_clipboard_image_sent">クリップボードの画像を PC に送信しました</string>
     <string name="stream_clipboard_image_none">PC のクリップボードに画像がありません</string>
     <string name="stream_clipboard_image_received">PC の画像をクリップボードにコピーしました</string>
-    <string name="clipboard_image_too_large">画像が PC のクリップボードには大きすぎます</string>
-    <string name="clipboard_image_too_large_here">PC の画像はこのデバイスにコピーするには大きすぎます</string>
+    <string name="clipboard_image_too_large">画像が大きすぎて、PC のクリップボードに入りません</string>
+    <string name="clipboard_image_too_large_here">PC の画像が大きすぎて、このデバイスにコピーできません</string>
     <string name="clipboard_image_not_png">画像を読み取れませんでした</string>
     <string name="clipboard_image_no_host">この PC はクリップボードの画像を共有できません</string>
     <string name="clipboard_image_forbidden">PC はこのデバイスにクリップボードの使用を許可していません</string>
     <string name="clipboard_image_unsupported">PC はこの画像を変換できませんでした</string>
-    <string name="stream_clipboard_not_copied">テキストはコピーされませんでした: ストリームが終了しました</string>
-    <string name="stream_clipboard_image_not_copied">画像はコピーされませんでした: ストリームが終了しました</string>
+    <string name="stream_clipboard_not_copied">ストリームが終了したため、テキストはコピーされませんでした</string>
+    <string name="stream_clipboard_image_not_copied">ストリームが終了したため、画像はコピーされませんでした</string>
     <string name="folders_title">共有フォルダー</string>
     <string name="folders_on_pc">%1$s がこのデバイスと共有しているフォルダー</string>
     <string name="folders_loading">読み込み中…</string>
     <string name="folders_pair_first">先にこの PC とペアリングしてください。</string>
-    <string name="folders_disabled">この PC はフォルダーを共有していません。PC の Web UI でフォルダーを共有し、このデバイスにアクセスを許可してください。</string>
-    <string name="folders_no_grant">この PC はこのデバイスとフォルダーを共有していません。PC の Web UI でアクセスを許可してください。</string>
+    <string name="folders_disabled">この PC はフォルダーを共有していません。PC のウェブ UI でフォルダーを共有し、このデバイスにアクセスを許可してください。</string>
+    <string name="folders_no_grant">この PC はこのデバイスとフォルダーを共有していません。PC のウェブ UI でアクセスを許可してください。</string>
     <string name="folders_read_only">読み取り専用</string>
     <string name="folders_read_write">読み取りと書き込み</string>
     <string name="folders_all">すべてのフォルダー</string>
@@ -31,7 +31,7 @@
     <string name="folders_no_picker">このデバイスには対応するファイル選択画面がありません。</string>
     <string name="folders_downloading">%1$s をダウンロード中: %3$s 中 %2$s</string>
     <string name="folders_uploading">%1$s をアップロード中: %3$s 中 %2$s</string>
-    <string name="folders_downloaded">%1$s をダウンロードに保存しました</string>
+    <string name="folders_downloaded">%1$s を「ダウンロード」に保存しました</string>
     <string name="folders_saved">%1$s を保存しました</string>
     <string name="folders_uploaded">%1$s としてアップロードしました</string>
     <string name="folders_cancelled">転送をキャンセルしました。</string>
@@ -39,7 +39,7 @@
     <string name="folders_local_failed">このデバイスでファイルを読み書きできませんでした: %1$s</string>
     <string name="folders_forbidden">このデバイスはこのフォルダーにアクセスできません。</string>
     <string name="folders_unreadable">PC はこのフォルダーを読み取れません。Windows がサインイン中のユーザーのアクセスを拒否しています。PC でフォルダーのアクセス許可を確認してください。</string>
-    <string name="folders_upload_forbidden">このデバイスはこのフォルダーからダウンロードのみできます。</string>
+    <string name="folders_upload_forbidden">このデバイスは、このフォルダーからのダウンロードだけができます。</string>
     <string name="folders_not_found">PC 上にもうありません。</string>
     <string name="folders_invalid_name">PC はこのファイル名を受け付けません。</string>
     <string name="folders_incomplete">ファイルが完全に届きませんでした。もう一度お試しください。</string>
@@ -48,9 +48,9 @@
     <string name="folders_no_console_user">PC に誰もサインインしていません。</string>
     <string name="folders_busy">このデバイスから別の転送が実行中です。終了してからもう一度お試しください。</string>
     <string name="folders_size_unknown">ファイルのサイズが不明なため、アップロードできません。</string>
-    <string name="folders_unsupported">この PC は共有フォルダーを提供していません。ストリーミングアプリが古いか、まだ共有していません。PC のウェブ UI でフォルダーを共有してください。</string>
+    <string name="folders_unsupported">この PC は共有フォルダーを提供していません。ストリーミングアプリが古くて対応していないか、フォルダーがまだ共有されていません。PC のウェブ UI でフォルダーを共有してください。</string>
     <string name="folders_save_lost">保存ダイアログを開いている間に保存するファイルの情報が失われました。何も保存されていません。</string>
     <string name="folders_partial_left">%1$s 途中までのファイルが %2$s に残っています。</string>
     <string name="folders_bad_path">Nightjar はこのパスを開けません: %1$s</string>
-    <string name="folders_waiting">待機中：%1$d</string>
+    <string name="folders_waiting">待機中: %1$d</string>
 </resources>

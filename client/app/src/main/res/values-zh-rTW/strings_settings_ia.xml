@@ -5,7 +5,7 @@
     <string name="settings_display_no_upscaling">不升頻</string>
     <string name="settings_section_audio">音訊</string>
     <string name="settings_section_streaming">串流</string>
-    <string name="settings_section_streaming_summary">疊加層、子母畫面與網路復原</string>
+    <string name="settings_section_streaming_summary">覆蓋層、子母畫面與網路恢復</string>
     <string name="settings_category_refresh">更新率</string>
     <string name="settings_category_image">影像</string>
     <string name="settings_category_pc_display">電腦顯示器</string>
@@ -14,14 +14,14 @@
     <string name="settings_category_diagnostics">診斷</string>
     <string name="settings_needs_host_support">需要電腦支援</string>
     <string name="settings_help_summary">設定指南、配對說明與常見問題排解。</string>
-    <string name="settings_latency_benchmark_summary">無需連線電腦，直接測試此裝置的本機視訊解碼與顯示延遲。</string>
-    <string name="upscaling_hdr_short">使用 HDR 時不會使用</string>
+    <string name="settings_latency_benchmark_summary">無需連線到電腦，直接測試此裝置的本機視訊解碼與顯示延遲。</string>
+    <string name="upscaling_hdr_short">HDR 時不使用</string>
     <string name="upscaling_pyrowave_short">PyroWave 使用 SGSR</string>
-    <string name="settings_touch_mode_help">觸控板：拖曳移動游標，輕觸點擊。\n觸控板（觸控板手勢）：增加輕觸拖曳、雙指捲動與快速滑動慣性。\n直接滑鼠：點擊你輕觸的位置。\n多點觸控：傳送原生觸控輸入（不支援時改用直接滑鼠）。\n本機游標：顯示跟隨手指的本機指標，輕觸點擊。\n關閉觸控：使用控制器遊玩時忽略觸控輸入。</string>
-    <string name="resolution_screen">螢幕大小 (%1$s)</string>
-    <string name="resolution_screen_cutout">螢幕大小，避開相機挖孔 (%1$s)</string>
-    <string name="resolution_screen_portrait">螢幕大小，直向 (%1$s)</string>
-    <string name="resolution_screen_cutout_portrait">螢幕大小，直向，避開相機挖孔 (%1$s)</string>
-    <string name="fps_screen">螢幕更新率 (%1$d FPS)</string>
-    <string name="resolution_screen_percent">螢幕大小的 %1$s (%2$s)</string>
+    <string name="settings_touch_mode_help">觸控板：拖曳可移動游標，輕觸即點選。\n觸控板（觸控板手勢）：另有輕觸拖曳、雙指捲動與快速滑動慣性。\n直接滑鼠：在輕觸的位置點選。\n多點觸控：傳送原生觸控輸入（不支援時改用直接滑鼠）。\n本機游標：顯示跟隨手指的本機指標，輕觸即點選。\n關閉觸控：使用控制器遊玩時忽略觸控輸入。</string>
+    <string name="resolution_screen">螢幕大小（%1$s）</string>
+    <string name="resolution_screen_cutout">螢幕大小，避開相機挖孔（%1$s）</string>
+    <string name="resolution_screen_portrait">螢幕大小，直向（%1$s）</string>
+    <string name="resolution_screen_cutout_portrait">螢幕大小，直向，避開相機挖孔（%1$s）</string>
+    <string name="fps_screen">螢幕更新率（%1$d FPS）</string>
+    <string name="resolution_screen_percent">螢幕大小的 %1$s（%2$s）</string>
 </resources>

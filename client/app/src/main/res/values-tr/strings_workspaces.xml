@@ -30,12 +30,12 @@
     <string name="ws_autosave">Düzeni otomatik kaydet</string>
     <string name="ws_autosave_stop">Otomatik kaydı durdur</string>
     <string name="ws_confirm_autosave">Bağlantı kesilene kadar bu cihazdaki düzen değişiklikleri bu çalışma alanına kaydedilsin mi?</string>
-    <string name="ws_no_active_session">Etkin çalışma oturumu yok</string>
-    <string name="ws_session_connected">Çalışma oturumuna bağlanıldı</string>
-    <string name="ws_check_device">%1$s üzerinde “Workstations → Device access” bölümünü açıp bu cihazın erişim iznini kontrol edin.</string>
-    <string name="ws_cannot_start">Nightjar’ın bu sürümü çalışma oturumu başlatamıyor.</string>
-    <string name="title_work_shortcut_mode">Çalışma kısayolları yönlendirmesi</string>
-    <string name="summary_work_shortcut_mode">Akıllı mod, Ctrl+C ve Alt+Tab gibi kısayolları PC\'ye gönderirken pencere ve Nightjar kısayollarını yerelde tutar. Neredeyse her şeyi PC\'ye göndermek için Uzak, bu cihazda tutmak için Yerel seçin.</string>
+    <string name="ws_no_active_session">Etkin iş istasyonu oturumu yok</string>
+    <string name="ws_session_connected">İş istasyonu oturumuna bağlanıldı</string>
+    <string name="ws_check_device">%1$s üzerinde “İş istasyonları → Cihaz erişimi” bölümünü açıp bu cihazın erişim iznini kontrol edin.</string>
+    <string name="ws_cannot_start">Nightjar’ın bu sürümü iş istasyonu oturumu başlatamıyor.</string>
+    <string name="title_work_shortcut_mode">İş istasyonu kısayolları</string>
+    <string name="summary_work_shortcut_mode">“Akıllı”, Ctrl+C ve Alt+Tab gibi kısayolları uzak bilgisayara gönderir, pencere ve Nightjar kısayollarını bu cihazda tutar. Neredeyse her şeyi bilgisayara göndermek için “Uzak”, masaüstü kısayollarını bu cihazda tutmak için “Yerel”i seçin.</string>
     <string name="work_shortcut_mode_smart">Akıllı</string>
     <string name="work_shortcut_mode_local">Yerel</string>
     <string name="work_shortcut_mode_remote">Uzak</string>
@@ -48,6 +48,6 @@
     <string name="ws_toolbar_agent_actions_desc">Son YZ aracısı eylemlerini göster veya gizle</string>
     <string name="ws_toolbar_agent_feed_empty">Son aracı eylemi yok</string>
     <string name="ws_toolbar_agent_pause">Duraklat</string>
-    <string name="ws_toolbar_agent_awaiting_approval">YAPAY ZEKA AJANI KONTROL İSTİYOR</string>
-    <string name="ws_toolbar_agent_killed">YAPAY ZEKA AJANI DURDURULDU — Acil durdurma etkin</string>
+    <string name="ws_toolbar_agent_awaiting_approval">YZ ARACISI DENETİM İSTİYOR</string>
+    <string name="ws_toolbar_agent_killed">YZ ARACISI DURDURULDU — Acil durdurma etkin</string>
 </resources>

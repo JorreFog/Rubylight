@@ -3,7 +3,7 @@
     <string name="startup_permission_denied">Der PC hat die Anfrage abgelehnt. Aktiviere dieses Gerät in der Web-UI des PCs und erlaube das Anzeigen oder Starten von Apps.</string>
     <string name="startup_host_error">Der PC konnte den Stream nicht starten (Fehler %1$d). Prüfe den Status in der Web-UI des PCs, aktualisiere die App-Liste und versuche es erneut.</string>
     <string name="startup_invalid_host">Der PC hat eine ungültige Serverversion gemeldet. Aktualisiere seine Streaming-App oder starte sie neu und versuche es erneut.</string>
-    <string name="startup_virtual_display_unavailable">Dieser PC hat keinen virtuellen Bildschirm, daher streamt er seinen eigenen.</string>
+    <string name="startup_virtual_display_unavailable">Dieser PC hat kein virtuelles Display, daher streamt er seinen eigenen Bildschirm.</string>
     <string name="startup_not_paired">Dieses Gerät ist nicht mehr gekoppelt. Kehre zur PC-Liste zurück und kopple es erneut.</string>
     <string name="startup_app_missing">Diese App ist nicht mehr in der PC-Bibliothek. Aktualisiere die App-Liste und wähle eine andere App.</string>
     <string name="startup_resume_missing">Diese Sitzung ist nicht mehr verfügbar. Aktualisiere die App-Liste und wähle eine Sitzung.</string>
@@ -13,7 +13,7 @@
     <string name="startup_pyrowave_hdr_unavailable">PyroWave-HDR ist auf diesem Gerät nicht verfügbar (%1$s), daher nutzt HDR einen anderen Codec.</string>
     <string name="startup_resume_failed">Die Sitzung konnte nicht fortgesetzt werden. Prüfe die App am PC und versuche es erneut.</string>
     <string name="startup_session_owner">Die Sitzung gehört einem anderen Gerät. Beende sie dort oder am PC und versuche es erneut.</string>
-    <string name="startup_app_minimized">Die App ist minimiert. Stelle sie am PC wieder her oder beende und starte die Sitzung erneut.</string>
+    <string name="startup_app_minimized">Die App ist minimiert. Stelle sie am PC wieder her oder beende die Sitzung und starte sie neu.</string>
     <string name="startup_quit_failed">Die vorherige Sitzung konnte nicht beendet werden. Beende sie am PC und versuche es erneut.</string>
     <string name="startup_launch_failed">Die App konnte nicht gestartet werden. Prüfe, ob sie am PC startet, und versuche es erneut.</string>
     <string name="applist_permission_required">Erlaube diesem Gerät in der Streaming-App auf dem PC, Apps aufzulisten. Aktualisiere dann hier die Liste.</string>
@@ -21,7 +21,7 @@
     <string name="host_profile_unsaved_title">Stream-Einstellungen speichern?</string>
     <string name="host_profile_unsaved_message">Die Änderungen an den Stream-Einstellungen dieses PCs sind noch nicht gespeichert. Ein im eigenen Dialog bestätigter Displaymodus wird separat gespeichert.</string>
     <string name="host_profile_discard">Änderungen verwerfen</string>
-    <string name="preset_replace_settings">Dies ersetzt Auflösung, Bildrate, Bitrate, Frame-Pacing, Hochskalierung, VRR und Leistungseinstellungen durch diese Voreinstellung. Codec und HDR bleiben erhalten.</string>
+    <string name="preset_replace_settings">Dies ersetzt Auflösung, Bildrate, Bitrate, Frame-Pacing, Hochskalierung, VRR und Leistungseinstellungen durch die Werte dieser Vorgabe. Codec und HDR bleiben erhalten.</string>
     <string name="pair_otp_incorrect_pin">PIN abgelehnt. Erstelle auf diesem PC eine neue Einmal-PIN und gib sie mit der zugehörigen Passphrase ein.</string>
     <string name="pc_accessibility_actions">PC-Aktionen</string>
     <string name="app_details">Name: %1$s\nHDR unterstützt: %2$s\nApp-ID: %3$d</string>

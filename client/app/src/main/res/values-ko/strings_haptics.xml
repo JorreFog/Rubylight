@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_haptics">오디오 연동 햅틱</string>
-    <string name="summary_checkbox_audio_haptics">디코딩된 스트림 오디오를 이 기기 또는 연결된 컨트롤러의 실시간 진동으로 변환합니다. 모든 호스트에서 동작하며 게임 자체 진동이 항상 우선합니다.</string>
-    <string name="title_list_audio_haptics_scene">오디오 햅틱 장면</string>
-    <string name="summary_list_audio_haptics_scene">게임은 묵직한 저음과 충격을, 음악은 리듬 비트를 강조하며 자동 감지는 두 모드를 부드럽게 전환합니다.</string>
+    <string name="summary_checkbox_audio_haptics">디코딩된 스트림 오디오를 이 기기 또는 연결된 컨트롤러의 실시간 진동으로 변환합니다. 이 기기에서 실행되며 호스트의 오디오 연동 햅틱과는 별개입니다. 게임 자체 진동이 항상 우선합니다.</string>
+    <string name="title_list_audio_haptics_scene">오디오 연동 햅틱 장면</string>
+    <string name="summary_list_audio_haptics_scene">‘게임’은 묵직한 저음과 충격을, ‘음악’은 리듬 비트를 강조하며 ‘자동 감지’는 두 모드를 부드럽게 전환합니다.</string>
     <string name="audio_haptics_scene_auto">자동 감지</string>
     <string name="audio_haptics_scene_game">게임</string>
     <string name="audio_haptics_scene_music">음악</string>
-    <string name="title_list_audio_haptics_target">오디오 햅틱 출력 대상</string>
-    <string name="summary_list_audio_haptics_target">이 기기 진동 모터, 연결된 컨트롤러 또는 둘 다 동시에 진동할지 선택합니다.</string>
+    <string name="title_list_audio_haptics_target">오디오 연동 햅틱 출력</string>
+    <string name="summary_list_audio_haptics_target">오디오 연동 햅틱으로 이 기기, 연결된 컨트롤러 또는 둘 다를 진동시킬지 선택합니다. 컨트롤러에서는 게임 진동과 호스트의 파형 햅틱이 우선합니다.</string>
     <string name="audio_haptics_target_device">기기 모터</string>
     <string name="audio_haptics_target_controller">컨트롤러</string>
     <string name="audio_haptics_target_both">모두</string>
-    <string name="title_seekbar_audio_haptics_intensity">오디오 햅틱 강도</string>
+    <string name="title_seekbar_audio_haptics_intensity">오디오 연동 햅틱 강도</string>
     <string name="summary_seekbar_audio_haptics_intensity" formatted="false">진동 세기를 10%에서 200% 사이로 조절합니다.</string>
-    <string name="title_seekbar_audio_haptics_noise_gate">오디오 햅틱 노이즈 게이트</string>
+    <string name="title_seekbar_audio_haptics_noise_gate">오디오 연동 햅틱 노이즈 게이트</string>
     <string name="summary_seekbar_audio_haptics_noise_gate">이 임계값보다 작은 배경 소리를 무시하여 대화나 환경음에서 불필요한 진동을 줄입니다.</string>
     <string name="stream_audio_haptics_menu">오디오 연동 햅틱</string>
     <string name="audio_haptics_sheet_toggle">오디오 연동 햅틱 켜기</string>
@@ -25,8 +25,8 @@
     <string name="audio_haptics_sheet_intensity">강도</string>
     <string name="audio_haptics_sheet_noise_gate">노이즈 게이트</string>
     <string name="audio_haptics_sheet_priority_note">게임 자체 진동과 하드웨어 파형 햅틱은 항상 오디오 연동 햅틱보다 우선합니다.</string>
-    <string name="title_waveform_rumble_fallback">파형 햅틱 일반 진동 대체</string>
-    <string name="summary_waveform_rumble_fallback">하드웨어 파형 햅틱을 지원하지 않는 컨트롤러에서 수신한 DualSense 파형 데이터를 부드러운 일반 진동으로 변환합니다.</string>
+    <string name="title_waveform_rumble_fallback">파형 햅틱을 일반 진동으로 대체</string>
+    <string name="summary_waveform_rumble_fallback">하드웨어 파형 햅틱을 지원하지 않는 컨트롤러에서 수신한 DualSense 파형 햅틱을 부드러운 일반 진동으로 변환합니다. 호스트의 오디오 연동 햅틱도 재생하며, 컨트롤러에서는 이 기기의 오디오 연동 햅틱보다 우선합니다.</string>
     <string name="stream_waveform_haptics_menu">파형 햅틱</string>
     <string name="waveform_haptics_sheet_routes">USB 파형 햅틱 컨트롤러</string>
     <string name="waveform_haptics_sheet_none">USB로 연결된 DualSense 또는 Razer Kishi Sensa HD 컨트롤러가 감지되지 않았습니다. 하드웨어 파형 햅틱을 사용하려면 USB로 연결하세요.</string>
@@ -40,8 +40,8 @@
     <string name="waveform_haptics_status_failed">USB 햅틱 인터페이스를 열 수 없습니다</string>
     <string name="waveform_haptics_player_slot">플레이어 %1$d</string>
     <string name="waveform_haptics_grant_permission">USB 접근 허용</string>
-    <string name="waveform_haptics_test_pulse">테스트 펄스 (좌 → 우)</string>
+    <string name="waveform_haptics_test_pulse">테스트 펄스(좌 → 우)</string>
     <string name="waveform_haptics_stop_test">테스트 펄스 중지</string>
     <string name="waveform_haptics_fallback_section">일반 진동 대체</string>
-    <string name="waveform_haptics_fallback_note">하드웨어 파형 지원이 없는 컨트롤러에서 DualSense 파형 패킷을 부드러운 듀얼 모터 진동으로 변환합니다. 스트림 시작 시 협상되지 않았다면 다시 연결하세요.</string>
+    <string name="waveform_haptics_fallback_note">하드웨어 파형 출력이 없는 컨트롤러에서 DualSense 파형 패킷을 부드러운 듀얼 모터 진동으로 변환합니다. 호스트의 오디오 연동 햅틱도 재생하며, 컨트롤러에서는 이 기기의 오디오 연동 햅틱보다 우선합니다. 스트림을 시작할 때 파형 햅틱이 협상되지 않았다면 다시 연결하세요.</string>
 </resources>

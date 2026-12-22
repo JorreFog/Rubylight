@@ -9,13 +9,13 @@
     <string name="stream_presets_help_title">關於預設組合</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="settings_source">原始碼和授權</string>
-    <string name="settings_support_development">支持開發</string>
+    <string name="settings_support_development">贊助開發</string>
     <string name="settings_csv_summary">將最新的延遲基準測試結果匯出為 CSV 檔案。</string>
-    <string name="host_profile_footer">離開前請儲存串流設定。顯示模式需在其對話方塊中使用「儲存顯示模式」另外儲存。變更會在下次串流時套用。</string>
+    <string name="host_profile_footer">離開前請儲存串流設定。顯示模式需在其對話方塊中使用「儲存顯示模式」另外儲存。變更會在下次串流時生效。</string>
     <string name="stream_overlay_menu">覆蓋層</string>
     <string name="stream_bitrate_manual">設定位元速率</string>
     <string-array name="stream_preset_names">
-        <item>原生 (建議)</item>
+        <item>原生（推薦）</item>
         <item>發燒友</item>
         <item>流暢電視</item>
         <item>Wi-Fi / 外出</item>

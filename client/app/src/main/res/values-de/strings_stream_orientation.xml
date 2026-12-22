@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_stream_orientation">Ausrichtung</string>
-    <string name="summary_stream_orientation">Steuert die Bildschirmausrichtung im Stream. Automatisch sperrt Smartphones im Querformat und erlaubt Tablets das Drehen.</string>
+    <string name="summary_stream_orientation">Steuert die Bildschirmausrichtung im Stream. „Automatisch“ sperrt Smartphones im Querformat und erlaubt Tablets das Drehen.</string>
     <string-array name="stream_orientation_names">
         <item>Automatisch</item>
         <item>Querformat</item>
         <item>Hochformat</item>
         <item>Mit dem Gerät drehen</item>
         <item>Querformat (umgekehrt)</item>
-        <item>Querformat (beide Seiten)</item>
+        <item>Querformat (beide Richtungen)</item>
     </string-array>
     <string name="stream_orientation_scaled">Dieser PC behält das Format des Streams, solange er läuft; das Bild wird in den gedrehten Bildschirm eingepasst.</string>
     <string name="stream_orientation_decoder_limit">Der Decoder dieses Geräts kann die gedrehte Größe nicht übernehmen; der Stream behält sein Format und wird eingepasst.</string>

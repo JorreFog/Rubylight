@@ -2,17 +2,17 @@
 <resources>
     <string name="title_adaptive_quality">Adaptive Qualität</string>
     <string name="summary_adaptive_quality">Senkt bei Überlastung, langsamer Dekodierung oder Hitze automatisch Auflösung oder FPS und erhöht sie danach wieder. Erfordert Host-Unterstützung; nicht mit PyroWave verfügbar.</string>
-    <string name="title_adaptive_quality_min_resolution">Minimale Auflösung</string>
-    <string name="summary_adaptive_quality_min_resolution">Niedrigste Auflösung, auf die Adaptive Qualität absenkt.</string>
-    <string name="title_adaptive_quality_min_fps">Minimale Bildrate</string>
-    <string name="summary_adaptive_quality_min_fps">Niedrigste Bildrate, auf die Adaptive Qualität absenkt.</string>
+    <string name="title_adaptive_quality_min_resolution">Mindestauflösung</string>
+    <string name="summary_adaptive_quality_min_resolution">Niedrigste Auflösung, auf die „Adaptive Qualität“ absenkt.</string>
+    <string name="title_adaptive_quality_min_fps">Mindestbildrate</string>
+    <string name="summary_adaptive_quality_min_fps">Niedrigste Bildrate, auf die „Adaptive Qualität“ absenkt.</string>
     <string name="quality_off">Aus</string>
     <string name="quality_motion">Flüssige Bewegung bevorzugen</string>
     <string name="quality_detail">Details bevorzugen</string>
     <string name="quality_battery">Akkulaufzeit verlängern</string>
     <string name="quality_use_settings">App-Einstellungen verwenden</string>
     <string name="quality_about">Funktionsweise</string>
-    <string name="quality_stream_help">Wird für diesen PC gespeichert. Bewegung reduziert zuerst die Auflösung, Details zuerst die Bildrate. Der Akkumodus begrenzt schrittweise auf höchstens 60 FPS und 1080 Pixel an der kurzen Kante, unter Beachtung deiner Mindestwerte. Codec, HDR und Bildschirmauswahl bleiben erhalten.</string>
+    <string name="quality_stream_help">Wird für diesen PC gespeichert. „Flüssige Bewegung bevorzugen“ senkt zuerst die Auflösung, „Details bevorzugen“ zuerst die Bildrate. „Akkulaufzeit verlängern“ begrenzt schrittweise auf höchstens 60 FPS und 1080 Pixel an der kurzen Kante, aber nie unter deine Mindestwerte. Codec, HDR und Anzeigeauswahl bleiben wie ausgehandelt.</string>
     <string name="quality_unavailable">Adaptive Qualität ist aus: Dieser PC oder dieses Gerät kann Auflösung und Bildrate nicht während des Streams ändern.</string>
     <string name="quality_request_failed">Adaptive Qualität angehalten: Der PC konnte die neue Auflösung nicht anwenden. Wähle im Kontrollzentrum einen anderen Modus.</string>
     <string name="quality_status">Adaptive Qualität: %1$s · %2$d × %3$d · Ziel %4$d FPS</string>

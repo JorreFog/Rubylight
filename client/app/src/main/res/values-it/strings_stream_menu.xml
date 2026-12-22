@@ -4,7 +4,7 @@
     <string name="overlay_compact_fps">%1$s FPS</string>
     <string name="overlay_compact_screen_hz">schermo a %1$s Hz</string>
     <string name="overlay_compact_rtt">%1$s ms RTT</string>
-    <string name="overlay_compact_loss">%1$s%% perdita</string>
+    <string name="overlay_compact_loss">%1$s%% di perdita</string>
     <string name="overlay_micro">Micro</string>
     <string name="overlay_micro_rtt">%1$sms</string>
     <string name="overlay_micro_loss">%1$s%%</string>
@@ -20,7 +20,7 @@
     <string name="overlay_health_poor">Stream scarso</string>
     <string name="overlay_health_unknown">Avvio dello stream</string>
     <string name="stream_section_input">Input</string>
-    <string name="stream_section_display">Display</string>
+    <string name="stream_section_display">Schermo</string>
     <string name="stream_section_quality">Qualità</string>
     <string name="stream_section_host">PC</string>
     <string name="stream_microphone">Microfono</string>
@@ -46,7 +46,7 @@
     <string name="stream_menu_hint_or">%1$s o %2$s</string>
     <string name="stream_menu_hint_list">%1$s, %2$s</string>
     <string name="stream_menu_hint_close">Tocca per chiudere</string>
-    <string name="stream_h264_decoder_missing">Questo dispositivo non può decodificare video H.264 via hardware, necessario per lo streaming.</string>
+    <string name="stream_h264_decoder_missing">Questo dispositivo non può decodificare video H.264 via hardware, come richiede lo streaming.</string>
     <string name="perf_overlay_vrr">Pannello: %1$.2f Hz · rendering: %2$.2f Hz · VRR: %3$s</string>
     <string name="perf_overlay_vrr_max_hz">Hz max</string>
     <string name="sheet_back">Indietro</string>
@@ -59,7 +59,7 @@
     <string name="stream_menu_button_show">Mostra pulsante del menu</string>
     <string name="stream_menu_button_hide">Nascondi pulsante del menu</string>
     <string name="stream_menu_settings">Centro di controllo</string>
-    <string name="title_floating_menu_button">Pulsante menu mobile</string>
+    <string name="title_floating_menu_button">Pulsante flottante del menu</string>
     <string name="summary_floating_menu_button">Mostra un pulsante trascinabile a schermo che apre il Centro di controllo con un tocco.</string>
     <string name="stream_tile_keyboard">Tastiera</string>
     <string name="stream_tile_pc_keyboard">Tastiera PC</string>
@@ -113,9 +113,9 @@
     <string name="stream_switch_display_active">Attivo</string>
     <string name="stream_switch_display_done">Passato a %1$s</string>
     <string name="stream_switch_display_failed">Impossibile cambiare schermo: %1$s</string>
-    <string name="stream_screenshot">Cattura schermo</string>
-    <string name="stream_screenshot_saved">Schermata salvata in Pictures/Nightjar</string>
-    <string name="stream_screenshot_failed">Impossibile salvare la schermata.</string>
+    <string name="stream_screenshot">Screenshot</string>
+    <string name="stream_screenshot_saved">Screenshot salvato in Pictures/Nightjar</string>
+    <string name="stream_screenshot_failed">Impossibile salvare lo screenshot.</string>
     <string name="dvr_clips_title">Clip salvate</string>
     <string name="dvr_clips_on_pc">Clip su %1$s</string>
     <string name="dvr_clips_quota">%1$s di %2$s usati</string>
@@ -129,7 +129,7 @@
     <string name="dvr_clips_delete">Elimina clip</string>
     <string name="dvr_clips_delete_confirm">Eliminare %1$s da %2$s? L’azione non può essere annullata.</string>
     <string name="dvr_clips_deleted">Clip eliminata</string>
-    <string name="dvr_clips_delete_permission">Attiva il controllo dell’host per questo dispositivo sul PC per eliminare le clip.</string>
+    <string name="dvr_clips_delete_permission">Attiva «Controllo dell’host» per questo dispositivo sul PC per eliminare le clip.</string>
     <string name="dvr_clips_load_more">Carica altro</string>
     <string name="dvr_clips_kind_replay">Replay</string>
     <string name="dvr_clips_kind_manual">Registrazione</string>
@@ -144,6 +144,6 @@
     <string name="dvr_clips_cancelling">Annullamento…</string>
     <string name="dvr_clips_download_cancelled">Download annullato</string>
     <string name="stream_menu_hint_connecting">Nel gioco: %1$s</string>
-    <string name="stream_no_controller">Nessun controller collegato. La maggior parte dei giochi ne richiede uno: collegalo via cavo o associalo nelle impostazioni Bluetooth del televisore.</string>
+    <string name="stream_no_controller">Nessun controller collegato. La maggior parte dei giochi ne richiede uno: collegalo via cavo o accoppialo nelle impostazioni Bluetooth del televisore.</string>
     <string name="stream_controller_lost">Il controller si è scollegato. Controlla la batteria e riaccendilo, oppure collegane un altro.</string>
 </resources>

@@ -30,7 +30,7 @@
     <string name="wifi_lock_held">已啟用</string>
     <string name="wifi_lock_not_held">未啟用</string>
     <string name="wifi_lock_unsupported">需要 Android 10</string>
-    <string name="wifi_warn_24">警告：2.4 GHz 比 5 或 6 GHz 慢且更壅塞，經常造成卡頓。如果路由器有 5 或 6 GHz 網路，請改為連線至該網路。</string>
+    <string name="wifi_warn_24">警告：2.4 GHz 比 5 或 6 GHz 慢且更壅塞，經常造成卡頓。如果路由器有 5 或 6 GHz 網路，請改用該網路。</string>
     <string name="wifi_warn_weak">訊號微弱：請靠近路由器，或移除兩者之間的障礙物。</string>
     <string name="wifi_line_rhythm">卡頓節奏：約每 %1$s 一次</string>
     <string name="wifi_period_seconds">%1$d 秒</string>

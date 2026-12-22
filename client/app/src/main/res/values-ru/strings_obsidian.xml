@@ -6,8 +6,8 @@
     <string name="game_info_ratings">Оценки</string>
     <string name="game_info_members">Игроки</string>
     <string name="game_info_critics">Критики</string>
-    <string name="game_info_released">Выход</string>
+    <string name="game_info_released">Год выхода</string>
     <string name="game_info_publisher">Издатель</string>
-    <string name="game_info_ratings_count">%1$s оценок</string>
+    <string name="game_info_ratings_count">Оценок: %1$s</string>
     <string name="search_title">Поиск</string>
 </resources>

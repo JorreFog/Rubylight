@@ -3,13 +3,13 @@
     <string name="stream_auto_bitrate_help">Dopasowuje szybkość transmisji do połączenia.\nZapisywane dla tego komputera; ręczne zmiany to wyłączają.</string>
     <string name="stream_pyrowave_bitrate_help">Automatycznie dostosowuje PyroWave dla tego komputera.\nRęczna szybkość transmisji to wyłącza.</string>
     <string name="stream_auto_bitrate_failed">Tymczasowy błąd aktualizacji szybkości transmisji. Ponawianie automatyczne.</string>
-    <string name="stream_auto_bitrate_unavailable">Ten komputer nie podaje szybkości transmisji strumienia. Adaptacyjna przepływność jest wyłączona dla tego strumienia.</string>
+    <string name="stream_auto_bitrate_unavailable">Ten komputer nie podaje szybkości transmisji strumienia. Adaptacyjna szybkość transmisji jest wyłączona dla tego strumienia.</string>
     <string name="stream_auto_bitrate_status">Bieżąca szybkość transmisji: %1$.1f Mbps</string>
     <string name="stream_bitrate_busy">Komputer jest zajęty. Spróbuj ponownie za chwilę.</string>
     <string name="stream_host_abr_failed">Komputer nie włączył automatycznej szybkości transmisji: %1$s</string>
-    <string name="title_auto_bitrate">Adaptacyjna przepływność</string>
+    <string name="title_auto_bitrate">Adaptacyjna szybkość transmisji</string>
     <string name="title_thermal_protection">Ochrona termiczna</string>
-    <string name="dialog_thermal_protection">Obniża przepływność i rozdzielczość, gdy urządzenie się nagrzewa (wymaga Agresywnej adaptacyjnej przepływności lub Adaptacyjnej jakości). Włącz, jeśli urządzenie się przegrzewa.</string>
-    <string name="title_automatic_bitrate">Automatyczna przepływność</string>
-    <string name="dialog_automatic_bitrate">Automatycznie dobiera przepływność do rozdzielczości, liczby klatek i kodeka. Wyłącz, aby ustawić ją ręcznie.</string>
+    <string name="dialog_thermal_protection">Obniża szybkość transmisji i rozdzielczość, gdy urządzenie się nagrzewa (wymaga Agresywnej adaptacyjnej szybkości transmisji lub Adaptacyjnej jakości). Włącz, jeśli urządzenie się przegrzewa.</string>
+    <string name="title_automatic_bitrate">Automatyczna szybkość transmisji</string>
+    <string name="dialog_automatic_bitrate">Automatycznie dobiera szybkość transmisji do rozdzielczości, liczby klatek i kodeka. Wyłącz, aby ustawić ją ręcznie.</string>
 </resources>

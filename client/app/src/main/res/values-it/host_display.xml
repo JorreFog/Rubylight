@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="host_display_menu">Modalità schermo del PC</string>
-    <string name="host_display_controls_virtual">Controllato dalla modalità display del PC: %1$s</string>
-    <string name="host_display_title">Display su %1$s</string>
+    <string name="host_display_controls_virtual">Controllato da «Modalità schermo del PC»: %1$s</string>
+    <string name="host_display_title">Schermo di %1$s</string>
     <string name="host_display_default">Usa impostazione del PC</string>
     <string name="host_display_exclusive">Esclusiva: solo display virtuale (monitor del PC spenti)</string>
     <string name="host_display_extended_primary">Estendi: rendi principale il display virtuale</string>
@@ -10,8 +10,8 @@
     <string name="host_display_extended_isolated">Estesa e separata: il PC resta principale</string>
     <string name="host_display_extended_primary_isolated">Estesa e separata: display virtuale principale</string>
     <string name="host_display_physical">Display fisico (nessun display virtuale)</string>
-    <string name="host_display_save">Salva modalità display</string>
-    <string name="host_display_explanation">Scegli una modalità e tocca Salva modalità display; le modifiche si applicano al prossimo stream.\n\nUsa impostazione del PC segue la configurazione dell’host. Esclusiva spegne i monitor fisici durante lo stream. Estendi mantiene accesi i monitor fisici; scegli se il display virtuale o il monitor del PC è principale (dove si aprono i giochi). Le modalità separate posizionano il display virtuale fuori portata del cursore. Display fisico trasmette direttamente il monitor.\n\nRichiede supporto dell’host; su altri PC questo comportamento è gestito da Display virtuale.</string>
+    <string name="host_display_save">Salva modalità schermo</string>
+    <string name="host_display_explanation">Scegli una modalità e tocca «Salva modalità schermo»; le modifiche si applicano al prossimo stream.\n\nUsa impostazione del PC segue la configurazione dell’host. Esclusiva spegne i monitor fisici durante lo stream. Estendi mantiene accesi i monitor fisici; scegli se il display virtuale o il monitor del PC è principale (dove si aprono i giochi). Le modalità separate posizionano il display virtuale fuori portata del cursore. Display fisico trasmette direttamente il monitor.\n\nRichiede supporto dell’host; su altri PC questo comportamento è gestito da Display virtuale.</string>
     <string name="host_administration_menu">Apri l’interfaccia web del PC</string>
     <string name="host_administration_help">Gestisci app, dispositivi accoppiati e impostazioni di streaming del PC nella sua interfaccia web. Accedi con l’account dell’interfaccia web; l’accoppiamento non effettua l’accesso. L’accesso remoto richiede una porta dell’interfaccia web raggiungibile.\n\n%1$s</string>
     <string name="host_administration_open">Apri nel browser</string>

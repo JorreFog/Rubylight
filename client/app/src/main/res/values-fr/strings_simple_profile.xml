@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="simple_reset_title">Réinitialiser les paramètres de diffusion ?</string>
+    <string name="simple_reset_title">Réinitialiser les paramètres du stream ?</string>
     <string name="simple_reset_message">Vos réglages de résolution, fréquence d’images, débit, codec, HDR, fluidité et qualité d’image seront remplacés. Les préférences de débit automatique propres à chaque PC seront aussi effacées. Le mode console reste inchangé.</string>
 </resources>

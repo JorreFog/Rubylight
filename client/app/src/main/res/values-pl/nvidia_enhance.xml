@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="summary_rtx_hdr">Zamienia obraz SDR gry na PC na HDR w strumieniach HDR.</string>
-    <string name="summary_rtx_video">Oczyszcza i wyostrza obraz na PC przed zakodowaniem.</string>
+    <string name="summary_rtx_hdr">W strumieniach HDR zamienia obraz SDR gry z komputera na HDR.</string>
+    <string name="summary_rtx_video">Oczyszcza i wyostrza obraz na komputerze przed zakodowaniem.</string>
 </resources>

@@ -30,7 +30,7 @@
     <string name="host_feature_reason_hardware_metrics_off">请在电脑的网页界面中开启硬件指标</string>
     <string name="host_feature_reason_sleep_permission">此设备无权让电脑睡眠</string>
     <string name="host_feature_reason_restart_shutdown_permission">此设备无权重启或关闭这台电脑</string>
-    <string name="host_feature_reason_pairing_approve_permission">需要在电脑网页界面的 Devices 页面开启“Approve new devices”</string>
+    <string name="host_feature_reason_pairing_approve_permission">需要在电脑网页界面的“设备”页面开启“批准新设备”</string>
     <string name="host_feature_reason_file_permission">此设备没有文件权限，请在电脑的网页界面中允许</string>
     <string name="host_feature_reason_usb_permission">此设备没有 USB 权限，请在电脑的网页界面中允许</string>
     <string name="host_feature_reason_folder_permission">此设备没有共享文件夹权限，请在主机的网页界面中允许</string>

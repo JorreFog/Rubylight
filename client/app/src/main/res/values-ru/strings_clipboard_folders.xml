@@ -24,7 +24,7 @@
     <string name="folders_read_write">Чтение и запись</string>
     <string name="folders_all">Все папки</string>
     <string name="folders_up">На уровень выше</string>
-    <string name="folders_upload">Загрузить файл сюда</string>
+    <string name="folders_upload">Отправить файл сюда</string>
     <string name="folders_empty">Эта папка пуста.</string>
     <string name="folders_unsupported_entry">Не поддерживается Nightjar</string>
     <string name="folders_retry">Повторить</string>

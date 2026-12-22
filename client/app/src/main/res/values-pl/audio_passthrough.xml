@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_passthrough">Przekazywanie dźwięku bez zmian</string>
-    <string name="summary_checkbox_audio_passthrough">Wysyłaj natywne Dolby lub wielokanałowe PCM bezpośrednio do zgodnych telewizorów, soundbarów lub amplitunerów. Dolby dodaje do ~30 ms opóźnienia; wymaga wsparcia komputera.</string>
+    <string name="summary_checkbox_audio_passthrough">Wysyła oryginalny dźwięk Dolby lub wielokanałowy PCM bezpośrednio do zgodnych telewizorów, soundbarów i amplitunerów. Dolby dodaje do ok. 30 ms opóźnienia; wymaga obsługi przez komputer.</string>
     <string name="title_list_audio_passthrough_format">Format przekazywania bez zmian</string>
     <string name="summary_list_audio_passthrough_format">Tryb automatyczny preferuje PCM. Wybierz Dolby dla stereo lub 5.1 w następnej sesji. Jeśli format będzie niedostępny, zostanie użyty Opus.</string>
     <string name="audio_passthrough_auto">Automatyczny</string>
     <string name="audio_passthrough_ac3">Tylko Dolby Digital (AC3)</string>
     <string name="audio_passthrough_eac3">Tylko Dolby Digital Plus (E-AC3)</string>
-    <string name="audio_passthrough_output_fallback">To wyjście lub układ głośników nie obsługuje %1$s. Użyto Opus.</string>
-    <string name="audio_passthrough_host_fallback">Komputer nie potwierdził formatu %1$s. Użyto Opus.</string>
+    <string name="audio_passthrough_output_fallback">To wyjście lub układ głośników nie obsługuje formatu %1$s. Używany jest Opus.</string>
+    <string name="audio_passthrough_host_fallback">Komputer nie potwierdził formatu %1$s. Używany jest Opus.</string>
 </resources>

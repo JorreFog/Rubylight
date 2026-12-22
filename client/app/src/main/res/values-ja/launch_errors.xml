@@ -4,9 +4,9 @@
     <string name="startup_launch_cancelled">起動をキャンセルしました。</string>
     <string name="startup_confirmation_timed_out">時間内に確認されませんでした。もう一度起動してください。</string>
     <string name="startup_confirmation_rejected">確認する前に PC のセッションが変わりました。もう一度起動してください。</string>
-    <string name="decoder_setup_rejected">この端末のビデオデコーダー（%1$s）が %2$s（%3$dx%4$d、%5$d FPS）を開始できませんでした: %6$s。原因は PC ではありません。設定で H.264、低い解像度、または低いフレームレートを試してください。それでも解決しない場合は「問題を報告」を使ってください。</string>
-    <string name="decoder_setup_none">この端末には %1$s 用のビデオデコーダーがありません。設定で別のビデオコーデックを選んでください。</string>
-    <string name="pyrowave_link_notice">PyroWave の %1$dx%2$d、%3$d fps は %4$d Mbps を要求しますが、この回線が運べる量（%5$d Mbps）を超えている可能性があります。解像度かフレームレートを下げるか、HEVC か AV1 を使ってください。</string>
+    <string name="decoder_setup_rejected">このデバイスのビデオデコーダー（%1$s）が %2$s（%3$dx%4$d、%5$d FPS）を開始できませんでした: %6$s。原因は PC ではありません。設定で H.264、より低い解像度、より低いフレームレートのいずれかを試してください。それでも解決しない場合は「問題を報告」を使ってください。</string>
+    <string name="decoder_setup_none">このデバイスには %1$s 用のビデオデコーダーがありません。設定で別の映像コーデックを選んでください。</string>
+    <string name="pyrowave_link_notice">PyroWave の %1$dx%2$d、%3$d fps には %4$d Mbps が必要です。この回線の速度（%5$d Mbps）を超える可能性があります。解像度かフレームレートを下げるか、HEVC か AV1 を使ってください。</string>
     <string name="startup_not_started">ストリームを開始できませんでした（エラー %1$s）。もう一度お試しください。繰り返し発生する場合は、Nightjar と PC のストリーミングアプリを更新してください。</string>
     <string name="startup_audio_failed">このデバイスで音声を開始できませんでした。音声出力を確認してから、もう一度お試しください。</string>
 </resources>

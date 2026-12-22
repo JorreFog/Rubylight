@@ -5,11 +5,11 @@
     <string name="hdr_calibration_not_calibrated">Non étalonné</string>
     <string name="hdr_calibration_step_badge">Étape %1$d sur 3</string>
     <string name="hdr_calibration_step_min_title">Luminance minimale (niveau de noir)</string>
-    <string name="hdr_calibration_step_min_hint">Diminuez jusqu’à ce que le carré intérieur disparaisse à peine dans la zone noire.</string>
+    <string name="hdr_calibration_step_min_hint">Diminuez jusqu’à ce que le carré intérieur se fonde tout juste dans la zone noire.</string>
     <string name="hdr_calibration_step_peak_title">Luminance de pointe (fenêtre 10 %)</string>
-    <string name="hdr_calibration_step_peak_hint">Augmentez jusqu’à ce que le carré intérieur disparaisse à peine dans la zone lumineuse.</string>
+    <string name="hdr_calibration_step_peak_hint">Augmentez jusqu’à ce que le carré intérieur se fonde tout juste dans la zone lumineuse.</string>
     <string name="hdr_calibration_step_fall_title">Luminance soutenue plein écran</string>
-    <string name="hdr_calibration_step_fall_hint">Augmentez jusqu’à ce que le carré intérieur disparaisse à peine dans le champ plein écran.</string>
+    <string name="hdr_calibration_step_fall_hint">Augmentez jusqu’à ce que le carré intérieur se fonde tout juste dans la surface plein écran.</string>
     <string name="hdr_calibration_sdr_preview">Mode aperçu SDR — activez le HDR sur cet écran pour un étalonnage précis.</string>
     <string name="hdr_calibration_nits_fine">%1$.3f nits</string>
     <string name="hdr_calibration_nits_int">%1$d nits</string>
@@ -20,7 +20,7 @@
     <string name="hdr_calibration_save">Enregistrer l’étalonnage</string>
     <string name="hdr_calibration_reset_step">Réinitialiser l’étape</string>
     <string name="hdr_calibration_clear_saved">Effacer l’étalonnage</string>
-    <string name="hdr_calibration_controls_hint">Gauche/Droite : fin · Maintenir, L1/R1 ou −−/++ : rapide · OK/A : suivant · Retour/B : précédent</string>
+    <string name="hdr_calibration_controls_hint">Gauche/Droite : réglage fin · Maintenir, L1/R1 ou −−/++ : réglage rapide · OK/A : suivant · Retour/B : précédent</string>
     <string name="hdr_calibration_coarse_down_cd">Diminuer fortement</string>
     <string name="hdr_calibration_fine_down_cd">Diminuer</string>
     <string name="hdr_calibration_fine_up_cd">Augmenter</string>

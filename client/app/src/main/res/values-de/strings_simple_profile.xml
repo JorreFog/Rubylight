@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="simple_reset_title">Streameinstellungen zurücksetzen?</string>
-    <string name="simple_reset_message">Eigene Einstellungen für Auflösung, Bildrate, Bitrate, Codec, HDR, flüssige Wiedergabe und Bildqualität werden ersetzt. Auch die Einstellungen zur automatischen Bitratenanpassung für einzelne PCs werden gelöscht. Der Konsolenmodus bleibt unverändert.</string>
+    <string name="simple_reset_title">Stream-Einstellungen zurücksetzen?</string>
+    <string name="simple_reset_message">Eigene Einstellungen für Auflösung, Bildrate, Bitrate, Codec, HDR, Stream-Flüssigkeit und Bildqualität werden ersetzt. Auch die Einstellungen zur automatischen Bitrate für einzelne PCs werden gelöscht. Der Konsolenmodus bleibt unverändert.</string>
 </resources>

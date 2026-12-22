@@ -3,7 +3,7 @@
     <string name="conn_back">戻る</string>
     <string name="conn_test_network">ネットワークをテスト</string>
     <string name="title_conntest_auto">失敗後にネットワークを自動でテスト</string>
-    <string name="summary_conntest_auto">ストリームを開始できない場合や中断した場合、またはアドレスで追加した PC に接続できない場合に、ネットワークテストを自動で実行し、公開 IP アドレスをテストサーバーに送信します。自動テストを止めるにはこの設定をオフにしてください。手動テストは引き続き使えます。</string>
-    <string name="nettest_text_clear">このネットワークはストリームを通します。それでも失敗する場合は、PC のファイアウォールを確認してください。</string>
+    <string name="summary_conntest_auto">ストリームを開始できない場合や中断した場合、またはアドレスで追加した PC に接続できない場合に、ネットワークテストを自動で実行し、パブリック IP アドレスをテストサーバーに送信します。自動テストを止めるには、この設定をオフにしてください。「ネットワークをテスト」は引き続き手動で使えます。</string>
+    <string name="nettest_text_clear">このネットワークではストリーミングが可能です。それでも失敗する場合は、PC のファイアウォールを確認してください。</string>
     <string name="nettest_text_unknown">テストを完了できませんでした。</string>
 </resources>

@@ -2,8 +2,8 @@
 <resources>
     <string name="conn_back">Quay lại</string>
     <string name="conn_test_network">Kiểm tra mạng</string>
-    <string name="title_conntest_auto">Tự động kiểm tra mạng sau lỗi</string>
-    <string name="summary_conntest_auto">Tự chạy kiểm tra mạng khi một buổi phát trực tuyến không thể bắt đầu hoặc bị dừng, hoặc khi không thể liên hệ với PC được thêm bằng địa chỉ, đồng thời gửi địa chỉ IP công khai của bạn tới máy chủ kiểm tra. Hãy tắt tính năng này để dừng kiểm tra tự động; kiểm tra mạng thủ công vẫn hoạt động.</string>
+    <string name="title_conntest_auto">Tự động kiểm tra mạng khi gặp lỗi</string>
+    <string name="summary_conntest_auto">Tự kiểm tra mạng khi stream không bắt đầu được hoặc bị dừng, hoặc khi không kết nối được với PC đã thêm bằng địa chỉ; việc này gửi địa chỉ IP công khai của bạn tới máy chủ kiểm tra. Tắt để dừng kiểm tra tự động; bạn vẫn có thể tự chạy “Kiểm tra mạng”.</string>
     <string name="nettest_text_clear">Mạng này cho phép stream đi qua. Nếu stream vẫn lỗi, hãy kiểm tra tường lửa trên PC.</string>
     <string name="nettest_text_unknown">Không thể hoàn tất kiểm tra.</string>
 </resources>

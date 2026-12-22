@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_touch_off_help">觸控已關閉。向後滑動或按返回鍵可開啟控制中心。</string>
+    <string name="stream_touch_off_help">觸控已關閉。以返回手勢滑動或按返回鍵可開啟控制中心。</string>
     <string name="title_local_cursor_speed">本機游標速度</string>
     <string name="title_trackpad_acceleration">觸控板加速</string>
-    <string name="summary_trackpad_acceleration">慢速滑動可精準瞄準，快速滑動則移動更遠。關閉即可使用 1:1 移動；下次串流生效。</string>
+    <string name="summary_trackpad_acceleration">慢速滑動可精準移動，快速滑動則移動更遠。關閉後以 1:1 移動；下次串流時生效。</string>
     <string-array name="trackpad_acceleration_curve_names">
         <item>@string/settings_choice_off</item>
-        <item>輕</item>
-        <item>中</item>
+        <item>平緩</item>
+        <item>中等</item>
         <item>強</item>
     </string-array>
     <string name="title_trackpad_momentum">觸控板輕滑慣性</string>
-    <string name="summary_trackpad_momentum">快速輕滑後讓游標短暫滑行，再次輕觸即可立即停止。適用於觸控板與本地游標模式。</string>
+    <string name="summary_trackpad_momentum">快速輕滑後讓游標短暫滑行，再次觸碰即可立即停止。適用於觸控板與本機游標模式。</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
         <item>短</item>
@@ -19,7 +19,7 @@
         <item>長</item>
     </string-array>
     <string name="title_trackpad_area">觸控板區域</string>
-    <string name="summary_trackpad_area">回應觸控板與本地游標手勢的螢幕區域。選擇單邊半螢幕可讓另一隻拇指自在放置。</string>
+    <string name="summary_trackpad_area">可使用觸控板與本機游標手勢的螢幕區域。選擇半邊螢幕，另一隻拇指就能自由擺放。</string>
     <string-array name="trackpad_area_names">
         <item>全螢幕</item>
         <item>右半邊</item>
@@ -28,21 +28,21 @@
         <item>上半邊</item>
     </string-array>
     <string name="title_three_finger_tap">三指輕觸</string>
-    <string name="summary_three_finger_tap">三指快速輕點動作：Android 鍵盤、電腦鍵盤（含 F 鍵/Ctrl/Win）、鍵盤與滑鼠面板、中鍵點擊或關閉。</string>
+    <string name="summary_three_finger_tap">快速三指輕觸的動作：Android 鍵盤、電腦鍵盤（含 F 鍵/Ctrl/Win）、鍵盤與滑鼠面板、按中鍵或關閉。</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
-        <item>中鍵點擊</item>
+        <item>按中鍵</item>
         <item>@string/desktop_controls_open</item>
         <item>@string/stream_disabled</item>
         <item>@string/pc_keyboard_title</item>
     </string-array>
     <string name="stream_cursor_shape_rejected">Nightjar 無法繪製電腦的游標形狀，因此顯示預設箭頭。</string>
-    <string name="title_four_finger_tap">四指輕點</string>
-    <string name="summary_four_finger_tap">四指快速輕點動作：Android 鍵盤、電腦鍵盤（含 F 鍵/Ctrl/Win）、鍵盤與滑鼠面板、中鍵點擊或關閉。</string>
-    <string name="title_multi_touch_finger_taps">多點觸控模式下的多指輕點</string>
-    <string name="title_finger_tap_on_cancel">復原遭取消的多指輕點</string>
-    <string name="summary_finger_tap_on_cancel">當 Android 提早取消手勢時仍觸發三指與四指輕點動作。僅在多指輕點無法辨識時啟用。</string>
-    <string name="summary_multi_touch_finger_taps">在多點觸控模式下觸發三指與四指輕點快速鍵，而不是將這些點擊傳送給電腦。</string>
-    <string name="title_pinch_to_zoom">雙指捏合縮放</string>
+    <string name="title_four_finger_tap">四指輕觸</string>
+    <string name="summary_four_finger_tap">快速四指輕觸的動作：Android 鍵盤、電腦鍵盤（含 F 鍵/Ctrl/Win）、鍵盤與滑鼠面板、按中鍵或關閉。</string>
+    <string name="title_multi_touch_finger_taps">多點觸控模式下的多指輕觸</string>
+    <string name="title_finger_tap_on_cancel">恢復遭取消的多指輕觸</string>
+    <string name="summary_finger_tap_on_cancel">Android 提早取消手勢時，仍執行三指與四指輕觸的動作。僅在多指輕觸無法辨識時啟用。</string>
+    <string name="summary_multi_touch_finger_taps">在多點觸控模式下執行三指與四指輕觸的快速動作，而不將這些觸控傳送給電腦。</string>
+    <string name="title_pinch_to_zoom">雙指縮放</string>
     <string name="summary_pinch_to_zoom">在觸控模式下隨時以雙指縮放與平移串流畫面。若要保留雙指手勢供捲動使用，請保持關閉。</string>
 </resources>

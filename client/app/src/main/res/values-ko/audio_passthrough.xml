@@ -3,7 +3,7 @@
     <string name="title_checkbox_audio_passthrough">오디오 패스스루</string>
     <string name="summary_checkbox_audio_passthrough">호환되는 TV, 사운드바, 리시버로 네이티브 Dolby 또는 멀티채널 PCM을 직접 전송합니다. Dolby는 최대 약 30 ms 지연이 추가되며 PC 지원이 필요합니다.</string>
     <string name="title_list_audio_passthrough_format">패스스루 형식</string>
-    <string name="summary_list_audio_passthrough_format">자동은 PCM을 우선합니다. 다음 스트림에서 스테레오 또는 5.1채널에 Dolby를 선택할 수 있습니다. 사용할 수 없으면 Opus를 사용합니다.</string>
+    <string name="summary_list_audio_passthrough_format">‘자동’은 PCM을 우선합니다. 다음 스트림부터 스테레오나 5.1채널을 Dolby로 들으려면 Dolby를 선택하세요. 사용할 수 없으면 Opus를 사용합니다.</string>
     <string name="audio_passthrough_auto">자동</string>
     <string name="audio_passthrough_ac3">Dolby Digital (AC3)만 사용</string>
     <string name="audio_passthrough_eac3">Dolby Digital Plus (E-AC3)만 사용</string>

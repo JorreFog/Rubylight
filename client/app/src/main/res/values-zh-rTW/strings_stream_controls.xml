@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_touch_mode">觸控模式</string>
-    <string name="stream_controls_show">顯示螢幕控制按鈕</string>
-    <string name="stream_controls_hide">隱藏螢幕控制按鈕</string>
-    <string name="stream_controls_layout">編輯控制器版面配置</string>
+    <string name="stream_controls_show">顯示虛擬手把</string>
+    <string name="stream_controls_hide">隱藏虛擬手把</string>
+    <string name="stream_controls_layout">編輯虛擬手把版面配置</string>
     <string name="stream_reconnect">重新連線串流</string>
-    <string name="stream_reconnecting">正在重新連線至執行中的應用程式…</string>
+    <string name="stream_reconnecting">正在重新連線到執行中的應用程式…</string>
     <string name="stream_native_touch_help">觸控會直接操作電腦。\n開啟控制中心即可使用鍵盤。</string>
     <string name="stream_native_touch_fallback">這部電腦不支援多點觸控，因此觸控會移動滑鼠。</string>
     <string-array name="stream_touch_modes">

@@ -8,7 +8,7 @@
         <item>Pixels 1:1</item>
         <item>Ajuste seguro</item>
     </string-array>
-    <string name="video_scaling_help">Ajustar: mostra a imagem inteira com faixas se as proporções diferirem.\nPreencher (cortar): preenche a tela sem distorção, cortando o excesso.\nEsticar: preenche a tela esticando a imagem.\nPixels 1:1: exibe nos pixels nativos da transmissão (bordas se menor, cortado se maior).\nAjuste seguro: como Ajustar, mantendo distância de recortes de câmera e cantos arredondados.\n\nPosição do vídeo alinha Ajustar ou 1:1 ao topo. O zoom com pinça funciona em todos os modos.</string>
+    <string name="video_scaling_help">Ajustar: mostra a imagem inteira com faixas se as proporções diferirem.\nPreencher (cortar): preenche a tela sem distorção, cortando o excesso.\nEsticar: preenche a tela esticando a imagem.\nPixels 1:1: exibe os pixels nativos da transmissão (com bordas se for menor, cortada se for maior).\nAjuste seguro: como Ajustar, mantendo distância de recortes de câmera e cantos arredondados.\n\n“Posição do vídeo” alinha Ajustar ou Pixels 1:1 ao topo. O gesto de pinça para zoom funciona em todos os modos.</string>
     <string name="title_video_alignment">Posição do vídeo</string>
     <string name="summary_video_alignment">Posiciona o vídeo em Ajustar ou 1:1 no centro ou alinhado ao topo da tela.</string>
     <string-array name="video_alignment_names">

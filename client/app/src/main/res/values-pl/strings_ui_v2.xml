@@ -6,12 +6,12 @@
     <string name="settings_debug_summary">Rozwiązywanie problemów i diagnostyka</string>
     <string name="settings_custom">Niestandardowe</string>
     <string name="setting_help">Informacje: %1$s</string>
-    <string name="stream_presets_help_title">Informacje o profilach</string>
+    <string name="stream_presets_help_title">Informacje o szablonach</string>
     <string name="settings_version">Wersja %1$s</string>
     <string name="settings_source">Kod źródłowy i licencje</string>
     <string name="settings_support_development">Wesprzyj rozwój</string>
     <string name="settings_csv_summary">Eksportuj ostatnie wyniki testu opóźnienia jako plik CSV.</string>
-    <string name="host_profile_footer">Zapisz ustawienia strumienia przed wyjściem. Tryb wyświetlania zapisuje się osobno przyciskiem Zapisz tryb wyświetlania w jego oknie. Zmiany obowiązują od następnego strumienia.</string>
+    <string name="host_profile_footer">Zapisz ustawienia strumienia przed wyjściem. Tryb ekranu zapisuje się osobno przyciskiem „Zapisz tryb ekranu” w swoim oknie. Zmiany obowiązują od następnego strumienia.</string>
     <string name="stream_overlay_menu">Nakładka</string>
     <string name="stream_bitrate_manual">Ustaw szybkość transmisji</string>
     <string-array name="stream_preset_names">

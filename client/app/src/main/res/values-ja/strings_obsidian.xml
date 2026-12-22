@@ -8,6 +8,6 @@
     <string name="game_info_critics">批評家</string>
     <string name="game_info_released">発売年</string>
     <string name="game_info_publisher">パブリッシャー</string>
-    <string name="game_info_ratings_count">%1$s件の評価</string>
+    <string name="game_info_ratings_count">%1$s 件の評価</string>
     <string name="search_title">検索</string>
 </resources>

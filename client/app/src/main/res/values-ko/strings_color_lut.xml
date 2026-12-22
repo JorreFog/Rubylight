@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="color_lut_title">색상 보정 (3D LUT)</string>
+    <string name="color_lut_title">색상 보정(3D LUT)</string>
     <string name="color_lut_summary">디스플레이별 SDR 및 HDR10 색상 보정용 Adobe .cube 3D LUT 가져오기</string>
-    <string name="color_lut_off">꺼짐</string>
+    <string name="color_lut_off">사용 안함</string>
     <string name="color_lut_disabled">비활성화됨</string>
     <string name="color_lut_display_header">디스플레이: %1$s</string>
     <string name="color_lut_explanation">이 디스플레이에 SDR 및 HDR10용 개별 Adobe .cube 3D LUT 파일(최대 65×65×65)을 가져옵니다. 톤 매핑, 스케일링, Frame Warp 이후에 적용되며 오버레이는 변경되지 않습니다.</string>

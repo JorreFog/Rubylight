@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_usb_forwarding">USB 전달</string>
-    <string name="summary_usb_forwarding">연결된 USB 장치(드로잉 태블릿, 보안 키 등)를 제어 센터에서 PC로 전달합니다. PC 지원이 필요합니다.</string>
+    <string name="summary_usb_forwarding">연결된 USB 장치(그래픽 태블릿, 보안 키 등)를 제어 센터에서 PC로 전달합니다. PC 지원이 필요합니다.</string>
     <string name="stream_usb_devices">USB 장치</string>
     <string name="usb_forwarding_pick_title">USB 장치 전달</string>
     <string name="usb_forwarding_auto_button">자동</string>
@@ -30,7 +30,7 @@
     <string name="usb_forwarding_code_device">이 기기에서 열 수 없습니다</string>
     <string name="usb_forwarding_code_invalid">이름이나 주소를 보낼 수 없습니다</string>
     <string name="usb_forwarding_code_host">PC에 연결할 수 없습니다</string>
-    <string name="usb_forwarding_hidden_button">숨긴 기기</string>
+    <string name="usb_forwarding_hidden_button">숨긴 장치</string>
     <string name="usb_forwarding_hidden_title">USB 전달에서 숨기기</string>
-    <string name="usb_forwarding_all_hidden">연결된 모든 USB 기기가 숨겨져 있습니다. 숨긴 기기를 열어 다시 표시하세요.</string>
+    <string name="usb_forwarding_all_hidden">연결된 모든 USB 장치가 숨겨져 있습니다. 다시 표시하려면 ‘숨긴 장치’를 여세요.</string>
 </resources>

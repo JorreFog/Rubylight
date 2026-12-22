@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_stream_orientation">Орієнтація</string>
-    <string name="summary_stream_orientation">Керує поворотом екрана під час потоку. Автоматично фіксує телефони горизонтально й дозволяє поворот на планшетах.</string>
+    <string name="summary_stream_orientation">Керує поворотом екрана під час трансляції. «Автоматично» фіксує телефони в альбомній орієнтації, а планшетам дозволяє повертатися.</string>
     <string-array name="stream_orientation_names">
         <item>Автоматично</item>
         <item>Альбомна</item>
@@ -13,5 +13,5 @@
     <string name="stream_orientation_scaled">Цей ПК зберігає форму трансляції, поки вона триває, тому зображення вписується в повернутий екран.</string>
     <string name="stream_orientation_decoder_limit">Декодер цього пристрою не підтримує повернутий розмір, тому трансляція зберігає форму й вписується в екран.</string>
     <string name="stream_flip_screen">Перевернути екран на 180°</string>
-    <string name="stream_flip_unavailable">Перевертання екрана недоступне у вікні та на зовнішньому дисплеї.</string>
+    <string name="stream_flip_unavailable">Екран не можна перевернути у віконному режимі та на зовнішньому дисплеї.</string>
 </resources>

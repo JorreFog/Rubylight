@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_rumble_feel">Vibration</string>
-    <string name="summary_list_rumble_feel">Passt die Vibrationsstärke an. Standard nutzt die Original-Vibration des Spiels; Stark verstärkt schwache Vibration bei kleinen Motoren, Dezent mildert starke Vibration.</string>
+    <string name="summary_list_rumble_feel">Passt die Vibrationsstärke an. „Standard“ nutzt die Original-Vibration des Spiels; „Stark“ verstärkt schwache Vibration bei kleinen Motoren, „Dezent“ mildert starke Vibration.</string>
     <string name="rumble_feel_standard">Standard</string>
     <string name="rumble_feel_strong">Stark</string>
     <string name="rumble_feel_subtle">Dezent</string>

@@ -4,7 +4,7 @@
     <string name="overlay_compact_fps">%1$s FPS</string>
     <string name="overlay_compact_screen_hz">%1$s Hz 屏幕</string>
     <string name="overlay_compact_rtt">RTT %1$s ms</string>
-    <string name="overlay_compact_loss">丢包 %1$s%%</string>
+    <string name="overlay_compact_loss">丢帧 %1$s%%</string>
     <string name="overlay_micro">微型</string>
     <string name="overlay_micro_rtt">%1$sms</string>
     <string name="overlay_micro_loss">%1$s%%</string>
@@ -62,19 +62,19 @@
     <string name="title_floating_menu_button">悬浮菜单按钮</string>
     <string name="summary_floating_menu_button">显示一个可拖动的屏幕按钮，轻点一次即可打开控制中心。</string>
     <string name="stream_tile_keyboard">键盘</string>
-    <string name="stream_tile_pc_keyboard">PC 键盘</string>
+    <string name="stream_tile_pc_keyboard">电脑键盘</string>
     <string name="stream_tile_mouse">鼠标</string>
     <string name="stream_tile_overlay">叠加层</string>
     <string name="stream_tile_shortcuts">快捷键</string>
     <string name="stream_tile_microphone">麦克风</string>
     <string name="stream_tile_touch_mode">触控模式</string>
-    <string name="stream_tile_onscreen_controls">屏幕按键</string>
+    <string name="stream_tile_onscreen_controls">虚拟手柄</string>
     <string name="stream_tile_quality">画质</string>
     <string name="stream_tile_video_output">视频输出</string>
     <string name="stream_tile_zoom">缩放</string>
     <string name="stream_tile_send_clipboard">发送剪贴板</string>
     <string name="stream_tile_get_clipboard">获取剪贴板</string>
-    <string name="stream_tile_pc_commands">PC 命令</string>
+    <string name="stream_tile_pc_commands">电脑命令</string>
     <string name="stream_tile_diagnostics">诊断</string>
     <string name="stream_tile_session_graphics">会话与图形</string>
     <string name="stream_tile_suspend_game">暂停游戏</string>
@@ -122,7 +122,7 @@
     <string name="dvr_clips_loading">正在加载已保存的片段…</string>
     <string name="dvr_clips_empty">此电脑上尚未保存任何片段。</string>
     <string name="dvr_clips_downloading">正在下载 %1$s…</string>
-    <string name="dvr_clips_save">保存到影片</string>
+    <string name="dvr_clips_save">保存到 Movies</string>
     <string name="dvr_clips_save_and_share">保存并分享</string>
     <string name="dvr_clips_saved">已保存到 Movies/Nightjar：%1$s</string>
     <string name="dvr_clips_share_title">分享片段</string>
@@ -144,6 +144,6 @@
     <string name="dvr_clips_cancelling">正在取消…</string>
     <string name="dvr_clips_download_cancelled">已取消下载</string>
     <string name="stream_menu_hint_connecting">游戏中：%1$s</string>
-    <string name="stream_no_controller">未连接手柄。大多数游戏都需要手柄：请用线缆连接，或在电视的蓝牙设置中配对。</string>
+    <string name="stream_no_controller">未连接手柄。大多数游戏都需要手柄：请用数据线连接，或在电视的蓝牙设置中配对。</string>
     <string name="stream_controller_lost">手柄已断开连接。请检查电量并重新开启，或连接其他手柄。</string>
 </resources>

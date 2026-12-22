@@ -2,7 +2,7 @@
 <resources>
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">顯示偵錯設定</string>
-    <string name="summary_show_debug_settings">顯示用於疑難排解與效能測試的偵錯區塊。即使關閉，任何已變更的偵錯設定仍會保持可見。</string>
+    <string name="summary_show_debug_settings">顯示用於疑難排解與效能測試的「偵錯」區段。即使關閉，任何已變更的偵錯設定仍會保持可見。</string>
     <string name="tag_unused_no_touchpad">未使用：未連接觸控板</string>
     <string name="tag_unused_no_mouse">未使用：未連接滑鼠</string>
     <string name="tag_unused_no_mouse_or_touchpad">未使用：未連接滑鼠或觸控板</string>

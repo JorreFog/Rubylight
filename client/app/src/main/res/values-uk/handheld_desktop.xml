@@ -5,10 +5,10 @@
     <string name="touch_layout_hide">Сховати ігрові кнопки</string>
     <string name="touch_layout_add">Додати елемент керування</string>
     <string name="touch_layout_move">Перемістити ігрові кнопки</string>
-    <string name="touch_layout_save">Зберегти розкладку і грати</string>
-    <string name="touch_layout_move_help">Перетягуйте кнопки, щоб розмістити їх. Під час переміщення сенсорне введення призупинено. Коли закінчите, поверніться сюди й виберіть «Зберегти розкладку і грати».</string>
+    <string name="touch_layout_save">Зберегти розкладку й грати</string>
+    <string name="touch_layout_move_help">Перетягуйте кнопки, щоб розмістити їх. Поки ви їх переміщуєте, сенсорне введення призупинено. Коли закінчите, поверніться сюди й виберіть «Зберегти розкладку й грати».</string>
     <string name="touch_layout_import">Імпортувати розкладку</string>
-    <string name="touch_layout_export">Експортувати або поділитися розкладкою</string>
+    <string name="touch_layout_export">Експортувати розкладку або поділитися нею</string>
     <string name="touch_layout_import_help">Вставте розкладку Nightjar, якою з вами поділилися, або розкладку клавіатури чи файл власних клавіш Artemis. «Замінити» змінює лише цю гру на цьому ПК. Недійсні розкладки не змінюють ваших елементів керування.</string>
     <string name="touch_layout_paste">Вставити JSON розкладки</string>
     <string name="touch_layout_copy">Копіювати JSON</string>
@@ -20,23 +20,23 @@
     <string name="touch_layout_binding_help">Приклади: W, CTRL + C, SPACE. MOUSE_1 — ліва, MOUSE_2 — середня, MOUSE_3 — права, MOUSE_4 — назад, MOUSE_5 — вперед.</string>
     <string name="touch_layout_width">Ширина (% поверхні керування, 4–80)</string>
     <string name="touch_layout_height">Висота (% поверхні керування, 4–80)</string>
-    <string name="touch_layout_toggle">Торкніться, щоб утримувати; ще раз, щоб відпустити</string>
-    <string name="touch_layout_hold">Утримувати під час натискання</string>
+    <string name="touch_layout_toggle">Торкніться, щоб утримувати; торкніться ще раз, щоб відпустити</string>
+    <string name="touch_layout_hold">Утримувати, поки натиснуто</string>
     <string name="touch_layout_pressed">Утримується</string>
     <string name="touch_layout_released">Відпущено</string>
-    <string name="touch_layout_invalid">Перевірте назву, клавіші або кнопку та чи числа в допустимих межах.</string>
+    <string name="touch_layout_invalid">Перевірте назву, клавіші чи кнопку, а також чи числа в допустимих межах.</string>
     <string name="desktop_zoom_enable">Увімкнути масштабування й панорамування</string>
     <string name="desktop_zoom_disable">Вимкнути масштабування й панорамування</string>
     <string name="desktop_zoom_reset">Скинути масштаб</string>
     <string name="desktop_zoom_help">Зводьте або розводьте два пальці, щоб масштабувати від 0,5× до 4×; перетягуйте двома пальцями, щоб вільно переміщувати зображення, зокрема на чорні поля. Один палець працює у вибраному сенсорному режимі. Поки масштабування ввімкнено, воно замінює прокручування двома пальцями.</string>
-    <string name="desktop_output">Відеовихід (перепідключає трансляцію)</string>
+    <string name="desktop_output">Вивід відео (трансляція підключиться знову)</string>
     <string name="desktop_output_device">Цей пристрій</string>
-    <string name="desktop_touchpad_help">Відео виводиться на зовнішній дисплей. Використовуйте цей екран як тачпад. Клавіатура, ігрові кнопки та Центр керування залишаються доступними тут.</string>
+    <string name="desktop_touchpad_help">Відео виводиться на зовнішній дисплей. Використовуйте цей екран як тачпад. Клавіатура, ігрові кнопки та Центр керування залишаються тут.</string>
     <string name="desktop_pacing_fallback">Зовнішній дисплей: кадри показуються одразу після надходження.</string>
     <string name="desktop_display_unavailable">Жоден зовнішній дисплей не може показати трансляцію, тому вона залишається на цьому пристрої.</string>
-    <string name="controller_axes_title">Стіки, тригери та D-pad</string>
-    <string name="controller_axes_configured">Власне призначення осей або D-pad; діє з наступної трансляції</string>
-    <string name="controller_axes_source">Введення для %1$s</string>
+    <string name="controller_axes_title">Стіки, тригери та хрестовина</string>
+    <string name="controller_axes_configured">Власне призначення осей або хрестовини; діє з наступної трансляції</string>
+    <string name="controller_axes_source">Що керує: %1$s</string>
     <string name="controller_axes_inverted">%1$s (інвертовано)</string>
     <string-array name="controller_axes">
         <item>Лівий стік по горизонталі</item>
@@ -45,17 +45,17 @@
         <item>Правий стік по вертикалі</item>
         <item>Лівий тригер</item>
         <item>Правий тригер</item>
-        <item>D-pad вгору</item>
-        <item>D-pad вниз</item>
-        <item>D-pad вліво</item>
-        <item>D-pad вправо</item>
+        <item>Хрестовина вгору</item>
+        <item>Хрестовина вниз</item>
+        <item>Хрестовина вліво</item>
+        <item>Хрестовина вправо</item>
     </string-array>
     <string-array name="controller_dpad_targets">
         <item>Нічого</item>
-        <item>D-pad вгору</item>
-        <item>D-pad вниз</item>
-        <item>D-pad вліво</item>
-        <item>D-pad вправо</item>
+        <item>Хрестовина вгору</item>
+        <item>Хрестовина вниз</item>
+        <item>Хрестовина вліво</item>
+        <item>Хрестовина вправо</item>
         <item>A</item>
         <item>B</item>
         <item>X</item>

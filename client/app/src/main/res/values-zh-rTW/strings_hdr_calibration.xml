@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hdr_calibration_title">HDR 顯示器校準</string>
-    <string name="hdr_calibration_summary">測量此顯示器的黑階、峰值亮度與全螢幕持續亮度以搭配 Rubylight HDR</string>
+    <string name="hdr_calibration_summary">測量此顯示器的黑階、峰值亮度與全畫面亮度，供 Rubylight HDR 使用</string>
     <string name="hdr_calibration_not_calibrated">尚未校準</string>
-    <string name="hdr_calibration_step_badge">步驟 %1$d / 3</string>
+    <string name="hdr_calibration_step_badge">第 %1$d 步，共 3 步</string>
     <string name="hdr_calibration_step_min_title">最低亮度（黑階）</string>
-    <string name="hdr_calibration_step_min_hint">調低至內部方塊剛好融入黑色區域中。</string>
-    <string name="hdr_calibration_step_peak_title">峰值亮度（10% 視窗）</string>
-    <string name="hdr_calibration_step_peak_hint">調高至內部方塊剛好融入高亮區域中。</string>
-    <string name="hdr_calibration_step_fall_title">全螢幕持續亮度</string>
-    <string name="hdr_calibration_step_fall_hint">調高至內部方塊剛好融入全螢幕白色背景中。</string>
+    <string name="hdr_calibration_step_min_hint">調低到內部方塊剛好融入黑色區域為止。</string>
+    <string name="hdr_calibration_step_peak_title">峰值亮度（10% 區域）</string>
+    <string name="hdr_calibration_step_peak_hint">調高到內部方塊剛好融入高亮區域為止。</string>
+    <string name="hdr_calibration_step_fall_title">全畫面持續亮度</string>
+    <string name="hdr_calibration_step_fall_hint">調高到內部方塊剛好融入全螢幕畫面為止。</string>
     <string name="hdr_calibration_sdr_preview">SDR 預覽模式 — 請在此顯示器上開啟 HDR 以進行準確校準。</string>
     <string name="hdr_calibration_nits_fine">%1$.3f 尼特</string>
     <string name="hdr_calibration_nits_int">%1$d 尼特</string>
@@ -19,17 +19,17 @@
     <string name="hdr_calibration_next">下一步</string>
     <string name="hdr_calibration_save">儲存校準</string>
     <string name="hdr_calibration_reset_step">重設此步驟</string>
-    <string name="hdr_calibration_clear_saved">清除已儲存</string>
-    <string name="hdr_calibration_controls_hint">左/右：微調 · 長按、L1/R1 或 −−/++：大步調整 · OK/A：下一步 · 返回/B：上一步</string>
+    <string name="hdr_calibration_clear_saved">清除儲存的校準</string>
+    <string name="hdr_calibration_controls_hint">左/右：微調 · 按住、L1/R1 或 −−/++：大幅調整 · OK/A：下一步 · Back/B：上一步</string>
     <string name="hdr_calibration_coarse_down_cd">大幅降低</string>
     <string name="hdr_calibration_fine_down_cd">降低</string>
     <string name="hdr_calibration_fine_up_cd">提高</string>
     <string name="hdr_calibration_coarse_up_cd">大幅提高</string>
     <string name="hdr_calibration_enter_values">輸入數值</string>
     <string name="hdr_calibration_enter_values_title">輸入亮度數值</string>
-    <string name="hdr_calibration_enter_min_label">最低亮度 / 黑階 (0.000–0.500 尼特)</string>
-    <string name="hdr_calibration_enter_peak_label">峰值亮度 (200–4000 尼特)</string>
-    <string name="hdr_calibration_enter_fall_label">全螢幕持續亮度 (100–2000 尼特)</string>
+    <string name="hdr_calibration_enter_min_label">黑階（0.000–0.500 尼特）</string>
+    <string name="hdr_calibration_enter_peak_label">峰值亮度（200–4000 尼特）</string>
+    <string name="hdr_calibration_enter_fall_label">全畫面持續亮度（100–2000 尼特）</string>
     <string name="hdr_calibration_enter_apply">套用</string>
-    <string name="hdr_calibration_enter_invalid">請輸入有效的尼特亮度數值。</string>
+    <string name="hdr_calibration_enter_invalid">請輸入有效的亮度數值（尼特）。</string>
 </resources>

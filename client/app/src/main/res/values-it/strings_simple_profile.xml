@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="simple_reset_title">Ripristinare le impostazioni di streaming?</string>
+    <string name="simple_reset_title">Ripristinare le impostazioni dello stream?</string>
     <string name="simple_reset_message">Le impostazioni personalizzate di risoluzione, frequenza dei fotogrammi, bitrate, codec, HDR, fluidità e qualità dell’immagine verranno sostituite. Verranno eliminate anche le preferenze per il bitrate automatico dei singoli PC. La modalità console non cambia.</string>
 </resources>

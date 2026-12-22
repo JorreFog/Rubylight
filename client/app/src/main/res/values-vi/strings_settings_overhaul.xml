@@ -7,14 +7,14 @@
     <string name="settings_from_main">Từ cài đặt chính</string>
     <string name="settings_show_details">Hiện chi tiết</string>
     <string name="settings_hide_details">Ẩn chi tiết</string>
-    <string name="settings_essentials">Thiết yếu</string>
+    <string name="settings_essentials">Cơ bản</string>
     <string name="settings_defaults_scope">Áp dụng cho mọi PC và trò chơi trừ khi có cài đặt riêng</string>
     <string name="settings_customize">Tùy chỉnh cho một PC hoặc trò chơi</string>
     <string name="settings_only_changes">Chỉ những cài đặt bạn thay đổi ở đây mới ghi đè giá trị mặc định.</string>
-    <string name="settings_overrides">Ngoại lệ và hồ sơ</string>
-    <string name="settings_reset_overrides">Đặt lại ngoại lệ</string>
+    <string name="settings_overrides">Cài đặt riêng và hồ sơ</string>
+    <string name="settings_reset_overrides">Đặt lại cài đặt riêng</string>
     <string name="settings_categories">Duyệt theo danh mục</string>
     <string name="game_uses_defaults">Dùng cài đặt mặc định</string>
-    <string name="game_uses_overrides">Tùy chỉnh riêng cho trò chơi này</string>
+    <string name="game_uses_overrides">Cài đặt riêng cho trò chơi này</string>
     <string name="game_uses_pc">Dùng cài đặt của PC này</string>
 </resources>

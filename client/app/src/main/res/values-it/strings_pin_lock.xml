@@ -28,7 +28,7 @@
     <string name="pin_grace_hour">1 ora</string>
     <string name="pin_remove_title">Rimuovere il PIN?</string>
     <string name="pin_remove_message">Nightjar non chiederà più un PIN.</string>
-    <string name="pin_footer">Se dimentichi il PIN, l’unico modo per reimpostarlo è cancellare i dati di Nightjar nelle impostazioni di Android. Questo rimuove anche i tuoi PC associati, che dovrai associare di nuovo.</string>
+    <string name="pin_footer">Se dimentichi il PIN, l’unico modo per reimpostarlo è cancellare i dati di Nightjar nelle impostazioni di Android. Questo rimuove anche i tuoi PC accoppiati, che dovrai accoppiare di nuovo.</string>
     <string name="pin_title_app">Nightjar è bloccato</string>
     <string name="pin_title_enter">Inserisci il PIN</string>
     <string name="pin_title_choose">Scegli un PIN</string>
@@ -56,5 +56,5 @@
     <string name="pin_row_1">Riga 1: 1, 2, 3</string>
     <string name="pin_row_2">Riga 2: 4, 5, 6</string>
     <string name="pin_row_3">Riga 3: 7, 8, 9</string>
-    <string name="pin_row_4">Riga 4: Elimina, 0, Conferma</string>
+    <string name="pin_row_4">Riga 4: Cancella, 0, Conferma</string>
 </resources>

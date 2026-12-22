@@ -4,9 +4,9 @@
     <string name="touch_gyro_always">Завжди під час гри</string>
     <string name="touch_gyro_hold">Поки натиснуто будь-яку вибрану кнопку</string>
     <string name="touch_gyro_move">Перенести прицілювання гіроскопом у цю зону?</string>
-    <string name="touch_gyro_add">Спочатку додайте власну кнопку.</string>
+    <string name="touch_gyro_add">Спершу додайте власну кнопку.</string>
     <string name="touch_gyro_sensitivity">Чутливість гіроскопа</string>
     <string name="touch_gyro_accel">Прискорення гіроскопа</string>
-    <string name="touch_gyro_forwarded">Прицілювання призупинено. Гіроскоп пристрою вже використовується для відстеження рухів контролера.</string>
-    <string name="touch_gyro_unavailable">Прицілювання недоступне. Справного гіроскопа не знайдено.</string>
+    <string name="touch_gyro_forwarded">Прицілювання гіроскопом призупинено. Гіроскоп пристрою вже використовується для рухів контролера.</string>
+    <string name="touch_gyro_unavailable">Прицілювання гіроскопом недоступне. Справного гіроскопа не знайдено.</string>
 </resources>

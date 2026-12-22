@@ -3,7 +3,7 @@
     <string name="title_checkbox_audio_passthrough">Audio-Passthrough</string>
     <string name="summary_checkbox_audio_passthrough">Sendet natives Dolby oder Mehrkanal-PCM direkt an kompatible TVs, Soundbars oder Receiver. Dolby fügt bis zu ~30 ms Verzögerung hinzu; erfordert PC-Unterstützung.</string>
     <string name="title_list_audio_passthrough_format">Passthrough-Format</string>
-    <string name="summary_list_audio_passthrough_format">Automatisch bevorzugt PCM. Wähle Dolby für Stereo oder 5.1 beim nächsten Stream. Falls Dolby nicht verfügbar ist, wird Opus verwendet.</string>
+    <string name="summary_list_audio_passthrough_format">„Automatisch“ bevorzugt PCM. Wähle Dolby für Stereo oder 5.1 beim nächsten Stream. Falls Dolby nicht verfügbar ist, wird Opus verwendet.</string>
     <string name="audio_passthrough_auto">Automatisch</string>
     <string name="audio_passthrough_ac3">Nur Dolby Digital (AC3)</string>
     <string name="audio_passthrough_eac3">Nur Dolby Digital Plus (E-AC3)</string>

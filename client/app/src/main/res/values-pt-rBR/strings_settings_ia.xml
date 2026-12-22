@@ -11,7 +11,7 @@
     <string name="settings_category_pc_display">Tela do PC</string>
     <string name="settings_category_usb">USB</string>
     <string name="settings_category_keyboard">Teclado</string>
-    <string name="settings_category_diagnostics">Diagnósticos</string>
+    <string name="settings_category_diagnostics">Diagnóstico</string>
     <string name="settings_needs_host_support">Requer suporte do PC</string>
     <string name="settings_help_summary">Guia de configuração, instruções de pareamento e soluções comuns.</string>
     <string name="settings_latency_benchmark_summary">Testa a latência local de decodificação e exibição de vídeo deste dispositivo sem conectar a um PC.</string>

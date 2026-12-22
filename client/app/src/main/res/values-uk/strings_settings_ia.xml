@@ -5,7 +5,7 @@
     <string name="settings_display_no_upscaling">Без масштабування</string>
     <string name="settings_section_audio">Звук</string>
     <string name="settings_section_streaming">Трансляція</string>
-    <string name="settings_section_streaming_summary">Оверлей, картинка в картинці та відновлення мережі</string>
+    <string name="settings_section_streaming_summary">Оверлей, картинка в картинці та відновлення з’єднання</string>
     <string name="settings_category_refresh">Частота оновлення</string>
     <string name="settings_category_image">Зображення</string>
     <string name="settings_category_pc_display">Дисплей ПК</string>
@@ -13,15 +13,15 @@
     <string name="settings_category_keyboard">Клавіатура</string>
     <string name="settings_category_diagnostics">Діагностика</string>
     <string name="settings_needs_host_support">Потрібна підтримка ПК</string>
-    <string name="settings_help_summary">Посібник із налаштування, інструкції зі сполучення та типові рішення.</string>
-    <string name="settings_latency_benchmark_summary">Перевірити локальну затримку декодування та відображення відео на цьому пристрої без під’єднання до ПК.</string>
+    <string name="settings_help_summary">Посібник із налаштування, інструкції зі сполучення та вирішення типових проблем.</string>
+    <string name="settings_latency_benchmark_summary">Перевіряє затримку декодування й показу відео на цьому пристрої без підключення до ПК.</string>
     <string name="upscaling_hdr_short">Не використовується з HDR</string>
     <string name="upscaling_pyrowave_short">PyroWave використовує SGSR</string>
-    <string name="settings_touch_mode_help">Трекпад: перетягуйте для руху курсора, торкніться для клацання.\nТрекпад (жести тачпада): додає перетягування подвійним дотиком, прокручування двома пальцями та інерцію.\nПряме керування мишею: клацає там, де ви торкаєтеся.\nМультитач: надсилає нативне сенсорне введення (без підтримки переходить на «Пряме керування мишею»).\nЛокальний курсор: малює локальний вказівник, що стежить за пальцем; торкніться для клацання.\nСенсор вимкнено: ігнорує дотики під час гри з контролером.</string>
+    <string name="settings_touch_mode_help">«Трекпад»: перетягуйте, щоб рухати курсор, торкніться, щоб клацнути.\n«Трекпад (жести тачпада)»: також перетягування після дотику, прокручування двома пальцями та інерція.\n«Пряме керування мишею»: клацає там, де ви торкаєтеся.\n«Мультитач»: надсилає нативне сенсорне введення (якщо воно не підтримується, діє «Пряме керування мишею»).\n«Локальний курсор»: малює на пристрої вказівник, що йде за пальцем; торкніться, щоб клацнути.\n«Сенсор вимкнено»: ігнорує дотики, поки ви граєте на контролері.</string>
     <string name="resolution_screen">Розмір екрана (%1$s)</string>
     <string name="resolution_screen_cutout">Розмір екрана без вирізу камери (%1$s)</string>
-    <string name="resolution_screen_portrait">Розмір екрана, портретна (%1$s)</string>
-    <string name="resolution_screen_cutout_portrait">Розмір екрана, портретна, без вирізу камери (%1$s)</string>
+    <string name="resolution_screen_portrait">Розмір екрана, книжкова орієнтація (%1$s)</string>
+    <string name="resolution_screen_cutout_portrait">Розмір екрана, книжкова орієнтація, без вирізу камери (%1$s)</string>
     <string name="fps_screen">Частота оновлення екрана (%1$d FPS)</string>
     <string name="resolution_screen_percent">%1$s розміру екрана (%2$s)</string>
 </resources>

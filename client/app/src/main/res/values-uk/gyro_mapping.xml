@@ -2,7 +2,7 @@
 <resources>
     <!-- Налаштування › Керування › Призначення гіроскопа (GyroProfileEditor) -->
     <string name="title_gyro_mapping">Призначення гіроскопа</string>
-    <string name="summary_gyro_mapping">Налаштуйте осі та чутливість прицілювання рухом для кожного контролера. Залиште Стандартна, якщо приціл рухається правильно й зі зручною швидкістю.</string>
+    <string name="summary_gyro_mapping">Змініть осі й чутливість прицілювання рухом для кожного контролера. Залиште «Стандарт», якщо приціл не рухається не туди, надто швидко чи надто повільно.</string>
     <string name="gyro_mapping_device_row">%1$s: %2$s</string>
     <string name="gyro_mapping_choice_title">Гіроскоп %1$s</string>
     <string name="gyro_choice_standard">Стандарт</string>
@@ -11,30 +11,30 @@
     <string name="gyro_choice_new">Новий власний профіль…</string>
     <string name="gyro_profiles_title">Власні профілі</string>
     <string name="gyro_profile_new">Новий профіль…</string>
-    <string name="gyro_profile_edit">Редагувати</string>
+    <string name="gyro_profile_edit">Змінити</string>
     <string name="gyro_profile_duplicate">Дублювати</string>
     <string name="gyro_profile_delete">Видалити</string>
     <string name="gyro_profile_copy_name">Копія %1$s</string>
     <string name="gyro_profile_delete_title">Видалити цей профіль?</string>
-    <string name="gyro_profile_delete_message">Контролери, що використовують %1$s, повернуться до «Стандарту».</string>
+    <string name="gyro_profile_delete_message">Контролери, що використовують %1$s, повернуться до профілю «Стандарт».</string>
     <string name="gyro_profile_create_title">Новий профіль гіроскопа</string>
-    <string name="gyro_profile_edit_title">Редагувати профіль гіроскопа</string>
-    <string name="gyro_profile_help">Для кожного напрямку, який читає гра, виберіть вісь контролера, що ним керує, і переверніть її, якщо він іде не туди. Використайте кожну вісь по одному разу. Чутливості прискорюють або сповільнюють прицілювання рухом.</string>
+    <string name="gyro_profile_edit_title">Змінити профіль гіроскопа</string>
+    <string name="gyro_profile_help">Для кожного напрямку, який читає гра, виберіть вісь контролера, що ним керує, та інвертуйте її, якщо рух іде не в той бік. Використайте кожну вісь один раз. Чутливість прискорює або сповільнює прицілювання рухом.</string>
     <string name="gyro_profile_name">Назва профілю</string>
     <string name="gyro_profile_name_required">Введіть назву</string>
     <string name="gyro_profile_axes_unique">Використайте X, Y і Z по одному разу.</string>
     <string name="gyro_profile_axis_x">Вгору й вниз (X)</string>
     <string name="gyro_profile_axis_y">Вліво й вправо (Y)</string>
     <string name="gyro_profile_axis_z">Нахил (Z)</string>
-    <string name="gyro_profile_source_axis">%1$s з віссю %2$s</string>
-    <string name="gyro_profile_invert">Перевернути</string>
+    <string name="gyro_profile_source_axis">%1$s: вісь %2$s</string>
+    <string name="gyro_profile_invert">Інвертувати</string>
     <string name="gyro_profile_horizontal">Чутливість вліво-вправо</string>
     <string name="gyro_profile_vertical">Чутливість вгору-вниз</string>
 
     <!-- Налаштування › Додатково › Діагностика › Показувати показання руху (GyroDiagnosticOverlay) -->
-    <string name="title_show_gyro_diagnostics">Показувати показання руху</string>
-    <string name="summary_show_gyro_diagnostics">Показувати в лівому верхньому куті показники гіроскопа контролера наживо із записом CSV. Вмикайте лише під час діагностики прицілювання рухом.</string>
-    <string name="gyro_diag_title">Показання руху</string>
+    <string name="title_show_gyro_diagnostics">Показувати дані руху</string>
+    <string name="summary_show_gyro_diagnostics">Показує в лівому верхньому куті поточні дані гіроскопа контролера й дає записати їх у CSV. Вмикайте, лише коли шукаєте причину проблем із прицілюванням рухом.</string>
+    <string name="gyro_diag_title">Дані руху</string>
     <string name="gyro_diag_waiting">Очікування руху контролера…</string>
     <string name="gyro_diag_record">Записати</string>
     <string name="gyro_diag_stop">Зупинити</string>
@@ -44,8 +44,8 @@
     <string name="gyro_diag_identify">Контролери</string>
     <string name="gyro_diag_devices">Підключені контролери</string>
     <string name="gyro_diag_share">Поділитися CSV</string>
-    <string name="gyro_diag_share_title">Поділитися показаннями руху</string>
+    <string name="gyro_diag_share_title">Поділитися даними руху</string>
     <string name="gyro_diag_hide">Сховати</string>
     <string name="gyro_diag_show">Показати</string>
-    <string name="gyro_diag_cap_reached">Запис зупинено на %1$d рядках.</string>
+    <string name="gyro_diag_cap_reached">Запис зупинено. Рядків: %1$d.</string>
 </resources>

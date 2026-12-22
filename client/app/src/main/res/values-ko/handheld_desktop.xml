@@ -6,7 +6,7 @@
     <string name="touch_layout_add">컨트롤 추가</string>
     <string name="touch_layout_move">게임 버튼 이동</string>
     <string name="touch_layout_save">레이아웃 저장 후 플레이</string>
-    <string name="touch_layout_move_help">버튼을 드래그해 배치하세요. 이동하는 동안에는 터치 입력이 일시중지됩니다. 완료되면 여기로 돌아와 레이아웃 저장 후 플레이를 선택하세요.</string>
+    <string name="touch_layout_move_help">버튼을 드래그해 배치하세요. 이동하는 동안에는 터치 입력이 일시 중지됩니다. 완료되면 여기로 돌아와 ‘레이아웃 저장 후 플레이’를 선택하세요.</string>
     <string name="touch_layout_import">레이아웃 가져오기</string>
     <string name="touch_layout_export">레이아웃 내보내기 또는 공유</string>
     <string name="touch_layout_import_help">공유된 Nightjar 레이아웃이나 Artemis 키보드 레이아웃 또는 사용자 지정 키 파일을 붙여넣으세요. 바꾸기는 이 PC의 이 게임에만 적용됩니다. 잘못된 레이아웃이면 컨트롤이 변경되지 않습니다.</string>
@@ -18,12 +18,12 @@
     <string name="touch_layout_name">버튼 이름</string>
     <string name="touch_layout_binding">키 또는 마우스 버튼</string>
     <string name="touch_layout_binding_help">예: W, CTRL + C, SPACE. MOUSE_1은 왼쪽, MOUSE_2는 가운데, MOUSE_3은 오른쪽, MOUSE_4는 뒤로, MOUSE_5는 앞으로입니다.</string>
-    <string name="touch_layout_width">너비(컨트롤 영역의 %, 4–80)</string>
-    <string name="touch_layout_height">높이(컨트롤 영역의 %, 4–80)</string>
+    <string name="touch_layout_width">너비(컨트롤 영역의 %, 4~80)</string>
+    <string name="touch_layout_height">높이(컨트롤 영역의 %, 4~80)</string>
     <string name="touch_layout_toggle">탭하면 누른 상태 유지, 다시 탭하면 해제</string>
     <string name="touch_layout_hold">누르고 있는 동안 유지</string>
     <string name="touch_layout_pressed">누름</string>
-    <string name="touch_layout_released">해제됨</string>
+    <string name="touch_layout_released">뗌</string>
     <string name="touch_layout_invalid">이름, 키 또는 버튼, 숫자가 범위 안에 있는지 확인하세요.</string>
     <string name="desktop_zoom_enable">핀치 확대/축소 및 이동 사용</string>
     <string name="desktop_zoom_disable">핀치 확대/축소 및 이동 사용 안함</string>

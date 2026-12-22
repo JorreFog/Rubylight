@@ -12,10 +12,10 @@
     <string name="guests_give_keyboard">Đưa bàn phím</string>
     <string name="guests_take_keyboard">Lấy lại bàn phím</string>
     <string name="guests_has_keyboard">đang giữ bàn phím</string>
-    <string name="guests_away">vắng mặt</string>
+    <string name="guests_away">tạm vắng</string>
     <string name="guests_kick">Mời ra</string>
     <string name="guests_block">Chặn</string>
-    <string name="guests_failed">Không thể thay đổi khách</string>
+    <string name="guests_failed">Không thể thay đổi quyền của khách</string>
     <string name="guest_denied">Người đang chơi không cho bạn vào. Hãy hỏi họ rồi thử lại.</string>
     <string name="guest_unanswered">Không ai trả lời yêu cầu tham gia của bạn. Hãy nhờ người đang chơi chọn “Cho vào” trên thiết bị của họ rồi thử lại.</string>
     <string name="guest_full">Trò chơi này không còn chỗ cho khách khác. Hãy thử lại khi có người rời đi.</string>

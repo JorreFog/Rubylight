@@ -4,7 +4,7 @@
     <string name="summary_auto_reconnect">Si riconnette automaticamente al gioco in corso se cade la connessione (fino a 5 tentativi al minuto).</string>
     <string name="stream_recovery_attempt">Riconnessione · Tentativo %1$d di %2$d</string>
     <string name="stream_recovery_session_changed">La sessione di gioco precedente non è più disponibile. Il recupero automatico si è fermato per non avviare o sostituire un gioco.</string>
-    <string name="continue_here_browser_stream">Un altro dispositivo sta giocando a questo gioco in un browser e questo streaming non può funzionare in parallelo. Termina prima l\'altro streaming.</string>
+    <string name="continue_here_browser_stream">Un altro dispositivo sta giocando a questo gioco in un browser e questo stream non può funzionare in parallelo. Termina prima l’altro stream.</string>
     <string name="stream_recovery_exhausted">Il recupero automatico non è riuscito a riconnettersi entro un minuto. Il gioco non è stato chiuso. Controlla la connessione, poi scegli Riconnetti per riprovare.</string>
     <string name="stream_recovery_paused">Il recupero automatico si è fermato quando hai lasciato lo stream. Scegli Riconnetti per continuare.</string>
     <string name="stream_stop_timeout">La connessione precedente non è ancora chiusa. Riprova tra un momento.</string>

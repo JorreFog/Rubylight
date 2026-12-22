@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_gamepad_radial_wheel">Start basılı tutma dairesel menüsü</string>
-    <string name="summary_gamepad_radial_wheel">Denetim Merkezi, fare modu, klavye, performans göstergesi, ekran görüntüsü, klip kaydetme, mikrofonu sessize alma ve iptal edilebilir bağlantı kesme için 8 bölmeli hızlı menüyü açmak üzere Start tuşunu yaklaşık 0,4 saniye basılı tutun. Kısa basış oyuna gider, kapalıyken ek gecikme olmaz.</string>
-    <string name="radial_wheel_control_center">Denetim\nMerkezi</string>
+    <string name="title_gamepad_radial_wheel">Start’ı basılı tutunca hızlı menü</string>
+    <string name="summary_gamepad_radial_wheel">Hızlı menüyü açmak için Start düğmesini yaklaşık 0,4 saniye basılı tutun. Buradan Kontrol Merkezini açabilir, fare modunu değiştirebilir, bilgisayar klavyesini açabilir, performans katmanını değiştirebilir, ekran görüntüsü alabilir, klip kaydedebilir, mikrofonu sessize alabilir veya vazgeçme şansıyla bağlantıyı kesebilirsiniz. Kısa basışlar yine oyuna gider; menü kapalıyken ek gecikme olmaz.</string>
+    <string name="radial_wheel_control_center">Kontrol\nMerkezi</string>
     <string name="radial_wheel_mouse">Fare</string>
     <string name="radial_wheel_keyboard">Klavye</string>
     <string name="radial_wheel_hud">HUD</string>
@@ -14,7 +14,7 @@
     <string name="radial_wheel_disconnect">Bağlantıyı kes</string>
     <string name="radial_wheel_cancel">İptal</string>
     <string name="radial_wheel_release_to_run">Start\'ı bırakın</string>
-    <string name="radial_wheel_flick_hint">Çubuğu veya D-pad\'i oynatın</string>
+    <string name="radial_wheel_flick_hint">Çubuğu itin veya yön tuşuna basın</string>
     <string name="radial_wheel_disconnect_cancel_hint">İptal için B\'ye basın veya dokunun</string>
     <string name="hud_customize_title">Performans HUD\'unu özelleştir</string>
     <string name="hud_customize_summary">Mini, Standart, Ayrıntılı veya Klasik stili seçin, metrikleri açıp kapatın, HDR kontrastını artırın veya konumu sıfırlayın</string>
@@ -34,12 +34,12 @@
     <string name="hud_drag_hint">Yayın sırasında HUD\'u kenar ve merkez hizalama kılavuzlarıyla yeniden konumlandırmak için ekranda sürükleyin.</string>
     <string name="hud_reset_position">Sürüklenen konumu sıfırla</string>
     <string name="stick_calibration_title">Analog çubukları kalibre et</string>
-    <string name="stick_calibration_summary">Çubuk kaymasını gidermek için kontrolcü başına bekleme merkezini ve tam daire dış aralığını ölçün</string>
-    <string name="stick_calibration_waiting">Başlamak için bağlı bir kontrolcünün çubuğunu oynatın</string>
-    <string name="stick_calibration_step_center_badge">Adım 1/2 · Bekleme merkezi</string>
-    <string name="stick_calibration_step_center_help">Her iki analog çubuğu da dokunmadan boşta bırakın, ardından Merkezi yakala\'yı seçin.</string>
+    <string name="stick_calibration_summary">Çubuk kaymasını gidermek için her kumandada çubukların boştaki merkezini ve tam daire dış aralığını ölçün</string>
+    <string name="stick_calibration_waiting">Başlamak için bağlı bir kumandanın çubuğunu oynatın</string>
+    <string name="stick_calibration_step_center_badge">Adım 1/2 · Boştaki merkez</string>
+    <string name="stick_calibration_step_center_help">Her iki analog çubuğa da dokunmayın, ardından “Merkezi yakala”yı seçin.</string>
     <string name="stick_calibration_step_range_badge">Adım 2/2 · Dış aralık</string>
-    <string name="stick_calibration_step_range_help">Her iki çubuğu da dış kenar boyunca tam daireler çizerek yavaşça döndürün, ardından Kalibrasyonu kaydet\'i seçin.</string>
+    <string name="stick_calibration_step_range_help">Her iki çubuğu da dış kenar boyunca tam daireler çizerek yavaşça döndürün, ardından “Kalibrasyonu kaydet”i seçin.</string>
     <string name="stick_calibration_capture_center">Merkezi yakala</string>
     <string name="stick_calibration_save">Kalibrasyonu kaydet</string>
     <string name="stick_calibration_reset">Kalibrasyonu sıfırla</string>

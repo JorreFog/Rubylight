@@ -6,8 +6,8 @@
     <string name="pc_keyboard_layout_us">Англійська (США)</string>
     <string name="pc_keyboard_layout_de">Німецька (QWERTZ)</string>
     <string name="pc_keyboard_layout_title">Розкладка клавіатури</string>
-    <string name="pc_keyboard_layout_summary">Підписи клавіш на екранній клавіатурі ПК. Підберіть під розкладку Windows на ПК, щоб символи збігалися.</string>
+    <string name="pc_keyboard_layout_summary">Підписи клавіш на екранній клавіатурі ПК. Виберіть таку саму розкладку, як у Windows на ПК, щоб символи збігалися.</string>
     <string name="pc_keyboard_size_title">Розмір клавіатури</string>
-    <string name="pc_keyboard_opacity_title">Прозорість клавіатури</string>
+    <string name="pc_keyboard_opacity_title">Непрозорість клавіатури</string>
     <string name="pc_keyboard_layout_fr">Французька (AZERTY)</string>
 </resources>

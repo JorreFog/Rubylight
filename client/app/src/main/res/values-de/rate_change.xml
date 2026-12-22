@@ -2,17 +2,17 @@
 <resources>
     <string name="stream_rate_change">Bitrate / Bildrate ändern</string>
     <string name="stream_rate_change_help">Bitrate und Bildrate gelten nur für diese Sitzung. Ein Wert, den du nicht änderst, bleibt.</string>
-    <string name="stream_rate_change_fps">Bildrate (fps)</string>
-    <string name="stream_rate_change_fps_invalid">Gib eine Bildrate von 10 bis 500 fps ein</string>
+    <string name="stream_rate_change_fps">Bildrate (FPS)</string>
+    <string name="stream_rate_change_fps_invalid">Gib eine Bildrate von 10 bis 500 FPS ein</string>
     <string name="stream_rate_change_nothing">Ändere zuerst die Bitrate oder die Bildrate</string>
     <string name="stream_rate_change_not_sent">Die Änderung konnte nicht an den PC gesendet werden.</string>
     <string name="stream_rate_change_stream_ended">Der Stream endete, bevor die Änderung gesendet wurde. Nichts wurde geändert.</string>
     <string name="stream_rate_change_bitrate_applied">Bitrate: %1$.1f Mbit/s</string>
     <string name="stream_rate_change_bitrate_clamped">Bitrate: %1$.1f Mbit/s, niedriger als gewünscht. %2$s</string>
     <string name="stream_rate_change_bitrate_refused">Bitrate nicht geändert, weiter %1$.1f Mbit/s. %2$s</string>
-    <string name="stream_rate_change_fps_applied">Bildrate: %1$s fps</string>
-    <string name="stream_rate_change_fps_clamped">Bildrate: %1$s fps, niedriger als gewünscht. %2$s</string>
-    <string name="stream_rate_change_fps_refused">Bildrate nicht geändert, weiter %1$s fps. %2$s</string>
+    <string name="stream_rate_change_fps_applied">Bildrate: %1$s FPS</string>
+    <string name="stream_rate_change_fps_clamped">Bildrate: %1$s FPS, niedriger als gewünscht. %2$s</string>
+    <string name="stream_rate_change_fps_refused">Bildrate nicht geändert, weiter %1$s FPS. %2$s</string>
     <string name="stream_rate_change_reason_invalid">Der PC hat den Wert nicht angenommen.</string>
     <string name="stream_rate_change_reason_disabled">Der PC hat solche Änderungen ausgeschaltet.</string>
     <string name="stream_rate_change_reason_codec">Das Videoformat dieses Streams kann das während des Streams nicht ändern.</string>

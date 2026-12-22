@@ -2,10 +2,10 @@
 <resources>
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">Показувати налаштування налагодження</string>
-    <string name="summary_show_debug_settings">Показати розділ Налагодження для діагностики й тестів. Будь-який змінений параметр Налагодження залишається видимим, навіть коли розділ вимкнено.</string>
-    <string name="tag_unused_no_touchpad">Не використовується: тачпад не під’єднано</string>
-    <string name="tag_unused_no_mouse">Не використовується: мишу не під’єднано</string>
-    <string name="tag_unused_no_mouse_or_touchpad">Не використовується: мишу й тачпад не під’єднано</string>
-    <string name="tag_unused_no_keyboard">Не використовується: клавіатуру не під’єднано</string>
+    <string name="summary_show_debug_settings">Показує розділ «Налагодження» для пошуку проблем і тестів. Змінені налаштування цього розділу видно, навіть коли він вимкнений.</string>
+    <string name="tag_unused_no_touchpad">Не використовується: тачпад не підключено</string>
+    <string name="tag_unused_no_mouse">Не використовується: мишу не підключено</string>
+    <string name="tag_unused_no_mouse_or_touchpad">Не використовується: не підключено ні мишу, ні тачпад</string>
+    <string name="tag_unused_no_keyboard">Не використовується: клавіатуру не підключено</string>
     <string name="tag_unused_no_touchscreen">Не використовується: цей пристрій не має сенсорного екрана</string>
 </resources>

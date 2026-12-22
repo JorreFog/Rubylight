@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pc_problem_picture_stopped">Obraz zatrzymał się na komputerze, a komputer uruchamia go ponownie. Jeśli po pół minuty nadal stoi, połącz ponownie.</string>
-    <string name="pc_problem_display_lost">Ekran pokazywany w tej transmisji zniknął na komputerze. Komputer czeka na jego powrót. Jeśli nie wróci, połącz ponownie.</string>
-    <string name="pc_problem_sound_stopped">Komputer przestał wysyłać dźwięk. Połącz ponownie, aby go przywrócić.</string>
-    <string name="pc_problem_sound_unavailable">Komputer nie może teraz przechwycić swojego dźwięku, dlatego w transmisji panuje cisza. Próbuje dalej. Jeśli dźwięk nie wróci, sprawdź wyjście audio komputera i połącz ponownie.</string>
-    <string name="pc_problem_sound_not_connected">Połączenie dźwięku z tego urządzenia nie dotarło do komputera. Połącz ponownie. Jeśli nadal nie ma dźwięku, może je blokować zapora lub VPN.</string>
-    <string name="pc_problem_controller_driver">Sterownik wirtualnego kontrolera na komputerze nie działa, więc gry nie widzą twojego kontrolera. Połącz ponownie. Jeśli to nie pomoże, uruchom na komputerze ponownie instalator aplikacji do strumieniowania i wybierz sterownik gamepada.</string>
-    <string name="pc_problem_input_not_ready">Komputer nie jest jeszcze gotowy na wszystkie twoje urządzenia sterujące. Jeśli za kilka sekund nic się nie zmieni, połącz ponownie.</string>
+    <string name="pc_problem_picture_stopped">Obraz zatrzymał się na komputerze, a komputer uruchamia go ponownie. Jeśli po pół minuty nadal stoi, połącz się ponownie.</string>
+    <string name="pc_problem_display_lost">Ekran pokazywany w tym strumieniu zniknął na komputerze. Komputer czeka na jego powrót. Jeśli nie wróci, połącz się ponownie.</string>
+    <string name="pc_problem_sound_stopped">Komputer przestał wysyłać dźwięk. Połącz się ponownie, aby go przywrócić.</string>
+    <string name="pc_problem_sound_unavailable">Komputer nie może teraz przechwycić swojego dźwięku, dlatego w strumieniu panuje cisza. Próbuje dalej. Jeśli dźwięk nie wróci, sprawdź wyjście dźwięku komputera i połącz się ponownie.</string>
+    <string name="pc_problem_sound_not_connected">Połączenie dźwięku z tego urządzenia nie dotarło do komputera. Połącz się ponownie. Jeśli nadal nie ma dźwięku, może je blokować zapora lub VPN.</string>
+    <string name="pc_problem_controller_driver">Sterownik kontrolera wirtualnego na komputerze nie działa, więc gry nie widzą twojego kontrolera. Połącz się ponownie. Jeśli to nie pomoże, uruchom na komputerze ponownie instalator aplikacji do strumieniowania i wybierz sterownik gamepada.</string>
+    <string name="pc_problem_input_not_ready">Komputer nie jest jeszcze gotowy na wszystkie twoje urządzenia sterujące. Jeśli za kilka sekund nic się nie zmieni, połącz się ponownie.</string>
     <string name="pc_problem_input_blocked">System Windows na komputerze odrzucił część twojego sterowania. Dzieje się tak, gdy komputer jest zablokowany lub prosi o zgodę. Zaloguj się na komputerze albo odpowiedz tam na pytanie.</string>
-    <string name="pc_problem_input_not_allowed">Komputer ignoruje część sterowania z tego urządzenia, bo nie pozwalają na nie jego uprawnienia. Na komputerze otwórz konsolę aplikacji do strumieniowania, wybierz to urządzenie w „Devices” i zezwól na klawiaturę, mysz lub kontrolery. Potem połącz ponownie.</string>
-    <string name="pc_problem_games_on_monitor">Gry otwierają się na monitorze komputera zamiast w tej transmisji. Na komputerze otwórz konsolę aplikacji do strumieniowania, wybierz to urządzenie w „Devices” i ustaw „Monitor layout while streaming” na „Exclusive”. Potem połącz ponownie.</string>
-    <string name="stream_problem_sound_off">Dźwięk transmisji jest wyłączony na tym urządzeniu. Włącz go ponownie w „Dźwięk”.</string>
-    <string name="stream_problem_device_volume">Głośność tego urządzenia jest ustawiona na zero. Zwiększ ją, aby słyszeć transmisję.</string>
+    <string name="pc_problem_input_not_allowed">Komputer ignoruje część sterowania z tego urządzenia, bo nie pozwalają na nie jego uprawnienia. Na komputerze otwórz interfejs WWW aplikacji do strumieniowania, wybierz to urządzenie na stronie „Urządzenia” i zezwól na klawiaturę, mysz lub kontrolery. Potem połącz się ponownie.</string>
+    <string name="pc_problem_games_on_monitor">Gry otwierają się na monitorze komputera zamiast w tym strumieniu. Na komputerze otwórz interfejs WWW aplikacji do strumieniowania, wybierz to urządzenie na stronie „Urządzenia” i ustaw „Układ monitorów podczas strumieniowania” na „Wyłączny”. Potem połącz się ponownie.</string>
+    <string name="stream_problem_sound_off">Dźwięk strumienia jest wyłączony na tym urządzeniu. Włącz go ponownie w sekcji „Dźwięk”.</string>
+    <string name="stream_problem_device_volume">Głośność tego urządzenia jest ustawiona na zero. Zwiększ ją, aby słyszeć strumień.</string>
 </resources>

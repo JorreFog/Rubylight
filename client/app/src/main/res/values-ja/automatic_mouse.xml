@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_mouse_mode_desktop_locked">マウス: デスクトップポインタ、固定</string>
+    <string name="stream_mouse_mode_desktop_locked">マウス: デスクトップポインター、固定</string>
     <string name="stream_mouse_mode_captured_locked">マウス: キャプチャ、固定</string>
     <string name="stream_mouse_mode_automatic">マウス: 自動</string>
-    <string name="stream_mouse_status_automatic_desktop">マウス: 自動、デスクトップポインタ</string>
+    <string name="stream_mouse_status_automatic_desktop">マウス: 自動、デスクトップポインター</string>
     <string name="stream_mouse_status_automatic_captured">マウス: 自動、キャプチャ</string>
-    <string name="stream_mouse_status_desktop_locked">マウス: デスクトップポインタ（固定）</string>
+    <string name="stream_mouse_status_desktop_locked">マウス: デスクトップポインター（固定）</string>
     <string name="stream_mouse_status_captured_locked">マウス: キャプチャ（固定）</string>
     <string name="stream_mouse_status_unsupported">マウス: キャプチャ（この PC は切り替えできません）</string>
     <string name="stream_mouse_status_waiting">マウス: キャプチャ（PC を待っています）</string>

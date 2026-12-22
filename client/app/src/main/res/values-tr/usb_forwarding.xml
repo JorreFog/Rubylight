@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_usb_forwarding">USB yönlendirme</string>
-    <string name="summary_usb_forwarding">Takılı USB cihazlarını (çizim tabletleri veya güvenlik anahtarları gibi) Kontrol Merkezinden bilgisayara yönlendirin. Bilgisayar desteği gerekir.</string>
+    <string name="summary_usb_forwarding">Takılı USB aygıtlarını (çizim tabletleri veya güvenlik anahtarları gibi) Kontrol Merkezinden bilgisayara yönlendirir. Bilgisayar desteği gerekir.</string>
     <string name="stream_usb_devices">USB aygıtları</string>
     <string name="usb_forwarding_pick_title">Bir USB aygıtını yönlendir</string>
     <string name="usb_forwarding_auto_button">Otomatik</string>
-    <string name="usb_forwarding_auto_title">Her takıldığında aktar</string>
+    <string name="usb_forwarding_auto_title">Her takıldığında yönlendir</string>
     <string name="usb_forwarding_none">Yönlendirilecek USB aygıtı yok. Hub’lar ve bu uygulamanın kendisinin sürdüğü kumandalar listelenmez.</string>
     <string name="usb_forwarding_detach">%1$s bağlantısını kes</string>
     <string name="usb_forwarding_asking">Bilgisayardan %1$s aygıtını bağlaması isteniyor…</string>
@@ -30,7 +30,7 @@
     <string name="usb_forwarding_code_device">bu cihaz aygıtı açamadı</string>
     <string name="usb_forwarding_code_invalid">adı veya adresi gönderilemiyor</string>
     <string name="usb_forwarding_code_host">bilgisayara ulaşılamadı</string>
-    <string name="usb_forwarding_hidden_button">Gizlenen cihazlar</string>
+    <string name="usb_forwarding_hidden_button">Gizlenen aygıtlar</string>
     <string name="usb_forwarding_hidden_title">USB yönlendirmeden gizle</string>
-    <string name="usb_forwarding_all_hidden">Bağlı tüm USB cihazları gizlendi. Yeniden göstermek için Gizlenen cihazlar bölümünü açın.</string>
+    <string name="usb_forwarding_all_hidden">Takılı tüm USB aygıtları gizlendi. Yeniden göstermek için “Gizlenen aygıtlar”ı açın.</string>
 </resources>

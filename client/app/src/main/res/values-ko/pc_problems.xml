@@ -8,8 +8,8 @@
     <string name="pc_problem_controller_driver">PC의 가상 컨트롤러 드라이버가 작동하지 않아 게임이 컨트롤러를 인식하지 못합니다. 다시 연결하세요. 그래도 안 되면 PC에서 스트리밍 앱 설치 프로그램을 다시 실행하고 게임패드 드라이버를 선택하세요.</string>
     <string name="pc_problem_input_not_ready">PC가 아직 모든 조작을 받을 준비가 되지 않았습니다. 몇 초가 지나도 그대로면 다시 연결하세요.</string>
     <string name="pc_problem_input_blocked">PC의 Windows가 일부 입력을 거부했습니다. PC가 잠겨 있거나 권한을 묻고 있을 때 발생합니다. PC에서 로그인하거나 표시된 질문에 답하세요.</string>
-    <string name="pc_problem_input_not_allowed">이 기기의 권한이 허용하지 않아 PC가 일부 입력을 무시합니다. PC에서 스트리밍 앱의 콘솔을 열고 ‘Devices’에서 이 기기를 선택한 다음 키보드, 마우스 또는 컨트롤러를 허용하세요. 그런 다음 다시 연결하세요.</string>
-    <string name="pc_problem_games_on_monitor">게임이 이 스트림이 아니라 PC의 모니터에서 열립니다. PC에서 스트리밍 앱의 콘솔을 열고 ‘Devices’에서 이 기기를 선택한 다음 ‘Monitor layout while streaming’을 ‘Exclusive’로 설정하세요. 그런 다음 다시 연결하세요.</string>
+    <string name="pc_problem_input_not_allowed">이 기기의 권한이 허용하지 않아 PC가 일부 입력을 무시합니다. PC에서 스트리밍 앱의 웹 UI를 열고 ‘기기’에서 이 기기를 선택한 다음 키보드, 마우스 또는 컨트롤러를 허용하세요. 그런 다음 다시 연결하세요.</string>
+    <string name="pc_problem_games_on_monitor">게임이 이 스트림이 아니라 PC의 모니터에서 열립니다. PC에서 스트리밍 앱의 웹 UI를 열고 ‘기기’에서 이 기기를 선택한 다음 ‘스트리밍 중 모니터 배치’를 ‘전용’으로 설정하세요. 그런 다음 다시 연결하세요.</string>
     <string name="stream_problem_sound_off">이 기기에서 스트림 소리가 꺼져 있습니다. ‘오디오’에서 다시 켜세요.</string>
     <string name="stream_problem_device_volume">이 기기의 음량이 0입니다. 스트림 소리를 들으려면 음량을 높이세요.</string>
 </resources>

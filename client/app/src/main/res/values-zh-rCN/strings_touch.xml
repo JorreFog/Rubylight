@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_touch_off_help">触控已关闭。向后滑动或按返回键可打开控制中心。</string>
+    <string name="stream_touch_off_help">触控已关闭。滑动返回或按返回键可打开控制中心。</string>
     <string name="title_local_cursor_speed">本地光标速度</string>
     <string name="title_trackpad_acceleration">触控板加速</string>
-    <string name="summary_trackpad_acceleration">慢速滑动可精准瞄准，快速滑动可移动更远。关闭则使用 1:1 移动；下次串流生效。</string>
+    <string name="summary_trackpad_acceleration">慢速滑动可精准瞄准，快速滑动可移动更远。关闭后为 1:1 移动；下次串流时生效。</string>
     <string-array name="trackpad_acceleration_curve_names">
         <item>@string/settings_choice_off</item>
         <item>轻</item>
@@ -11,7 +11,7 @@
         <item>强</item>
     </string-array>
     <string name="title_trackpad_momentum">触控板轻滑惯性</string>
-    <string name="summary_trackpad_momentum">快速轻滑后光标短暂滑行，再次轻触立即停止。适用于触控板和本地光标模式。</string>
+    <string name="summary_trackpad_momentum">快速轻滑后光标会短暂滑行，再次触摸立即停止。适用于触控板和本地光标模式。</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
         <item>短</item>
@@ -31,7 +31,7 @@
     <string name="summary_three_finger_tap">三指轻点操作：Android 键盘、电脑键盘（含功能键/Ctrl/Win）、键鼠面板、中键点击或关闭。</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
-        <item>中键单击</item>
+        <item>中键点击</item>
         <item>@string/desktop_controls_open</item>
         <item>@string/stream_disabled</item>
         <item>@string/pc_keyboard_title</item>

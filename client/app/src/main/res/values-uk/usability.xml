@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="startup_connection_failed">Не вдалося підключитися до ПК. Переконайтеся, що на ньому запущено застосунок для трансляції, обидва пристрої бачать один одного, а брандмауер ПК дозволяє трансляцію. Потім спробуйте ще раз.</string>
+    <string name="startup_connection_failed">Не вдалося підключитися до ПК. Перевірте, чи на ньому запущено застосунок для трансляції, чи пристрої бачать один одного й чи брандмауер ПК дозволяє трансляцію. Потім спробуйте ще раз.</string>
     <string name="startup_permission_denied">ПК відхилив цей запит. У вебінтерфейсі ПК ввімкніть цей пристрій і дозвольте перегляд або запуск застосунків.</string>
     <string name="startup_host_error">ПК не вдалося почати цю трансляцію (помилка %1$d). Перевірте стан у вебінтерфейсі ПК, оновіть список застосунків і спробуйте ще раз.</string>
-    <string name="startup_invalid_host">ПК повернув недійсну версію сервера. Оновіть або перезапустіть на ньому застосунок для трансляції й спробуйте ще раз.</string>
+    <string name="startup_invalid_host">ПК повідомив недійсну версію сервера. Оновіть або перезапустіть на ньому застосунок для трансляції й спробуйте ще раз.</string>
     <string name="startup_virtual_display_unavailable">Цей ПК не має віртуального дисплея, тому транслює власний екран.</string>
     <string name="startup_not_paired">Цей пристрій більше не сполучено. Поверніться до списку ПК і сполучіть його знову.</string>
     <string name="startup_app_missing">Цього застосунку більше немає в бібліотеці ПК. Оновіть список застосунків і виберіть інший.</string>
     <string name="startup_resume_missing">Цей сеанс більше недоступний. Оновіть список застосунків і виберіть сеанс.</string>
-    <string name="startup_host_resolution_unsupported">ПК не підтримує роздільну здатність понад 4K. Виберіть 4K або нижче в налаштуваннях трансляції.</string>
-    <string name="startup_device_resolution_unsupported">Для роздільної здатності понад 4K цей пристрій має підтримувати HEVC або AV1. Виберіть нижчу роздільну здатність або інший кодек.</string>
+    <string name="startup_host_resolution_unsupported">ПК не підтримує роздільність понад 4K. Виберіть 4K або нижчу в налаштуваннях трансляції.</string>
+    <string name="startup_device_resolution_unsupported">Для роздільності понад 4K цей пристрій має підтримувати HEVC або AV1. Виберіть нижчу роздільність або інший кодек.</string>
     <string name="startup_hdr_unavailable">ПК і цей пристрій не мають спільного HDR-кодека, тому трансляція йде в SDR.</string>
-    <string name="startup_pyrowave_hdr_unavailable">PyroWave HDR недоступний на цьому пристрої (%1$s), тому HDR іде через інший кодек.</string>
-    <string name="startup_resume_failed">Не вдалося відновити сеанс. Перевірте застосунок на ПК і спробуйте ще раз.</string>
+    <string name="startup_pyrowave_hdr_unavailable">PyroWave HDR недоступний на цьому пристрої (%1$s), тому для HDR використовується інший кодек.</string>
+    <string name="startup_resume_failed">Не вдалося продовжити сеанс. Перевірте застосунок на ПК і спробуйте ще раз.</string>
     <string name="startup_session_owner">Цей сеанс належить іншому пристрою. Завершіть його на тому пристрої або на ПК і спробуйте ще раз.</string>
-    <string name="startup_app_minimized">Застосунок згорнуто. Розгорніть його на ПК або закрийте сеанс і запустіть знову.</string>
-    <string name="startup_quit_failed">Не вдалося закрити попередній сеанс. Завершіть його на ПК і спробуйте ще раз.</string>
+    <string name="startup_app_minimized">Застосунок згорнуто. Розгорніть його на ПК або завершіть сеанс і почніть знову.</string>
+    <string name="startup_quit_failed">Не вдалося завершити попередній сеанс. Завершіть його на ПК і спробуйте ще раз.</string>
     <string name="startup_launch_failed">Не вдалося запустити застосунок. Переконайтеся, що він відкривається на ПК, і спробуйте ще раз.</string>
-    <string name="applist_permission_required">У програмі для трансляції на ПК дозвольте цьому пристрою переглядати список програм, а потім оновіть його тут.</string>
-    <string name="applist_load_failed">Не вдалося завантажити бібліотеку. Перевірте програму для трансляції та підключення ПК, а потім повторіть спробу.</string>
+    <string name="applist_permission_required">У застосунку для трансляції на ПК дозвольте цьому пристрою переглядати список застосунків, а потім оновіть його тут.</string>
+    <string name="applist_load_failed">Не вдалося завантажити бібліотеку. Перевірте застосунок для трансляції на ПК і з’єднання, а потім повторіть спробу.</string>
     <string name="host_profile_unsaved_title">Зберегти налаштування трансляції?</string>
-    <string name="host_profile_unsaved_message">Зміни налаштувань трансляції цього ПК не збережено. Режим дисплея, підтверджений у власному діалоговому вікні, зберігається окремо.</string>
-    <string name="host_profile_discard">Скасувати зміни</string>
-    <string name="preset_replace_settings">Роздільна здатність, частота кадрів, бітрейт, рівномірність кадрів, масштабування, VRR і параметри продуктивності буде замінено значеннями цього пресета. Кодек і HDR залишаться без змін.</string>
-    <string name="pair_otp_incorrect_pin">PIN-код відхилено. Отримайте на цьому ПК новий одноразовий PIN-код і введіть його з відповідною парольною фразою.</string>
+    <string name="host_profile_unsaved_message">Зміни налаштувань трансляції цього ПК не збережено. Режим дисплея, підтверджений у власному вікні, зберігається окремо.</string>
+    <string name="host_profile_discard">Відкинути зміни</string>
+    <string name="preset_replace_settings">Роздільність, частоту кадрів, бітрейт, рівномірність кадрів, масштабування, VRR і параметри продуктивності буде замінено значеннями цього пресета. Кодек і HDR залишаться без змін.</string>
+    <string name="pair_otp_incorrect_pin">PIN-код відхилено. Отримайте на цьому ПК новий одноразовий PIN-код, а потім введіть його разом із відповідною парольною фразою.</string>
     <string name="pc_accessibility_actions">Дії з ПК</string>
     <string name="app_details">Назва: %1$s\nПідтримка HDR: %2$s\nID застосунку: %3$d</string>
     <string name="app_hdr_unknown">Невідомо</string>
-    <string name="startup_stream_blocked">ПК відповів, але трансляція не змогла до нього підключитися. Імовірно, її блокує брандмауер.</string>
+    <string name="startup_stream_blocked">ПК відповів, але трансляція не змогла з ним з’єднатися. Імовірно, її блокує брандмауер.</string>
 </resources>

@@ -6,7 +6,7 @@
     <string name="hdr_calibration_step_badge">Paso %1$d de 3</string>
     <string name="hdr_calibration_step_min_title">Luminancia mínima (nivel de negro)</string>
     <string name="hdr_calibration_step_min_hint">Reduce hasta que el cuadrado interior apenas desaparezca en el recuadro negro.</string>
-    <string name="hdr_calibration_step_peak_title">Luminancia máxima (ventana del 10%)</string>
+    <string name="hdr_calibration_step_peak_title">Luminancia máxima (ventana del 10 %)</string>
     <string name="hdr_calibration_step_peak_hint">Sube hasta que el cuadrado interior apenas desaparezca en el recuadro brillante.</string>
     <string name="hdr_calibration_step_fall_title">Luminancia sostenida a pantalla completa</string>
     <string name="hdr_calibration_step_fall_hint">Sube hasta que el cuadrado interior apenas desaparezca en el fondo a pantalla completa.</string>

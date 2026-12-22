@@ -30,7 +30,7 @@
     <string name="home_view_sort_playtime">Thời gian chơi</string>
     <string name="home_view_order_ascending">Tăng dần</string>
     <string name="home_view_order_descending">Giảm dần</string>
-    <string name="home_view_sort_host_order">Thứ tự máy chủ</string>
+    <string name="home_view_sort_host_order">Thứ tự trên PC</string>
     <string name="home_games">Trò chơi</string>
     <string name="home_work">Làm việc</string>
     <string name="home_workspaces">Không gian làm việc</string>

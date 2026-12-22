@@ -2,13 +2,13 @@
 <resources>
     <!-- Настройки › Управление › Назначение гироскопа (GyroProfileEditor) -->
     <string name="title_gyro_mapping">Назначение гироскопа</string>
-    <string name="summary_gyro_mapping">Настройте оси и чувствительность прицеливания движением для каждого контроллера. Оставьте Стандартная, если прицел движется верно и с удобной скоростью.</string>
+    <string name="summary_gyro_mapping">Настройте оси и чувствительность прицеливания движением для каждого контроллера. Оставьте «Стандарт», если прицел движется в нужную сторону и с удобной скоростью.</string>
     <string name="gyro_mapping_device_row">%1$s: %2$s</string>
     <string name="gyro_mapping_choice_title">Гироскоп %1$s</string>
     <string name="gyro_choice_standard">Стандарт</string>
     <string name="gyro_choice_flydigi">Flydigi Apex 4 и Vader 4 Pro (режим Switch)</string>
     <string name="gyro_choice_custom">%1$s (свой)</string>
-    <string name="gyro_choice_new">Новый свой профиль…</string>
+    <string name="gyro_choice_new">Создать свой профиль…</string>
     <string name="gyro_profiles_title">Свои профили</string>
     <string name="gyro_profile_new">Новый профиль…</string>
     <string name="gyro_profile_edit">Изменить</string>
@@ -16,18 +16,18 @@
     <string name="gyro_profile_delete">Удалить</string>
     <string name="gyro_profile_copy_name">Копия %1$s</string>
     <string name="gyro_profile_delete_title">Удалить этот профиль?</string>
-    <string name="gyro_profile_delete_message">Контроллеры, использующие %1$s, вернутся к «Стандарту».</string>
+    <string name="gyro_profile_delete_message">Контроллеры, использующие %1$s, снова будут использовать «Стандарт».</string>
     <string name="gyro_profile_create_title">Новый профиль гироскопа</string>
     <string name="gyro_profile_edit_title">Изменить профиль гироскопа</string>
-    <string name="gyro_profile_help">Для каждого направления, которое читает игра, выберите ось контроллера, которая им управляет, и переверните её, если оно идёт не туда. Используйте каждую ось по одному разу. Чувствительности ускоряют или замедляют прицеливание движением.</string>
+    <string name="gyro_profile_help">Для каждого направления, которое читает игра, выберите ось контроллера, которая им управляет, и инвертируйте её, если прицел движется не туда. Используйте каждую ось по одному разу. Чувствительность ускоряет или замедляет прицеливание.</string>
     <string name="gyro_profile_name">Название профиля</string>
     <string name="gyro_profile_name_required">Введите название</string>
     <string name="gyro_profile_axes_unique">Используйте X, Y и Z по одному разу.</string>
     <string name="gyro_profile_axis_x">Вверх и вниз (X)</string>
     <string name="gyro_profile_axis_y">Влево и вправо (Y)</string>
     <string name="gyro_profile_axis_z">Наклон (Z)</string>
-    <string name="gyro_profile_source_axis">%1$s с осью %2$s</string>
-    <string name="gyro_profile_invert">Перевернуть</string>
+    <string name="gyro_profile_source_axis">%1$s: ось %2$s</string>
+    <string name="gyro_profile_invert">Инвертировать</string>
     <string name="gyro_profile_horizontal">Чувствительность влево-вправо</string>
     <string name="gyro_profile_vertical">Чувствительность вверх-вниз</string>
 

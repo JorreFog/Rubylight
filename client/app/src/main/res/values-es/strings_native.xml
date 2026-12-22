@@ -26,7 +26,7 @@
     <string name="native_notice_unavailable">Los ajustes no están disponibles ahora. Reintentando.</string>
     <string name="native_notice_adlx">El PC no pudo cargar la interfaz del controlador gráfico.</string>
     <string name="native_notice_external">Algunos ajustes requieren una configuración única en el panel de control del controlador gráfico en el PC.</string>
-    <string name="native_notice_host_control">Activa el control del host para este dispositivo en la interfaz web del PC para cambiar estos ajustes.</string>
+    <string name="native_notice_host_control">Activa «Control del PC» para este dispositivo en la interfaz web del PC para cambiar estos ajustes.</string>
     <string name="native_notice_session">Puedes cambiar estos ajustes mientras este dispositivo tenga la sesión.</string>
     <string name="native_row_unsupported">No compatible con esta GPU o este controlador</string>
     <string name="native_row_unavailable">No disponible ahora</string>
@@ -38,7 +38,7 @@
     <string name="native_error_invalid_value">El PC no acepta ese valor.</string>
     <string name="native_error_not_writable">Este ajuste no se puede cambiar.</string>
     <string name="native_error_driver_rejected">El controlador gráfico rechazó este cambio.</string>
-    <string name="native_error_host_control">Activa el control del host para este dispositivo en la interfaz web del PC.</string>
+    <string name="native_error_host_control">Activa «Control del PC» para este dispositivo en la interfaz web del PC.</string>
     <string name="native_error_no_session">Inicia o reanuda una sesión para cambiar los ajustes.</string>
     <string name="native_error_busy">El PC está ocupado. Inténtalo de nuevo en un momento.</string>
     <string name="native_error_unreachable">No se puede conectar con el PC.</string>

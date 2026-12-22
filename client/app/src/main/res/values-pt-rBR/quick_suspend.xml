@@ -5,10 +5,10 @@
     <string name="quick_suspend_refused_anti_cheat">Um anti-cheat está em execução no PC, então ele não vai pausar o jogo.</string>
     <string name="quick_suspend_refused_protected">Um programa protegido ou do sistema roda com este jogo, então o PC não vai pausá-lo.</string>
     <string name="quick_suspend_refused_others">Outras pessoas estão jogando ou assistindo, então o PC não vai pausar o jogo.</string>
-    <string name="quick_suspend_refused_not_owner">Só o dispositivo que iniciou o jogo, ou um com controle do host, pode pausá-lo.</string>
+    <string name="quick_suspend_refused_not_owner">Só o dispositivo que iniciou o jogo, ou um com “Controle do host”, pode pausá-lo.</string>
     <string name="quick_suspend_refused_busy">O jogo está iniciando ou fechando. Tente novamente em instantes.</string>
     <string name="quick_suspend_refused_nothing">No momento não há nenhum jogo que o PC possa pausar.</string>
     <string name="quick_suspend_refused_failed">O PC não conseguiu pausar nem retomar o jogo. Ele retoma o que pausou assim que puder.</string>
-    <string name="title_auto_quick_suspend">Suspender jogo automaticamente ao dormir</string>
-    <string name="summary_auto_quick_suspend">Suspende automaticamente o jogo no PC quando você pressiona Ligar para colocar este dispositivo em repouso, e reconecta e retoma ao desbloquear. Requer Quick Suspend no PC (defina o tempo limite da tela em pausa para “Até o app fechar” para repouso prolongado); deixe desativado para manter os jogos rodando.</string>
+    <string name="title_auto_quick_suspend">Pausar o jogo ao entrar em repouso</string>
+    <string name="summary_auto_quick_suspend">Pausa automaticamente o jogo no PC quando você pressiona o botão liga/desliga para colocar este dispositivo em repouso, e reconecta e retoma ao desbloquear. Requer “Pausa rápida” no PC (para repouso prolongado, defina “Tempo limite da tela em pausa” como “Até o app fechar”); deixe desativado para manter os jogos rodando.</string>
 </resources>

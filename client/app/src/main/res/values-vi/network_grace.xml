@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_network_grace">Thời gian chờ khi rớt mạng</string>
-    <string name="summary_network_grace">Thời gian chờ khi mất mạng trước khi kết thúc luồng. Tăng lên nếu rớt mạng ngắn làm bạn bị ngắt; thời gian chờ trên PC phải khớp.</string>
+    <string name="summary_network_grace">Thời gian chờ khi mất mạng trước khi kết thúc stream. Tăng lên nếu bạn bị ngắt mỗi khi mạng rớt trong chốc lát; thời gian chờ trên PC phải bằng mức này.</string>
     <string name="network_grace_off">Tắt (10 giây)</string>
     <string name="network_grace_15">15 giây</string>
     <string name="network_grace_20">20 giây</string>
     <string name="network_grace_30">30 giây</string>
     <string name="network_grace_60">60 giây</string>
-    <string name="network_grace_gave_up">Kết nối im lặng lâu hơn mức chịu đựng %1$d giây, hoặc PC đã kết thúc phiên. Nếu PC bỏ cuộc trước, hãy tăng cả thời gian chờ máy khách trên PC.</string>
+    <string name="network_grace_gave_up">Kết nối im lặng quá %1$d giây cho phép, hoặc PC đã kết thúc phiên. Nếu PC ngắt trước, hãy tăng cả thời gian chờ thiết bị trên PC.</string>
 </resources>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_clipboard_sync">Đồng bộ bộ nhớ tạm</string>
-    <string name="summary_clipboard_sync">Đồng bộ văn bản sao chép giữa thiết bị này và PC khi truyền phát. Cần bật đồng bộ bảng nhớ tạm trên PC.</string>
-    <string name="clipboard_sync_not_offered">Đồng bộ bộ nhớ tạm đang tắt: PC không cung cấp. PC phải cho phép thiết bị này đọc và ghi bộ nhớ tạm của nó.</string>
-    <string name="clipboard_sync_failed">Không thể bắt đầu đồng bộ bộ nhớ tạm.</string>
-    <string name="clipboard_sync_read_refused">Android không cho đồng bộ đọc bộ nhớ tạm, nên bản sao này ở lại thiết bị này.</string>
-    <string name="clipboard_sync_too_large">Bản sao này quá lớn để đồng bộ. Hãy gửi bằng %1$s.</string>
-    <string name="clipboard_sync_send_failed">Đồng bộ không thể gửi bản sao này tới PC.</string>
-    <string name="clipboard_sync_write_failed">Đồng bộ không thể đặt bản sao của PC vào bộ nhớ tạm của thiết bị này.</string>
-    <string name="clipboard_sync_image">PC đã sao chép một hình ảnh. Đồng bộ chỉ mang văn bản; hãy dùng %1$s.</string>
-    <string name="clipboard_sync_refused">Đồng bộ không thể dùng một bản sao từ PC.</string>
+    <string name="title_clipboard_sync">Đồng bộ bảng nhớ tạm</string>
+    <string name="summary_clipboard_sync">Đồng bộ văn bản sao chép giữa thiết bị này và PC khi stream. Cần bật đồng bộ bảng nhớ tạm trên PC.</string>
+    <string name="clipboard_sync_not_offered">Đồng bộ bảng nhớ tạm đang tắt: PC không cho phép. PC phải cho thiết bị này đọc và ghi bảng nhớ tạm của PC.</string>
+    <string name="clipboard_sync_failed">Không thể bắt đầu đồng bộ bảng nhớ tạm.</string>
+    <string name="clipboard_sync_read_refused">Android không cho đọc bảng nhớ tạm để đồng bộ, nên nội dung vừa sao chép chỉ ở lại thiết bị này.</string>
+    <string name="clipboard_sync_too_large">Nội dung sao chép này quá lớn để đồng bộ. Hãy gửi bằng %1$s.</string>
+    <string name="clipboard_sync_send_failed">Không thể đồng bộ nội dung sao chép này tới PC.</string>
+    <string name="clipboard_sync_write_failed">Không thể đưa nội dung sao chép từ PC vào bảng nhớ tạm của thiết bị này.</string>
+    <string name="clipboard_sync_image">PC đã sao chép một hình ảnh. Đồng bộ bảng nhớ tạm chỉ gửi văn bản; hãy dùng %1$s.</string>
+    <string name="clipboard_sync_refused">Không thể đồng bộ một nội dung sao chép từ PC.</string>
 </resources>

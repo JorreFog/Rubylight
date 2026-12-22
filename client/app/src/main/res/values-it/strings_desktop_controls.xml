@@ -57,5 +57,5 @@
     <string name="desktop_controls_modifier_action">%1$s. Tocca per combinare con un tasto del pannello; tieni premuto per inviare solo questo tasto.</string>
     <string name="desktop_controls_choose_mode">Cambia modalità: %1$s</string>
     <string name="desktop_controls_choose_bank">Cambia gruppo di tasti: %1$s</string>
-    <string name="system_keyboard_hidden_by_android">Android nasconde la sua tastiera finché è collegata una tastiera fisica. Nelle impostazioni di Android, in “Tastiera fisica”, attiva “Usa tastiera sullo schermo”.</string>
+    <string name="system_keyboard_hidden_by_android">Android nasconde la sua tastiera finché è collegata una tastiera fisica. Nelle impostazioni di Android, in «Tastiera fisica», attiva «Usa tastiera sullo schermo».</string>
 </resources>

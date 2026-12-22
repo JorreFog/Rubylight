@@ -2,7 +2,7 @@
 <resources>
     <!-- Ustawienia › Sterowanie › Mapowanie żyroskopu (GyroProfileEditor) -->
     <string name="title_gyro_mapping">Mapowanie żyroskopu</string>
-    <string name="summary_gyro_mapping">Dostosuj osie i czułość celowania ruchem dla każdego kontrolera. Zostaw Standardowe, chyba że celowanie działa w złą stronę albo za szybko lub za wolno.</string>
+    <string name="summary_gyro_mapping">Dostosuj osie i czułość celowania ruchem dla każdego kontrolera. Zostaw „Standard”, chyba że celowanie działa w złą stronę albo za szybko lub za wolno.</string>
     <string name="gyro_mapping_device_row">%1$s: %2$s</string>
     <string name="gyro_mapping_choice_title">Żyroskop: %1$s</string>
     <string name="gyro_choice_standard">Standard</string>
@@ -16,7 +16,7 @@
     <string name="gyro_profile_delete">Usuń</string>
     <string name="gyro_profile_copy_name">Kopia: %1$s</string>
     <string name="gyro_profile_delete_title">Usunąć ten profil?</string>
-    <string name="gyro_profile_delete_message">Kontrolery używające %1$s wracają do Standard.</string>
+    <string name="gyro_profile_delete_message">Kontrolery używające profilu %1$s wrócą do profilu Standard.</string>
     <string name="gyro_profile_create_title">Nowy profil żyroskopu</string>
     <string name="gyro_profile_edit_title">Edytuj profil żyroskopu</string>
     <string name="gyro_profile_help">Dla każdego kierunku odczytywanego przez grę wybierz oś kontrolera, która nim steruje, i odwróć ją, jeśli działa w złą stronę. Użyj każdej osi raz. Czułości przyspieszają lub spowalniają celowanie ruchem.</string>
@@ -26,7 +26,7 @@
     <string name="gyro_profile_axis_x">Góra i dół (X)</string>
     <string name="gyro_profile_axis_y">Lewo i prawo (Y)</string>
     <string name="gyro_profile_axis_z">Przechył (Z)</string>
-    <string name="gyro_profile_source_axis">%1$s od %2$s</string>
+    <string name="gyro_profile_source_axis">%1$s z osi %2$s</string>
     <string name="gyro_profile_invert">Odwróć</string>
     <string name="gyro_profile_horizontal">Czułość w poziomie</string>
     <string name="gyro_profile_vertical">Czułość w pionie</string>
@@ -35,7 +35,7 @@
     <string name="title_show_gyro_diagnostics">Pokaż odczyty ruchu</string>
     <string name="summary_show_gyro_diagnostics">Wyświetlaj na żywo odczyty żyroskopu kontrolera z zapisem CSV w lewym górnym rogu. Włączaj tylko przy diagnostyce celowania ruchem.</string>
     <string name="gyro_diag_title">Odczyty ruchu</string>
-    <string name="gyro_diag_waiting">Czekam na ruch kontrolera…</string>
+    <string name="gyro_diag_waiting">Oczekiwanie na ruch kontrolera…</string>
     <string name="gyro_diag_record">Nagraj</string>
     <string name="gyro_diag_stop">Zatrzymaj</string>
     <string name="gyro_diag_recording">Nagrywanie</string>

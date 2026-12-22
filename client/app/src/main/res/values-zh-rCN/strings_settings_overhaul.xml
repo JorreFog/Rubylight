@@ -11,10 +11,10 @@
     <string name="settings_defaults_scope">适用于所有电脑和游戏，除非另有设置</string>
     <string name="settings_customize">为单台电脑或单个游戏自定义</string>
     <string name="settings_only_changes">只有在此更改的设置才会覆盖默认值。</string>
-    <string name="settings_overrides">单独设置和配置文件</string>
+    <string name="settings_overrides">单独设置和配置</string>
     <string name="settings_reset_overrides">重置单独设置</string>
     <string name="settings_categories">按类别浏览</string>
     <string name="game_uses_defaults">使用默认设置</string>
-    <string name="game_uses_overrides">此游戏的专属设置</string>
+    <string name="game_uses_overrides">此游戏的单独设置</string>
     <string name="game_uses_pc">使用此电脑的设置</string>
 </resources>

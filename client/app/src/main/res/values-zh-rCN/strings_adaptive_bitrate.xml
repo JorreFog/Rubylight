@@ -9,7 +9,7 @@
     <string name="stream_host_abr_failed">电脑未启动其自动码率：%1$s</string>
     <string name="title_auto_bitrate">自适应码率</string>
     <string name="title_thermal_protection">过热保护</string>
-    <string name="dialog_thermal_protection">设备发热时自动降低码率和分辨率（需要激进自适应码率或自适应画质）。设备易过热时请开启。</string>
+    <string name="dialog_thermal_protection">设备发热时降低码率和分辨率（需要将自适应码率设为“激进”，或开启自适应画质）。设备易过热时请开启。</string>
     <string name="title_automatic_bitrate">自动码率</string>
     <string name="dialog_automatic_bitrate">根据分辨率、帧率和编解码器自动选择合适的码率。关闭后可手动设置码率。</string>
 </resources>

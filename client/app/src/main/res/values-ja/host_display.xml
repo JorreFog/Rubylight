@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="host_display_menu">PC ディスプレイモード</string>
+    <string name="host_display_menu">PC の表示モード</string>
     <string name="host_display_controls_virtual">PC の表示モードで制御: %1$s</string>
     <string name="host_display_title">%1$s での表示</string>
     <string name="host_display_default">PC の設定を使用</string>
@@ -11,9 +11,9 @@
     <string name="host_display_extended_primary_isolated">拡張・分離 — 仮想ディスプレイがメイン</string>
     <string name="host_display_physical">物理ディスプレイ（仮想ディスプレイなし）</string>
     <string name="host_display_save">表示モードを保存</string>
-    <string name="host_display_explanation">モードを選び「表示モードを保存」をタップすると、次のストリームから適用されます。\n\n「PC の設定を使用」はホストの構成に従います。「専用」はストリーム中に物理モニターをオフにします。「拡張」は物理モニターをオンのままにし、仮想ディスプレイと PC モニターのどちらをメイン（ゲームが開く画面）にするか選べます。分離モードは仮想ディスプレイをカーソルの届かない位置に配置します。「物理ディスプレイ」はモニターを直接ストリームします。\n\nホストの対応が必要です。非対応の PC では「仮想ディスプレイ」がこの動作を制御します。</string>
+    <string name="host_display_explanation">モードを選んで「表示モードを保存」をタップすると、次のストリームから適用されます。\n\n「PC の設定を使用」はホストの設定に従います。「専用」はストリーミング中に物理モニターをオフにします。「拡張」は物理モニターをオンのままにし、仮想ディスプレイと PC モニターのどちらをメイン（ゲームが開く画面）にするか選べます。「拡張・分離」は仮想ディスプレイをカーソルの届かない位置に配置します。「物理ディスプレイ」はモニターの画面をそのままストリーミングします。\n\nホストの対応が必要です。非対応の PC では「仮想ディスプレイ」がこの動作を制御します。</string>
     <string name="host_administration_menu">PC のウェブ UI を開く</string>
-    <string name="host_administration_help">PC のアプリ、ペアリング済みデバイス、ストリーミング設定はウェブ UI で管理します。ウェブ UI 専用のアカウントでログインしてください。ペアリングしてもログインはされません。リモートアクセスするには、ウェブ UI のポートにアクセスできる必要があります。\n\n%1$s</string>
-    <string name="host_administration_open">ブラウザで開く</string>
-    <string name="host_administration_no_browser">PC のウェブ UI を開けるブラウザがありません。アドレスをコピーして別のデバイスで開いてください。</string>
+    <string name="host_administration_help">PC のアプリ、ペアリング済みデバイス、ストリーミング設定はウェブ UI で管理します。ウェブ UI 専用のアカウントでサインインしてください。ペアリングしてもサインインはされません。リモートアクセスするには、ウェブ UI のポートにアクセスできる必要があります。\n\n%1$s</string>
+    <string name="host_administration_open">ブラウザーで開く</string>
+    <string name="host_administration_no_browser">PC のウェブ UI を開けるブラウザーがありません。アドレスをコピーして別のデバイスで開いてください。</string>
 </resources>

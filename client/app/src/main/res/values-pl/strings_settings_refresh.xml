@@ -14,5 +14,5 @@
     <string name="settings_profile_saved_context">Zmiany zostaną zastosowane do tego komputera po zapisaniu.</string>
     <string name="settings_profile_unsaved_context">Niezapisane zmiany dla tego komputera</string>
     <string name="settings_profile_reset_message">Użyj ustawień domyślnych dla wszystkich komputerów. Zapisz, aby zastosować tę zmianę do tego komputera.</string>
-    <string name="settings_profile_display_immediate">Tryb wyświetlania zapisuje się osobno w jego oknie.</string>
+    <string name="settings_profile_display_immediate">Tryb ekranu zapisuje się osobno w swoim oknie.</string>
 </resources>

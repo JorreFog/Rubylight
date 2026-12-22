@@ -14,9 +14,9 @@
     <string name="desktop_controls_numpad">テンキー</string>
     <string name="desktop_controls_shortcuts">ショートカット</string>
     <string name="desktop_controls_system_keyboard">システムキーボード</string>
-    <string name="desktop_controls_pad_hint">移動 · タップでクリック\n2本指でスクロールまたは右クリック</string>
-    <string name="desktop_controls_pad_no_tap">移動 · 2本指でスクロール\nマウスボタンでクリック</string>
-    <string name="desktop_controls_pad_accessibility">トラックパッド。1本指で動かすとポインターを移動します。2本指で動かすとスクロールします。2本指でタップすると右クリックします。</string>
+    <string name="desktop_controls_pad_hint">移動 · タップでクリック\n2 本指でスクロールまたは右クリック</string>
+    <string name="desktop_controls_pad_no_tap">移動 · 2 本指でスクロール\nマウスボタンでクリック</string>
+    <string name="desktop_controls_pad_accessibility">トラックパッド。1 本指で動かすとポインターを移動します。2 本指で動かすとスクロールします。2 本指でタップすると右クリックします。</string>
     <string name="desktop_controls_left_button">左クリック</string>
     <string name="desktop_controls_right_button">右クリック</string>
     <string name="desktop_controls_middle_button">中クリック</string>

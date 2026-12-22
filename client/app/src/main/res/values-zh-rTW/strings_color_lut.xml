@@ -5,7 +5,7 @@
     <string name="color_lut_off">關閉</string>
     <string name="color_lut_disabled">已停用</string>
     <string name="color_lut_display_header">顯示器：%1$s</string>
-    <string name="color_lut_explanation">為此顯示器分別匯入適用於 SDR 與 HDR10 的 Adobe .cube 3D LUT 檔案（最高 65×65×65）。在色調對應、縮放與 Frame Warp 之後套用，不影響疊加層。</string>
+    <string name="color_lut_explanation">為此顯示器分別匯入 SDR 與 HDR10 用的 Adobe .cube 3D LUT 檔案（最大 65×65×65）。會在色調對應、縮放與 Frame Warp 之後套用，不影響覆蓋層。</string>
     <string name="color_lut_inherited_note">在為此螢幕匯入專用 LUT 前，將使用通用的內建顯示器校準。</string>
     <string name="color_lut_sdr_title">SDR 色彩 LUT</string>
     <string name="color_lut_hdr_title">HDR10 色彩 LUT</string>
@@ -21,15 +21,15 @@
     <string name="color_lut_import_failed">無法匯入 LUT：%1$s</string>
     <string name="color_lut_removed">已移除色彩 LUT</string>
     <string name="color_lut_no_picker">此裝置上沒有可用的檔案選擇器</string>
-    <string name="color_lut_bypass_dolby_vision">Dolby Vision 下已略過 3D LUT</string>
-    <string name="color_lut_bypass_hlg">HLG HDR 下已略過 3D LUT</string>
+    <string name="color_lut_bypass_dolby_vision">使用 Dolby Vision 時略過 3D LUT</string>
+    <string name="color_lut_bypass_hlg">使用 HLG HDR 時略過 3D LUT</string>
     <string name="color_lut_unavailable_hdr">HDR10 3D LUT 需要 Vulkan 算繪器</string>
     <string name="color_lut_missing_file_notice">已儲存的 3D LUT 檔案遺失；請在設定中重新匯入</string>
     <string name="color_lut_corrupt_notice">無法載入已儲存的 3D LUT 檔案；請在設定中重新匯入</string>
     <string name="color_lut_reconnect_required">重新連線串流以套用此顯示器的 3D LUT</string>
     <string name="stream_color_lut">色彩 LUT</string>
-    <string name="color_lut_gpu_failed_notice">無法在此 GPU 上套用 3D LUT 校色</string>
-    <string name="color_lut_direct_fallback_notice">切換至直接輸出模式後，3D LUT 校色已暫停</string>
-    <string name="color_lut_unknown_display">無法識別外接顯示器；此螢幕已停用色彩 LUT 校色。</string>
+    <string name="color_lut_gpu_failed_notice">無法在此 GPU 上套用 3D LUT 校準</string>
+    <string name="color_lut_direct_fallback_notice">切換至直接輸出後，3D LUT 校準已暫停</string>
+    <string name="color_lut_unknown_display">無法識別外接顯示器；此螢幕已停用色彩 LUT 校準。</string>
     <string name="color_lut_save_failed">無法儲存色彩 LUT 設定</string>
 </resources>

@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_rate_change">Змінити бітрейт / частоту кадрів</string>
-    <string name="stream_rate_change_help">Бітрейт і частота кадрів діють лише в цьому сеансі. Значення, залишене без змін, зберігається.</string>
-    <string name="stream_rate_change_fps">Частота кадрів (fps)</string>
-    <string name="stream_rate_change_fps_invalid">Введіть частоту кадрів від 10 до 500 fps</string>
+    <string name="stream_rate_change_help">Бітрейт і частота кадрів діють лише в цьому сеансі. Значення, яке ви не змінили, залишається.</string>
+    <string name="stream_rate_change_fps">Частота кадрів (FPS)</string>
+    <string name="stream_rate_change_fps_invalid">Введіть частоту кадрів від 10 до 500 FPS</string>
     <string name="stream_rate_change_nothing">Спочатку змініть бітрейт або частоту кадрів</string>
     <string name="stream_rate_change_not_sent">Не вдалося надіслати зміну на ПК.</string>
     <string name="stream_rate_change_stream_ended">Трансляція завершилася до надсилання зміни. Нічого не змінено.</string>
-    <string name="stream_rate_change_bitrate_applied">Бітрейт: %1$.1f Mbps</string>
-    <string name="stream_rate_change_bitrate_clamped">Бітрейт: %1$.1f Mbps, нижче запитаного. %2$s</string>
-    <string name="stream_rate_change_bitrate_refused">Бітрейт не змінено, досі %1$.1f Mbps. %2$s</string>
-    <string name="stream_rate_change_fps_applied">Частота кадрів: %1$s fps</string>
-    <string name="stream_rate_change_fps_clamped">Частота кадрів: %1$s fps, нижче запитаної. %2$s</string>
-    <string name="stream_rate_change_fps_refused">Частота кадрів не змінена, досі %1$s fps. %2$s</string>
+    <string name="stream_rate_change_bitrate_applied">Бітрейт: %1$.1f Мбіт/с</string>
+    <string name="stream_rate_change_bitrate_clamped">Бітрейт: %1$.1f Мбіт/с, нижчий за вибраний. %2$s</string>
+    <string name="stream_rate_change_bitrate_refused">Бітрейт не змінено, залишається %1$.1f Мбіт/с. %2$s</string>
+    <string name="stream_rate_change_fps_applied">Частота кадрів: %1$s FPS</string>
+    <string name="stream_rate_change_fps_clamped">Частота кадрів: %1$s FPS, нижча за вибрану. %2$s</string>
+    <string name="stream_rate_change_fps_refused">Частота кадрів не змінено, залишається %1$s FPS. %2$s</string>
     <string name="stream_rate_change_reason_invalid">ПК не прийняв це значення.</string>
     <string name="stream_rate_change_reason_disabled">На ПК такі зміни вимкнено.</string>
-    <string name="stream_rate_change_reason_codec">Відеоформат цієї трансляції не дає змоги змінити його під час трансляції.</string>
+    <string name="stream_rate_change_reason_codec">Відеоформат цієї трансляції не дає змінити це на ходу.</string>
     <string name="stream_rate_change_reason_host_limit">Це максимум, який дозволяє ПК або цей пристрій.</string>
-    <string name="stream_rate_change_reason_encoder_limit">Це максимум, з яким кодувальник ПК справляється за цієї роздільності.</string>
+    <string name="stream_rate_change_reason_encoder_limit">Це максимум, на який здатен кодувальник ПК за цієї роздільності.</string>
     <string name="stream_rate_change_reason_encoder_failed">Кодувальник ПК не зміг працювати з цим значенням, тому трансляція лишилася як була.</string>
     <string name="stream_rate_change_reason_superseded">Його замінила новіша зміна.</string>
     <string name="stream_rate_change_reason_other">ПК не зміг це застосувати.</string>
-    <string name="stream_rate_change_auto_stopped">Зниження бітрейту при втраті кадрів зупинено для цієї трансляції: ПК відхилив зміну. %1$s</string>
-    <string name="stream_rate_change_auto_not_sent">Зниження бітрейту при втраті кадрів зупинено для цієї трансляції: не вдалося надіслати зміну на ПК.</string>
-    <string name="stream_rate_change_no_answer">ПК не відповів на зміну.</string>
-    <string name="stream_rate_change_auto_no_answer">Зниження бітрейту при втраті кадрів зупинено для цієї трансляції: ПК не відповів на зміну.</string>
+    <string name="stream_rate_change_auto_stopped">Для цієї трансляції зниження бітрейту через втрати вимкнено: ПК відхилив зміну. %1$s</string>
+    <string name="stream_rate_change_auto_not_sent">Для цієї трансляції зниження бітрейту через втрати вимкнено: не вдалося надіслати зміну на ПК.</string>
+    <string name="stream_rate_change_no_answer">ПК не відповів на запит про зміну.</string>
+    <string name="stream_rate_change_auto_no_answer">Для цієї трансляції зниження бітрейту через втрати вимкнено: ПК не відповів на запит про зміну.</string>
     <string name="summary_rate_change_bitrate">Знижує бітрейт, щойно починають втрачатися кадри, і підвищує його, коли мережа розвантажиться, замінюючи «Адаптивний бітрейт». Потрібна підтримка ПК.</string>
 </resources>

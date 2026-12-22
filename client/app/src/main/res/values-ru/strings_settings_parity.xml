@@ -9,7 +9,7 @@
         <item>Вкл.</item>
     </string-array>
     <string name="title_controllers">Контроллеры</string>
-    <string name="summary_controllers">Отдельные игроки назначает каждому контроллеру свой слот. Один игрок объединяет все контроллеры в Игрока 1; Выкл. отключает ввод с контроллеров.</string>
+    <string name="summary_controllers">«Отдельные игроки» даёт каждому контроллеру свой слот. «Один игрок» объединяет все контроллеры в Игрока 1; «Выкл.» отключает ввод с контроллеров.</string>
     <string-array name="controllers_names">
         <item>Выкл.</item>
         <item>Один игрок</item>
@@ -26,21 +26,21 @@
         <item>Продолжить последнюю игру</item>
         <item>Выбранная игра</item>
     </string-array>
-    <string name="summary_pace_calibration_row">Измеряет и сохраняет максимальный безопасный темп пакетов PyroWave для вашей сети (полезно для USB Ethernet-доков). Занимает 1-3 минуты.</string>
+    <string name="summary_pace_calibration_row">Измеряет и сохраняет максимальный безопасный темп пакетов PyroWave для вашей сети (полезно для док-станций с USB Ethernet). Занимает 1–3 минуты.</string>
     <string name="summary_network_tests">Проверяет задержку сети, джиттер, потери пакетов и скорость загрузки с ПК.</string>
     <string name="settings_category_touch_mouse">Сенсор и мышь</string>
     <string name="settings_category_connection">Подключение</string>
     <string name="sharp_color_unavailable_pc">Этот ПК не поддерживает полный цвет 4:4:4.</string>
     <string name="sharp_color_unavailable_device">Это устройство не поддерживает полный цвет 4:4:4.</string>
     <string name="sharp_color_stopped">Полный цвет 4:4:4 остановлен. Переподключение в обычном цвете.</string>
-    <string name="sharp_color_hdr_dropped">Поток идёт в SDR, так как этот ПК не поддерживает HDR с полным цветом 4:4:4.</string>
-    <string name="hint_show_onscreen_controls">Показать сенсорный геймпад поверх экрана для игры без физического контроллера. Снизьте Непрозрачность, чтобы лучше видеть игру.</string>
+    <string name="sharp_color_hdr_dropped">Трансляция идёт в SDR, так как этот ПК не поддерживает HDR с полным цветом 4:4:4.</string>
+    <string name="hint_show_onscreen_controls">Показывает сенсорный геймпад поверх трансляции для игры без физического контроллера. Уменьшите «Непрозрачность», чтобы лучше видеть игру.</string>
     <string name="hint_mouse_speed">Скорость курсора физической мыши. Для сенсорных режимов действуют отдельные настройки скорости.</string>
     <string name="hint_trackpad_speed">Скорость указателя и камеры в сенсорных режимах трекпада и на экранном тачпаде. Выше — быстрее движение, но меньше точность.</string>
-    <string name="hint_local_cursor_speed">Скорость указателя в сенсорном режиме Локальный курсор. По умолчанию соответствует движению пальца 1:1.</string>
+    <string name="hint_local_cursor_speed">Скорость указателя в сенсорном режиме «Локальный курсор». Значение по умолчанию соответствует движению пальца 1:1.</string>
     <string name="hint_pc_keyboard_size">Высота экранной клавиатуры ПК. Выше — крупнее клавиши; ниже — больше видно игры.</string>
-    <string name="hint_pc_keyboard_opacity">Прозрачность экранной клавиатуры ПК. Меньшие значения делают игру заметнее под клавиатурой.</string>
-    <string name="hint_vibrate_osc">Вибрировать при нажатии экранных кнопок (если включён тактильный отклик системы) и при вибрации игры без физического контроллера.</string>
+    <string name="hint_pc_keyboard_opacity">Непрозрачность экранной клавиатуры ПК. Чем меньше значение, тем лучше видна игра под клавиатурой.</string>
+    <string name="hint_vibrate_osc">Вибрировать при нажатии экранных кнопок (если в системе включён тактильный отклик) и передавать вибрацию игры, если физический контроллер не подключён.</string>
     <string name="hint_show_guide_button">Добавить кнопку Guide (Home/PS) на экранный геймпад.</string>
     <string name="hint_host_audio">Воспроизводить звук игры на колонках ПК одновременно с этим устройством.</string>
     <string name="hint_overlay_position">Угол экрана для оверлея производительности.</string>

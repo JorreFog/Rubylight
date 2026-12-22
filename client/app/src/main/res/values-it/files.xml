@@ -27,9 +27,9 @@
     <string name="files_upload_name">%1$s → %2$s</string>
     <string name="files_checking">Richiesta al PC…</string>
     <string name="files_check_failed">Impossibile interrogare il PC: %1$s</string>
-    <string name="files_no_upload_permission">Questo dispositivo non può inviare file a questo PC. Sul PC, apri la pagina «Devices» dell’interfaccia web e consenti «Upload files» per il dispositivo.</string>
-    <string name="files_no_download_permission">Questo dispositivo non può scaricare i file di questo PC. Sul PC, apri la pagina «Devices» dell’interfaccia web e consenti «Download files» per il dispositivo.</string>
-    <string name="files_off">Il trasferimento file è disattivato su questo PC. Attivalo nell’interfaccia web del PC, in «File transfer».</string>
+    <string name="files_no_upload_permission">Questo dispositivo non può inviare file a questo PC. Sul PC, apri la pagina «Dispositivi» dell’interfaccia web e consenti «Caricamento file» per il dispositivo.</string>
+    <string name="files_no_download_permission">Questo dispositivo non può scaricare i file di questo PC. Sul PC, apri la pagina «Dispositivi» dell’interfaccia web e consenti «Download file» per il dispositivo.</string>
+    <string name="files_off">Il trasferimento file è disattivato su questo PC. Attivalo nell’interfaccia web del PC, in «Trasferimento file».</string>
     <string name="files_unavailable">L’app di streaming di questo PC non ha il trasferimento file.</string>
     <string name="files_no_library">Questa build di Nightjar non può trasferire file.</string>
     <string name="files_offline">Il PC non è online.</string>
@@ -42,7 +42,7 @@
         <item quantity="other">%1$d elementi condivisi non sono stati inviati: si possono inviare solo file di un’altra app.</item>
     </plurals>
     <string name="files_size_unknown">%1$s non è stato inviato: la sua dimensione è sconosciuta.</string>
-    <string name="files_problem_no_permission">Questo dispositivo non ha l’autorizzazione; consentila nell’interfaccia web del PC, in «Devices».</string>
+    <string name="files_problem_no_permission">Questo dispositivo non ha l’autorizzazione; consentila nell’interfaccia web del PC, in «Dispositivi».</string>
     <string name="files_problem_transfer_off">Il trasferimento file è disattivato sul PC; attivalo nella sua interfaccia web.</string>
     <string name="files_problem_invalid_name">Il PC ha rifiutato il nome del file.</string>
     <string name="files_problem_interrupted">Il caricamento si è interrotto prima della fine.</string>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="simple_reset_title">要重置串流设置吗？</string>
-    <string name="simple_reset_message">将覆盖自定义的分辨率、帧率、码率、编解码器、HDR、流畅度和画质设置。还将清除每台电脑各自的自动码率设置。主机模式保持不变。</string>
+    <string name="simple_reset_message">此操作会替换自定义的分辨率、帧率、码率、编解码器、HDR、流畅度和画质设置，还会清除各台电脑单独的自动码率选择。主机模式保持不变。</string>
 </resources>

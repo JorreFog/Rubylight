@@ -11,10 +11,10 @@
     <string name="settings_defaults_scope">Действуют для всех ПК и игр, если не заданы отдельные настройки</string>
     <string name="settings_customize">Настроить для одного ПК или игры</string>
     <string name="settings_only_changes">Значения по умолчанию заменяются только для изменённых здесь настроек.</string>
-    <string name="settings_overrides">Исключения и профили</string>
-    <string name="settings_reset_overrides">Сбросить исключения</string>
+    <string name="settings_overrides">Отдельные настройки и профили</string>
+    <string name="settings_reset_overrides">Сбросить отдельные настройки</string>
     <string name="settings_categories">По категориям</string>
     <string name="game_uses_defaults">Используются настройки по умолчанию</string>
-    <string name="game_uses_overrides">Особые настройки для этой игры</string>
+    <string name="game_uses_overrides">Отдельные настройки для этой игры</string>
     <string name="game_uses_pc">Используются настройки этого ПК</string>
 </resources>

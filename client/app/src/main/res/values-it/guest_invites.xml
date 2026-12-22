@@ -7,20 +7,20 @@
     <string name="invite_internet_off">Attiva «Gioca via internet» nelle impostazioni di Nightjar, poi apri di nuovo l’invito.</string>
     <string name="invite_failed_title">Impossibile unirsi via internet</string>
     <string name="invite_confirm_title">Unirsi a %1$s via internet?</string>
-    <string name="invite_confirm_body">Questo dispositivo si associa a quel PC come ospite: puoi unirti a una partita che qualcuno gioca lì quando ti fa entrare. L’invito funziona una volta.</string>
+    <string name="invite_confirm_body">Questo dispositivo si accoppia con quel PC come ospite: puoi unirti a una partita in corso su quel PC quando chi gioca ti fa entrare. L’invito funziona una volta.</string>
     <string name="invite_permission">Cosa puoi fare: %1$s</string>
     <string name="invite_connecting">Connessione a %1$s via internet…</string>
     <string name="invite_connecting_hint">Può richiedere fino a un minuto.</string>
     <string name="invite_accepted_title">Invito accettato</string>
-    <string name="invite_accepted">%1$s è ora nel tuo elenco. Unisciti a una partita che qualcuno gioca lì; ti farà entrare.</string>
+    <string name="invite_accepted">%1$s è ora nel tuo elenco. Unisciti a una partita in corso su quel PC; chi gioca ti farà entrare.</string>
     <string name="invite_title">Invita un amico via internet</string>
-    <string name="invite_made">Invia questo invito a una sola persona. Associa il suo Nightjar come ospite una volta e vale per un giorno.</string>
+    <string name="invite_made">Invia questo invito a una sola persona. Accoppia il suo Nightjar come ospite una sola volta e vale per un giorno.</string>
     <string name="invite_copy">Copia invito</string>
     <string name="invite_copied">Invito copiato</string>
     <string name="invite_share_text">Unisciti alla mia partita con Nightjar: apri questo link in Nightjar, oppure copialo e incollalo in «Aggiungi PC».\n%1$s</string>
     <string name="invite_share">Condividi invito</string>
     <string name="invite_this_pc">il PC</string>
     <string name="invite_make_failed_generic">Non è stato possibile creare un invito. Controlla che il PC sia acceso e online, poi riprova.</string>
-    <string name="invite_pc_silent">Il PC di questo invito non ha risposto. Chiedi al tuo amico di controllare che sia acceso, attivo e online, poi apri di nuovo l’invito. Non è stato consumato.</string>
-    <string name="invite_network_blocks">Da questa rete non è possibile una connessione diretta al PC del tuo amico. Prova un’altra rete o l’hotspot di un telefono, poi apri di nuovo l’invito. Non è stato consumato.</string>
+    <string name="invite_pc_silent">Il PC di questo invito non ha risposto. Chiedi al tuo amico di controllare che sia acceso, attivo e online, poi apri di nuovo l’invito. È ancora valido.</string>
+    <string name="invite_network_blocks">Da questa rete non è possibile una connessione diretta al PC del tuo amico. Prova un’altra rete o l’hotspot di un telefono, poi apri di nuovo l’invito. È ancora valido.</string>
 </resources>

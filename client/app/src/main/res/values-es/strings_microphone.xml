@@ -42,6 +42,6 @@
     <string name="mic_input_sheet_not_connected">No conectado</string>
     <string name="mic_input_sheet_a2dp_protected">Los auriculares Bluetooth clásicos siguen en estéreo (usando el micrófono integrado).</string>
     <string name="mic_input_sheet_bt_sco_active">El micrófono Bluetooth clásico está activo (el audio del juego usa perfil mono manos libres).</string>
-    <string name="mic_input_sheet_bt_blocked">Activa \"Permitir micrófono de auriculares Bluetooth\" abajo para usar un auricular Bluetooth clásico.</string>
+    <string name="mic_input_sheet_bt_blocked">Activa «Permitir micrófono de auriculares Bluetooth» abajo para usar un auricular Bluetooth clásico.</string>
     <string name="mic_input_sheet_bt_tradeoff">Permite capturar desde auriculares Bluetooth clásicos, lo que cambia el audio Bluetooth clásico de estéreo (A2DP) a mono (HFP) sin silencio. LE Audio sigue en estéreo.</string>
 </resources>

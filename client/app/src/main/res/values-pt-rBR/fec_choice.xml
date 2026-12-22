@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_fec_choice">Correção de erros (FEC)</string>
-    <string name="summary_fec_choice">Dados extras de recuperação para reparar pacotes perdidos (divide a taxa de bits do vídeo). Tente Automático se a imagem quebrar com frequência.</string>
+    <string name="summary_fec_choice">Dados extras de recuperação para reparar pacotes perdidos (usam parte da taxa de bits do vídeo). Tente Automático se a imagem falhar com frequência.</string>
     <string name="fec_choice_host">Configuração do PC</string>
     <string name="fec_choice_auto">Automático</string>
 </resources>

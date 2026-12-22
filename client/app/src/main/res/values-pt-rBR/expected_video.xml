@@ -1,7 +1,7 @@
 <resources>
     <string name="refresh_diag_no_mode">A transmissão quer %1$s Hz, mas esta tela oferece só %2$s Hz e funciona a %3$s Hz.</string>
     <string name="refresh_diag_not_seamless">A tela fica em %2$s Hz em vez dos %1$s Hz pedidos: a troca apagaria a imagem por um instante (modos: %3$s Hz).</string>
-    <string name="refresh_diag_needs_match_setting">A tela fica em %2$s Hz em vez dos %1$s Hz pedidos: a troca deixaria a imagem preta por um instante e o Android só faz isso se «Corresponder à taxa de quadros do conteúdo» estiver permitido nas configurações de tela (modos: %3$s Hz).</string>
+    <string name="refresh_diag_needs_match_setting">A tela fica em %2$s Hz em vez dos %1$s Hz pedidos: a troca deixaria a imagem preta por um instante, e o Android só faz isso se “Ajuste de frame rate do conteúdo” estiver permitido nas configurações de tela (modos: %3$s Hz).</string>
     <string name="refresh_diag_user_limit">A tela fica em %2$s Hz em vez dos %1$s Hz pedidos: a configuração de taxa de atualização do Android permite no máximo %3$s Hz.</string>
     <string name="refresh_diag_battery_saver">A tela fica em %2$s Hz em vez dos %1$s Hz pedidos: a economia de bateria a limita.</string>
     <string name="refresh_diag_thermal">A tela fica em %2$s Hz em vez dos %1$s Hz pedidos: o dispositivo está quente e a limita a 60 Hz.</string>
@@ -15,8 +15,8 @@
     <string name="stream_hdr_hlg_needs_direct_output">Esta tela mostra HDR só como HLG, que “Renderizar com Vulkan” não consegue desenhar, então a transmissão está em SDR.</string>
     <string name="stream_hdr_pq_on_hlg_screen">Esta tela mostra HDR só como HLG, mas o PC envia HDR10, então o brilho e as cores podem parecer errados.</string>
     <string name="stream_hdr_vulkan_shown_as_sdr">%1$s exibido como SDR: a tela recusou o HDR de “Renderizar com Vulkan”.</string>
-    <string name="stream_hdr_vulkan_no_dolby_vision">Dolby Vision precisa de “Renderizar com Vulkan” desligado, então a transmissão está em HDR10.</string>
-    <string name="stream_hdr_frame_warp_no_dolby_vision">Dolby Vision precisa do Frame Warp desligado, então a transmissão está em HDR10.</string>
+    <string name="stream_hdr_vulkan_no_dolby_vision">Dolby Vision precisa de “Renderizar com Vulkan” desativado, então a transmissão está em HDR10.</string>
+    <string name="stream_hdr_frame_warp_no_dolby_vision">Dolby Vision precisa do Frame Warp desativado, então a transmissão está em HDR10.</string>
     <string name="stream_hdr_vulkan_no_hdr10_plus">HDR10+ não é repassado com “Renderizar com Vulkan” nesta versão do Android, então a transmissão está em HDR10 sem HDR10+.</string>
     <string name="stream_hdr_pyrowave_no_dolby_vision">Dolby Vision precisa de HEVC ou AV1, então o PyroWave transmite em %1$s.</string>
     <string name="stream_hdr_pyrowave_no_hdr10_plus">HDR10+ precisa de HEVC ou AV1, então o PyroWave transmite em HDR10 sem HDR10+.</string>

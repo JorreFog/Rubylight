@@ -12,11 +12,11 @@
     <string name="gyro_profiles_title">Özel profiller</string>
     <string name="gyro_profile_new">Yeni profil…</string>
     <string name="gyro_profile_edit">Düzenle</string>
-    <string name="gyro_profile_duplicate">Çoğalt</string>
+    <string name="gyro_profile_duplicate">Kopyasını oluştur</string>
     <string name="gyro_profile_delete">Sil</string>
     <string name="gyro_profile_copy_name">%1$s kopyası</string>
     <string name="gyro_profile_delete_title">Bu profil silinsin mi?</string>
-    <string name="gyro_profile_delete_message">%1$s kullanan kumandalar Standarda döner.</string>
+    <string name="gyro_profile_delete_message">%1$s kullanan kumandalar “Standart” ayarına döner.</string>
     <string name="gyro_profile_create_title">Yeni jiroskop profili</string>
     <string name="gyro_profile_edit_title">Jiroskop profilini düzenle</string>
     <string name="gyro_profile_help">Oyunun okuduğu her yön için onu süren kumanda eksenini seçin, yanlış yöne dönüyorsa ters çevirin. Her ekseni bir kez kullanın. Hassasiyetler hareketle nişan almayı hızlandırır veya yavaşlatır.</string>
@@ -36,7 +36,7 @@
     <string name="summary_show_gyro_diagnostics">Sol üst köşede CSV kayıtlı canlı kumanda jiroskop okumalarını gösterir. Yalnızca hareketle nişan alma sorunlarını giderirken açın.</string>
     <string name="gyro_diag_title">Hareket değerleri</string>
     <string name="gyro_diag_waiting">Kumanda hareketi bekleniyor…</string>
-    <string name="gyro_diag_record">Kaydet</string>
+    <string name="gyro_diag_record">Kaydı başlat</string>
     <string name="gyro_diag_stop">Durdur</string>
     <string name="gyro_diag_recording">Kaydediliyor</string>
     <string name="gyro_diag_mapping_settings">Eşleme: ayarlar</string>

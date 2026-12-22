@@ -20,9 +20,9 @@
     <string name="applist_permission_required">Nell’app di streaming del PC, consenti a questo dispositivo di elencare le app, quindi aggiorna qui l’elenco.</string>
     <string name="applist_load_failed">Impossibile caricare la libreria. Controlla l’app di streaming e la connessione del PC, poi riprova.</string>
     <string name="host_profile_unsaved_title">Salvare le impostazioni dello stream?</string>
-    <string name="host_profile_unsaved_message">Le modifiche alle impostazioni dello stream di questo PC non sono state salvate. Una modalità display confermata nella relativa finestra viene salvata a parte.</string>
+    <string name="host_profile_unsaved_message">Le modifiche alle impostazioni dello stream di questo PC non sono state salvate. Una modalità schermo confermata nella relativa finestra viene salvata a parte.</string>
     <string name="host_profile_discard">Ignora modifiche</string>
-    <string name="preset_replace_settings">Sostituisce risoluzione, frame rate, bitrate, frame pacing, upscaling, VRR e impostazioni delle prestazioni con i valori di questo preset. Le scelte di codec e HDR restano invariate.</string>
+    <string name="preset_replace_settings">Sostituisce risoluzione, frequenza dei fotogrammi, bitrate, frame pacing, upscaling, VRR e impostazioni delle prestazioni con i valori di questo preset. Le scelte di codec e HDR restano invariate.</string>
     <string name="pair_otp_incorrect_pin">PIN rifiutato. Genera un nuovo PIN monouso su questo PC e inseriscilo con la relativa passphrase.</string>
     <string name="pc_accessibility_actions">Azioni del PC</string>
     <string name="app_details">Nome: %1$s\nHDR supportato: %2$s\nID app: %3$d</string>

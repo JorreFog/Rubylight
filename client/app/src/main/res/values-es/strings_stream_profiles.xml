@@ -112,16 +112,16 @@
     <!-- Presets for one game's stream settings -->
     <string name="game_preset_title">Ajuste predefinido</string>
     <string name="game_preset_competitive">Competitivo</string>
-    <string name="game_preset_competitive_summary">Fija el frame pacing en la latencia más baja. Nada más cambia.</string>
+    <string name="game_preset_competitive_summary">Pone el ritmo de fotogramas en Mínima latencia. Nada más cambia.</string>
     <string name="game_preset_smoothness">Fluidez</string>
-    <string name="game_preset_smoothness_summary">Fija el frame pacing más suave, que retiene fotogramas y añade retraso, y desactiva la frecuencia adaptativa para este juego. La tasa de bits no cambia.</string>
+    <string name="game_preset_smoothness_summary">Pone el ritmo de fotogramas más fluido, que retiene fotogramas y añade retraso, y desactiva la frecuencia de actualización variable para este juego. La tasa de bits no cambia.</string>
     <string name="game_preset_quality">Calidad</string>
-    <string name="game_preset_quality_summary" formatted="false">Fija la tasa de bits en el 150 % de la del PC, o de los ajustes principales si el PC no tiene ninguna, hasta el límite del PC. El frame pacing y la frecuencia adaptativa no cambian; con una conexión débil, los fotogramas más grandes pueden añadir retraso.</string>
+    <string name="game_preset_quality_summary" formatted="false">Fija la tasa de bits en el 150 % de la del PC, o de los ajustes principales si el PC no tiene ninguna, hasta el límite del PC. El ritmo de fotogramas y la frecuencia de actualización variable no cambian; con una conexión débil, los fotogramas más grandes pueden añadir retraso.</string>
     <string name="game_preset_custom">Personalizado</string>
     <string name="game_preset_custom_summary">Tus propios valores, ajustados abajo.</string>
     <string name="profiles_screen">Perfil para esta pantalla</string>
     <string name="profiles_screen_none">Ningún perfil para esta pantalla</string>
-    <string name="profiles_screen_summary">Nightjar está en %1$s. Un stream iniciado allí usa este perfil, por delante de la red y del perfil en uso.</string>
+    <string name="profiles_screen_summary">Nightjar está en %1$s. Una transmisión iniciada allí usa este perfil, por delante de la red y del perfil en uso.</string>
     <string name="profiles_screen_built_in">Pantalla de este dispositivo</string>
     <string name="profiles_marker_screen">Guardado para %1$s</string>
     <string name="profiles_screen_forget">Olvidar pantalla</string>

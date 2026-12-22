@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="host_profile_status_global">Усі значення відповідають налаштуванням для всіх ПК.</string>
+    <string name="host_profile_status_global">Усі значення беруться з налаштувань для всіх ПК.</string>
     <string name="host_profile_status_custom">Повертає всі значення до налаштувань для всіх ПК.</string>
     <string name="host_profile_width">Ширина</string>
     <string name="host_profile_height">Висота</string>
-    <string name="host_profile_native">Розмір екрана (як цей екран)</string>
+    <string name="host_profile_native">Розмір екрана (змінюється разом з екраном)</string>
     <string name="host_profile_refresh">Частота кадрів (FPS)</string>
     <string name="host_profile_bitrate">Бітрейт (Мбіт/с)</string>
     <string name="host_profile_scale">Роздільність рендерингу на ПК (%)</string>

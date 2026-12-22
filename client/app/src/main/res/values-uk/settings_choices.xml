@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_lower_bitrate">Адаптивний бітрейт</string>
-    <string name="lower_bitrate_pc">За замовчуванням ПК</string>
+    <string name="lower_bitrate_pc">Як на ПК</string>
     <string name="lower_bitrate_lost">Агресивний</string>
     <string name="lower_bitrate_keep">Вимкнено (фіксований бітрейт)</string>
-    <string name="summary_lower_bitrate">Вимкнено (фіксований бітрейт) може зависати у слабкій мережі. За замовчуванням ПК знижує бітрейт при втраті пакетів; Агресивний знижує завчасно, щоб уникнути ривків.</string>
+    <string name="summary_lower_bitrate">З «Вимкнено (фіксований бітрейт)» зображення у слабкій мережі може завмирати. «Як на ПК» знижує бітрейт, коли губляться пакети; «Агресивний» знижує його раніше, щоб не було ривків.</string>
     <string name="title_back_button">Кнопка «Назад»</string>
     <string name="back_button_back">Назад</string>
     <string name="back_button_menu">Центр керування</string>
     <string name="back_button_guide">Guide</string>
-    <string name="summary_back_button">Виберіть дію кнопки Back/Select: надіслати Back на ПК, відкрити Центр керування або надіслати Guide (Home/PS).</string>
+    <string name="summary_back_button">Виберіть, що робить кнопка Back/Select: надіслати Back на ПК, відкрити Центр керування або надіслати Guide (Home/PS).</string>
     <string name="settings_choice_off">Вимкнено</string>
     <string name="system_keys_always">Завжди</string>
     <string name="system_keys_full_screen">На повному екрані</string>
-    <string name="summary_system_keys">Надсилати системні комбінації на кшталт Alt+Tab і клавіші Windows на ПК, де це дозволяє Android. Лише в повному екрані перехоплює їх тільки там.</string>
+    <string name="summary_system_keys">Надсилає системні комбінації на кшталт Alt+Tab і клавішу Windows на ПК, де це дозволяє Android. «На повному екрані» перехоплює їх лише в повноекранному режимі.</string>
     <string name="roaming_not_metered">Крім мобільних даних</string>
     <string name="roaming_any_network">Будь-яка мережа</string>
-    <string name="summary_roaming">Утримує потік під час перемикання мережі замість розриву. Будь-яка мережа також переходить на мобільні дані; потрібна підтримка ПК.</string>
+    <string name="summary_roaming">Не перериває трансляцію, коли пристрій переходить в іншу мережу. З «Будь-яка мережа» вона переходить і на мобільні дані; потрібна підтримка ПК.</string>
 </resources>

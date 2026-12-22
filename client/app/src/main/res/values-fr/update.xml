@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="host_update_available">Mise à jour Rubylight %1$s disponible</string>
-    <string name="host_update_stream_notice">Rubylight %1$s est disponible. Mettez-le à jour dans l’interface web du PC, sous « Settings ».</string>
+    <string name="host_update_stream_notice">Rubylight %1$s est disponible. Mettez-le à jour dans l’interface Web du PC, sous « Paramètres ».</string>
     <string name="update_stream_notice">Nightjar %1$s est disponible. Ouvrez les paramètres de Nightjar pour mettre à jour.</string>
-    <string name="title_check_updates">Rechercher les mises à jour automatiquement</string>
+    <string name="title_check_updates">Rechercher automatiquement les mises à jour</string>
     <string name="summary_check_updates">Recherche automatiquement les mises à jour au démarrage sans rien installer tout seul.</string>
     <string name="title_check_updates_now">Rechercher les mises à jour maintenant</string>
     <string name="summary_check_updates_now">Vérifie immédiatement si une nouvelle version de Nightjar est disponible.</string>
     <string name="update_up_to_date">La version installée est la plus récente</string>
-    <string name="update_check_failed">Impossible de rechercher des mises à jour. Vérifiez votre connexion Internet ou réessayez plus tard.</string>
+    <string name="update_check_failed">Impossible de rechercher des mises à jour. Vérifiez votre connexion internet ou réessayez plus tard.</string>
     <string name="update_available_title">Mise à jour disponible</string>
     <string name="update_available_message">La version %1$s est disponible. Vous avez la %2$s.</string>
     <string name="update_action_update">Mettre à jour</string>
     <string name="update_action_later">Plus tard</string>
     <string name="update_action_skip">Ignorer cette version</string>
     <string name="update_allow_title">Autoriser les installations</string>
-    <string name="update_allow_message">Android doit d’abord autoriser cette app à installer des mises à jour. Activez l’option, revenez en arrière et touchez de nouveau Mettre à jour.</string>
+    <string name="update_allow_message">Android doit d’abord autoriser cette application à installer des mises à jour. Activez l’option, revenez en arrière et appuyez de nouveau sur « Mettre à jour ».</string>
     <string name="update_allow_open">Ouvrir les paramètres</string>
     <string name="update_downloading_title">Téléchargement de la version %1$s</string>
     <string name="update_downloading">Démarrage du téléchargement…</string>
@@ -33,6 +33,6 @@
     <string name="host_update_pill_a11y">Mettre à jour l’application de streaming sur %1$s vers %2$s</string>
     <string name="host_update_stream_notice_in_app">Rubylight %1$s est disponible. Mettez à jour depuis le Centre de contrôle ou la carte du PC.</string>
     <string name="host_update_stream_action">Mettre à jour l’hôte vers %1$s</string>
-    <string name="host_update_stream_detail">Termine le flux et redémarre l’application de streaming du PC</string>
-    <string name="host_update_stream_confirm">Cela met fin à votre flux et redémarre l’application de streaming du PC pour installer la version %1$s.</string>
+    <string name="host_update_stream_detail">Met fin au stream et redémarre l’application de streaming du PC</string>
+    <string name="host_update_stream_confirm">Cela met fin à votre stream et redémarre l’application de streaming du PC pour installer la version %1$s.</string>
 </resources>

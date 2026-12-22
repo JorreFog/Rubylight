@@ -3,7 +3,7 @@
     <string name="conn_back">Indietro</string>
     <string name="conn_test_network">Testa la rete</string>
     <string name="title_conntest_auto">Test di rete automatico dopo un errore</string>
-    <string name="summary_conntest_auto">Esegue automaticamente il test di rete quando uno streaming non riesce ad avviarsi o si interrompe, oppure quando un PC aggiunto tramite indirizzo non è raggiungibile, inviando il tuo indirizzo IP pubblico al server di test. Disattivala per fermare il test automatico; il test di rete manuale continua a funzionare.</string>
+    <string name="summary_conntest_auto">Esegue automaticamente il test di rete quando uno stream non riesce ad avviarsi o si interrompe, oppure quando un PC aggiunto tramite indirizzo non è raggiungibile, inviando il tuo indirizzo IP pubblico al server di test. Disattivala per fermare il test automatico; il test di rete manuale continua a funzionare.</string>
     <string name="nettest_text_clear">Questa rete lascia passare gli stream. Se lo stream continua a non funzionare, controlla il firewall del PC.</string>
     <string name="nettest_text_unknown">Non è stato possibile completare il test.</string>
 </resources>

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hdr_calibration_title">Калібрування HDR-дисплея</string>
-    <string name="hdr_calibration_summary">Виміряти рівень чорного, пікову яскравість і яскравість усього екрана для Rubylight HDR</string>
+    <string name="hdr_calibration_summary">Вимірювання рівня чорного, пікової яскравості та яскравості всього екрана для Rubylight HDR</string>
     <string name="hdr_calibration_not_calibrated">Не відкалібровано</string>
     <string name="hdr_calibration_step_badge">Крок %1$d з 3</string>
     <string name="hdr_calibration_step_min_title">Мінімальна яскравість (рівень чорного)</string>
-    <string name="hdr_calibration_step_min_hint">Зменшуйте, доки внутрішній квадрат ледь не розчиниться в чорній ділянці.</string>
+    <string name="hdr_calibration_step_min_hint">Зменшуйте, доки внутрішній квадрат не стане майже невидимим на чорному.</string>
     <string name="hdr_calibration_step_peak_title">Пікова яскравість (вікно 10%)</string>
-    <string name="hdr_calibration_step_peak_hint">Підвищуйте, доки внутрішній квадрат ледь не розчиниться в яскравій ділянці.</string>
+    <string name="hdr_calibration_step_peak_hint">Збільшуйте, доки внутрішній квадрат не стане майже невидимим на яскравому.</string>
     <string name="hdr_calibration_step_fall_title">Тривала яскравість усього екрана</string>
-    <string name="hdr_calibration_step_fall_hint">Підвищуйте, доки внутрішній квадрат ледь не розчиниться на полі на весь екран.</string>
-    <string name="hdr_calibration_sdr_preview">Режим SDR-перегляду — увімкніть HDR на цьому дисплеї для точного калібрування.</string>
+    <string name="hdr_calibration_step_fall_hint">Збільшуйте, доки внутрішній квадрат не стане майже невидимим на тлі всього екрана.</string>
+    <string name="hdr_calibration_sdr_preview">Перегляд у SDR — для точного калібрування ввімкніть на цьому дисплеї HDR.</string>
     <string name="hdr_calibration_nits_fine">%1$.3f ніт</string>
     <string name="hdr_calibration_nits_int">%1$d ніт</string>
     <string name="hdr_calibration_pq_code">PQ %1$d / 1023</string>
@@ -20,16 +20,16 @@
     <string name="hdr_calibration_save">Зберегти калібрування</string>
     <string name="hdr_calibration_reset_step">Скинути крок</string>
     <string name="hdr_calibration_clear_saved">Видалити збережене</string>
-    <string name="hdr_calibration_controls_hint">Вліво/Вправо: точно · Утримання, L1/R1 або −−/++: грубо · OK/A: далі · Назад/B: попередній</string>
+    <string name="hdr_calibration_controls_hint">Вліво/вправо: точно · Утримання, L1/R1 або −−/++: грубо · OK/A: далі · Назад/B: назад</string>
     <string name="hdr_calibration_coarse_down_cd">Сильно зменшити</string>
     <string name="hdr_calibration_fine_down_cd">Зменшити</string>
     <string name="hdr_calibration_fine_up_cd">Збільшити</string>
     <string name="hdr_calibration_coarse_up_cd">Сильно збільшити</string>
     <string name="hdr_calibration_enter_values">Ввести значення</string>
-    <string name="hdr_calibration_enter_values_title">Ввести значення яскравості</string>
+    <string name="hdr_calibration_enter_values_title">Введіть значення яскравості</string>
     <string name="hdr_calibration_enter_min_label">Рівень чорного (0,000–0,500 ніт)</string>
     <string name="hdr_calibration_enter_peak_label">Пікова яскравість (200–4000 ніт)</string>
-    <string name="hdr_calibration_enter_fall_label">Постійна яскравість усього екрана (100–2000 ніт)</string>
+    <string name="hdr_calibration_enter_fall_label">Тривала яскравість усього екрана (100–2000 ніт)</string>
     <string name="hdr_calibration_enter_apply">Застосувати</string>
     <string name="hdr_calibration_enter_invalid">Введіть коректні значення яскравості в нітах.</string>
 </resources>

@@ -3,7 +3,7 @@
     <string name="settings_search_results">検索結果</string>
     <string name="settings_back_to_search">検索結果に戻る</string>
     <string name="settings_back_to_overview">設定に戻る</string>
-    <string name="settings_search_empty_help">「解像度」「音声」「コントローラ」など、短い語句で検索してください。</string>
+    <string name="settings_search_empty_help">「解像度」「音声」「コントローラー」など、短い語句で検索してください。</string>
     <string name="settings_search_breadcrumb">%1$s · %2$s</string>
     <plurals name="settings_search_count">
         <item quantity="other">%d 件の設定が見つかりました</item>

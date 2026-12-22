@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_view">Вид</string>
-    <string name="home_view_layout">Раскладка</string>
+    <string name="home_view_layout">Расположение</string>
     <string name="home_view_layout_grid">Сетка</string>
     <string name="home_view_layout_rows">Ряды</string>
     <string name="home_view_layout_list">Список</string>
@@ -33,7 +33,7 @@
     <string name="home_view_sort_playtime">Время в игре</string>
     <string name="home_view_order_ascending">По возрастанию</string>
     <string name="home_view_order_descending">По убыванию</string>
-    <string name="home_view_sort_host_order">Порядок хоста</string>
+    <string name="home_view_sort_host_order">Порядок на ПК</string>
     <string name="home_games">Игры</string>
     <string name="home_work">Работа</string>
     <string name="home_workspaces">Рабочие пространства</string>

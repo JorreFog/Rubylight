@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_rumble_feel">Titreşim</string>
-    <string name="summary_list_rumble_feel">Titreşim yoğunluğunu ayarlar. Standart oyunun özgün titreşimini kullanır; Güçlü küçük motorlar için zayıf titreşimi artırır, Yumuşak sert titreşimi hafifletir.</string>
+    <string name="summary_list_rumble_feel">Titreşim yoğunluğunu ayarlar. “Standart”, oyunun özgün titreşimini kullanır; “Güçlü”, küçük motorlar için zayıf titreşimi artırır; “Yumuşak”, sert titreşimi hafifletir.</string>
     <string name="rumble_feel_standard">Standart</string>
     <string name="rumble_feel_strong">Güçlü</string>
     <string name="rumble_feel_subtle">Yumuşak</string>

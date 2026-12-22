@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="summary_display_arrangement">Wybierz, czy komputer używa monitora fizycznego czy ekranu wirtualnego oraz jak monitory zachowują się podczas strumienia. Wymaga wsparcia komputera.</string>
+    <string name="summary_display_arrangement">Wybierz, czy komputer używa monitora fizycznego, czy ekranu wirtualnego, oraz jak monitory zachowują się podczas strumienia. Wymaga obsługi przez komputer.</string>
 </resources>

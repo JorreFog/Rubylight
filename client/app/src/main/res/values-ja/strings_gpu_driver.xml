@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="gpu_driver_title">カスタム GPU ドライバ</string>
-    <string name="gpu_driver_system">システムの GPU ドライバ</string>
+    <string name="gpu_driver_title">カスタム GPU ドライバー</string>
+    <string name="gpu_driver_system">システムの GPU ドライバー</string>
     <string name="gpu_driver_explanation">PyroWave および Vulkan レンダリング用に、カスタムの Adreno または Mali (MediaTek) Vulkan ドライバー ZIP（meta.json と arm64 ライブラリを含む）を読み込みます。お使いの GPU と Android バージョンに一致する信頼できるパッケージのみ使用してください。次のストリームから Nightjar のみに適用され、読み込みエラーやクラッシュ時はシステムドライバーに戻ります。</string>
-    <string name="gpu_driver_unsupported">カスタムドライバには Android 10 以降、64 ビット arm64 アプリ、および Adreno または Mali (MediaTek) GPU が必要です。この端末ではシステム GPU ドライバを使用します。</string>
-    <string name="gpu_driver_system_fallback">カスタムドライバでエラーが発生したため、システムの GPU ドライバを使用しています。</string>
-    <string name="gpu_driver_import">ドライバの ZIP をインポート</string>
-    <string name="gpu_driver_no_picker">ドライバの ZIP をインポートするには、ファイル選択アプリをインストールしてください。</string>
-    <string name="gpu_driver_remove">ドライバを削除</string>
-    <string name="gpu_driver_removed">ドライバを削除しました。</string>
+    <string name="gpu_driver_unsupported">カスタムドライバーには Android 10 以降、64 ビット arm64 アプリ、および Adreno または Mali (MediaTek) GPU が必要です。このデバイスではシステム GPU ドライバーを使用します。</string>
+    <string name="gpu_driver_system_fallback">カスタムドライバーでエラーが発生したため、システムの GPU ドライバーを使用しています。</string>
+    <string name="gpu_driver_import">ドライバーの ZIP をインポート</string>
+    <string name="gpu_driver_no_picker">ドライバーの ZIP をインポートするには、ファイル選択アプリをインストールしてください。</string>
+    <string name="gpu_driver_remove">ドライバーを削除</string>
+    <string name="gpu_driver_removed">ドライバーを削除しました。</string>
     <string name="gpu_driver_imported">インポートして選択しました: %1$s</string>
-    <string name="gpu_driver_working">ドライバを確認しています…</string>
-    <string name="gpu_driver_error">ドライバの操作に失敗しました: %1$s</string>
-    <string name="gpu_driver_failed_open">カスタムドライバを使用できません: Android が Nightjar による読み込みを許可しませんでした。システムの GPU ドライバを使用しています。</string>
-    <string name="gpu_driver_failed_load">カスタムドライバを使用できません: この端末でライブラリを読み込めませんでした。多くの場合、この Android バージョンにないライブラリが必要なためです。システムの GPU ドライバを使用しています。</string>
-    <string name="gpu_driver_failed_start">カスタムドライバを使用できません: 読み込みはできましたが、この端末で Vulkan を開始できませんでした。システムの GPU ドライバを使用しています。</string>
-    <string name="gpu_driver_failed_no_gpu">カスタムドライバを使用できません: 読み込みはできましたが、この端末で対応する GPU が見つかりませんでした。システムの GPU ドライバを使用しています。</string>
-    <string name="gpu_driver_failed_not_vulkan">カスタムドライバを使用できません: ライブラリが Android 用の Vulkan ドライバではありません。別のシステム向けにビルドされている可能性があります。システムの GPU ドライバを使用しています。</string>
-    <string name="gpu_driver_failed_features">カスタムドライバを使用できません: この GPU で動作しますが、 PyroWave に必要な機能がありません。システムの GPU ドライバを使用しています。</string>
-    <string name="gpu_driver_failed_hdr">カスタムドライバを使用できません: PyroWave 用の HDR 出力がありません。システムの GPU ドライバを使用しています。SDR のストリームではカスタムドライバを引き続き使用できます。</string>
-    <string name="gpu_driver_failed_stream">カスタムドライバを使用できません: チェックは通過しましたが、ストリームを開始できませんでした。システムの GPU ドライバを使用しています。</string>
+    <string name="gpu_driver_working">ドライバーを確認しています…</string>
+    <string name="gpu_driver_error">ドライバーの操作に失敗しました: %1$s</string>
+    <string name="gpu_driver_failed_open">カスタムドライバーを使用できません。Android が Nightjar による読み込みを許可しませんでした。システムの GPU ドライバーを使用しています。</string>
+    <string name="gpu_driver_failed_load">カスタムドライバーを使用できません。このデバイスでライブラリを読み込めませんでした。多くの場合、この Android バージョンにないライブラリが必要なためです。システムの GPU ドライバーを使用しています。</string>
+    <string name="gpu_driver_failed_start">カスタムドライバーを使用できません。読み込みはできましたが、このデバイスで Vulkan を開始できませんでした。システムの GPU ドライバーを使用しています。</string>
+    <string name="gpu_driver_failed_no_gpu">カスタムドライバーを使用できません。読み込みはできましたが、このデバイスに対応する GPU が見つかりませんでした。システムの GPU ドライバーを使用しています。</string>
+    <string name="gpu_driver_failed_not_vulkan">カスタムドライバーを使用できません。ライブラリが Android 用の Vulkan ドライバーではありません。別のシステム向けにビルドされている可能性があります。システムの GPU ドライバーを使用しています。</string>
+    <string name="gpu_driver_failed_features">カスタムドライバーを使用できません。この GPU で動作しますが、PyroWave に必要な機能がありません。システムの GPU ドライバーを使用しています。</string>
+    <string name="gpu_driver_failed_hdr">カスタムドライバーを使用できません。PyroWave 用の HDR 出力がありません。システムの GPU ドライバーを使用しています。SDR のストリームではカスタムドライバーを引き続き使用できます。</string>
+    <string name="gpu_driver_failed_stream">カスタムドライバーを使用できません。チェックは通過しましたが、ストリームを開始できませんでした。システムの GPU ドライバーを使用しています。</string>
 </resources>

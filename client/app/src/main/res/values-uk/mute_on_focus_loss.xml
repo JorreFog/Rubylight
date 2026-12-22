@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_checkbox_mute_on_focus_loss">Без звуку у фоні</string>
-    <string name="summary_checkbox_mute_on_focus_loss">Вимикає звук потоку, поки на передньому плані інший застосунок або вікно; звук повертається, щойно ви повернетеся. Увімкніть, якщо залишаєте потік працювати, поки робите щось інше.</string>
+    <string name="title_checkbox_mute_on_focus_loss">Вимикати звук у фоні</string>
+    <string name="summary_checkbox_mute_on_focus_loss">Вимикає звук трансляції, поки на передньому плані інший застосунок або вікно, і вмикає, коли ви повертаєтеся. Увімкніть, якщо не закриваєте трансляцію, поки робите щось інше.</string>
 </resources>

@@ -7,8 +7,8 @@
     <string name="away_network_blocks">このネットワークからは PC に直接接続できません。別のネットワークかスマートフォンのテザリングを試すか、Tailscale などの VPN を使ってください。</string>
     <string name="away_ready">外出先でプレイする準備ができています。PC の電源が入っていれば、Nightjar が自動的にインターネット経由で接続します。必要になる前に、一度別のネットワークから試してください。</string>
     <string name="away_ready_turn_on_here">この PC にはインターネット経由で接続できますが、このデバイスではオフになっています。Nightjar の設定で「インターネット経由でプレイ」をオンにしてください。</string>
-    <string name="away_ready_turn_on_pc">PC 側であと 1 つ設定が必要です。PC のウェブ UI の「All settings」›「Network」で「Play over the internet」をオンにし、配信アプリを再起動してください。その後、自宅で Nightjar を一度開いてください。</string>
+    <string name="away_ready_turn_on_pc">PC 側であと 1 つ設定が必要です。PC のウェブ UI の「設定」→「ネットワーク」で「インターネット経由でプレイ」をオンにし、ストリーミングアプリを再起動してください。その後、自宅で Nightjar を一度開いてください。</string>
     <string name="away_ready_connect_at_home">あと少しです。PC の電源が入っている間に、自宅のネットワークで Nightjar を一度開いてください。その後は、このデバイスから別のネットワーク経由で PC に接続できます。</string>
-    <string name="away_ready_not_offered">この PC の配信アプリは「インターネット経由でプレイ」に対応していません。外出先でプレイするには、PC とこのデバイスの両方で Tailscale などの VPN を使ってください。</string>
+    <string name="away_ready_not_offered">この PC のストリーミングアプリは「インターネット経由でプレイ」に対応していません。外出先でプレイするには、PC とこのデバイスの両方で Tailscale などの VPN を使ってください。</string>
     <string name="away_wake_unlikely">このデバイスは %1$s と同じネットワークにないため、ここからのウェイク信号は通常届きません。家にいる人に PC の電源を入れてもらうか、外出前に PC をオンのままにしておいてください。</string>
 </resources>

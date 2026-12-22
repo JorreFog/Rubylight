@@ -25,7 +25,7 @@
     <string name="stream_hotkey_action_stream_menu">Central de controle</string>
     <string name="stream_hotkey_action_cursor">Mostrar ou ocultar o cursor</string>
     <string name="stream_hotkey_action_mouse_mode">Alternar modo do mouse</string>
-    <string name="stream_hotkey_action_mouse_mode_lock">Travar ou destravar o modo do mouse</string>
+    <string name="stream_hotkey_action_mouse_mode_lock">Fixar ou liberar o modo do mouse</string>
     <string name="stream_hotkey_moved">%1$s agora é %2$s</string>
     <string name="stream_hotkeys_unavailable">Atalhos da transmissão indisponíveis: %1$s</string>
 </resources>

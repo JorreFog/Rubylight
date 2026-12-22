@@ -30,7 +30,7 @@
     <string name="coop_refresh">重新检查</string>
     <string name="coop_joining">正在加入 %1$s…</string>
     <string name="coop_unavailable_no_reason">这台电脑现在无法运行合作会话。</string>
-    <string name="coop_problem_permission">本设备的“Can join co-op games”已关闭</string>
+    <string name="coop_problem_permission">本设备的“可以加入合作游戏”已关闭</string>
     <string name="coop_problem_refused">%1$s 拒绝了加入</string>
     <string name="coop_problem_gone">该合作会话已不存在</string>
     <string name="coop_problem_busy">%1$s 上的合作正忙</string>

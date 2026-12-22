@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="controller_live_try">Nhấn nút hoặc kéo cần điều khiển</string>
-    <string name="controller_live_edit">Chạm vào nút để đổi chức năng</string>
+    <string name="controller_live_try">Nhấn nút hoặc kéo cần analog</string>
+    <string name="controller_live_edit">Nhấn vào một nút để gán lại</string>
     <string name="controller_live_start">Kiểm tra đầu vào</string>
-    <string name="controller_live_end">Dừng kiểm tra</string>
-    <string name="controller_live_capture">Đã tạm dừng điều hướng. Giữ B trong một giây hoặc nhấn Quay lại để kết thúc kiểm tra.</string>
+    <string name="controller_live_end">Kết thúc kiểm tra</string>
+    <string name="controller_live_capture">Đã tạm dừng điều hướng. Giữ B trong một giây hoặc nhấn Back để kết thúc kiểm tra.</string>
     <string name="controller_live_tune">Điều chỉnh vùng chết</string>
-    <string name="controller_live_tune_hint">Thử các thay đổi tại đây. Khi lưu, chúng sẽ áp dụng cho mọi tay cầm.</string>
+    <string name="controller_live_tune_hint">Thử các thay đổi tại đây. Khi lưu, thay đổi sẽ áp dụng cho mọi tay cầm.</string>
     <string name="controller_live_save">Lưu</string>
 </resources>

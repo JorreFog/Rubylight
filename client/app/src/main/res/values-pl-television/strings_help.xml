@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A TV is driven with a remote or a gamepad: select, never tap. -->
 <resources>
-    <string name="help_connect_body">Nightjar strumieniuje z dowolnej aplikacji do strumieniowania zgodnej z Moonlight działającej na komputerze. Uruchom ją i trzymaj oba urządzenia w tej samej sieci, a komputer pojawi się na liście. Jeśli tak się nie stanie, wybierz Dodaj komputer i wpisz adres IP komputera. Jeśli nadal nie można się połączyć, zezwól na aplikację do strumieniowania w zaporze komputera.</string>
-    <string name="help_pairing_body">Wybierz komputer i nie zamykaj ekranu z kodem PIN. Wpisz ten kod PIN w ustawieniach lub interfejsie WWW komputera. Jeśli komputer ma uprawnienia dla poszczególnych urządzeń, zezwól temu urządzeniu na wyświetlanie listy i uruchamianie aplikacji.</string>
+    <string name="help_connect_body">Nightjar strumieniuje z dowolnej aplikacji do strumieniowania zgodnej z Moonlight działającej na komputerze. Uruchom ją i połącz oba urządzenia z tą samą siecią, a komputer pojawi się na liście. Jeśli tak się nie stanie, wybierz „Dodaj komputer” i wpisz adres IP komputera. Jeśli nadal nie można się połączyć, zezwól na aplikację do strumieniowania w zaporze komputera.</string>
+    <string name="help_pairing_body">Wybierz komputer i nie zamykaj ekranu z kodem PIN. Wpisz ten kod PIN w ustawieniach lub interfejsie WWW komputera. Jeśli komputer ma uprawnienia dla poszczególnych urządzeń, zezwól temu urządzeniu na wyświetlanie i uruchamianie aplikacji.</string>
 </resources>

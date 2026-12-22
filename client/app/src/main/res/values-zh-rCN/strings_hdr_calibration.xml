@@ -27,9 +27,9 @@
     <string name="hdr_calibration_coarse_up_cd">大幅提高</string>
     <string name="hdr_calibration_enter_values">输入数值</string>
     <string name="hdr_calibration_enter_values_title">输入亮度数值</string>
-    <string name="hdr_calibration_enter_min_label">最低亮度 / 黑位 (0.000–0.500 尼特)</string>
-    <string name="hdr_calibration_enter_peak_label">峰值亮度 (200–4000 尼特)</string>
-    <string name="hdr_calibration_enter_fall_label">全屏持续亮度 (100–2000 尼特)</string>
+    <string name="hdr_calibration_enter_min_label">黑电平（0.000–0.500 尼特）</string>
+    <string name="hdr_calibration_enter_peak_label">峰值亮度（200–4000 尼特）</string>
+    <string name="hdr_calibration_enter_fall_label">全屏持续亮度（100–2000 尼特）</string>
     <string name="hdr_calibration_enter_apply">应用</string>
     <string name="hdr_calibration_enter_invalid">请输入有效的尼特亮度数值。</string>
 </resources>

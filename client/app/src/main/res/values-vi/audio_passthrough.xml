@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_passthrough">Truyền thẳng âm thanh</string>
-    <string name="summary_checkbox_audio_passthrough">Gửi trực tiếp Dolby gốc hoặc PCM đa kênh tới TV, loa thanh hay đầu thu tương thích. Dolby thêm tới ~30 ms độ trễ; cần PC hỗ trợ.</string>
+    <string name="summary_checkbox_audio_passthrough">Gửi trực tiếp Dolby gốc hoặc PCM đa kênh tới TV, loa thanh hay đầu thu tương thích. Dolby tăng độ trễ thêm tối đa khoảng 30 ms; cần PC hỗ trợ.</string>
     <string name="title_list_audio_passthrough_format">Định dạng truyền thẳng</string>
-    <string name="summary_list_audio_passthrough_format">Chế độ tự động ưu tiên PCM. Chọn Dolby cho âm thanh nổi hoặc 5.1 ở phiên tiếp theo. Nếu không có định dạng này, ứng dụng sẽ dùng Opus.</string>
+    <string name="summary_list_audio_passthrough_format">Tự động ưu tiên PCM. Chọn Dolby cho âm thanh stereo hoặc 5.1 ở stream tiếp theo; nếu không dùng được, Opus sẽ được dùng thay.</string>
     <string name="audio_passthrough_auto">Tự động</string>
     <string name="audio_passthrough_ac3">Chỉ Dolby Digital (AC3)</string>
     <string name="audio_passthrough_eac3">Chỉ Dolby Digital Plus (E-AC3)</string>
-    <string name="audio_passthrough_output_fallback">Đầu ra hoặc bố trí loa này không hỗ trợ %1$s. Đang dùng Opus.</string>
-    <string name="audio_passthrough_host_fallback">Máy tính không xác nhận %1$s. Đang dùng Opus.</string>
+    <string name="audio_passthrough_output_fallback">Đầu ra hoặc cách bố trí loa này không hỗ trợ %1$s. Đang dùng Opus.</string>
+    <string name="audio_passthrough_host_fallback">PC không xác nhận %1$s. Đang dùng Opus.</string>
 </resources>

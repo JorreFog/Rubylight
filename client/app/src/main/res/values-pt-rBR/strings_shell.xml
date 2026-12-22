@@ -12,11 +12,11 @@
     <string name="host_wake_needs_pairing">Pareie o PC uma vez com ele ligado para ativar o “Despertar”.</string>
     <string name="host_menu_sleep">Suspender PC</string>
     <string name="host_sleep_title">Suspender %1$s?</string>
-    <string name="host_sleep_message">O PC só entra em suspensão quando nenhum app ou transmissão está rodando nele. Desperte-o com Despertar.</string>
+    <string name="host_sleep_message">O PC só entra em suspensão quando nenhum app ou transmissão está rodando nele. Desperte-o com “Despertar”.</string>
     <string name="host_sleep_asking">Consultando o PC…</string>
     <string name="host_sleep_accepted">O PC está entrando em suspensão</string>
     <string name="host_sleep_unsupported">Este PC não pode ser suspenso.</string>
-    <string name="host_sleep_permission_help">Para permitir, ative Suspender PC para este dispositivo na interface web do PC, nas configurações do dispositivo.</string>
+    <string name="host_sleep_permission_help">Para permitir, ative “Suspender PC” para este dispositivo na interface web do PC, nas configurações do dispositivo.</string>
     <string name="host_sleep_busy">O PC não pode ser suspenso agora. Feche os jogos e transmissões nele e tente novamente.</string>
     <string name="host_sleep_refused">O PC recusou a suspensão (HTTP %1$d).</string>
     <string name="host_sleep_failed">Não foi possível acessar o PC.</string>
@@ -28,7 +28,7 @@
     <string name="pairing_wants_to_pair">%1$s quer parear</string>
     <string name="pairing_many_want_to_pair">%1$d dispositivos querem parear</string>
     <string name="pairing_approve">Aprovar</string>
-    <string name="pairing_deny">Negar</string>
+    <string name="pairing_deny">Recusar</string>
     <string name="pairing_pin_from">De %1$s, para %2$s</string>
     <string name="pairing_request_row">%1$s · %2$s · %3$s</string>
     <string name="pairing_pin_erase">Apagar dígito</string>

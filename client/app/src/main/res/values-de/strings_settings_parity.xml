@@ -3,13 +3,13 @@
      opens, group names, row hints and notices. -->
 <resources>
     <string name="title_sharp_color">4:4:4-Vollfarbe</string>
-    <string name="summary_sharp_color">Nutzt volle 4:4:4-Farbdetails, damit farbiger Text und dünne UI-Linien scharf bleiben. Erfordert mehr Decodierleistung und PC-Unterstützung.</string>
+    <string name="summary_sharp_color">Nutzt volle 4:4:4-Farbdetails, damit farbiger Text und dünne UI-Linien scharf bleiben. Erfordert mehr Dekodierleistung und PC-Unterstützung.</string>
     <string-array name="sharp_color_names">
         <item>Aus</item>
         <item>An</item>
     </string-array>
     <string name="title_controllers">Controller</string>
-    <string name="summary_controllers">Getrennte Spieler weist jedem Controller einen eigenen Platz zu. Einzelspieler fasst alle Controller als Spieler 1 zusammen; Aus deaktiviert Controller-Eingaben.</string>
+    <string name="summary_controllers">„Getrennte Spieler“ weist jedem Controller einen eigenen Platz zu. „Einzelspieler“ fasst alle Controller als Spieler 1 zusammen; „Aus“ deaktiviert Controller-Eingaben.</string>
     <string-array name="controllers_names">
         <item>Aus</item>
         <item>Einzelspieler</item>
@@ -26,7 +26,7 @@
         <item>Mein letztes Spiel fortsetzen</item>
         <item>Ein gewähltes Spiel</item>
     </string-array>
-    <string name="summary_pace_calibration_row">Misst und speichert das schnellste sichere PyroWave-Pakettakt-Tempo für dein Netz (hilfreich bei USB-Ethernet-Docks). Dauert 1–3 Minuten.</string>
+    <string name="summary_pace_calibration_row">Misst und speichert den schnellsten sicheren PyroWave-Sendetakt für dein Netzwerk (hilfreich bei USB-Ethernet-Docks). Dauert 1–3 Minuten.</string>
     <string name="summary_network_tests">Testet Netzwerklatenz, Jitter, Paketverlust und Download-Tempo zu deinem PC.</string>
     <string name="settings_category_touch_mouse">Touch und Maus</string>
     <string name="settings_category_connection">Verbindung</string>
@@ -35,9 +35,9 @@
     <string name="sharp_color_stopped">4:4:4-Vollfarbe wurde beendet. Verbindung wird mit Standardfarbe wiederhergestellt.</string>
     <string name="sharp_color_hdr_dropped">Streaming in SDR, da dieser PC kein HDR mit 4:4:4-Vollfarbe unterstützt.</string>
     <string name="hint_show_onscreen_controls">Zeigt ein Touch-Gamepad zum Spielen ohne physischen Controller. Senke die Deckkraft, um mehr vom Spiel zu sehen.</string>
-    <string name="hint_mouse_speed">Cursorgeschwindigkeit für eine physische Maus. Touch-Modi haben eigene Tempo-Einstellungen.</string>
-    <string name="hint_trackpad_speed">Zeiger- und Kameratempo in Trackpad-Touch-Modi und auf dem Bildschirm-Touchpad. Höher bewegt schneller, aber weniger präzise.</string>
-    <string name="hint_local_cursor_speed">Zeigertempo im Touch-Modus Lokaler Cursor. Standard entspricht 1:1 der Fingerbewegung.</string>
+    <string name="hint_mouse_speed">Geschwindigkeit des Zeigers bei einer physischen Maus. Touch-Modi haben eigene Einstellungen dafür.</string>
+    <string name="hint_trackpad_speed">Geschwindigkeit von Zeiger und Kamera in den Trackpad-Modi und auf dem Bildschirm-Touchpad. Höher ist schneller, aber weniger präzise.</string>
+    <string name="hint_local_cursor_speed">Geschwindigkeit des Zeigers im Touch-Modus „Lokaler Mauszeiger“. Der Standard folgt dem Finger 1:1.</string>
     <string name="hint_pc_keyboard_size">Höhe der Bildschirm-PC-Tastatur. Größer liefert größere Tasten; kleiner zeigt mehr vom Spiel.</string>
     <string name="hint_pc_keyboard_opacity">Transparenz der Bildschirm-PC-Tastatur. Niedrigere Werte lassen mehr vom Spiel durchscheinen.</string>
     <string name="hint_vibrate_osc">Vibriert beim Tippen auf Bildschirmtasten (bei aktiviertem System-Touch-Feedback) sowie bei Spielvibration ohne physischen Controller.</string>
@@ -45,7 +45,7 @@
     <string name="hint_host_audio">Spielt den Spielton gleichzeitig auf den PC-Lautsprechern und diesem Gerät ab.</string>
     <string name="hint_overlay_position">Bildschirmecke für das Leistungs-Overlay.</string>
     <string name="summary_reset_all">Setzt alle Einstellungen auf Standard zurück. Gekoppelte PCs, Spiele, Profile und Sprache bleiben erhalten.</string>
-    <string name="stream_controllers_off">„Controller“ ist in den Einstellungen auf Aus gestellt, daher erreicht kein Controller den PC.</string>
+    <string name="stream_controllers_off">„Controller“ ist in den Einstellungen auf „Aus“ gestellt, daher erreicht kein Controller den PC.</string>
     <string name="title_compact_overlay_device_info">Akku und Uhr im kompakten Overlay</string>
     <string name="summary_compact_overlay_device_info">Zeigt Akkustand in Prozent und lokale Uhrzeit im kompakten Leistungs-Overlay an.</string>
 </resources>

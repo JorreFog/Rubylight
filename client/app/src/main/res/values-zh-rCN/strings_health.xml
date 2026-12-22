@@ -7,14 +7,14 @@
     <string name="health_network">网络：反复丢帧或往返时间波动。请尝试降低码率、用有线网络连接电脑或使用不太拥挤的 Wi-Fi。</string>
     <string name="health_decoder">解码：输出多次耗时至少一个帧间隔。请尝试降低分辨率或帧率；仅降低码率可能无效。</string>
     <string name="health_host">主机：电脑较慢的帧耗时超过了帧间隔。电脑发送时间报告时，此时间从画面帧开始到最后一个数据包发出为止，因此包含等待和发送，而不只是编码。请对比游戏/GPU 负载，并尝试降低游戏帧率上限。</string>
-    <string name="health_presentation">呈现：帧的释放速度快于显示速度，且上屏较晚。请对比不同的帧速调节模式和屏幕刷新率。</string>
-    <string name="health_heat">温度：Android 报告热压力较高。请降低帧率/分辨率或停用开销较大的客户端处理；让设备降温。</string>
+    <string name="health_presentation">呈现：帧的释放速度快于显示速度，因此较晚才显示在屏幕上。请对比不同的帧速调节模式和屏幕刷新率。</string>
+    <string name="health_heat">温度：Android 报告设备过热。请降低帧率/分辨率或停用开销较大的客户端处理；让设备降温。</string>
     <string name="health_evidence">观察到的最大值：\n丢帧：%1$s %%\n解码：%2$s ms\n主机处理 p95：%3$s ms\n显示等待 p95：%4$s ms\n这些环节的总和并不等于输入到画面的延迟。</string>
     <string name="health_evidence_send">观察到的最大值：\n丢帧：%1$s %%\n解码：%2$s ms\n主机到网络 p95：%3$s ms\n显示等待 p95：%4$s ms\n这些环节的总和并不等于输入到画面的延迟。</string>
     <string name="health_bitrate_unavailable">电脑未报告当前编码器码率。未应用此试验。</string>
-    <string name="health_trial_replaced">试验后电脑的码率已发生变化。为保留该变化，已取消撤消。</string>
+    <string name="health_trial_replaced">试验后电脑的码率已发生变化。为保留该变化，未执行撤销。</string>
     <string name="health_bitrate_minimum">编码器已处于最低试验码率。未进行任何更改。</string>
-    <string name="health_periodic">周期性卡顿：过去 35 分钟内有 %2$d 次网络卡顿，大约每 %1$s 出现一次。这种稳定的节奏通常来自此设备或电脑上的后台 Wi-Fi 扫描。减少方法：\n• Android：设置 → 位置信息 → 位置信息服务，关闭 WLAN 扫描和蓝牙扫描。\n• Android：保持开启开发者选项 → WLAN 扫描调节。\n• 串流时关闭会搜索网络或附近设备的应用。\n• 电脑：使用网线连接，或停止扫描 Wi-Fi 网络的工具。\nNightjar 在串流时已持有 Android 的低延迟 Wi-Fi 锁，请求系统推迟扫描；但有些设备仍会扫描。</string>
+    <string name="health_periodic">周期性卡顿：过去 35 分钟内有 %2$d 次网络卡顿，大约每 %1$s 出现一次。这种稳定的节奏通常来自此设备或电脑上的后台 Wi-Fi 扫描。减少方法：\n• Android：设置 → 位置信息 → 位置信息服务，关闭 WLAN 扫描和蓝牙扫描。\n• Android：让“开发者选项 → WLAN 扫描调节”保持开启。\n• 串流时关闭会搜索网络或附近设备的应用。\n• 电脑：使用网线连接，或停止扫描 Wi-Fi 网络的工具。\nNightjar 在串流时已持有 Android 的低延迟 Wi-Fi 锁，请求系统推迟扫描；但有些设备仍会扫描。</string>
     <plurals name="health_bursts">
         <item quantity="other">突发到达：在最近 %2$d 秒中有 %1$d 秒，画面成批到达，多帧一起送达。电脑发送时间报告时，报告中没有显示能解释这一点的电脑端延迟。使用有线连接或较空闲的 5 或 6 GHz Wi-Fi 信道可能会有帮助。</item>
     </plurals>
@@ -38,10 +38,10 @@
     <plurals name="doctor_key_late">
         <item quantity="other">最近 %2$d 秒中有 %1$d 秒画面帧成批到达</item>
     </plurals>
-    <string name="doctor_key_host_lost">%2$d 帧画面中有 %1$d 帧延迟离开电脑 · %3$s：损失 %4$.0f 毫秒</string>
-    <string name="doctor_key_host_p95">电脑每帧最多耗时 %1$.1f 毫秒；一帧时长为 %2$.1f 毫秒</string>
-    <string name="doctor_key_decode">解码最多耗时 %1$.1f 毫秒；一帧时长为 %2$.1f 毫秒</string>
-    <string name="doctor_key_display">画面帧最多等待 %1$.1f 毫秒才显示；一帧时长为 %2$.1f 毫秒</string>
+    <string name="doctor_key_host_lost">%2$d 帧画面中有 %1$d 帧延迟离开电脑 · %3$s：损失 %4$.0f ms</string>
+    <string name="doctor_key_host_p95">电脑每帧最多耗时 %1$.1f ms；一帧时长为 %2$.1f ms</string>
+    <string name="doctor_key_decode">解码最多耗时 %1$.1f ms；一帧时长为 %2$.1f ms</string>
+    <string name="doctor_key_display">画面帧最多等待 %1$.1f ms 才显示；一帧时长为 %2$.1f ms</string>
     <string name="doctor_key_receive_buffer">系统只分配了请求的 %2$d KiB 接收缓冲区中的 %1$d KiB</string>
     <string name="doctor_stage_capture">采集</string>
     <string name="doctor_stage_convert">色彩转换</string>
@@ -61,7 +61,7 @@
     <string name="doctor_advice_receive_buffer">稍微降低码率可让突发数据保持在此设备允许的缓冲区内。</string>
     <string name="doctor_advice_ease_pc">关闭电脑上的其他工作，或限制游戏的帧率。</string>
     <string name="doctor_advice_frame_rate">在设置中降低串流帧率，用于下次串流。</string>
-    <string name="doctor_advice_cool">让此设备降降温：它报告了较高的散热压力。</string>
+    <string name="doctor_advice_cool">请让此设备降温：系统报告设备过热。</string>
     <string name="doctor_advice_pacing">在设置中比较帧速调节模式和屏幕刷新率。</string>
     <string name="doctor_advice_upscaler">下次串流时：降低分辨率并使用 %1$s 画面放大，可保持画面清晰。</string>
     <string name="doctor_upscaler_not_needed">画面放大在这里得不偿失：串流已经和屏幕一样大。</string>
@@ -69,8 +69,8 @@
     <string name="doctor_upscaler_off">画面放大在这里得不偿失：开启后屏幕或解码器跟不上。下次串流时请将其关闭。</string>
     <string name="doctor_technical_show">显示技术测量数据</string>
     <string name="doctor_technical_hide">隐藏技术测量数据</string>
-    <string name="doctor_technical_host">电脑：%2$d 帧画面中有 %1$d 帧延迟\n损失时间（毫秒）：采集 %3$s，色彩转换 %4$s，编码 %5$s，打包 %6$s，发送 %7$s\n编码器：%8$s</string>
+    <string name="doctor_technical_host">电脑：%2$d 帧画面中有 %1$d 帧延迟\n损失时间（ms）：采集 %3$s，色彩转换 %4$s，编码 %5$s，打包 %6$s，发送 %7$s\n编码器：%8$s</string>
     <string name="doctor_remedy_wifi_keepawake">保持 Wi-Fi 唤醒（本次串流）</string>
-    <string name="doctor_undo_wifi_keepawake">撤销保持 Wi-Fi 唤醒</string>
-    <string name="doctor_advice_wifi_keepawake">如果 Wi-Fi 省电机制仍持续将画面攒批发送，请在设置中开启“保持 Wi-Fi 唤醒”。</string>
+    <string name="doctor_undo_wifi_keepawake">撤销“保持 Wi-Fi 唤醒”</string>
+    <string name="doctor_advice_wifi_keepawake">如果 Wi-Fi 省电机制仍会把画面攒在一起发送，请在设置中开启“保持 Wi-Fi 唤醒”。</string>
 </resources>

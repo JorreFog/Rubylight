@@ -4,9 +4,9 @@
     <string name="startup_launch_cancelled">Avvio annullato.</string>
     <string name="startup_confirmation_timed_out">Non hai confermato in tempo. Avvialo di nuovo.</string>
     <string name="startup_confirmation_rejected">La sessione del PC è cambiata prima della conferma. Avvialo di nuovo.</string>
-    <string name="decoder_setup_rejected">Il decoder video di questo dispositivo (%1$s) non è riuscito ad avviare %2$s a %3$dx%4$d e %5$d FPS: %6$s. La causa non è il PC. Nelle impostazioni prova H.264, una risoluzione più bassa o una frequenza di fotogrammi più bassa. Se il problema continua, usa «Segnala un problema».</string>
+    <string name="decoder_setup_rejected">Il decoder video di questo dispositivo (%1$s) non è riuscito ad avviare %2$s a %3$dx%4$d e %5$d FPS: %6$s. La causa non è il PC. Nelle impostazioni prova H.264, una risoluzione più bassa o una frequenza dei fotogrammi più bassa. Se il problema continua, usa «Segnala un problema».</string>
     <string name="decoder_setup_none">Questo dispositivo non ha un decoder video per %1$s. Scegli un altro codec video nelle impostazioni.</string>
-    <string name="pyrowave_link_notice">PyroWave a %1$dx%2$d e %3$d fps richiede %4$d Mbps; potrebbe essere più di quanto questo collegamento trasporta (%5$d Mbps). Riduci la risoluzione o la frequenza dei fotogrammi, oppure usa HEVC o AV1.</string>
+    <string name="pyrowave_link_notice">PyroWave a %1$dx%2$d e %3$d fps richiede %4$d Mbps; potrebbe essere più di quanto regge questo collegamento (%5$d Mbps). Riduci la risoluzione o la frequenza dei fotogrammi, oppure usa HEVC o AV1.</string>
     <string name="startup_not_started">Lo stream non è riuscito a partire (errore %1$s). Riprova. Se continua a succedere, aggiorna Nightjar e l’app di streaming del PC.</string>
     <string name="startup_audio_failed">L’audio non è riuscito a partire su questo dispositivo. Controlla l’uscita audio, poi riprova.</string>
 </resources>

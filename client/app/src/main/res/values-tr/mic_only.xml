@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mic_only_action">Yalnızca mikrofon</string>
-    <string name="mic_only_connecting">Bağlanıyor…</string>
+    <string name="mic_only_connecting">Bağlanılıyor…</string>
     <string name="mic_only_on">Mikrofon açık</string>
     <string name="mic_only_paused_call">Arama nedeniyle duraklatıldı</string>
     <string name="mic_only_stop">Durdur</string>

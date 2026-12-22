@@ -15,7 +15,7 @@
     <string name="home_view_size_medium">Moyenne</string>
     <string name="home_view_size_large">Grande</string>
     <string name="console_list_not_played">Pas encore joué</string>
-    <string name="console_list_played_today">Joué aujourd\'hui</string>
+    <string name="console_list_played_today">Joué aujourd’hui</string>
     <string name="console_list_played_yesterday">Joué hier</string>
     <plurals name="console_list_played_days">
         <item quantity="one">Joué il y a %d jour</item>

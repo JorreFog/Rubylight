@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_touch_off_help">Touch ist aus. Wische zurück oder drücke Zurück für das Kontrollzentrum.</string>
-    <string name="title_local_cursor_speed">Tempo des lokalen Mauszeigers</string>
+    <string name="title_local_cursor_speed">Geschwindigkeit des lokalen Mauszeigers</string>
     <string name="title_trackpad_acceleration">Trackpad-Beschleunigung</string>
     <string name="summary_trackpad_acceleration">Langsames Wischen zielt präzise, schnelles Wischen legt mehr Weg zurück. Ausschalten für 1:1-Bewegung; gilt ab dem nächsten Stream.</string>
     <string-array name="trackpad_acceleration_curve_names">
@@ -10,8 +10,8 @@
         <item>Mittel</item>
         <item>Stark</item>
     </string-array>
-    <string name="title_trackpad_momentum">Trackpad-Wischträgheit</string>
-    <string name="summary_trackpad_momentum">Lässt den Cursor nach einem schnellen Wisch kurz ausrollen; erneutes Tippen stoppt sofort. Gilt für Trackpad und Lokaler Cursor.</string>
+    <string name="title_trackpad_momentum">Nachgleiten beim Trackpad</string>
+    <string name="summary_trackpad_momentum">Lässt den Mauszeiger nach einem schnellen Wisch kurz nachgleiten; erneutes Berühren stoppt ihn sofort. Gilt für „Trackpad“ und „Lokaler Mauszeiger“.</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
         <item>Kurz</item>
@@ -19,7 +19,7 @@
         <item>Lang</item>
     </string-array>
     <string name="title_trackpad_area">Trackpad-Bereich</string>
-    <string name="summary_trackpad_area">Bildschirmbereich für Trackpad- und Lokaler-Cursor-Gesten. Wähle eine Hälfte, damit dein anderer Daumen frei ruhen kann.</string>
+    <string name="summary_trackpad_area">Bereich des Bildschirms, der auf Gesten in den Modi „Trackpad“ und „Lokaler Mauszeiger“ reagiert. Wähle eine Hälfte, damit dein anderer Daumen frei ruhen kann.</string>
     <string-array name="trackpad_area_names">
         <item>Ganzer Bildschirm</item>
         <item>Rechte Hälfte</item>
@@ -28,7 +28,7 @@
         <item>Obere Hälfte</item>
     </string-array>
     <string name="title_three_finger_tap">Tippen mit drei Fingern</string>
-    <string name="summary_three_finger_tap">Aktion für kurzes Tippen mit drei Fingern: Android-Tastatur, PC-Tastatur (mit F-Tasten/Ctrl/Win), Tastatur-&amp;-Maus-Panel, Mittelklick oder Aus.</string>
+    <string name="summary_three_finger_tap">Aktion für kurzes Tippen mit drei Fingern: Android-Tastatur, PC-Tastatur (mit F-Tasten/Strg/Win), das Bedienfeld „Tastatur &amp; Maus“, Mittelklick oder Aus.</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
         <item>Mittelklick</item>
@@ -37,12 +37,12 @@
         <item>@string/pc_keyboard_title</item>
     </string-array>
     <string name="stream_cursor_shape_rejected">Nightjar kann die Mauszeigerform des PCs nicht zeichnen und zeigt den Standardpfeil.</string>
-    <string name="title_four_finger_tap">Vier-Finger-Tippen</string>
-    <string name="summary_four_finger_tap">Aktion für kurzes Tippen mit vier Fingern: Android-Tastatur, PC-Tastatur (mit F-Tasten/Ctrl/Win), Tastatur-&amp;-Maus-Panel, Mittelklick oder Aus.</string>
-    <string name="title_multi_touch_finger_taps">Fingertippen im Multi-Touch-Modus</string>
-    <string name="title_finger_tap_on_cancel">Abgebrochene Mehrfinger-Tipps retten</string>
-    <string name="summary_finger_tap_on_cancel">Löst Drei- und Vier-Finger-Aktionen auch dann aus, wenn Android die Geste früh abbricht. Nur aktivieren, wenn Mehrfinger-Tipps nicht erkannt werden.</string>
-    <string name="summary_multi_touch_finger_taps">Löst im Multi-Touch-Modus Drei- und Vier-Finger-Kurzbefehle aus, statt die Tipps an den PC zu senden.</string>
-    <string name="title_pinch_to_zoom">Zum Zoomen aufziehen</string>
-    <string name="summary_pinch_to_zoom">Ziehe jederzeit im Touch-Modus mit zwei Fingern zum Zoomen und Verschieben. Aus lassen, um Zwei-Finger-Gesten fürs Scrollen freizuhalten.</string>
+    <string name="title_four_finger_tap">Tippen mit vier Fingern</string>
+    <string name="summary_four_finger_tap">Aktion für kurzes Tippen mit vier Fingern: Android-Tastatur, PC-Tastatur (mit F-Tasten/Strg/Win), das Bedienfeld „Tastatur &amp; Maus“, Mittelklick oder Aus.</string>
+    <string name="title_multi_touch_finger_taps">Tippen mit mehreren Fingern bei Multitouch</string>
+    <string name="title_finger_tap_on_cancel">Abgebrochenes Mehrfinger-Tippen erkennen</string>
+    <string name="summary_finger_tap_on_cancel">Löst die Aktionen für Tippen mit drei und vier Fingern auch dann aus, wenn Android die Geste früh abbricht. Nur aktivieren, wenn das Tippen nicht erkannt wird.</string>
+    <string name="summary_multi_touch_finger_taps">Löst im Multitouch-Modus die Aktionen für Tippen mit drei und vier Fingern aus, statt das Tippen an den PC zu senden.</string>
+    <string name="title_pinch_to_zoom">Zoomen mit zwei Fingern</string>
+    <string name="summary_pinch_to_zoom">Zoomt und verschiebt den Stream im Touch-Modus jederzeit mit zwei Fingern. Aus lassen, um Zwei-Finger-Gesten fürs Scrollen freizuhalten.</string>
 </resources>

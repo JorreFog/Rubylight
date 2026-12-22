@@ -4,7 +4,7 @@
     <string name="lower_bitrate_pc">電腦預設</string>
     <string name="lower_bitrate_lost">積極</string>
     <string name="lower_bitrate_keep">關閉（固定位元速率）</string>
-    <string name="summary_lower_bitrate">關閉（固定位元速率）在弱網環境下可能凍結。電腦預設會在掉封包時降低位元速率；積極會更早調降以防止卡頓。</string>
+    <string name="summary_lower_bitrate">「關閉（固定位元速率）」在較弱的網路上可能會畫面凍結。「電腦預設」會在封包遺失時降低位元速率；「積極」會更早調降以防止卡頓。</string>
     <string name="title_back_button">返回鍵</string>
     <string name="back_button_back">返回</string>
     <string name="back_button_menu">控制中心</string>
@@ -12,9 +12,9 @@
     <string name="summary_back_button">選擇 Back/Select 鍵的動作：傳送 Back 給電腦、開啟控制中心，或傳送 Guide（Home/PS）。</string>
     <string name="settings_choice_off">關閉</string>
     <string name="system_keys_always">一律</string>
-    <string name="system_keys_full_screen">全屏時</string>
-    <string name="summary_system_keys">在 Android 允許的範圍內將 Alt+Tab 與 Windows 鍵等系統快速鍵傳送到電腦。僅在全螢幕時只在全螢幕下擷取。</string>
+    <string name="system_keys_full_screen">全螢幕時</string>
+    <string name="summary_system_keys">在 Android 允許的範圍內，將 Alt+Tab 與 Windows 鍵等系統快速鍵傳送到電腦。「全螢幕時」只在全螢幕下擷取這些按鍵。</string>
     <string name="roaming_not_metered">行動數據除外</string>
     <string name="roaming_any_network">任何網路</string>
-    <string name="summary_roaming">切換網路時保持串流不斷線。任何網路也會漫遊至行動數據；需要電腦支援。</string>
+    <string name="summary_roaming">切換網路時讓串流保持連線而不中斷。「任何網路」也會漫遊至行動數據；需要電腦支援。</string>
 </resources>

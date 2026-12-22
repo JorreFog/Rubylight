@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_lower_bitrate">Uyarlanabilir bit hızı</string>
-    <string name="lower_bitrate_pc">PC varsayılanı</string>
+    <string name="lower_bitrate_pc">Bilgisayar varsayılanı</string>
     <string name="lower_bitrate_lost">Agresif</string>
     <string name="lower_bitrate_keep">Kapalı (sabit bit hızı)</string>
-    <string name="summary_lower_bitrate">Kapalı (sabit bit hızı) zayıf ağlarda donabilir. PC varsayılanı paket kaybında bit hızını düşürür; Agresif takılmayı önlemek için daha erken düşürür.</string>
+    <string name="summary_lower_bitrate">Kapalı (sabit bit hızı) zayıf ağlarda donabilir. Bilgisayar varsayılanı paket kaybında bit hızını düşürür; Agresif takılmayı önlemek için daha erken düşürür.</string>
     <string name="title_back_button">Geri düğmesi</string>
     <string name="back_button_back">Geri</string>
     <string name="back_button_menu">Kontrol Merkezi</string>
@@ -13,8 +13,8 @@
     <string name="settings_choice_off">Kapalı</string>
     <string name="system_keys_always">Her zaman</string>
     <string name="system_keys_full_screen">Tam ekranda</string>
-    <string name="summary_system_keys">Android\'in izin verdiği yerlerde Alt+Tab ve Windows tuşu gibi sistem kısayollarını bilgisayara gönderir. Yalnızca tam ekranda seçeneği, bunları sadece tam ekrandayken yakalar.</string>
+    <string name="summary_system_keys">Android\'in izin verdiği yerlerde Alt+Tab ve Windows tuşu gibi sistem kısayollarını bilgisayara gönderir. “Tam ekranda” seçeneği bunları yalnızca tam ekrandayken yakalar.</string>
     <string name="roaming_not_metered">Mobil veri hariç</string>
     <string name="roaming_any_network">Her ağ</string>
-    <string name="summary_roaming">Ağ değiştirirken bağlantıyı kesmek yerine akışı canlı tutar. Her ağ seçeneği mobil veriye de geçer; bilgisayar desteği gerekir.</string>
+    <string name="summary_roaming">Ağ değiştirirken bağlantıyı kesmek yerine yayını canlı tutar. Her ağ seçeneği mobil veriye de geçer; bilgisayar desteği gerekir.</string>
 </resources>

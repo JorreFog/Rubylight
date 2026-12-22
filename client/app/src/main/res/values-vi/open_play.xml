@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_open_on_start">Màn hình khởi động</string>
-    <string name="summary_open_on_start">Chọn màn hình mở lúc khởi động: Trang chủ, danh sách PC hoặc đếm ngược 3 giây có thể hủy để mở trò chơi gần nhất hay yêu thích.</string>
+    <string name="summary_open_on_start">Chọn mục mở ra khi khởi động: Trang chủ, danh sách PC, hoặc đếm ngược 3 giây (hủy được) rồi mở trò chơi gần nhất hay yêu thích.</string>
     <string name="open_play_menu">Mở mục này khi Nightjar khởi động</string>
     <string name="open_play_menu_stop">Không mở mục này khi Nightjar khởi động nữa</string>
-    <string name="open_play_countdown">Bắt đầu trên %1$s sau %2$d</string>
+    <string name="open_play_countdown">Khởi động trên %1$s sau %2$d</string>
     <string name="open_play_skipped">%1$s không khởi động được lần trước, nên Nightjar mở như bình thường.</string>
     <string name="open_play_continue">Tiếp tục %1$s</string>
     <string name="open_play_not_listed">%1$s không còn liệt kê trò chơi này</string>

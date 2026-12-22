@@ -22,7 +22,7 @@
     <string name="host_profile_unsaved_title">Zapisać ustawienia strumienia?</string>
     <string name="host_profile_unsaved_message">Zmiany ustawień strumienia tego komputera nie zostały zapisane. Tryb ekranu potwierdzony w jego własnym oknie jest zapisywany osobno.</string>
     <string name="host_profile_discard">Odrzuć zmiany</string>
-    <string name="preset_replace_settings">Rozdzielczość, liczba klatek, szybkość transmisji, tempo klatek, skalowanie, VRR i ustawienia wydajności zostaną zastąpione wartościami tego profilu. Wybór kodeka i HDR pozostanie bez zmian.</string>
+    <string name="preset_replace_settings">Rozdzielczość, liczba klatek, szybkość transmisji, tempo klatek, skalowanie, VRR i ustawienia wydajności zostaną zastąpione wartościami tego szablonu. Wybór kodeka i HDR pozostanie bez zmian.</string>
     <string name="pair_otp_incorrect_pin">Odrzucono PIN. Wygeneruj nowy jednorazowy PIN na tym komputerze i wprowadź go wraz z pasującym hasłem.</string>
     <string name="pc_accessibility_actions">Działania komputera</string>
     <string name="app_details">Nazwa: %1$s\nObsługa HDR: %2$s\nID aplikacji: %3$d</string>

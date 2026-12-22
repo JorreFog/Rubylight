@@ -21,6 +21,6 @@
     <string name="invite_share">Compartir invitación</string>
     <string name="invite_this_pc">el PC</string>
     <string name="invite_make_failed_generic">No se pudo crear una invitación. Comprueba que el PC está encendido y en línea y vuelve a intentarlo.</string>
-    <string name="invite_pc_silent">El PC de esta invitación no respondió. Pide a tu amigo que compruebe que está encendido, activo y conectado a internet, y vuelve a abrir la invitación. Aún no se ha gastado.</string>
-    <string name="invite_network_blocks">Desde esta red no es posible conectarse directamente al PC de tu amigo. Prueba con otra red o con el punto de acceso de un móvil y vuelve a abrir la invitación. Aún no se ha gastado.</string>
+    <string name="invite_pc_silent">El PC de esta invitación no respondió. Pide a tu amigo que compruebe que está encendido, activo y conectado a internet, y vuelve a abrir la invitación. Sigue siendo válida.</string>
+    <string name="invite_network_blocks">Desde esta red no es posible conectarse directamente al PC de tu amigo. Prueba con otra red o con el punto de acceso de un teléfono y vuelve a abrir la invitación. Sigue siendo válida.</string>
 </resources>

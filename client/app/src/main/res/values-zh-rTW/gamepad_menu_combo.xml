@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_list_gamepad_menu_combo">顯示/隱藏控制中心的按鍵</string>
-    <string name="summary_list_gamepad_menu_combo">同時按住這些按鈕，即可用控制器開啟控制中心，再按一次即可關閉。請選擇遊戲不會用到的組合；用於離開串流的組合無法選擇。</string>
+    <string name="title_list_gamepad_menu_combo">顯示/隱藏控制中心的按鈕</string>
+    <string name="summary_list_gamepad_menu_combo">按住此按鈕組合可開啟控制中心，再按住一次即可關閉。請選擇遊戲不會用到的組合；離開串流快速鍵無法選用。</string>
     <string name="gamepad_menu_combo_unset">未設定</string>
     <string name="gamepad_menu_combo_reset">重設</string>
 </resources>

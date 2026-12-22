@@ -5,12 +5,12 @@
     <string name="hdr_calibration_not_calibrated">보정되지 않음</string>
     <string name="hdr_calibration_step_badge">%1$d/3단계</string>
     <string name="hdr_calibration_step_min_title">최소 휘도(블랙 레벨)</string>
-    <string name="hdr_calibration_step_min_hint">안쪽 사각형이 검은 영역에 거의 보이지 않을 때까지 낮추세요.</string>
+    <string name="hdr_calibration_step_min_hint">안쪽 사각형이 검은 영역에 묻혀 막 보이지 않게 될 때까지 낮추세요.</string>
     <string name="hdr_calibration_step_peak_title">최대 휘도(10% 창)</string>
-    <string name="hdr_calibration_step_peak_hint">안쪽 사각형이 밝은 영역에 거의 보이지 않을 때까지 높이세요.</string>
+    <string name="hdr_calibration_step_peak_hint">안쪽 사각형이 밝은 영역에 묻혀 막 보이지 않게 될 때까지 높이세요.</string>
     <string name="hdr_calibration_step_fall_title">전체 화면 지속 휘도</string>
-    <string name="hdr_calibration_step_fall_hint">안쪽 사각형이 전체 화면 영역에 거의 보이지 않을 때까지 높이세요.</string>
-    <string name="hdr_calibration_sdr_preview">SDR 미리 보기 모드 — 정확한 보정을 위해 이 디스플레이에서 HDR을 활성화하세요.</string>
+    <string name="hdr_calibration_step_fall_hint">안쪽 사각형이 전체 화면에 묻혀 막 보이지 않게 될 때까지 높이세요.</string>
+    <string name="hdr_calibration_sdr_preview">SDR 미리보기 모드 — 정확하게 보정하려면 이 디스플레이에서 HDR을 켜세요.</string>
     <string name="hdr_calibration_nits_fine">%1$.3f 니트</string>
     <string name="hdr_calibration_nits_int">%1$d 니트</string>
     <string name="hdr_calibration_pq_code">PQ %1$d / 1023</string>
@@ -27,9 +27,9 @@
     <string name="hdr_calibration_coarse_up_cd">크게 증가</string>
     <string name="hdr_calibration_enter_values">값 입력</string>
     <string name="hdr_calibration_enter_values_title">휘도 값 입력</string>
-    <string name="hdr_calibration_enter_min_label">최소 휘도 / 블랙 레벨 (0.000–0.500 nits)</string>
-    <string name="hdr_calibration_enter_peak_label">최대 밝기 (200–4000 nits)</string>
-    <string name="hdr_calibration_enter_fall_label">전체 화면 지속 밝기 (100–2000 nits)</string>
+    <string name="hdr_calibration_enter_min_label">블랙 레벨(0.000~0.500 니트)</string>
+    <string name="hdr_calibration_enter_peak_label">최대 밝기(200~4000 니트)</string>
+    <string name="hdr_calibration_enter_fall_label">전체 화면 지속 밝기(100~2000 니트)</string>
     <string name="hdr_calibration_enter_apply">적용</string>
-    <string name="hdr_calibration_enter_invalid">유효한 휘도 값(nits)을 입력하세요.</string>
+    <string name="hdr_calibration_enter_invalid">올바른 휘도 값을 니트 단위로 입력하세요.</string>
 </resources>

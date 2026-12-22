@@ -2,11 +2,11 @@
 <resources>
     <string name="library_computers">電腦</string>
     <string name="pc_offline">離線</string>
-    <string name="pc_another_answers">另一台電腦或另一個程式在這台電腦的位址上回應。如果這台電腦重新安裝過，請移除它，然後重新加入。</string>
+    <string name="pc_another_answers">在這台電腦的位址上回應的是另一台電腦或另一個程式。如果這台電腦重新設定過，請移除它，然後重新新增。</string>
     <string name="pc_checking">正在檢查…</string>
     <string name="app_running">執行中</string>
     <string name="app_hidden">已隱藏</string>
     <string name="app_running_hidden">執行中 · 已隱藏</string>
     <string name="library_item_description">%1$s，%2$s</string>
-    <string name="add_pc_hint">請輸入 IP 位址或電腦名稱，可選擇加上通訊埠。</string>
+    <string name="add_pc_hint">請輸入 IP 位址或電腦名稱，也可加上連接埠。</string>
 </resources>

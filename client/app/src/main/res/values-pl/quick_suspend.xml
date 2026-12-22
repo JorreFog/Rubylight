@@ -2,13 +2,13 @@
 <resources>
     <string name="quick_suspend_paused">Gra jest wstrzymana na komputerze. Otwórz Centrum sterowania, aby ją wznowić.</string>
     <string name="quick_suspend_resumed">Gra wznowiona.</string>
-    <string name="quick_suspend_refused_anti_cheat">Na komputerze działa system anti-cheat, więc nie wstrzyma gry.</string>
+    <string name="quick_suspend_refused_anti_cheat">Na komputerze działa system anti-cheat, więc komputer nie wstrzyma gry.</string>
     <string name="quick_suspend_refused_protected">Razem z tą grą działa chroniony lub systemowy program, więc komputer jej nie wstrzyma.</string>
     <string name="quick_suspend_refused_others">Inni grają lub oglądają, więc komputer nie wstrzyma gry.</string>
-    <string name="quick_suspend_refused_not_owner">Grę może wstrzymać tylko urządzenie, które ją uruchomiło, lub urządzenie ze sterowaniem hostem.</string>
+    <string name="quick_suspend_refused_not_owner">Grę może wstrzymać tylko urządzenie, które ją uruchomiło, lub urządzenie z uprawnieniem „Zarządzanie komputerem”.</string>
     <string name="quick_suspend_refused_busy">Gra się uruchamia lub zamyka. Spróbuj ponownie za chwilę.</string>
     <string name="quick_suspend_refused_nothing">Teraz nie ma gry, którą komputer mógłby wstrzymać.</string>
     <string name="quick_suspend_refused_failed">Komputer nie mógł wstrzymać ani wznowić gry. Wznowi to, co wstrzymał, gdy tylko będzie mógł.</string>
     <string name="title_auto_quick_suspend">Automatyczne wstrzymanie gry przy uśpieniu</string>
-    <string name="summary_auto_quick_suspend">Automatycznie wstrzymuje grę na komputerze po naciśnięciu przycisku zasilania w celu uśpienia urządzenia, a po odblokowaniu ponownie łączy i wznawia grę. Wymaga funkcji Quick Suspend na komputerze (dla długiego uśpienia ustaw limit czasu ekranu na „Do zamknięcia aplikacji”); zostaw wyłączone, jeśli gry mają działać dalej.</string>
+    <string name="summary_auto_quick_suspend">Automatycznie wstrzymuje grę na komputerze, gdy uśpisz to urządzenie przyciskiem zasilania, a po odblokowaniu łączy się ponownie i wznawia grę. Wymaga funkcji Quick Suspend na komputerze (na noc ustaw tam „Limit czasu wstrzymanego ekranu” na „Do zamknięcia aplikacji”); zostaw wyłączone, jeśli gry mają działać dalej.</string>
 </resources>

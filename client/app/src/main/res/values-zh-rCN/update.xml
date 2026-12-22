@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="host_update_available">Rubylight %1$s 更新可用</string>
-    <string name="host_update_stream_notice">Rubylight %1$s 已发布。请在电脑的 Web 界面的“Settings”中更新。</string>
+    <string name="host_update_stream_notice">Rubylight %1$s 已发布。请在电脑网页界面的“设置”中更新。</string>
     <string name="update_stream_notice">Nightjar %1$s 已发布。请打开 Nightjar 设置进行更新。</string>
     <string name="title_check_updates">自动检查更新</string>
     <string name="summary_check_updates">启动时自动检查更新，但不会自行安装。</string>
@@ -31,7 +31,7 @@
     <string name="update_error_install_blocked">Android 未打开安装界面。请重试更新。</string>
     <string name="host_update_pill">更新到 %1$s</string>
     <string name="host_update_pill_a11y">将 %1$s 上的串流应用更新到 %2$s</string>
-    <string name="host_update_stream_notice_in_app">Rubylight %1$s 已发布。可从控制中心或 PC 卡片更新。</string>
+    <string name="host_update_stream_notice_in_app">Rubylight %1$s 已发布。可从控制中心或电脑卡片更新。</string>
     <string name="host_update_stream_action">将主机更新到 %1$s</string>
     <string name="host_update_stream_detail">将结束串流并重启电脑上的串流应用</string>
     <string name="host_update_stream_confirm">这将结束当前串流并重启电脑上的串流应用以安装版本 %1$s。</string>

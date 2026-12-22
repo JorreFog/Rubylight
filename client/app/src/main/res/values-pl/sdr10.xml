@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_enable_sdr10">10-bitowy kolor SDR</string>
-    <string name="summary_enable_sdr10">Przesyła obraz SDR w 10 bitach, aby ograniczyć pasmowanie kolorów na niebie i gradientach. Wymaga HEVC lub AV1 oraz wsparcia komputera.</string>
+    <string name="summary_enable_sdr10">Przesyła obraz SDR w 10 bitach, aby ograniczyć pasmowanie kolorów na niebie i gradientach. Wymaga HEVC lub AV1 oraz obsługi przez komputer.</string>
     <string name="startup_sdr10_not_accepted">Ten komputer nie przyjął 10 bitów, więc strumień jest 8-bitowy.</string>
     <string name="stream_sdr10_host_hdr">Komputer wysyła HDR. Przełącz jego ekran na SDR, aby użyć 10-bitowego SDR.</string>
     <string name="stream_sdr10_unavailable">10-bitowy SDR nie jest używany, więc strumień jest 8-bitowy: %1$s</string>
@@ -9,6 +9,6 @@
     <string name="stream_sdr10_reason_pyrowave">wybrano PyroWave, a jego 10-bitowe wyjście służy tylko do HDR.</string>
     <string name="stream_sdr10_reason_packed">spakowane 4:4:4 ma własną obsługę 10 bitów.</string>
     <string name="upscaling_tenbit_short">Nieużywane z 10 bitami</string>
-    <string name="stream_sdr10_reason_yuv444">4:4:4 jest włączone, a PC daje 4:4:4 albo 10-bit, nie oba naraz.</string>
+    <string name="stream_sdr10_reason_yuv444">4:4:4 jest włączone, a komputer obsługuje albo 4:4:4, albo 10 bitów, nie oba naraz.</string>
     <string name="upscaling_tenbit">10-bit używa wyjścia bezpośredniego, aby zachować precyzję.</string>
 </resources>

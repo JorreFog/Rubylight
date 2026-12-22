@@ -10,7 +10,7 @@
     <string name="guide_text">Установите и запустите на ПК совместимое с Moonlight приложение для трансляции. Выберите ПК в Nightjar и введите PIN-код в приложении на ПК.</string>
     <string name="guide_done">ОК</string>
     <string name="guide_troubleshooting">Справка</string>
-    <string name="pair_guide_devices">На ПК откройте консоль приложения для трансляции и выберите «Devices».</string>
+    <string name="pair_guide_devices">На ПК откройте консоль приложения для трансляции и выберите «Устройства».</string>
     <string name="pair_guide_generic">На ПК откройте приложение для трансляции и найдите запрос на сопряжение.</string>
     <string name="pair_guide_enter">Выберите это устройство и введите PIN-код выше.</string>
     <string name="pair_success_named">Выполнено сопряжение с %1$s</string>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_stream_orientation">Orientação</string>
-    <string name="summary_stream_orientation">Controla a rotação da tela durante transmissões. Automático fixa celulares na horizontal e permite rotação em tablets.</string>
+    <string name="summary_stream_orientation">Controla a rotação da tela durante transmissões. Automática mantém celulares em modo paisagem e permite rotação em tablets.</string>
     <string-array name="stream_orientation_names">
         <item>Automática</item>
-        <item>Horizontal</item>
-        <item>Vertical</item>
+        <item>Paisagem</item>
+        <item>Retrato</item>
         <item>Girar com o dispositivo</item>
-        <item>Horizontal invertido</item>
+        <item>Paisagem invertida</item>
         <item>Paisagem (ambos os lados)</item>
     </string-array>
     <string name="stream_orientation_scaled">Este PC mantém o formato da transmissão enquanto ela dura, então a imagem é ajustada à tela girada.</string>

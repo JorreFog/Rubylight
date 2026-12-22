@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="startup_connection_failed">Impossible de se connecter au PC. Vérifiez que son application de streaming est lancée, que les deux appareils peuvent communiquer et que le pare-feu du PC autorise le streaming. Puis réessayez.</string>
+    <string name="startup_connection_failed">Impossible de se connecter au PC. Vérifiez que son application de streaming est lancée, que les deux appareils peuvent communiquer et que le pare-feu du PC autorise le streaming, puis réessayez.</string>
     <string name="startup_permission_denied">Le PC a refusé cette demande. Dans l’interface Web du PC, activez cet appareil et autorisez la visualisation ou le lancement d’applications.</string>
     <string name="startup_host_error">Le PC n’a pas pu démarrer ce stream (erreur %1$d). Vérifiez l’état dans l’interface Web du PC, actualisez la liste des applications et réessayez.</string>
     <string name="startup_invalid_host">Le PC a renvoyé une version de serveur non valide. Mettez à jour ou redémarrez son application de streaming et réessayez.</string>
-    <string name="startup_virtual_display_unavailable">Ce PC n’a pas d’écran virtuel : il diffuse donc son propre écran.</string>
+    <string name="startup_virtual_display_unavailable">Ce PC n’a pas d’écran virtuel : il diffuse donc son propre écran.</string>
     <string name="startup_not_paired">Cet appareil n’est plus associé. Revenez à la liste des PC et associez-le de nouveau.</string>
     <string name="startup_app_missing">Cette application n’est plus dans la bibliothèque du PC. Actualisez la liste des applications et choisissez-en une autre.</string>
     <string name="startup_resume_missing">Cette session n’est plus disponible. Actualisez la liste des applications et choisissez une session.</string>
     <string name="startup_host_resolution_unsupported">Le PC ne prend pas en charge les résolutions supérieures à 4K. Choisissez 4K ou moins dans les paramètres de stream.</string>
     <string name="startup_device_resolution_unsupported">Les résolutions supérieures à 4K nécessitent la prise en charge du HEVC ou de l’AV1 sur cet appareil. Choisissez une résolution plus basse ou un autre codec.</string>
-    <string name="startup_hdr_unavailable">Le PC et cet appareil n’ont aucun codec HDR en commun : le stream est donc en SDR.</string>
-    <string name="startup_pyrowave_hdr_unavailable">Le HDR PyroWave n’est pas disponible sur cet appareil (%1$s) : le HDR utilise donc un autre codec.</string>
+    <string name="startup_hdr_unavailable">Le PC et cet appareil n’ont aucun codec HDR en commun : le stream est donc en SDR.</string>
+    <string name="startup_pyrowave_hdr_unavailable">Le HDR PyroWave n’est pas disponible sur cet appareil (%1$s) : le HDR utilise donc un autre codec.</string>
     <string name="startup_resume_failed">Impossible de reprendre la session. Vérifiez l’application sur le PC et réessayez.</string>
     <string name="startup_session_owner">Un autre appareil détient cette session. Terminez-la sur cet appareil ou sur le PC, puis réessayez.</string>
     <string name="startup_app_minimized">L’application est réduite. Restaurez-la sur le PC, ou quittez la session et relancez-la.</string>
@@ -19,13 +19,13 @@
     <string name="startup_launch_failed">Impossible de lancer l’application. Vérifiez qu’elle s’ouvre sur le PC, puis réessayez.</string>
     <string name="applist_permission_required">Dans l’application de streaming du PC, autorisez cet appareil à consulter la liste des applications, puis actualisez-la ici.</string>
     <string name="applist_load_failed">Impossible de charger la bibliothèque. Vérifiez l’application de streaming et la connexion du PC, puis réessayez.</string>
-    <string name="host_profile_unsaved_title">Enregistrer les paramètres de stream ?</string>
+    <string name="host_profile_unsaved_title">Enregistrer les paramètres de stream ?</string>
     <string name="host_profile_unsaved_message">Vos modifications des paramètres de stream de ce PC n’ont pas été enregistrées. Un mode d’affichage confirmé dans sa propre boîte de dialogue est enregistré séparément.</string>
     <string name="host_profile_discard">Annuler les modifications</string>
     <string name="preset_replace_settings">Cela remplace la résolution, la fréquence d’images, le débit, le frame pacing, la mise à l’échelle, le VRR et les paramètres de performances par les valeurs de ce préréglage. Les choix de codec et de HDR restent inchangés.</string>
     <string name="pair_otp_incorrect_pin">Code PIN refusé. Obtenez un nouveau code à usage unique sur ce PC, puis saisissez-le avec la phrase secrète associée.</string>
     <string name="pc_accessibility_actions">Actions du PC</string>
-    <string name="app_details">Nom : %1$s\nHDR pris en charge : %2$s\nID de l’application : %3$d</string>
+    <string name="app_details">Nom : %1$s\nHDR pris en charge : %2$s\nID de l’application : %3$d</string>
     <string name="app_hdr_unknown">Inconnu</string>
     <string name="startup_stream_blocked">Le PC a répondu, mais le stream n’a pas pu s’y connecter. Un pare-feu le bloque probablement.</string>
 </resources>

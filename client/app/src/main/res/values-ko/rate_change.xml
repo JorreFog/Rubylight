@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_rate_change">비트레이트 / 프레임 속도 변경</string>
-    <string name="stream_rate_change_help">비트레이트와 프레임 레이트는 이 세션에만 적용됩니다. 그대로 둔 값은 유지됩니다.</string>
+    <string name="stream_rate_change_help">비트레이트와 프레임 속도는 이 세션에만 적용됩니다. 그대로 둔 값은 유지됩니다.</string>
     <string name="stream_rate_change_fps">프레임 속도(fps)</string>
-    <string name="stream_rate_change_fps_invalid">10~500fps 범위의 프레임 속도를 입력하세요</string>
+    <string name="stream_rate_change_fps_invalid">10~500 fps 범위의 프레임 속도를 입력하세요</string>
     <string name="stream_rate_change_nothing">먼저 비트레이트 또는 프레임 속도를 변경하세요</string>
     <string name="stream_rate_change_not_sent">변경 사항을 PC로 보내지 못했습니다.</string>
     <string name="stream_rate_change_stream_ended">변경 사항을 보내기 전에 스트림이 끝났습니다. 아무것도 변경되지 않았습니다.</string>

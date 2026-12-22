@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_input_only_any_host">Tylko sterowanie na każdym komputerze</string>
-    <string name="summary_checkbox_input_only_any_host">Umożliwia sesje samego sterowania na komputerach bez natywnego Remote Input za pomocą minimalnego strumienia w tle (&lt;1 Mb/s).</string>
+    <string name="summary_checkbox_input_only_any_host">Umożliwia sesje „Tylko sterowanie” na komputerach, które same ich nie obsługują, za pomocą minimalnego strumienia w tle (&lt;1 Mbps).</string>
     <string name="input_only_start">Tylko sterowanie</string>
     <string name="input_only_small_stream_note">Obraz nadal jest przesyłany w najmniejszym rozmiarze, ok. %1$.1f Mbit/s (%2$d MB na godzinę), ale nie jest pokazywany</string>
     <string name="input_only_reason_input_permission">Zezwól temu urządzeniu na komputerze na sterowanie</string>

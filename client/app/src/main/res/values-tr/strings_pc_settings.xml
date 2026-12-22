@@ -10,7 +10,7 @@
     <string name="pc_settings_remote_summary">İnternet üzerinden yayını ayarlayın</string>
     <string name="pc_settings_wake">Wake-on-LAN</string>
     <string name="pc_settings_wake_ready">Bu cihaz bilgisayarı menüsünden uyandırabilir</string>
-    <string name="pc_settings_wake_unknown">Bilgisayar açıkken eşleştirin, ardından bilgisayarda Wake-on-LAN’i açın</string>
+    <string name="pc_settings_wake_unknown">Bilgisayar açıkken eşleştirin, ardından bilgisayarda Wake-on-LAN’ı açın</string>
     <string name="pc_settings_wake_macs">Diğer uyandırma adresleri</string>
     <string name="pc_settings_wake_macs_none">Bilgisayarı uyandırabilen diğer ağ bağdaştırıcılarının MAC adresleri</string>
     <string name="pc_settings_wake_macs_help">Wake-on-LAN paketleri bu MAC adreslerine de gider; yayın için kullanılan bağdaştırıcı bilgisayarı uyandıramadığında onu uyandırabilen bir ağ bağdaştırıcısı içindir. Her satıra bir tane, örneğin 00:11:22:33:44:55.</string>

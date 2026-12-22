@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_stream_orientation">Orientation</string>
-    <string name="summary_stream_orientation">Contrôle la rotation de l’écran pendant le flux. Automatique verrouille les téléphones en paysage et laisse pivoter les tablettes.</string>
+    <string name="summary_stream_orientation">Contrôle la rotation de l’écran pendant le stream. Automatique verrouille les téléphones en paysage et laisse pivoter les tablettes.</string>
     <string-array name="stream_orientation_names">
         <item>Automatique</item>
         <item>Paysage</item>
         <item>Portrait</item>
         <item>Pivoter avec l’appareil</item>
         <item>Paysage inversé</item>
-        <item>Paysage (des deux côtés)</item>
+        <item>Paysage (dans les deux sens)</item>
     </string-array>
-    <string name="stream_orientation_scaled">Ce PC garde le format du flux pendant la diffusion ; l’image est ajustée à l’écran pivoté.</string>
-    <string name="stream_orientation_decoder_limit">Le décodeur de cet appareil ne prend pas en charge la taille pivotée ; le flux garde son format et l’image est ajustée.</string>
+    <string name="stream_orientation_scaled">Ce PC garde le format du stream tant qu’il est en cours ; l’image est donc ajustée à l’écran pivoté.</string>
+    <string name="stream_orientation_decoder_limit">Le décodeur de cet appareil ne prend pas en charge la taille pivotée : le stream garde donc son format et l’image est ajustée.</string>
     <string name="stream_flip_screen">Retourner l’écran de 180°</string>
     <string name="stream_flip_unavailable">Le retournement de l’écran n’est pas disponible en fenêtre ni sur un écran externe.</string>
 </resources>

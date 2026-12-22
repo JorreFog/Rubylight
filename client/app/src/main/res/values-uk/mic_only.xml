@@ -6,9 +6,9 @@
     <string name="mic_only_paused_call">Пауза на час дзвінка</string>
     <string name="mic_only_stop">Зупинити</string>
     <string name="mic_only_stopped">Мікрофон вимкнено</string>
-    <string name="mic_only_failed">З’єднання з %1$s завершено</string>
+    <string name="mic_only_failed">З’єднання з %1$s перервалося</string>
     <string name="mic_only_denied">Немає доступу до мікрофона</string>
     <string name="mic_only_unavailable">Мікрофон недоступний</string>
-    <string name="mic_only_not_accepted">%1$s не прийняв мікрофон</string>
+    <string name="mic_only_not_accepted">%1$s не приймає мікрофон</string>
     <string name="mic_only_busy">Мікрофон використовується на іншому пристрої</string>
 </resources>

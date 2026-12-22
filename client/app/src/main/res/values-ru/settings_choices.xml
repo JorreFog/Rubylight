@@ -4,7 +4,7 @@
     <string name="lower_bitrate_pc">По умолчанию ПК</string>
     <string name="lower_bitrate_lost">Агрессивный</string>
     <string name="lower_bitrate_keep">Выкл. (фиксированный битрейт)</string>
-    <string name="summary_lower_bitrate">Выкл. (фиксированный битрейт) может зависать в слабой сети. По умолчанию ПК снижает битрейт при потере пакетов; Агрессивный снижает заранее, чтобы избежать рывков.</string>
+    <string name="summary_lower_bitrate">«Выкл. (фиксированный битрейт)» может приводить к зависаниям в слабой сети. «По умолчанию ПК» снижает битрейт при потере пакетов; «Агрессивный» снижает его раньше, чтобы избежать рывков.</string>
     <string name="title_back_button">Кнопка «Назад»</string>
     <string name="back_button_back">Назад</string>
     <string name="back_button_menu">Центр управления</string>
@@ -13,8 +13,8 @@
     <string name="settings_choice_off">Выкл.</string>
     <string name="system_keys_always">Всегда</string>
     <string name="system_keys_full_screen">На полном экране</string>
-    <string name="summary_system_keys">Отправлять системные сочетания вроде Alt+Tab и клавиши Windows на ПК, где это разрешает Android. Только в полном экране перехватывает их лишь там.</string>
+    <string name="summary_system_keys">Отправляет на ПК системные сочетания вроде Alt+Tab и клавишу Windows, где это разрешает Android. «На полном экране» перехватывает их только в полноэкранном режиме.</string>
     <string name="roaming_not_metered">Кроме мобильных данных</string>
     <string name="roaming_any_network">Любая сеть</string>
-    <string name="summary_roaming">Сохраняет поток при переключении сети вместо разрыва. Любая сеть также переходит на мобильные данные; требует поддержки ПК.</string>
+    <string name="summary_roaming">Сохраняет трансляцию при смене сети, а не обрывает её. «Любая сеть» переходит и на мобильные данные; требует поддержки ПК.</string>
 </resources>

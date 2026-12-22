@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="library_computers">PCs</string>
+    <string name="library_computers">PC</string>
     <string name="pc_offline">Sin conexión</string>
     <string name="pc_another_answers">Otro PC u otro programa responde en la dirección de este PC. Si este PC se configuró de nuevo, quítalo y vuelve a añadirlo.</string>
     <string name="pc_checking">Comprobando…</string>

@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Controller and keyboard options -->
-    <string name="title_checkbox_mouse_emulation_fixed_step">Mouse da controller a passi</string>
-    <string name="summary_checkbox_mouse_emulation_fixed_step">In modalità mouse da controller, tieni premuto X per spostare il cursore a passi fissi in pixel su elementi piccoli. Premi Y per cambiare passo (1-128 px).</string>
+    <string name="title_checkbox_mouse_emulation_fixed_step">Mouse del controller a passi fissi</string>
+    <string name="summary_checkbox_mouse_emulation_fixed_step">In modalità mouse del controller, tieni premuto X per spostare il cursore a passi fissi in pixel su elementi piccoli. Premi Y per cambiare passo (1-128 px).</string>
     <string name="title_checkbox_capture_system_keys">Invia i tasti di sistema</string>
-    <string name="title_checkbox_back_as_meta">Indietro della tastiera invia il tasto Windows</string>
+    <string name="title_checkbox_back_as_meta">Il tasto Indietro della tastiera invia il tasto Windows</string>
     <string name="summary_checkbox_back_as_meta">Mappa il tasto Indietro di una tastiera fisica sul tasto Windows invece di Esc. Il gesto Indietro di Android e la scorciatoia del Centro di controllo restano attivi.</string>
     <string name="title_checkbox_right_alt_as_meta">Alt destro come tasto Windows</string>
     <string name="summary_checkbox_right_alt_as_meta">Mappa Alt destro sul tasto Windows/Command. Lascia disattivato se usi AltGr per scrivere caratteri speciali.</string>
     <string name="title_checkbox_keyboard_follows_text_fields">Apri automaticamente la tastiera nei campi di testo</string>
-    <string name="summary_checkbox_keyboard_follows_text_fields">Apre automaticamente la tastiera a schermo quando un campo di testo è attivo sul PC e la chiude dopo. Richiede supporto sul PC.</string>
+    <string name="summary_checkbox_keyboard_follows_text_fields">Apre automaticamente la tastiera a schermo quando un campo di testo è attivo sul PC e la chiude dopo. Richiede il supporto del PC.</string>
 
     <!-- Controller test page -->
     <string name="controller_test_title">Test del controller</string>
-    <string name="controller_test_summary">Prova in diretta pulsanti, movimento stick, grilletti, vibrazione, luci e sensori di movimento.</string>
+    <string name="controller_test_summary">Prova in diretta pulsanti, movimento degli stick, grilletti, vibrazione, luci e sensori di movimento.</string>
     <string name="controller_test_open">Testa il controller</string>
-    <string name="controller_test_hint">Premi i pulsanti e muovi le levette. Anche la croce direzionale e A permettono di spostarti in questa pagina; tieni premuto B o Back per un secondo per uscire.</string>
+    <string name="controller_test_hint">Premi i pulsanti e muovi gli stick. Anche la croce direzionale e A permettono di spostarti in questa pagina; tieni premuto B o Back per un secondo per uscire.</string>
     <string name="controller_test_waiting">Collega un controller e premi un pulsante qualsiasi.</string>
     <string name="controller_test_waiting_short">Nessun controller per ora.</string>
     <string name="controller_test_usb_device">Controller USB %1$s (driver USB di Nightjar)</string>
     <string name="controller_test_buttons">Pulsanti</string>
     <string name="controller_test_pressed">Premuti: %1$s</string>
     <string name="controller_test_pressed_none">Nessun pulsante premuto</string>
-    <string name="controller_test_sticks">Levette e grilletti</string>
-    <string name="controller_test_stick_values">Levetta sinistra  %1$+.2f %2$+.2f\nLevetta destra  %3$+.2f %4$+.2f\nLT %5$d%%  RT %6$d%%</string>
+    <string name="controller_test_sticks">Stick e grilletti</string>
+    <string name="controller_test_stick_values">Stick sinistro  %1$+.2f %2$+.2f\nStick destro  %3$+.2f %4$+.2f\nLT %5$d%%  RT %6$d%%</string>
     <string name="controller_test_rumble">Vibrazione</string>
     <string name="controller_test_rumble_strong">Motore forte</string>
     <string name="controller_test_rumble_weak">Motore debole</string>
@@ -31,8 +31,8 @@
     <string name="controller_test_rumble_any">Vibra</string>
     <string name="controller_test_rumble_left_trigger">Grilletto sinistro</string>
     <string name="controller_test_rumble_right_trigger">Grilletto destro</string>
-    <string name="controller_test_rumble_stop">Ferma</string>
-    <string name="controller_test_rumble_disabled_note">Disattiva vibrazione è attivo, quindi gli stream non vibreranno. Questi test vibrano comunque.</string>
+    <string name="controller_test_rumble_stop">Interrompi</string>
+    <string name="controller_test_rumble_disabled_note">La vibrazione è disattivata, quindi gli stream non vibreranno. Questi test vibrano comunque.</string>
     <string name="controller_test_lights">Luci</string>
     <string name="controller_test_light_red">Rosso</string>
     <string name="controller_test_light_green">Verde</string>
@@ -45,7 +45,7 @@
     <string name="controller_test_touchpad">Touchpad</string>
     <string name="controller_test_touch_none">Tocca il touchpad per vedere dove.</string>
     <string name="controller_test_touch_at">Dito al %1$d%% in orizzontale e al %2$d%% in verticale</string>
-    <string name="controller_test_misc">Share</string>
+    <string name="controller_test_misc">Condividi</string>
     <string name="controller_test_not_available">Non disponibile su questo controller.</string>
     <string name="controller_test_needs_android_12">Richiede Android 12 o versioni successive.</string>
 
@@ -54,5 +54,5 @@
     <string name="summary_usb_switch_pro">Usa il driver USB di Nightjar per giroscopio, vibrazione, Home e Cattura su Switch Pro via cavo. Bluetooth usa l’input Android standard.</string>
     <string name="usb_switch_pro_denied">Nessun accesso USB; lo Switch Pro Controller resta sull’input di Android.\nRicollega il cavo per riprovare.</string>
     <string name="title_seekbar_mouse_emulation_sensitivity">Sensibilità mouse del controller</string>
-    <string name="summary_seekbar_mouse_emulation_sensitivity">Velocità del cursore in modalità mouse da controller. Valori bassi facilitano la mira precisa.</string>
+    <string name="summary_seekbar_mouse_emulation_sensitivity">Velocità del cursore in modalità mouse del controller. Valori bassi facilitano la mira precisa.</string>
 </resources>

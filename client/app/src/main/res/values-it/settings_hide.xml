@@ -2,7 +2,7 @@
 <resources>
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">Mostra le impostazioni di debug</string>
-    <string name="summary_show_debug_settings">Mostra la sezione Debug per diagnostica e benchmark. Ogni impostazione Debug modificata resta visibile anche da disattivata.</string>
+    <string name="summary_show_debug_settings">Mostra la sezione Debug per diagnostica e benchmark. Le impostazioni di debug modificate restano visibili anche se questa opzione è disattivata.</string>
     <string name="tag_unused_no_touchpad">Non usato: nessun touchpad collegato</string>
     <string name="tag_unused_no_mouse">Non usato: nessun mouse collegato</string>
     <string name="tag_unused_no_mouse_or_touchpad">Non usato: nessun mouse o touchpad collegato</string>

@@ -70,7 +70,7 @@
     <string name="console_filter_only_pc">Mostrar só este PC no Início</string>
     <string name="console_filter_all_pcs">Mostrar todos os PCs no Início</string>
     <string name="console_empty_wake_pc">Despertar</string>
-    <string name="console_pc_off_body">Confira se o PC está ativo, conectado e com o app de streaming em execução.</string>
+    <string name="console_pc_off_body">Confira se o PC está ligado, conectado e com o app de transmissão em execução.</string>
     <string name="console_pc_off_title">PC inacessível</string>
     <string name="console_host_cached_games">Jogos salvos: %1$d</string>
 </resources>

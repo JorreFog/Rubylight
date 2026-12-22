@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="color_lut_title">Калібрування кольорів (3D LUT)</string>
-    <string name="color_lut_summary">Імпорт 3D LUT Adobe .cube для кожного екрана для калібрування SDR і HDR10</string>
-    <string name="color_lut_off">Вимк.</string>
+    <string name="color_lut_summary">Імпорт файлів Adobe .cube 3D LUT для калібрування SDR і HDR10, окремо для кожного екрана</string>
+    <string name="color_lut_off">Вимкнено</string>
     <string name="color_lut_disabled">Вимкнено</string>
     <string name="color_lut_display_header">Екран: %1$s</string>
-    <string name="color_lut_explanation">Імпортуйте окремі файли 3D LUT Adobe .cube (до 65×65×65) для SDR і HDR10 на цьому екрані. Застосовується після тонального відображення, масштабування та Frame Warp; оверлеї залишаються без змін.</string>
+    <string name="color_lut_explanation">Імпортуйте окремі файли Adobe .cube 3D LUT (до 65×65×65) для SDR і HDR10 на цьому екрані. LUT діє після тонального відображення, масштабування та Frame Warp; оверлеї не змінюються.</string>
     <string name="color_lut_inherited_note">Використовується загальне калібрування вбудованого екрана, доки ви не імпортуєте LUT саме для цього екрана.</string>
     <string name="color_lut_sdr_title">Колірна LUT SDR</string>
     <string name="color_lut_hdr_title">Колірна LUT HDR10</string>
     <string name="color_lut_not_assigned">Не призначено</string>
     <string name="color_lut_status_enabled">Увімкнено</string>
     <string name="color_lut_status_disabled">Вимкнено</string>
-    <string name="color_lut_status_missing">Файл відсутній — імпортуйте .cube повторно</string>
+    <string name="color_lut_status_missing">Файлу немає — імпортуйте .cube ще раз</string>
     <string name="color_lut_enable_toggle">Увімкнути для цього екрана</string>
     <string name="color_lut_import">Імпортувати .cube</string>
     <string name="color_lut_remove">Видалити</string>
@@ -20,16 +20,16 @@
     <string name="color_lut_imported">Імпортовано %1$s (%2$s)</string>
     <string name="color_lut_import_failed">Не вдалося імпортувати LUT: %1$s</string>
     <string name="color_lut_removed">Колірну LUT видалено</string>
-    <string name="color_lut_no_picker">На цьому пристрої недоступний вибір файлів</string>
+    <string name="color_lut_no_picker">На цьому пристрої немає застосунку, щоб вибрати файл</string>
     <string name="color_lut_bypass_dolby_vision">3D LUT пропущено для Dolby Vision</string>
     <string name="color_lut_bypass_hlg">3D LUT пропущено для HLG HDR</string>
     <string name="color_lut_unavailable_hdr">Для 3D LUT HDR10 потрібен рендерер Vulkan</string>
-    <string name="color_lut_missing_file_notice">Збережений файл 3D LUT відсутній; імпортуйте його знову в Налаштуваннях</string>
-    <string name="color_lut_corrupt_notice">Не вдалося завантажити збережений файл 3D LUT; імпортуйте його знову в Налаштуваннях</string>
-    <string name="color_lut_reconnect_required">Перепідключіть потік, щоб застосувати 3D LUT для цього екрана</string>
-    <string name="stream_color_lut">Колір. LUT</string>
+    <string name="color_lut_missing_file_notice">Збережений файл 3D LUT відсутній; імпортуйте його знову в налаштуваннях</string>
+    <string name="color_lut_corrupt_notice">Не вдалося завантажити збережений файл 3D LUT; імпортуйте його знову в налаштуваннях</string>
+    <string name="color_lut_reconnect_required">Щоб застосувати 3D LUT цього екрана, підключіться до трансляції знову</string>
+    <string name="stream_color_lut">Колірна LUT</string>
     <string name="color_lut_gpu_failed_notice">Не вдалося застосувати калібрування 3D LUT на цьому GPU</string>
     <string name="color_lut_direct_fallback_notice">Калібрування 3D LUT призупинено після переходу на прямий вивід</string>
-    <string name="color_lut_unknown_display">Не вдалося визначити зовнішній екран; калібрування 3D LUT вимкнено на цьому екрані.</string>
+    <string name="color_lut_unknown_display">Не вдалося розпізнати зовнішній дисплей; калібрування кольорів через LUT для нього вимкнено.</string>
     <string name="color_lut_save_failed">Не вдалося зберегти налаштування колірної LUT</string>
 </resources>

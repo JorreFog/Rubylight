@@ -2,11 +2,11 @@
 <resources>
     <!-- Controller and keyboard options -->
     <string name="title_checkbox_mouse_emulation_fixed_step">Adımlı kumanda faresi</string>
-    <string name="summary_checkbox_mouse_emulation_fixed_step">Kumanda fare modunda küçük arayüz hedefleri için imleci sabit piksel adımlarıyla kaydırmak üzere X\'i basılı tutun. Adım boyutunu (1-128 px) değiştirmek için Y\'ye basın.</string>
+    <string name="summary_checkbox_mouse_emulation_fixed_step">Kumanda faresi modunda, küçük arayüz hedefleri için imleci sabit piksel adımlarıyla kaydırmak üzere X\'i basılı tutun. Adım boyutunu (1-128 px) değiştirmek için Y\'ye basın.</string>
     <string name="title_checkbox_capture_system_keys">Sistem tuşlarını gönder</string>
     <string name="title_checkbox_back_as_meta">Klavyedeki Geri tuşu Windows tuşu gönderir</string>
-    <string name="summary_checkbox_back_as_meta">Fiziksel klavyedeki Back tuşunu Esc yerine Windows tuşuna eşler. Android\'in Geri hareketi ve Kontrol Merkezi kısayolu çalışmaya devam eder.</string>
-    <string name="title_checkbox_right_alt_as_meta">Sağ Alt Windows tuşu olarak</string>
+    <string name="summary_checkbox_back_as_meta">Fiziksel klavyedeki Geri tuşunu Esc yerine Windows tuşuna eşler. Android\'in Geri hareketi ve Kontrol Merkezi kısayolu çalışmaya devam eder.</string>
+    <string name="title_checkbox_right_alt_as_meta">Sağ Alt’ı Windows tuşu yap</string>
     <string name="summary_checkbox_right_alt_as_meta">Sağ Alt tuşunu Windows/Command tuşuna eşler. Özel karakter yazmak için AltGr gerekiyorsa kapalı bırakın.</string>
     <string name="title_checkbox_keyboard_follows_text_fields">Metin alanlarında klavyeyi otomatik aç</string>
     <string name="summary_checkbox_keyboard_follows_text_fields">Bilgisayarda bir metin kutusuna odaklanıldığında ekran klavyesini otomatik açar ve sonrasında kapatır. Bilgisayar desteği gerekir.</string>
@@ -15,7 +15,7 @@
     <string name="controller_test_title">Kumanda testi</string>
     <string name="controller_test_summary">Canlı düğme basışlarını, çubuk hareketlerini, tetikleri, titreşimi, ışıkları ve hareket sensörlerini test edin.</string>
     <string name="controller_test_open">Kumandayı test et</string>
-    <string name="controller_test_hint">Düğmelere basın ve çubukları hareket ettirin. Yön tuşları ve A ile de bu sayfada gezinebilirsiniz; çıkmak için B veya Back’e bir saniye basılı tutun.</string>
+    <string name="controller_test_hint">Düğmelere basın ve çubukları hareket ettirin. Yön tuşları ve A ile de bu sayfada gezinebilirsiniz; çıkmak için B veya Back düğmesini bir saniye basılı tutun.</string>
     <string name="controller_test_waiting">Bir kumanda bağlayın ve herhangi bir düğmeye basın.</string>
     <string name="controller_test_waiting_short">Henüz kumanda yok.</string>
     <string name="controller_test_usb_device">USB kumanda %1$s (Nightjar USB sürücüsü)</string>
@@ -23,16 +23,16 @@
     <string name="controller_test_pressed">Basılan: %1$s</string>
     <string name="controller_test_pressed_none">Hiçbir şeye basılmadı</string>
     <string name="controller_test_sticks">Çubuklar ve tetikler</string>
-    <string name="controller_test_stick_values">Sol çubuk  %1$+.2f %2$+.2f\nSağ çubuk  %3$+.2f %4$+.2f\nLT %5$d%%  RT %6$d%%</string>
+    <string name="controller_test_stick_values">Sol çubuk  %1$+.2f %2$+.2f\nSağ çubuk  %3$+.2f %4$+.2f\nLT %%%5$d  RT %%%6$d</string>
     <string name="controller_test_rumble">Titreşim</string>
     <string name="controller_test_rumble_strong">Güçlü motor</string>
     <string name="controller_test_rumble_weak">Zayıf motor</string>
-    <string name="controller_test_rumble_all">İki motor</string>
+    <string name="controller_test_rumble_all">Her iki motor</string>
     <string name="controller_test_rumble_any">Titret</string>
     <string name="controller_test_rumble_left_trigger">Sol tetik</string>
     <string name="controller_test_rumble_right_trigger">Sağ tetik</string>
     <string name="controller_test_rumble_stop">Durdur</string>
-    <string name="controller_test_rumble_disabled_note">Titreşimi kapat açık, bu yüzden yayınlar titremeyecek. Bu testler yine de titrer.</string>
+    <string name="controller_test_rumble_disabled_note">“Titreşim” ayarı kapalı, bu yüzden yayınlarda titreşim olmayacak. Bu testlerde yine olur.</string>
     <string name="controller_test_lights">Işıklar</string>
     <string name="controller_test_light_red">Kırmızı</string>
     <string name="controller_test_light_green">Yeşil</string>
@@ -45,7 +45,7 @@
     <string name="controller_test_touchpad">Dokunmatik yüzey</string>
     <string name="controller_test_touch_none">Nereye dokunduğunuzu görmek için dokunmatik yüzeye dokunun.</string>
     <string name="controller_test_touch_at">Parmak: yatayda %%%1$d, dikeyde %%%2$d</string>
-    <string name="controller_test_misc">Share</string>
+    <string name="controller_test_misc">Paylaş</string>
     <string name="controller_test_not_available">Bu kumandada kullanılamaz.</string>
     <string name="controller_test_needs_android_12">Android 12 veya üstü gerekir.</string>
 
@@ -53,6 +53,6 @@
     <string name="title_usb_switch_pro">USB Switch Pro sürücüsü</string>
     <string name="summary_usb_switch_pro">Kablolu Switch Pro jiroskop, titreşim, Home ve Yakalama düğmeleri için Nightjar\'ın USB sürücüsünü kullanır. Bluetooth standart Android girişini kullanır.</string>
     <string name="usb_switch_pro_denied">USB erişimi yok; Switch Pro Controller Android girişini kullanmaya devam ediyor.\nTekrar denemek için kabloyu yeniden takın.</string>
-    <string name="title_seekbar_mouse_emulation_sensitivity">Oyun kolu fare hassasiyeti</string>
-    <string name="summary_seekbar_mouse_emulation_sensitivity">Kumanda fare modunda imleç hızı. Düşük değerler ince nişan almayı kolaylaştırır.</string>
+    <string name="title_seekbar_mouse_emulation_sensitivity">Kumanda faresi hassasiyeti</string>
+    <string name="summary_seekbar_mouse_emulation_sensitivity">Kumanda faresi modunda imleç hızı. Düşük değerler hassas nişan almayı kolaylaştırır.</string>
 </resources>

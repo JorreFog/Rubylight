@@ -3,7 +3,7 @@
     <!-- Named profiles (Settings → Video → Profiles) -->
     <string name="profiles_title">프로필</string>
     <string name="profiles_subtitle">프로필</string>
-    <string name="profiles_summary_none">없음 (기본 설정 사용)</string>
+    <string name="profiles_summary_none">없음(기본 설정 사용)</string>
     <string name="profiles_summary_in_use">사용 중: %1$s</string>
     <string name="profiles_summary_auto">스트림 시작 시 네트워크에 따라 선택</string>
     <string name="profiles_section_list">내 프로필</string>
@@ -22,7 +22,7 @@
     <string name="profiles_marker_in_use">사용 중</string>
     <string name="profiles_marker_rules">선택된 네트워크: %1$s</string>
     <string name="profiles_edit">값 수정</string>
-    <string name="profiles_rename">이름 변경</string>
+    <string name="profiles_rename">이름 바꾸기</string>
     <string name="profiles_duplicate">복제</string>
     <string name="profiles_delete">삭제</string>
     <string name="profiles_copy_name">%1$s 사본</string>
@@ -39,7 +39,7 @@
     <string name="profiles_network_home_wifi">집 Wi-Fi</string>
     <string name="profiles_network_wifi">기타 Wi-Fi</string>
     <string name="profiles_network_other">이더넷 또는 기타</string>
-    <string name="profiles_rule_mobile_summary">휴대전화 핫스팟처럼 Android가 데이터 사용량 제한 네트워크로 표시한 Wi-Fi도 포함됩니다.</string>
+    <string name="profiles_rule_mobile_summary">휴대전화 핫스팟처럼 Android가 종량제로 표시한 Wi-Fi도 포함됩니다.</string>
     <string name="profiles_rule_wifi_summary">집 Wi-Fi가 아닌 모든 Wi-Fi. 집 Wi-Fi가 설정되지 않은 경우 모든 Wi-Fi가 해당됩니다.</string>
     <string name="profiles_now">이 네트워크의 다음 스트림</string>
     <string name="profiles_now_value">%1$s: %2$s</string>
@@ -65,34 +65,34 @@
 
     <!-- Bitrate on mobile data (Settings → Video) -->
     <string name="title_mobile_bitrate">모바일 데이터 비트레이트 상한</string>
-    <string name="summary_mobile_bitrate">모바일 데이터나 데이터 제한 핫스팟에서 데이터를 절약하기 위한 최대 비트레이트입니다. 끄면 모든 네트워크에서 기본 비트레이트를 사용합니다.</string>
+    <string name="summary_mobile_bitrate">모바일 데이터나 종량제 핫스팟에서 데이터를 절약하기 위한 최대 비트레이트입니다. ‘사용 안함’이면 모든 네트워크에서 평소 비트레이트를 사용합니다.</string>
     <string name="mobile_bitrate_off">사용 안함</string>
 
     <!-- Stream values of a profile or a game (the PC settings screen in another mode) -->
     <string name="profile_settings_explanation">이 프로필에서 변경할 값만 설정하세요. 설정하지 않은 값은 기본 설정을 따릅니다. PC나 게임에 따로 설정한 값이 프로필보다 우선합니다.</string>
-    <string name="game_settings_title">게임 스트리밍 설정</string>
+    <string name="game_settings_title">게임 스트림 설정</string>
     <string name="game_settings_subtitle">%1$s에서</string>
     <string name="game_settings_explanation">여기서 설정한 값은 이 PC의 이 게임에만 적용됩니다. 설정하지 않은 값은 이 PC 설정, 프로필, 기본 설정 순으로 따릅니다.</string>
-    <string name="game_settings_action">이 게임의 스트리밍 설정</string>
+    <string name="game_settings_action">이 게임의 스트림 설정</string>
     <string name="game_settings_note_none">이 PC 설정 사용</string>
     <plurals name="game_settings_note_own">
         <item quantity="other">이 게임에 값 %d개 설정됨</item>
     </plurals>
-    <string name="layers_saved">스트리밍 설정을 저장했습니다</string>
+    <string name="layers_saved">스트림 설정을 저장했습니다</string>
     <string name="layers_saved_context">변경 사항은 저장한 후 다음 스트림부터 적용됩니다.</string>
     <string name="layers_unsaved_context">저장되지 않은 변경 사항</string>
-    <string name="layers_unsaved_message">스트리밍 설정의 변경 사항이 저장되지 않았습니다.</string>
-    <string name="layers_reset_message">모든 값이 “설정 안 됨”으로 돌아갑니다. 적용하려면 저장하세요.</string>
+    <string name="layers_unsaved_message">스트림 설정의 변경 사항이 저장되지 않았습니다.</string>
+    <string name="layers_reset_message">모든 값이 ‘설정 안 됨’으로 돌아갑니다. 적용하려면 저장하세요.</string>
     <string name="layers_status_empty">여기에는 설정된 값이 없으며, 모든 값을 하위 설정에서 가져옵니다.</string>
-    <string name="layers_status_custom">모든 값을 “설정 안 됨”으로 되돌립니다.</string>
+    <string name="layers_status_custom">모든 값을 ‘설정 안 됨’으로 되돌립니다.</string>
     <string name="layers_footer">나가기 전에 저장하세요. 변경 사항은 다음 스트림부터 적용되며, 이미 실행 중인 스트림에는 적용되지 않습니다.</string>
     <string name="layers_value_from">%1$s · %2$s</string>
     <string name="layers_from_main">기본 설정에서</string>
     <string name="layers_from_profile">%1$s 프로필에서</string>
     <string name="layers_from_pc">이 PC에 설정됨</string>
     <string name="layers_from_game">이 게임에 설정됨</string>
-    <string name="layers_from_mobile_limit">모바일 데이터 한도</string>
-    <string name="layers_pacing_vrr">가변 주사율이 켜져 있어 스트림에 최저 지연 시간을 사용합니다.</string>
+    <string name="layers_from_mobile_limit">모바일 데이터 상한</string>
+    <string name="layers_pacing_vrr">가변 주사율이 켜져 있어 스트림에 ‘최저 지연 시간’을 사용합니다.</string>
 
     <!-- In the stream -->
     <string name="layers_applied">설정: %1$s</string>
@@ -100,28 +100,28 @@
     <string name="layers_part_profile_network">%1$s 프로필(%2$s에 선택됨)</string>
     <string name="layers_part_pc">이 PC</string>
     <string name="layers_part_game">이 게임</string>
-    <string name="layers_part_mobile_limit">모바일 데이터 한도</string>
+    <string name="layers_part_mobile_limit">모바일 데이터 상한</string>
     <string name="layers_problem_profile_missing">사용 중인 프로필이 더 이상 없으므로 기본 설정이 적용됩니다.</string>
     <string name="layers_problem_profile_missing_network">%1$s에 선택된 프로필이 더 이상 없으므로 기본 설정이 적용됩니다.</string>
-    <string name="layers_problem_profile_invalid">%1$s 프로필에 이 버전에서 읽을 수 없는 값이 있어 기본 설정이 적용됩니다. 프로필에서 열어 수정하세요.</string>
-    <string name="layers_problem_pc_invalid">이 PC의 자체 스트리밍 설정을 읽을 수 없어 건너뜁니다. PC 설정을 열어 수정하세요.</string>
-    <string name="layers_problem_game_invalid">이 게임의 스트리밍 설정을 읽을 수 없어 건너뜁니다. 게임 메뉴에서 열어 수정하세요.</string>
+    <string name="layers_problem_profile_invalid">%1$s 프로필에 이 버전에서 읽을 수 없는 값이 있어 기본 설정이 적용됩니다. ‘프로필’에서 열어 수정하세요.</string>
+    <string name="layers_problem_pc_invalid">이 PC의 자체 스트림 설정을 읽을 수 없어 건너뜁니다. PC 설정을 열어 수정하세요.</string>
+    <string name="layers_problem_game_invalid">이 게임의 스트림 설정을 읽을 수 없어 건너뜁니다. 게임 메뉴에서 열어 수정하세요.</string>
     <string name="layers_problem_home_wifi_unknown">위치 권한 없이는 집 Wi-Fi를 인식할 수 없으므로 이 Wi-Fi는 기타 Wi-Fi로 간주됩니다.</string>
     <!-- Presets for one game's stream settings -->
     <string name="game_preset_title">프리셋</string>
     <string name="game_preset_competitive">경쟁용</string>
-    <string name="game_preset_competitive_summary">프레임 페이싱을 최저 지연으로 설정합니다. 다른 항목은 바뀌지 않습니다.</string>
+    <string name="game_preset_competitive_summary">프레임 페이싱을 ‘최저 지연 시간’으로 설정합니다. 다른 항목은 바뀌지 않습니다.</string>
     <string name="game_preset_smoothness">부드러움</string>
-    <string name="game_preset_smoothness_summary">프레임을 붙잡아 지연이 늘어나는 가장 부드러운 프레임 페이싱으로 설정하고, 이 게임의 적응형 주사율을 끕니다. 비트레이트는 바뀌지 않습니다.</string>
+    <string name="game_preset_smoothness_summary">가장 부드러운 프레임 페이싱으로 설정합니다. 프레임을 잠시 붙잡아 두므로 지연이 늘어납니다. 이 게임의 가변 주사율은 끕니다. 비트레이트는 바뀌지 않습니다.</string>
     <string name="game_preset_quality">화질</string>
-    <string name="game_preset_quality_summary" formatted="false">비트레이트를 PC의 값(PC에 값이 없으면 기본 설정의 값)의 150%로 설정합니다. PC 한도까지입니다. 프레임 페이싱과 적응형 주사율은 바뀌지 않으며, 연결이 약하면 커진 프레임 때문에 지연이 늘 수 있습니다.</string>
+    <string name="game_preset_quality_summary" formatted="false">비트레이트를 PC에 설정된 값(없으면 기본 설정 값)의 150%로 설정하되 PC의 한도를 넘지 않습니다. 프레임 페이싱과 가변 주사율은 바뀌지 않으며, 연결이 약하면 커진 프레임 때문에 지연이 늘어날 수 있습니다.</string>
     <string name="game_preset_custom">사용자 지정</string>
     <string name="game_preset_custom_summary">아래에서 직접 설정한 값입니다.</string>
     <string name="profiles_screen">이 화면의 프로필</string>
     <string name="profiles_screen_none">이 화면용 프로필 없음</string>
-    <string name="profiles_screen_summary">Nightjar가 %1$s에 있습니다. 여기서 시작한 스트림은 네트워크와 사용 중인 프로필보다 우선하여 이 프로필을 사용합니다.</string>
+    <string name="profiles_screen_summary">Nightjar가 %1$s에 표시되고 있습니다. 이 화면에서 시작한 스트림은 네트워크별 프로필이나 사용 중인 프로필보다 이 프로필을 우선 사용합니다.</string>
     <string name="profiles_screen_built_in">이 기기의 화면</string>
     <string name="profiles_marker_screen">%1$s용</string>
     <string name="profiles_screen_forget">화면 지정 해제</string>
-    <string name="layers_part_profile_screen">프로필 %1$s(이 화면용)</string>
+    <string name="layers_part_profile_screen">%1$s 프로필(이 화면용)</string>
 </resources>

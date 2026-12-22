@@ -4,8 +4,8 @@
     <string name="library_host_asks">Votre PC demande confirmation avant de fermer le jeu en cours</string>
     <string name="library_quit_named_and_play">Quitter %1$s et jouer</string>
     <string name="library_quit_and_play">Quitter le jeu en cours et jouer</string>
-    <string name="library_replace_message_named">Quitter %1$s et lancer %2$s ?\nLa progression non sauvegardée sera perdue.</string>
-    <string name="library_replace_message">Quitter le jeu en cours et lancer %1$s ?\nLa progression non sauvegardée sera perdue.</string>
+    <string name="library_replace_message_named">Quitter %1$s et lancer %2$s ?\nLa progression non enregistrée sera perdue.</string>
+    <string name="library_replace_message">Quitter le jeu en cours et lancer %1$s ?\nLa progression non enregistrée sera perdue.</string>
     <string name="library_replace_confirm">Quitter et jouer</string>
     <string name="library_replace_resume">Reprendre %1$s</string>
     <string name="library_replace_close_start">Fermer %1$s et lancer %2$s</string>

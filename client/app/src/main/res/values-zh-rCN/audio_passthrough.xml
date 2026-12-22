@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_passthrough">音频直通</string>
-    <string name="summary_checkbox_audio_passthrough">将原生 Dolby 或多声道 PCM 直接透传至兼容的电视、回音壁或功放。Dolby 最多增加约 30 ms 延迟；需要电脑支持。</string>
+    <string name="summary_checkbox_audio_passthrough">将原生 Dolby 或多声道 PCM 直接发送到兼容的电视、回音壁或功放。Dolby 最多增加约 30 ms 延迟；需要电脑支持。</string>
     <string name="title_list_audio_passthrough_format">音频直通格式</string>
-    <string name="summary_list_audio_passthrough_format">自动模式优先使用 PCM。下次串流时可为立体声或 5.1 声道选择杜比格式，若不可用则使用 Opus。</string>
+    <string name="summary_list_audio_passthrough_format">“自动”优先使用 PCM。下次串流时可为立体声或 5.1 声道选择 Dolby，若不可用则使用 Opus。</string>
     <string name="audio_passthrough_auto">自动</string>
     <string name="audio_passthrough_ac3">仅限 Dolby Digital (AC3)</string>
     <string name="audio_passthrough_eac3">仅限 Dolby Digital Plus (E-AC3)</string>

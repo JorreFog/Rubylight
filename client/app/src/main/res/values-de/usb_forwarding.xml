@@ -8,7 +8,7 @@
     <string name="usb_forwarding_auto_title">Immer weiterleiten, wenn angesteckt</string>
     <string name="usb_forwarding_none">Kein USB-Gerät zum Weiterleiten. Hubs und Controller, die diese App selbst steuert, werden nicht angezeigt.</string>
     <string name="usb_forwarding_detach">%1$s trennen</string>
-    <string name="usb_forwarding_asking">PC wird gebeten, %1$s zu verbinden …</string>
+    <string name="usb_forwarding_asking">PC wird gebeten, %1$s zu verbinden…</string>
     <string name="usb_forwarding_attached">%1$s ist mit dem PC verbunden</string>
     <string name="usb_forwarding_detached">%1$s ist vom PC getrennt</string>
     <string name="usb_forwarding_unplugged">%1$s wurde abgesteckt und ist vom PC getrennt</string>

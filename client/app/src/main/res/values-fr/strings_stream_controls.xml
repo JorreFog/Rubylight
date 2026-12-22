@@ -7,13 +7,13 @@
     <string name="stream_reconnect">Reconnecter le stream</string>
     <string name="stream_reconnecting">Reconnexion à l’application en cours…</string>
     <string name="stream_native_touch_help">Le tactile contrôle directement le PC.\nOuvrez le Centre de contrôle pour le clavier.</string>
-    <string name="stream_native_touch_fallback">Le PC ne gère pas le multitouch : le toucher déplace donc la souris.</string>
+    <string name="stream_native_touch_fallback">Le PC ne gère pas le multitouch : le toucher déplace donc la souris.</string>
     <string-array name="stream_touch_modes">
         <item>Pavé tactile</item>
         <item>Souris directe</item>
         <item>Multitouch</item>
         <item>Curseur local</item>
         <item>Tactile désactivé</item>
-        <item>Pavé tactile (gestes de touchpad)</item>
+        <item>Pavé tactile (avec gestes)</item>
     </string-array>
 </resources>

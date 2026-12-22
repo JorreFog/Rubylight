@@ -16,11 +16,11 @@
     <string name="host_sleep_asking">Запрос к ПК…</string>
     <string name="host_sleep_accepted">ПК переходит в спящий режим</string>
     <string name="host_sleep_unsupported">Этот ПК не поддерживает спящий режим.</string>
-    <string name="host_sleep_permission_help">Чтобы разрешить, включите спящий режим ПК для этого устройства в веб-интерфейсе ПК, в настройках устройства.</string>
+    <string name="host_sleep_permission_help">Чтобы разрешить это, включите «Спящий режим ПК» для этого устройства в веб-интерфейсе ПК, в настройках устройства.</string>
     <string name="host_sleep_busy">Сейчас ПК не может перейти в спящий режим. Закройте на нём игры и трансляции и повторите попытку.</string>
     <string name="host_sleep_refused">ПК отказался перейти в спящий режим (HTTP %1$d).</string>
     <string name="host_sleep_failed">Не удалось связаться с ПК.</string>
-    <string name="host_sleep_error">Не удалось запросить ПК: %1$s</string>
+    <string name="host_sleep_error">Запрос к ПК не удался: %1$s</string>
     <string name="host_menu_restart">Перезагрузить ПК</string>
     <string name="host_menu_shutdown">Выключить ПК</string>
     <string name="host_menu_update">Обновить приложение для трансляции на ПК</string>
@@ -49,7 +49,7 @@
     <string name="host_update_action">Обновить</string>
     <string name="host_update_none">У приложения для трансляции нет обновления для установки.</string>
     <string name="host_update_started_title">Обновление %1$s</string>
-    <string name="host_update_started">Приложение для трансляции устанавливает версию %1$s и вернётся само.</string>
+    <string name="host_update_started">Приложение для трансляции устанавливает версию %1$s и снова запустится само.</string>
     <string name="host_update_back_title">%1$s снова на связи</string>
     <string name="host_update_back">Приложение для трансляции теперь работает на версии %1$s.</string>
     <string name="host_update_failed_title">Не удалось обновить %1$s</string>
@@ -63,7 +63,7 @@
     <string name="host_update_old_version">ПК вернулся с версией %1$s; обновление не установилось.</string>
     <string name="settings_category_accessibility">Специальные возможности</string>
     <string name="title_ui_scale">Масштаб интерфейса</string>
-    <string name="summary_ui_scale">Масштабирует текст и кнопки меню без влияния на видеопоток.</string>
+    <string name="summary_ui_scale">Меняет размер текста и кнопок меню, не затрагивая видео трансляции.</string>
     <string name="title_high_contrast">Высокая контрастность</string>
     <string name="summary_high_contrast">Чисто чёрный фон, повышенный контраст текста и более заметные рамки фокуса.</string>
     <string name="title_reduce_motion">Уменьшить анимацию</string>
@@ -73,12 +73,12 @@
     <string name="reduce_motion_full">Полная</string>
     <!-- tv-mode-toggle -->
     <string name="title_ui_mode">Вид интерфейса</string>
-    <string name="summary_ui_mode">Автоматически подстраивается под устройство. Выберите ТВ для крупных рядов под контроллер на внешних экранах или Портативный для сенсорной раскладки.</string>
+    <string name="summary_ui_mode">«Автоматически» подстраивается под устройство. Выберите «ТВ» для крупных рядов под контроллер на внешних экранах или «Портативный» для сенсорной раскладки.</string>
     <string name="ui_mode_auto">Автоматически</string>
     <string name="ui_mode_tv">ТВ</string>
     <string name="ui_mode_handheld">Портативный</string>
     <string name="title_control_center_scale">Размер Центра управления</string>
-    <string name="summary_control_center_scale">Меняет размер Центра управления в потоке без масштабирования видео игры. Автоматически следует за масштабом интерфейса.</string>
+    <string name="summary_control_center_scale">Меняет размер Центра управления во время трансляции, не масштабируя видео игры. «Автоматически» следует настройке «Масштаб интерфейса».</string>
     <string name="host_menu_hibernate">Гибернация ПК</string>
     <string name="host_hibernate_title">Перевести %1$s в режим гибернации?</string>
     <string name="host_hibernate_message">ПК сохранит сеанс на диск и выключится.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_dual_screen">Tryb dwóch ekranów</string>
-    <string name="summary_checkbox_dual_screen">Klonuj strumień na podłączony drugi ekran (dźwięk i kontrolery zostają na głównym ekranie). Wymaga wsparcia komputera.</string>
+    <string name="summary_checkbox_dual_screen">Klonuje strumień na podłączonym drugim ekranie (dźwięk i kontrolery zostają na głównym). Wymaga obsługi przez komputer.</string>
     <string name="title_resolution_screen2">Rozdzielczość drugiego ekranu</string>
     <string name="summary_resolution_screen2">Rozdzielczość wideo wysyłana na drugi ekran.</string>
     <string name="resolution_screen2_native">Własny rozmiar drugiego ekranu</string>

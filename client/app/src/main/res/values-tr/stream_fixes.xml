@@ -2,8 +2,8 @@
 <resources>
     <string name="stream_hdr_display_unsupported">Bu ekran HDR gösteremediği için yayın SDR olarak sürüyor.</string>
     <string name="stream_hdr_decoder_unsupported">Bu cihaz HDR video oynatamadığı için yayın SDR olarak sürüyor.</string>
-    <string name="stream_hevc_decoder_missing">Bu cihaz HEVC oynatamadığı için yayında başka bir codec kullanılıyor.</string>
-    <string name="stream_av1_decoder_missing">Bu cihaz AV1 oynatamadığı için yayında başka bir codec kullanılıyor.</string>
-    <string name="stream_mouse_mode_on">Kumandayla fare modu etkinleştirildi</string>
-    <string name="stream_mouse_mode_off">Kumandayla fare modu devre dışı bırakıldı</string>
+    <string name="stream_hevc_decoder_missing">Bu cihaz HEVC oynatamadığı için yayında başka bir kodek kullanılıyor.</string>
+    <string name="stream_av1_decoder_missing">Bu cihaz AV1 oynatamadığı için yayında başka bir kodek kullanılıyor.</string>
+    <string name="stream_mouse_mode_on">Kumanda faresi modu açıldı</string>
+    <string name="stream_mouse_mode_off">Kumanda faresi modu kapatıldı</string>
 </resources>

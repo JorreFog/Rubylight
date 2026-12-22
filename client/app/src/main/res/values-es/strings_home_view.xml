@@ -32,7 +32,7 @@
     <string name="home_view_sort_playtime">Tiempo de juego</string>
     <string name="home_view_order_ascending">Ascendente</string>
     <string name="home_view_order_descending">Descendente</string>
-    <string name="home_view_sort_host_order">Orden del host</string>
+    <string name="home_view_sort_host_order">Orden del PC</string>
     <string name="home_games">Juegos</string>
     <string name="home_work">Trabajo</string>
     <string name="home_workspaces">Espacios de trabajo</string>

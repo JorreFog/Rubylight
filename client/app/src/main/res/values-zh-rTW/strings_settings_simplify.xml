@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="fps_show_supported">僅顯示支援的影格速率</string>
+    <string name="fps_show_supported">僅顯示支援的影格率</string>
     <string name="title_adaptive_quality_setting">自適應畫質</string>
-    <string name="summary_adaptive_quality_setting">當網路或裝置負載吃緊時自動調降解析度或 FPS，穩定後再恢復。需要電腦支援。</string>
+    <string name="summary_adaptive_quality_setting">網路或裝置跟不上時自動降低解析度或 FPS，穩定後再恢復。需要電腦支援。</string>
     <string name="settings_category_compatibility">相容性</string>
-    <string name="theme_high_contrast_note">高對比開啟時，應用程式維持黑色</string>
+    <string name="theme_high_contrast_note">「高對比」會讓應用程式維持黑色</string>
     <string name="title_performance_overlay">效能覆蓋層</string>
     <string name="overlay_off">關閉</string>
     <string name="title_theme">主題</string>

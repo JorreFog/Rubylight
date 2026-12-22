@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stats_decode_submission">CPU gönderimi: %1$s ms · Ekran beklemesi: %2$s ms</string>
+    <string name="stats_decode_submission">CPU gönderimi: %1$s ms · Gösterimi bekleme: %2$s ms</string>
     <string name="perf_overlay_pyrowave_submit">CPU gönderim süresi: %1$s ms</string>
     <string name="latency_pyrowave_completed_decode">Tam kod çözme</string>
     <string name="stats_waiting">Yayın istatistikleri bekleniyor…</string>
@@ -10,10 +10,10 @@
     <string name="stats_network">Ağ RTT: %1$s ms (±%2$s ms)</string>
     <string name="stats_host">Ana bilgisayar işleme süresi: %1$s ms</string>
     <string name="stats_host_network">Ana bilgisayar (gönderim dahil): %1$s ms</string>
-    <string name="stats_client">Kod çözme: %1$s ms · Görüntüleme bekleme: %2$s ms</string>
+    <string name="stats_client">Kod çözme: %1$s ms · Gösterimi bekleme: %2$s ms</string>
     <string name="hardware_title">Bilgisayar donanımı (tüm GPU’lar)</string>
-    <string name="hardware_cpu">Bilgisayar CPU: %%%1$s</string>
-    <string name="hardware_gpu_summary">Bilgisayar GPU %1$d: %%%2$s · %3$s °C · %4$s W</string>
+    <string name="hardware_cpu">Bilgisayarın CPU’su: %%%1$s</string>
+    <string name="hardware_gpu_summary">Bilgisayarın GPU’su %1$d: %%%2$s · %3$s °C · %4$s W</string>
     <string name="hardware_gpu_summary_named">%1$s: %%%2$s · %3$s °C · %4$s W</string>
     <string name="hardware_sample">Bilgisayar örneği: Unix epoch’tan bu yana %1$d ms · Aralık: %2$d ms</string>
     <string name="hardware_gpu_name">GPU %1$d · %2$s</string>
@@ -23,8 +23,8 @@
     <string name="hardware_gpu_fan_voltage">Voltaj: %1$s mV · Fan: %2$s RPM (%%%3$s)</string>
     <string name="hardware_gpu_power">GPU gücü: %1$s W · Kart gücü: %2$s W</string>
     <string name="hardware_gpu_memory">VRAM: %1$s MB (%%%2$s)</string>
-    <string name="hardware_gpu_encoder_summary">Kodlayıcı %1$s%%</string>
-    <string name="hardware_gpu_encoder">Video kodlayıcı: %1$s%%</string>
+    <string name="hardware_gpu_encoder_summary">Kodlayıcı %%%1$s</string>
+    <string name="hardware_gpu_encoder">Video kodlayıcı: %%%1$s</string>
     <string name="stats_capture_to_display">Gecikme: %1$s ms (±%2$s ms) yakalamadan ekrana</string>
     <string name="stats_capture_to_submit">Gecikme: %1$s ms (±%2$s ms) yakalamadan gönderime</string>
     <string name="stats_capture_to_display_short">Ekrana %1$.1f ms</string>

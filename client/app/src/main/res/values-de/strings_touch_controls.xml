@@ -10,7 +10,7 @@
     <string name="touch_layout_side_left">Links</string>
     <string name="touch_layout_side_right">Rechts</string>
     <string name="touch_layout_floating">Schwebend: Mitte dort, wo der Daumen aufsetzt</string>
-    <string name="touch_layout_deadzone">Deadzone (% des Stickwegs, 0–50)</string>
+    <string name="touch_layout_deadzone">Totzone (% des Stickwegs, 0–50)</string>
     <string name="touch_layout_wasd_keys">Tasten für oben, links, unten und rechts</string>
     <string name="touch_layout_wasd_help">Vier verschiedene Tasten in dieser Reihenfolge, zum Beispiel W + A + S + D oder UP + LEFT + DOWN + RIGHT.</string>
     <string name="touch_layout_diagonal">Diagonalen (Grad, 0–90): Bei 0 nie zwei Tasten gleichzeitig, 45 ergibt acht gleiche Richtungen</string>
@@ -42,6 +42,6 @@
     <string name="library_import_controls">Spielsteuerung importieren</string>
     <string name="library_import_controls_note">Nightjar-Layout oder Artemis-Tastaturlayout und Datei mit eigenen Tasten</string>
     <string name="library_import_controls_title">Steuerung für %1$s</string>
-    <string name="library_import_controls_replace">Die Bildschirmsteuerung dieses Spiels auf diesem PC ersetzen?</string>
+    <string name="library_import_controls_replace">Die Bildschirmtasten dieses Spiels auf diesem PC ersetzen?</string>
     <string name="library_import_controls_error">Die Datei konnte nicht gelesen werden.</string>
 </resources>

@@ -3,7 +3,7 @@
     <string name="title_checkbox_audio_passthrough">Paso directo de audio</string>
     <string name="summary_checkbox_audio_passthrough">Envía Dolby nativo o PCM multicanal directamente a TV, barras de sonido o receptores compatibles. Dolby añade hasta ~30 ms de retraso; requiere soporte en el PC.</string>
     <string name="title_list_audio_passthrough_format">Formato del paso directo</string>
-    <string name="summary_list_audio_passthrough_format">El modo automático da prioridad a PCM. Elige Dolby para estéreo o 5.1 en la próxima sesión. Si no está disponible, se usará Opus.</string>
+    <string name="summary_list_audio_passthrough_format">El modo automático da prioridad a PCM. Elige Dolby para estéreo o 5.1 en la próxima transmisión. Si no está disponible, se usará Opus.</string>
     <string name="audio_passthrough_auto">Automático</string>
     <string name="audio_passthrough_ac3">Solo Dolby Digital (AC3)</string>
     <string name="audio_passthrough_eac3">Solo Dolby Digital Plus (E-AC3)</string>

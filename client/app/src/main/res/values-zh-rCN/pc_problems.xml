@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pc_problem_picture_stopped">画面在电脑上停住了，电脑正在重新启动画面。如果半分钟后仍不动，请重新连接。</string>
-    <string name="pc_problem_display_lost">此串流显示的屏幕在电脑上消失了。电脑正在等它恢复。如果没有恢复，请重新连接。</string>
+    <string name="pc_problem_picture_stopped">电脑上的画面停住了，电脑正在重新启动它。如果半分钟后画面仍不动，请重新连接。</string>
+    <string name="pc_problem_display_lost">电脑上正在串流的显示器消失了。电脑正在等待它恢复。如果没有恢复，请重新连接。</string>
     <string name="pc_problem_sound_stopped">电脑停止发送声音。重新连接即可恢复。</string>
     <string name="pc_problem_sound_unavailable">电脑目前无法采集自己的声音，因此串流没有声音。它会继续尝试。如果声音仍未恢复，请检查电脑的音频输出，然后重新连接。</string>
     <string name="pc_problem_sound_not_connected">此设备的声音连接没有到达电脑。请重新连接。如果仍然没有声音，可能是防火墙或 VPN 阻止了它。</string>
     <string name="pc_problem_controller_driver">电脑的虚拟手柄驱动程序没有工作，因此游戏看不到你的手柄。请重新连接。如果没有用，请在电脑上再次运行串流应用的安装程序，并选择手柄驱动程序。</string>
     <string name="pc_problem_input_not_ready">电脑还没有准备好接收你的全部操作。如果几秒后仍是这样，请重新连接。</string>
     <string name="pc_problem_input_blocked">电脑上的 Windows 拒绝了你的部分输入。电脑锁定或正在请求权限时会出现这种情况。请在电脑上登录或回答提示。</string>
-    <string name="pc_problem_input_not_allowed">电脑忽略了此设备的部分输入，因为它的权限不允许。请在电脑上打开串流应用的控制台，在“Devices”中选择此设备，并允许键盘、鼠标或手柄。然后重新连接。</string>
-    <string name="pc_problem_games_on_monitor">游戏在电脑自己的显示器上打开，而不是在此串流中。请在电脑上打开串流应用的控制台，在“Devices”中选择此设备，并将“Monitor layout while streaming”设为“Exclusive”。然后重新连接。</string>
-    <string name="stream_problem_sound_off">此设备上的串流声音已关闭。请在“音频”中重新打开。</string>
+    <string name="pc_problem_input_not_allowed">电脑忽略了此设备的部分输入，因为它的权限不允许。请在电脑上打开串流应用的网页界面，在“设备”中选择此设备，并允许键盘、鼠标或手柄。然后重新连接。</string>
+    <string name="pc_problem_games_on_monitor">游戏在电脑自己的显示器上打开，而不是在此串流中。请在电脑上打开串流应用的网页界面，在“设备”中选择此设备，并将“串流时的显示器布局”设为“独占”。然后重新连接。</string>
+    <string name="stream_problem_sound_off">此设备上的串流声音已关闭。请在“音频”中重新开启。</string>
     <string name="stream_problem_device_volume">此设备的音量为零。调高音量即可听到串流声音。</string>
 </resources>

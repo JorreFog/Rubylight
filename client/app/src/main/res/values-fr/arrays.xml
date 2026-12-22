@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="host_permission_names">
-        <item>Saisie manette</item>
+        <item>Saisie à la manette</item>
         <item>Saisie tactile</item>
         <item>Saisie au stylet</item>
-        <item>Saisie souris</item>
-        <item>Saisie clavier</item>
+        <item>Saisie à la souris</item>
+        <item>Saisie au clavier</item>
         <item>Envoyer le presse-papiers</item>
         <item>Lire le presse-papiers</item>
         <item>Commandes serveur</item>

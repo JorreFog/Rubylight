@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="startup_host_message">電腦無法啟動這個串流：%1$s (錯誤 %2$d)</string>
+    <string name="startup_host_message">電腦無法啟動這個串流：%1$s（錯誤 %2$d）</string>
     <string name="startup_launch_cancelled">已取消啟動。</string>
     <string name="startup_confirmation_timed_out">未及時確認。請重新啟動。</string>
     <string name="startup_confirmation_rejected">在你確認之前，電腦的工作階段已變更。請重新啟動。</string>
-    <string name="decoder_setup_rejected">此裝置的視訊解碼器（%1$s）無法啟動 %2$s（%3$dx%4$d，%5$d FPS）：%6$s。原因不在電腦。請在設定中嘗試 H.264、較低的解析度或較低的幀率。若問題持續，請使用「回報問題」。</string>
+    <string name="decoder_setup_rejected">此裝置的視訊解碼器（%1$s）無法啟動 %2$s（%3$dx%4$d，%5$d FPS）：%6$s。原因不在電腦。請在「設定」中嘗試 H.264、較低的解析度或較低的影格率。若問題持續發生，請使用「回報問題」。</string>
     <string name="decoder_setup_none">此裝置沒有 %1$s 的視訊解碼器。請在設定中選擇其他視訊編解碼器。</string>
     <string name="pyrowave_link_notice">PyroWave 在 %1$dx%2$d、%3$d fps 下需要 %4$d Mbps；這可能超過此連線可承載的 %5$d Mbps。請降低解析度或影格率，或改用 HEVC 或 AV1。</string>
     <string name="startup_not_started">無法啟動串流（錯誤 %1$s）。請再試一次。如果問題持續發生，請更新 Nightjar 和電腦上的串流應用程式。</string>

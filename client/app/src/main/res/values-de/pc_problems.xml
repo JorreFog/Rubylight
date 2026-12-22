@@ -8,8 +8,8 @@
     <string name="pc_problem_controller_driver">Der Treiber für virtuelle Controller auf dem PC funktioniert nicht, deshalb sehen Spiele deinen Controller nicht. Verbinde dich neu. Hilft das nicht, starte am PC das Setup der Streaming-App noch einmal und wähle den Gamepad-Treiber aus.</string>
     <string name="pc_problem_input_not_ready">Der PC ist noch nicht für alle deine Eingaben bereit. Ändert sich das nicht in ein paar Sekunden, verbinde dich neu.</string>
     <string name="pc_problem_input_blocked">Windows auf dem PC hat einige deiner Eingaben abgelehnt. Das passiert, wenn der PC gesperrt ist oder um Erlaubnis fragt. Melde dich am PC an oder beantworte dort die Frage.</string>
-    <string name="pc_problem_input_not_allowed">Der PC ignoriert einige Eingaben dieses Geräts, weil seine Berechtigungen sie nicht erlauben. Öffne am PC die Konsole der Streaming-App, wähle dieses Gerät unter „Devices“ aus und erlaube Tastatur, Maus oder Controller. Verbinde dich dann neu.</string>
-    <string name="pc_problem_games_on_monitor">Spiele öffnen sich auf dem Monitor des PCs statt in diesem Stream. Öffne am PC die Konsole der Streaming-App, wähle dieses Gerät unter „Devices“ aus und stelle „Monitor layout while streaming“ auf „Exclusive“. Verbinde dich dann neu.</string>
+    <string name="pc_problem_input_not_allowed">Der PC ignoriert einige Eingaben dieses Geräts, weil seine Berechtigungen sie nicht erlauben. Öffne am PC die Web-UI der Streaming-App, wähle dieses Gerät unter „Geräte“ aus und erlaube Tastatur, Maus oder Controller. Verbinde dich dann neu.</string>
+    <string name="pc_problem_games_on_monitor">Spiele öffnen sich auf dem Monitor des PCs statt in diesem Stream. Öffne am PC die Web-UI der Streaming-App, wähle dieses Gerät unter „Geräte“ aus und stelle „Monitoranordnung beim Streamen“ auf „Exklusiv“. Verbinde dich dann neu.</string>
     <string name="stream_problem_sound_off">Der Ton des Streams ist auf diesem Gerät ausgeschaltet. Schalte ihn unter „Audio“ wieder ein.</string>
     <string name="stream_problem_device_volume">Die Lautstärke dieses Geräts steht auf null. Stelle sie höher, um den Stream zu hören.</string>
 </resources>

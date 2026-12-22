@@ -21,13 +21,13 @@
     <string name="color_lut_import_failed">Не удалось импортировать LUT: %1$s</string>
     <string name="color_lut_removed">Цветовая LUT удалена</string>
     <string name="color_lut_no_picker">На этом устройстве недоступен выбор файлов</string>
-    <string name="color_lut_bypass_dolby_vision">3D LUT пропущена для Dolby Vision</string>
-    <string name="color_lut_bypass_hlg">3D LUT пропущена для HLG HDR</string>
+    <string name="color_lut_bypass_dolby_vision">3D LUT не применяется к Dolby Vision</string>
+    <string name="color_lut_bypass_hlg">3D LUT не применяется к HLG HDR</string>
     <string name="color_lut_unavailable_hdr">Для 3D LUT HDR10 требуется рендерер Vulkan</string>
     <string name="color_lut_missing_file_notice">Сохранённый файл 3D LUT отсутствует; импортируйте его заново в настройках</string>
     <string name="color_lut_corrupt_notice">Не удалось загрузить сохранённый файл 3D LUT; импортируйте его заново в настройках</string>
-    <string name="color_lut_reconnect_required">Переподключите стрим, чтобы применить 3D LUT для этого экрана</string>
-    <string name="stream_color_lut">Цвет. LUT</string>
+    <string name="color_lut_reconnect_required">Переподключите трансляцию, чтобы применить 3D LUT для этого экрана</string>
+    <string name="stream_color_lut">Цветовая LUT</string>
     <string name="color_lut_gpu_failed_notice">Не удалось применить калибровку 3D LUT на этом GPU</string>
     <string name="color_lut_direct_fallback_notice">Калибровка 3D LUT приостановлена после перехода на прямой вывод</string>
     <string name="color_lut_unknown_display">Не удалось определить внешний экран; калибровка 3D LUT отключена на этом экране.</string>

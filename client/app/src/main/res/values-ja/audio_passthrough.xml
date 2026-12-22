@@ -3,7 +3,7 @@
     <string name="title_checkbox_audio_passthrough">オーディオパススルー</string>
     <string name="summary_checkbox_audio_passthrough">ネイティブ Dolby またはマルチチャンネル PCM を対応 TV、サウンドバー、AV レシーバーへ直接送信します。Dolby は最大約 30 ms 遅延します（PC の対応が必要）。</string>
     <string name="title_list_audio_passthrough_format">パススルー形式</string>
-    <string name="summary_list_audio_passthrough_format">自動では PCM を優先します。次回の配信でステレオまたは 5.1ch に Dolby を指定できます。利用できない場合は Opus を使用します。</string>
+    <string name="summary_list_audio_passthrough_format">「自動」は PCM を優先します。次回のストリームでステレオまたは 5.1ch に Dolby を使うには、Dolby を選んでください。利用できない場合は Opus を使用します。</string>
     <string name="audio_passthrough_auto">自動</string>
     <string name="audio_passthrough_ac3">Dolby Digital (AC3) のみ</string>
     <string name="audio_passthrough_eac3">Dolby Digital Plus (E-AC3) のみ</string>

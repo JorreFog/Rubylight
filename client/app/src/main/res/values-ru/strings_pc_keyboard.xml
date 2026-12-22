@@ -8,6 +8,6 @@
     <string name="pc_keyboard_layout_title">Раскладка клавиатуры</string>
     <string name="pc_keyboard_layout_summary">Подписи клавиш экранной клавиатуры ПК. Подберите под раскладку Windows на ПК, чтобы символы совпадали.</string>
     <string name="pc_keyboard_size_title">Размер клавиатуры</string>
-    <string name="pc_keyboard_opacity_title">Прозрачность клавиатуры</string>
+    <string name="pc_keyboard_opacity_title">Непрозрачность клавиатуры</string>
     <string name="pc_keyboard_layout_fr">Французская (AZERTY)</string>
 </resources>

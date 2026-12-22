@@ -18,8 +18,8 @@
     <string name="controller_button_guide">Guide</string>
     <string name="controller_button_number">Кнопка %1$d</string>
     <string name="controller_button_touchpad">Нажатие тачпада</string>
-    <string name="controller_button_misc">Поделиться / Снимок</string>
-    <string name="controller_button_paddle">Задняя кнопка %1$d</string>
+    <string name="controller_button_misc">Share / Capture</string>
+    <string name="controller_button_paddle">Лепесток %1$d</string>
     <string name="controller_connect_as">Подключать как</string>
     <string name="controller_connect_as_automatic">Автоматически</string>
     <string name="controller_connect_as_xbox_summary">Xbox (без датчиков движения и тачпада)</string>

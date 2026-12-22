@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_list_gamepad_quit_combo">Raccourci de sortie du flux</string>
-    <string name="summary_list_gamepad_quit_combo">Maintenez cette combinaison pour quitter le flux sans ouvrir le Centre de contrôle. Choisissez une combinaison inutilisée dans vos jeux.</string>
+    <string name="title_list_gamepad_quit_combo">Raccourci de sortie du stream</string>
+    <string name="summary_list_gamepad_quit_combo">Maintenez cette combinaison pour quitter le stream sans ouvrir le Centre de contrôle. Choisissez une combinaison inutilisée dans vos jeux.</string>
     <string name="gamepad_quit_combo_off">Désactivé</string>
     <string name="stream_controller_mouse">Souris à la manette</string>
     <string name="title_list_guide_menu_hold">Maintien de Guide pour le Centre de contrôle</string>

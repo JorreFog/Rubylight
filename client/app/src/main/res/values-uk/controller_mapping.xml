@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="controller_mapping_title">Перепризначення кнопок</string>
-    <string name="controller_mapping_summary">Перепризначте кнопки й стіки або змініть тип контролера для ПК, коли ігри показують неправильні значки кнопок.</string>
-    <string name="controller_mapping_intro">Торкніться «Призначити кнопку», потім натисніть кнопку контролера, яку потрібно перепризначити.\nЗміни застосуються до наступної трансляції.</string>
+    <string name="controller_mapping_summary">Перепризначте кнопки й стіки або змініть тип контролера, який бачить ПК, якщо ігри показують не ті значки кнопок.</string>
+    <string name="controller_mapping_intro">Торкніться «Призначити кнопку», а потім натисніть потрібну кнопку контролера.\nЗміни діятимуть із наступної трансляції.</string>
     <string name="controller_mapping_waiting">Підключіть контролер, потім торкніться «Призначити кнопку».</string>
     <string name="controller_mapping_unnamed">Контролер</string>
     <string name="controller_mapping_none">Усі кнопки мають стандартне призначення.</string>
@@ -18,7 +18,7 @@
     <string name="controller_button_guide">Guide</string>
     <string name="controller_button_number">Кнопка %1$d</string>
     <string name="controller_button_touchpad">Натискання тачпада</string>
-    <string name="controller_button_misc">Поділитися / Знімок</string>
+    <string name="controller_button_misc">Share / Capture</string>
     <string name="controller_button_paddle">Задня кнопка %1$d</string>
     <string name="controller_connect_as">Підключати як</string>
     <string name="controller_connect_as_automatic">Автоматично</string>

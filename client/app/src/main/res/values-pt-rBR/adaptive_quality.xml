@@ -13,7 +13,7 @@
     <string name="quality_use_settings">Usar configurações do app</string>
     <string name="quality_about">Como funciona</string>
     <string name="quality_stream_help">Salvo para este PC. Movimento reduz primeiro a resolução; Detalhes reduz primeiro os FPS. Bateria limita o trabalho aos poucos a no máximo 60 FPS e 1080 pixels no lado curto, dentro dos seus limites mínimos. Codec, HDR e a escolha de tela permanecem como negociados.</string>
-    <string name="quality_unavailable">Qualidade adaptativa está desativada: este PC ou dispositivo não pode alterar resolução e taxa de quadros durante a transmissão.</string>
-    <string name="quality_request_failed">Qualidade adaptativa parou: o PC não conseguiu aplicar a nova resolução. Escolha outro modo na Central de controle.</string>
+    <string name="quality_unavailable">A Qualidade adaptativa está desativada: este PC ou dispositivo não pode alterar a resolução e a taxa de quadros durante a transmissão.</string>
+    <string name="quality_request_failed">A Qualidade adaptativa parou: o PC não conseguiu aplicar a nova resolução. Escolha outro modo na Central de controle.</string>
     <string name="quality_status">Qualidade adaptativa: %1$s · %2$d × %3$d · meta %4$d FPS</string>
 </resources>

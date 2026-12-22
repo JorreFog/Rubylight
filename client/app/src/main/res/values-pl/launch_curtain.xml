@@ -13,6 +13,6 @@
     <string name="launch_curtain_uac">Windows wymaga zgody administratora na tym komputerze</string>
     <string name="launch_curtain_hint">Pokaż ekran komputera, aby odpowiedzieć z tego urządzenia, albo anuluj uruchamianie.</string>
     <string name="launch_curtain_show_screen">Pokaż ekran komputera</string>
-    <string name="launch_curtain_still_starting">Pokazuję ekran komputera. Gra wciąż się uruchamia.</string>
+    <string name="launch_curtain_still_starting">Wyświetlany jest ekran komputera. Gra wciąż się uruchamia.</string>
     <string name="launch_curtain_failed">Gra nie uruchomiła się na komputerze.</string>
 </resources>

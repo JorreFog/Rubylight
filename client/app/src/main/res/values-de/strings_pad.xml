@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_osc_stick_mode">Verhalten der Bildschirm-Sticks</string>
-    <string name="summary_list_osc_stick_mode">Schwebend zentriert den Stick dort, wo dein Daumen tippt. Fixiert verankert den Stick an einem festen Punkt.</string>
+    <string name="summary_list_osc_stick_mode">„Schwebend“ zentriert den Stick dort, wo dein Daumen aufsetzt. „Fixiert“ hält ihn an einer festen Stelle.</string>
     <string name="osc_stick_floating">Schwebend</string>
-    <string name="osc_stick_fixed">Fest</string>
+    <string name="osc_stick_fixed">Fixiert</string>
     <string name="title_seekbar_osc_stick_deadzone">Totzone der Bildschirm-Sticks</string>
-    <string name="summary_seekbar_osc_stick_deadzone">Ignorierte Daumenbewegung nahe der Stick-Mitte. Erhöhen gegen versehentliches Driften; senken für direkteres Zielen.</string>
-    <string name="pad_edit_all">Alle Tasten</string>
+    <string name="summary_seekbar_osc_stick_deadzone">Ignoriert Daumenbewegungen nahe der Mitte des Sticks. Erhöhen gegen versehentliches Driften; senken für direkteres Zielen.</string>
+    <string name="pad_edit_all">Alle Elemente</string>
     <string name="pad_edit_hidden">%1$s (ausgeblendet)</string>
-    <string name="pad_edit_hint">Zum Verschieben ziehen, zum Ändern der Größe zusammenziehen, antippen, um nur diese zu ändern.</string>
+    <string name="pad_edit_hint">Ziehen zum Verschieben, mit zwei Fingern auf- oder zuziehen zum Ändern der Größe, antippen, um nur dieses Element zu ändern.</string>
     <string name="pad_edit_smaller">Kleiner</string>
     <string name="pad_edit_larger">Größer</string>
     <string name="pad_edit_this_game">Nur für dieses Spiel</string>
     <string name="pad_edit_hide">Ausblenden</string>
     <string name="pad_edit_show">Einblenden</string>
     <string name="pad_edit_reset">Zurücksetzen</string>
-    <string name="title_osc_auto_hide">Bildschirmsteuerung automatisch ausblenden</string>
-    <string name="summary_osc_auto_hide">Blendet Touch-Steuerung automatisch aus, solange ein physischer Controller verbunden ist, und zeigt sie beim Trennen wieder an.</string>
+    <string name="title_osc_auto_hide">Bildschirmtasten automatisch ausblenden</string>
+    <string name="summary_osc_auto_hide">Blendet Bildschirmtasten automatisch aus, solange ein physischer Controller verbunden ist, und zeigt sie beim Trennen wieder an.</string>
     <string name="pad_edit_preset">Vorlage</string>
     <string name="pad_edit_glyphs">Tastensymbole</string>
     <string name="pad_pointer_touchpad">Zeiger-Touchpad</string>
@@ -67,7 +67,7 @@
     <string name="pad_preset_fps_kbm">FPS (Tastatur &amp; Maus)</string>
     <string name="pad_preset_fps_gamepad">FPS (Gamepad)</string>
     <string name="pad_edit_touch_zone">Touch-Zone</string>
-    <string name="pad_edit_kbm_button">KBM-Taste</string>
+    <string name="pad_edit_kbm_button">Tastatur-/Maustaste</string>
     <string name="pad_edit_zone_move_wasd">Bewegen (WASD)</string>
     <string name="pad_edit_zone_move_stick">Bewegen (Stick)</string>
     <string name="pad_edit_zone_look_mouse">Umsehen (Maus)</string>
@@ -111,10 +111,10 @@
     <string name="pad_picker_scope">Zielen (RMT)</string>
     <string name="pad_picker_crouch">Ducken (C)</string>
     <string name="pad_picker_reload">Nachladen (R)</string>
-    <string name="pad_picker_peek_l">Links spähen (Q)</string>
-    <string name="pad_picker_peek_r">Rechts spähen (E)</string>
+    <string name="pad_picker_peek_l">Links lehnen (Q)</string>
+    <string name="pad_picker_peek_r">Rechts lehnen (E)</string>
     <string name="pad_picker_jump">Springen (Leertaste)</string>
-    <string name="pad_picker_sprint">Sprinten (Shift)</string>
+    <string name="pad_picker_sprint">Sprinten (Umschalt)</string>
     <string name="pad_picker_use">Benutzen (F)</string>
     <string name="pad_picker_tab">Punkte (Tab)</string>
     <string name="pad_picker_esc">Menü (Esc)</string>
@@ -163,7 +163,7 @@
     <string name="pad_picker_switch_toggle_back">Beim zweiten Tippen zurückwechseln</string>
     <string name="pad_preset_apply">Anwenden</string>
     <string name="pad_preset_bound_badge">%1$s (dieses Spiel)</string>
-    <string name="pad_preset_delete_confirm">\"%1$s\" löschen? Spiele, die diese Vorlage nutzen, kehren zum Standardlayout zurück.</string>
+    <string name="pad_preset_delete_confirm">„%1$s“ löschen? Spiele, die diese Vorlage nutzen, kehren zum Standardlayout zurück.</string>
     <string name="pad_preset_delete_title">Vorlage löschen</string>
     <string name="pad_preset_empty">Noch keine gespeicherten Vorlagen.</string>
     <string name="pad_preset_name_hint">Name der Vorlage</string>
@@ -176,9 +176,9 @@
     <string name="pad_preset_switch_title">Touch-Vorlage wechseln</string>
     <string name="pad_preset_unbind_game">Lösen</string>
     <string name="pad_preset_use_for_game">Für Spiel</string>
-    <string name="pad_zone_box_opacity">Deckkraft des Bereichs</string>
-    <string name="pad_zone_indicator_match">An Bereich anpassen</string>
-    <string name="pad_zone_indicator_match_value">Gleich (%1$d%%)</string>
+    <string name="pad_zone_box_opacity">Deckkraft der Zone</string>
+    <string name="pad_zone_indicator_match">Wie die Zone</string>
+    <string name="pad_zone_indicator_match_value">Gleich (%1$d %%)</string>
     <string name="pad_zone_indicator_opacity">Stick-Deckkraft</string>
     <string name="pad_preset_overwrite">Überschreiben</string>
     <string name="pad_preset_overwrite_title">Vorlage überschreiben</string>

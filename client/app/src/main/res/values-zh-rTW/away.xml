@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="away_set_up_at_home">此裝置不在這台電腦的網路中，而且這台電腦尚未設定在外遊玩。回家後，請在 Nightjar 中開啟這台電腦的「在外也能玩」。</string>
+    <string name="away_set_up_at_home">此裝置不在這台電腦的網路中，而且這台電腦尚未設定好供你在外遊玩。回家後，請在 Nightjar 中開啟這台電腦的「在外也能玩」。</string>
     <string name="away_check_vpn">此裝置不在這台電腦的網路中。如果你使用 Tailscale 等 VPN，請在這裡開啟它，並確認它也在電腦上執行。</string>
     <string name="away_turn_on_here">此裝置不在這台電腦的網路中。若要從這裡連線，請在 Nightjar 設定中開啟「透過網際網路遊玩」。</string>
     <string name="away_pc_silent">電腦沒有透過網際網路回應。它可能已關機、處於睡眠狀態或沒有連上網際網路。請喚醒它或請人開機，然後再檢查一次。</string>
     <string name="away_network_blocks">無法從此網路直接連線到電腦。請嘗試其他網路或手機熱點，或使用 Tailscale 等 VPN。</string>
     <string name="away_ready">已可在外遊玩：只要電腦開著，Nightjar 就會自動透過網際網路連線到它。請在需要之前先從其他網路試一次。</string>
     <string name="away_ready_turn_on_here">這台電腦可以透過網際網路連線，但此裝置上已關閉該功能。請在 Nightjar 設定中開啟「透過網際網路遊玩」。</string>
-    <string name="away_ready_turn_on_pc">電腦上還差一步：在其網頁 UI 的「All settings」›「Network」中開啟「Play over the internet」，然後重新啟動串流應用程式。之後在家中開啟一次 Nightjar。</string>
+    <string name="away_ready_turn_on_pc">電腦上還差一步：在其網頁 UI 的「設定 › 網路」中開啟「透過網際網路遊玩」，然後重新啟動串流應用程式。之後在家中開啟一次 Nightjar。</string>
     <string name="away_ready_connect_at_home">就快好了：請在電腦開著時，在家用網路中開啟一次 Nightjar。之後，此裝置就能從其他網路連線到電腦。</string>
     <string name="away_ready_not_offered">這台電腦的串流應用程式不支援「透過網際網路遊玩」。若要在外遊玩，請在電腦和此裝置上使用 Tailscale 等 VPN。</string>
     <string name="away_wake_unlikely">此裝置不在 %1$s 所在的網路中，從這裡發出的喚醒訊號通常無法送達。請家裡的人開啟電腦，或在出門前讓電腦保持開機。</string>

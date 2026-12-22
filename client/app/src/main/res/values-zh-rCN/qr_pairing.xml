@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="addpc_scan_qr">扫描 QR 码</string>
+    <string name="addpc_scan_qr">扫描二维码</string>
     <string name="addpc_scan_code">扫描配对码</string>
-    <string name="addpc_qr_hint">在电脑的“Devices”页面上显示配对 QR 码并扫描，即可一次性添加电脑并完成配对。</string>
-    <string name="addpc_qr_invalid">这不是有效的配对码。请在电脑上显示一个新的 QR 码，然后重新扫描。</string>
-    <string name="addpc_link_ended">此屏幕尚未完成操作，Android 就将其重新启动了。如果列表中没有该电脑，请重新打开链接或扫描新的 QR 码。</string>
+    <string name="addpc_qr_hint">在电脑网页界面的“设备”页面上显示配对二维码并扫描，即可一次性添加电脑并完成配对。</string>
+    <string name="addpc_qr_invalid">这不是有效的配对码。请在电脑上显示新的二维码，然后重新扫描。</string>
+    <string name="addpc_link_ended">此屏幕尚未完成操作，Android 就将其重新启动了。如果列表中没有该电脑，请重新打开链接或扫描新的二维码。</string>
     <string name="pair_link_address">地址：%1$s</string>
     <string name="addpc_qr_camera_denied">扫描需要相机。请在此应用的 Android 设置中允许相机，或输入电脑的地址。</string>
     <string name="addpc_qr_paired">已添加并配对电脑</string>
-    <string name="qr_scan_title">扫描电脑的 QR 码</string>
-    <string name="qr_scan_help">将相机对准电脑“Devices”页面上的 QR 码。</string>
-    <string name="qr_scan_not_pairing">此 QR 码不是电脑的配对码。</string>
+    <string name="qr_scan_title">扫描电脑的二维码</string>
+    <string name="qr_scan_help">将相机对准电脑网页界面的“设备”页面上的二维码。</string>
+    <string name="qr_scan_not_pairing">此二维码不是电脑的配对码。</string>
     <string name="qr_scan_camera_failed">相机无法启动。请改为输入电脑的地址。</string>
-    <string name="pair_qr_cert_mismatch">此电脑的证书与 QR 码不匹配，因此 Nightjar 未进行配对。请只扫描您自己电脑上显示的代码。</string>
-    <string name="pair_qr_incorrect_pin">电脑拒绝了该代码。代码只能使用一次，有效期为 3 分钟：请在电脑上显示一个新的代码，然后重新扫描。</string>
+    <string name="pair_qr_cert_mismatch">此电脑的证书与二维码不匹配，因此 Nightjar 未进行配对。请只扫描你自己电脑上显示的二维码。</string>
+    <string name="pair_qr_incorrect_pin">电脑拒绝了该配对码。配对码只能使用一次，有效期为 3 分钟：请在电脑上显示新的配对码，然后重新扫描。</string>
 </resources>

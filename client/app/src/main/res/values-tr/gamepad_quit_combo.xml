@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_list_gamepad_quit_combo">Akıştan çıkış kısayolu</string>
-    <string name="summary_list_gamepad_quit_combo">Kontrol Merkezini açmadan akıştan çıkmak için bu düğme bileşimini basılı tutun. Oyunlarınızın kullanmadığı bir bileşim seçin.</string>
+    <string name="title_list_gamepad_quit_combo">Yayından çıkış kısayolu</string>
+    <string name="summary_list_gamepad_quit_combo">Kontrol Merkezini açmadan yayından çıkmak için bu düğme kombinasyonunu basılı tutun. Oyunlarınızın kullanmadığı bir kombinasyon seçin.</string>
     <string name="gamepad_quit_combo_off">Kapalı</string>
     <string name="stream_controller_mouse">Kumanda faresi</string>
-    <string name="title_list_guide_menu_hold">Kontrol Merkezi için Guide basılı tutma</string>
+    <string name="title_list_guide_menu_hold">Kontrol Merkezi için Guide’ı basılı tut</string>
     <string name="summary_list_guide_menu_hold">Kontrol Merkezini açmak için Guide düğmesinin ne kadar basılı tutulacağını ayarlar (kısa basışlar bilgisayara gider). Oyunlar uzun Guide basışlarını kullanıyorsa Kapalı yapın.</string>
 </resources>

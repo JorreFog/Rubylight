@@ -7,7 +7,7 @@
     <string name="host_profile_native">屏幕尺寸（跟随此屏幕）</string>
     <string name="host_profile_refresh">帧率（FPS）</string>
     <string name="host_profile_bitrate">码率（Mbps）</string>
-    <string name="host_profile_scale">电脑渲染分辨率 (%)</string>
+    <string name="host_profile_scale">电脑渲染分辨率（%）</string>
     <string name="host_profile_hdr">HDR</string>
     <string name="host_profile_save">保存</string>
     <string name="host_profile_saved">已保存电脑串流设置</string>

@@ -10,9 +10,9 @@
     <string name="hdr_calibration_step_peak_hint">Erhöhen, bis das innere Quadrat gerade in der hellen Fläche verschwindet.</string>
     <string name="hdr_calibration_step_fall_title">Dauerhafte Vollbildleuchtdichte</string>
     <string name="hdr_calibration_step_fall_hint">Erhöhen, bis das innere Quadrat gerade in der Vollbildfläche verschwindet.</string>
-    <string name="hdr_calibration_sdr_preview">SDR-Vorschaumodus — aktiviere HDR auf diesem Display für eine genaue Kalibrierung.</string>
-    <string name="hdr_calibration_nits_fine">%1$.3f nits</string>
-    <string name="hdr_calibration_nits_int">%1$d nits</string>
+    <string name="hdr_calibration_sdr_preview">SDR-Vorschaumodus – aktiviere HDR auf diesem Display für eine genaue Kalibrierung.</string>
+    <string name="hdr_calibration_nits_fine">%1$.3f Nits</string>
+    <string name="hdr_calibration_nits_int">%1$d Nits</string>
     <string name="hdr_calibration_pq_code">PQ %1$d / 1023</string>
     <string name="hdr_calibration_previous">Zurück</string>
     <string name="hdr_calibration_cancel">Abbrechen</string>

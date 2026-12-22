@@ -10,8 +10,8 @@
     <string name="settings_version">Sürüm %1$s</string>
     <string name="settings_source">Kaynak kodu ve lisanslar</string>
     <string name="settings_support_development">Geliştirmeyi destekle</string>
-    <string name="settings_csv_summary">En son gecikme kıyaslama sonuçlarını CSV dosyası olarak dışa aktarın.</string>
-    <string name="host_profile_footer">Ayrılmadan önce yayın ayarlarını kaydedin. Ekran modu, kendi iletişim kutusundaki Ekran modunu kaydet ile ayrıca kaydedilir. Değişiklikler sonraki yayında geçerli olur.</string>
+    <string name="settings_csv_summary">En son gecikme testi sonuçlarını CSV dosyası olarak dışa aktarır.</string>
+    <string name="host_profile_footer">Ayrılmadan önce yayın ayarlarını kaydedin. Ekran modu, kendi iletişim kutusundaki “Ekran modunu kaydet” ile ayrıca kaydedilir. Değişiklikler sonraki yayında geçerli olur.</string>
     <string name="stream_overlay_menu">Katman</string>
     <string name="stream_bitrate_manual">Bit hızını ayarla</string>
     <string-array name="stream_preset_names">

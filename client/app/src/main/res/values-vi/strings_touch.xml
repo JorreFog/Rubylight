@@ -3,15 +3,15 @@
     <string name="stream_touch_off_help">Cảm ứng đang tắt. Vuốt quay lại hoặc nhấn Quay lại để mở Trung tâm điều khiển.</string>
     <string name="title_local_cursor_speed">Tốc độ con trỏ cục bộ</string>
     <string name="title_trackpad_acceleration">Gia tốc bàn di chuột</string>
-    <string name="summary_trackpad_acceleration">Vuốt chậm để ngắm chính xác trong khi vuốt nhanh đi xa hơn. Tắt để di chuyển 1:1; áp dụng ở luồng tiếp theo.</string>
+    <string name="summary_trackpad_acceleration">Vuốt chậm để ngắm chính xác trong khi vuốt nhanh đi xa hơn. Tắt để di chuyển 1:1; áp dụng ở stream tiếp theo.</string>
     <string-array name="trackpad_acceleration_curve_names">
         <item>@string/settings_choice_off</item>
         <item>Nhẹ</item>
         <item>Vừa</item>
         <item>Mạnh</item>
     </string-array>
-    <string name="title_trackpad_momentum">Quán tính vẩy bàn di chuột</string>
-    <string name="summary_trackpad_momentum">Cho con trỏ trượt nhẹ sau cú vẩy nhanh; chạm lại để dừng ngay. Áp dụng cho chế độ Bàn di chuột và Con trỏ cục bộ.</string>
+    <string name="title_trackpad_momentum">Quán tính vuốt của bàn di chuột</string>
+    <string name="summary_trackpad_momentum">Cho con trỏ trượt thêm một chút sau cú vuốt nhanh; chạm lại để dừng ngay. Áp dụng cho chế độ Bàn di chuột và Con trỏ cục bộ.</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
         <item>Ngắn</item>
@@ -28,7 +28,7 @@
         <item>Nửa trên</item>
     </string-array>
     <string name="title_three_finger_tap">Chạm ba ngón</string>
-    <string name="summary_three_finger_tap">Thao tác khi chạm nhanh ba ngón: Bàn phím Android, Bàn phím PC (có phím F/Ctrl/Win), Bảng bàn phím &amp; chuột, Nhấp giữa hoặc Tắt.</string>
+    <string name="summary_three_finger_tap">Thao tác khi chạm nhanh ba ngón: Bàn phím hệ thống, Bàn phím PC (có phím F/Ctrl/Win), Bàn phím và chuột, Nhấp chuột giữa hoặc Tắt.</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
         <item>Nhấp chuột giữa</item>
@@ -37,12 +37,12 @@
         <item>@string/pc_keyboard_title</item>
     </string-array>
     <string name="stream_cursor_shape_rejected">Nightjar không thể vẽ hình dạng con trỏ của PC nên hiển thị mũi tên mặc định.</string>
-    <string name="title_four_finger_tap">Chạm bằng bốn ngón tay</string>
-    <string name="summary_four_finger_tap">Thao tác khi chạm nhanh bốn ngón: Bàn phím Android, Bàn phím PC (có phím F/Ctrl/Win), Bảng bàn phím &amp; chuột, Nhấp giữa hoặc Tắt.</string>
-    <string name="title_multi_touch_finger_taps">Chạm nhiều ngón ở chế độ Đa điểm</string>
+    <string name="title_four_finger_tap">Chạm bốn ngón</string>
+    <string name="summary_four_finger_tap">Thao tác khi chạm nhanh bốn ngón: Bàn phím hệ thống, Bàn phím PC (có phím F/Ctrl/Win), Bàn phím và chuột, Nhấp chuột giữa hoặc Tắt.</string>
+    <string name="title_multi_touch_finger_taps">Chạm ba/bốn ngón trong chế độ Cảm ứng đa điểm</string>
     <string name="title_finger_tap_on_cancel">Khôi phục cú chạm nhiều ngón bị hủy</string>
-    <string name="summary_finger_tap_on_cancel">Vẫn kích hoạt thao tác chạm ba và bốn ngón khi Android hủy cử chỉ sớm. Chỉ bật nếu thao tác chạm nhiều ngón không nhận.</string>
-    <string name="summary_multi_touch_finger_taps">Kích hoạt phím tắt chạm ba và bốn ngón khi ở chế độ Đa điểm thay vì gửi các cú chạm đó tới PC.</string>
+    <string name="summary_finger_tap_on_cancel">Vẫn thực hiện thao tác chạm ba và bốn ngón khi Android hủy cử chỉ sớm. Chỉ bật nếu chạm nhiều ngón không được nhận.</string>
+    <string name="summary_multi_touch_finger_taps">Trong chế độ Cảm ứng đa điểm, chạm ba và bốn ngón dùng cho phím tắt thay vì được gửi tới PC.</string>
     <string name="title_pinch_to_zoom">Chụm để thu phóng</string>
-    <string name="summary_pinch_to_zoom">Chụm hai ngón để phóng to và kéo luồng bất cứ lúc nào trong chế độ Cảm ứng. Hãy để tắt nếu muốn dành cử chỉ hai ngón cho việc cuộn.</string>
+    <string name="summary_pinch_to_zoom">Chụm hai ngón để phóng to và di chuyển hình ảnh stream bất cứ lúc nào khi dùng cảm ứng. Hãy để tắt nếu muốn dành cử chỉ hai ngón cho việc cuộn.</string>
 </resources>

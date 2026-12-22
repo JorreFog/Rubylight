@@ -9,7 +9,7 @@
         <item>사용</item>
     </string-array>
     <string name="title_controllers">컨트롤러</string>
-    <string name="summary_controllers">플레이어 분리는 각 컨트롤러에 별도 슬롯을 배정합니다. 단일 플레이어는 모든 컨트롤러를 플레이어 1로 합치고, 끄기는 컨트롤러 입력을 비활성화합니다.</string>
+    <string name="summary_controllers">‘플레이어 분리’는 각 컨트롤러에 별도 슬롯을 배정합니다. ‘단일 플레이어’는 모든 컨트롤러를 플레이어 1로 합치고, ‘사용 안함’은 컨트롤러 입력을 비활성화합니다.</string>
     <string-array name="controllers_names">
         <item>사용 안함</item>
         <item>단일 플레이어</item>
@@ -39,13 +39,13 @@
     <string name="hint_trackpad_speed">트랙패드 터치 모드와 화면 터치패드의 포인터 및 카메라 속도입니다. 높을수록 빠르게 움직이지만 세밀한 조작이 어려워집니다.</string>
     <string name="hint_local_cursor_speed">로컬 커서 터치 모드의 포인터 속도입니다. 기본값은 손가락 움직임과 1:1로 일치합니다.</string>
     <string name="hint_pc_keyboard_size">화면 PC 키보드의 높이입니다. 크게 하면 키가 커지고, 작게 하면 게임 화면이 더 많이 보입니다.</string>
-    <string name="hint_pc_keyboard_opacity">화면 PC 키보드의 투명도입니다. 낮출수록 뒤의 게임 화면이 더 잘 비칩니다.</string>
+    <string name="hint_pc_keyboard_opacity">화면 PC 키보드의 불투명도입니다. 낮출수록 뒤의 게임 화면이 더 잘 비칩니다.</string>
     <string name="hint_vibrate_osc">터치 버튼을 누를 때(시스템 터치 피드백 켜짐 시)와 물리 컨트롤러가 없을 때 게임 진동에 맞춰 기기를 진동합니다.</string>
     <string name="hint_show_guide_button">화면 게임패드에 Guide (Home/PS) 버튼을 추가합니다.</string>
     <string name="hint_host_audio">이 기기뿐만 아니라 PC 스피커에서도 게임 오디오를 계속 재생합니다.</string>
     <string name="hint_overlay_position">성능 오버레이를 표시할 화면 모서리입니다.</string>
     <string name="summary_reset_all">모든 설정을 기본값으로 초기화합니다. 페어링된 PC, 게임, 프로필, 언어는 유지됩니다.</string>
-    <string name="stream_controllers_off">설정에서 \'컨트롤러\'가 사용 안함이므로 PC에 컨트롤러가 전달되지 않습니다.</string>
+    <string name="stream_controllers_off">설정에서 ‘컨트롤러’가 ‘사용 안함’으로 되어 있어 PC에 컨트롤러가 전달되지 않습니다.</string>
     <string name="title_compact_overlay_device_info">간단한 오버레이에 배터리와 시계 표시</string>
     <string name="summary_compact_overlay_device_info">간단한 성능 오버레이 안에 배터리 잔량과 현재 시각을 표시합니다.</string>
 </resources>

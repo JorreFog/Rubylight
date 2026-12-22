@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="host_update_available">Доступно обновление Rubylight %1$s</string>
-    <string name="host_update_stream_notice">Доступен Rubylight %1$s. Обновите его в веб-интерфейсе ПК, в разделе «Settings».</string>
+    <string name="host_update_stream_notice">Доступен Rubylight %1$s. Обновите его в веб-интерфейсе ПК, в разделе «Настройки».</string>
     <string name="update_stream_notice">Доступен Nightjar %1$s. Откройте настройки Nightjar для обновления.</string>
     <string name="title_check_updates">Автоматически проверять обновления</string>
     <string name="summary_check_updates">Автоматически проверять обновления при запуске без самостоятельной установки.</string>
@@ -29,8 +29,8 @@
     <string name="update_error_install_start">Не удалось запустить обновление.</string>
     <string name="update_error_install">Не удалось установить обновление: %1$s</string>
     <string name="update_error_install_blocked">Android не открыл экран установки. Повторите обновление.</string>
-    <string name="host_update_pill">Обновить %1$s</string>
-    <string name="host_update_pill_a11y">Обновить приложение на %1$s до %2$s</string>
+    <string name="host_update_pill">Обновить до %1$s</string>
+    <string name="host_update_pill_a11y">Обновить приложение для трансляции на %1$s до %2$s</string>
     <string name="host_update_stream_notice_in_app">Доступна версия Rubylight %1$s. Обновите через Центр управления или карточку ПК.</string>
     <string name="host_update_stream_action">Обновить хост до %1$s</string>
     <string name="host_update_stream_detail">Завершает трансляцию и перезапускает приложение на ПК</string>

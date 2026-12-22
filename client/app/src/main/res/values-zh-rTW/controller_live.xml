@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="controller_live_try">按下按鍵或拖曳搖桿</string>
-    <string name="controller_live_edit">點一下控制項以重新對應</string>
+    <string name="controller_live_try">按下按鈕或拖曳搖桿</string>
+    <string name="controller_live_edit">輕觸控制項以重新對應</string>
     <string name="controller_live_start">測試輸入</string>
     <string name="controller_live_end">結束測試</string>
     <string name="controller_live_capture">導覽已暫停。按住 B 一秒或按返回鍵結束測試。</string>

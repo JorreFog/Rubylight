@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_audio">Couper l’audio</string>
-    <string name="summary_checkbox_mute_audio">Coupe l’audio du flux sur cet appareil tout en gardant la redirection du micro et l’audio du PC actifs.</string>
+    <string name="summary_checkbox_mute_audio">Coupe l’audio du stream sur cet appareil tout en gardant la redirection du micro et l’audio du PC actifs.</string>
 </resources>

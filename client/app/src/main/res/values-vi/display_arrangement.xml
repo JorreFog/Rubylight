@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="summary_display_arrangement">Chọn PC dùng màn hình thật hay màn hình ảo và cách các màn hình hoạt động khi truyền phát. Cần PC hỗ trợ.</string>
+    <string name="summary_display_arrangement">Chọn PC dùng màn hình vật lý hay màn hình ảo và cách các màn hình hoạt động khi stream. Cần PC hỗ trợ.</string>
 </resources>

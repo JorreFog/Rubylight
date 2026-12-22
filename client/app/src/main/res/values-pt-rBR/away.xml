@@ -5,10 +5,10 @@
     <string name="away_turn_on_here">Este dispositivo não está na rede deste PC. Ative “Jogar pela internet” nas configurações do Nightjar para acessá-lo daqui.</string>
     <string name="away_pc_silent">O PC não respondeu pela internet. Ele pode estar desligado, em suspensão ou sem internet. Desperte-o ou peça para alguém ligá-lo e verifique de novo.</string>
     <string name="away_network_blocks">Não é possível conectar diretamente ao PC a partir desta rede. Tente outra rede ou o ponto de acesso de um celular, ou use uma VPN como o Tailscale.</string>
-    <string name="away_ready">Pronto para jogar longe de casa: o Nightjar acessa este PC pela internet sozinho enquanto ele estiver ligado. Teste uma vez em outra rede antes de precisar.</string>
+    <string name="away_ready">Pronto para jogar longe de casa: o Nightjar acessa este PC pela internet por conta própria enquanto o PC está ligado. Teste uma vez em outra rede antes de precisar.</string>
     <string name="away_ready_turn_on_here">Este PC pode ser acessado pela internet, mas isso está desativado neste dispositivo. Ative “Jogar pela internet” nas configurações do Nightjar.</string>
-    <string name="away_ready_turn_on_pc">Falta um passo no PC: ative “Play over the internet” na interface web dele, em “All settings” › “Network”, e reinicie o app de streaming. Depois, abra o Nightjar uma vez em casa.</string>
+    <string name="away_ready_turn_on_pc">Falta um passo no PC: ative “Jogar pela internet” na interface web dele, em Configurações › Rede, e reinicie o app de transmissão. Depois, abra o Nightjar uma vez em casa.</string>
     <string name="away_ready_connect_at_home">Quase pronto: abra o Nightjar uma vez na sua rede doméstica com o PC ligado. Depois disso, este dispositivo poderá acessar o PC de outras redes.</string>
-    <string name="away_ready_not_offered">O app de streaming deste PC não oferece “Jogar pela internet”. Para jogar longe de casa, use uma VPN como o Tailscale no PC e neste dispositivo.</string>
+    <string name="away_ready_not_offered">O app de transmissão deste PC não oferece “Jogar pela internet”. Para jogar longe de casa, use uma VPN como o Tailscale no PC e neste dispositivo.</string>
     <string name="away_wake_unlikely">Este dispositivo não está na rede de %1$s, então um sinal para despertar enviado daqui geralmente não chega. Peça a alguém em casa para ligar o PC ou deixe-o ligado antes de sair.</string>
 </resources>

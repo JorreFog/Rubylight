@@ -2,8 +2,8 @@
 <resources>
     <string name="conn_back">返回</string>
     <string name="conn_test_network">測試網路</string>
-    <string name="title_conntest_auto">出錯後自動測試網路</string>
-    <string name="summary_conntest_auto">當串流無法開始或中斷，或無法連線到透過位址新增的電腦時，自動執行網路測試，並將您的公開 IP 位址傳送到測試伺服器。關閉此選項可停止自動測試；手動測試網路仍可使用。</string>
+    <string name="title_conntest_auto">失敗後自動測試網路</string>
+    <string name="summary_conntest_auto">當串流無法開始或中斷，或無法連線到以位址新增的電腦時，自動執行網路測試，並將你的公開 IP 位址傳送到測試伺服器。關閉後不再自動測試，仍可使用「測試網路」手動測試。</string>
     <string name="nettest_text_clear">此網路允許串流通過。如果串流仍然失敗，請檢查電腦上的防火牆。</string>
     <string name="nettest_text_unknown">無法完成測試。</string>
 </resources>

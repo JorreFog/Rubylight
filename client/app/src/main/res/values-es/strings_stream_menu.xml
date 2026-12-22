@@ -88,7 +88,7 @@
     <string name="stream_tile_quit_game">Cerrar juego</string>
     <string name="stream_shortcut_key_unsupported">%1$s no puede formar parte de un atajo: tócalo para quitarlo.</string>
     <string name="stream_shortcut_no_keyboard">Atajo no enviado: este dispositivo no puede enviar entradas de teclado al PC.</string>
-    <string name="stream_shortcut_not_sent">Atajo no enviado: el stream no acepta entradas ahora mismo.</string>
+    <string name="stream_shortcut_not_sent">Atajo no enviado: la transmisión no acepta entradas ahora mismo.</string>
     <string name="stream_diagnostics">Diagnóstico de transmisión y dispositivo</string>
     <string name="diagnostics_copy">Copiar diagnóstico</string>
     <string name="diagnostics_copied">Diagnóstico copiado</string>
@@ -102,7 +102,7 @@
     <string name="stream_privacy_curtain_changed">Cortina de privacidad: %1$s</string>
     <string name="stream_privacy_curtain_unavailable">La cortina de privacidad no se puede cambiar ahora mismo.</string>
     <string name="stream_privacy_curtain_failed">No se pudo actualizar la cortina de privacidad: %1$s</string>
-    <string name="stream_audio_volume">Volumen del stream</string>
+    <string name="stream_audio_volume">Volumen de la transmisión</string>
     <string name="stream_audio_mute">Silenciar audio</string>
     <string name="stream_audio_muted">Silenciado</string>
     <string name="stream_audio_volume_percent">%1$d %%</string>
@@ -122,14 +122,14 @@
     <string name="dvr_clips_loading">Cargando clips guardados…</string>
     <string name="dvr_clips_empty">Aún no hay clips guardados en este PC.</string>
     <string name="dvr_clips_downloading">Descargando %1$s…</string>
-    <string name="dvr_clips_save">Guardar en Películas</string>
+    <string name="dvr_clips_save">Guardar en Movies</string>
     <string name="dvr_clips_save_and_share">Guardar y compartir</string>
     <string name="dvr_clips_saved">Guardado en Movies/Nightjar: %1$s</string>
     <string name="dvr_clips_share_title">Compartir clip</string>
     <string name="dvr_clips_delete">Eliminar clip</string>
     <string name="dvr_clips_delete_confirm">¿Eliminar %1$s de %2$s? Esta acción no se puede deshacer.</string>
     <string name="dvr_clips_deleted">Clip eliminado</string>
-    <string name="dvr_clips_delete_permission">Activa el control del host para este dispositivo en el PC para eliminar clips.</string>
+    <string name="dvr_clips_delete_permission">Activa «Control del PC» para este dispositivo en el PC para eliminar clips.</string>
     <string name="dvr_clips_load_more">Cargar más</string>
     <string name="dvr_clips_kind_replay">Repetición</string>
     <string name="dvr_clips_kind_manual">Grabación</string>
@@ -139,7 +139,7 @@
     <string name="dvr_clips_delete_failed">No se pudo eliminar el clip: %1$s</string>
     <string name="dvr_clips_no_share_app">No se encontró ninguna aplicación para compartir este vídeo.</string>
     <string name="stream_privacy_curtain_unread">Sin lectura · Reintentar</string>
-    <string name="stream_audio_passthrough_volume">Passthrough</string>
+    <string name="stream_audio_passthrough_volume">Paso directo</string>
     <string name="dvr_clips_downloading_progress">Descargando %1$s… %2$d %% (%3$s / %4$s)</string>
     <string name="dvr_clips_cancelling">Cancelando…</string>
     <string name="dvr_clips_download_cancelled">Descarga cancelada</string>

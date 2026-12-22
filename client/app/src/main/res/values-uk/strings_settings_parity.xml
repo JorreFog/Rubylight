@@ -3,13 +3,13 @@
      opens, group names, row hints and notices. -->
 <resources>
     <string name="title_sharp_color">Повний колір 4:4:4</string>
-    <string name="summary_sharp_color">Передає повну кольорову деталізацію 4:4:4, щоб кольоровий текст і тонкі лінії інтерфейсу залишалися чіткими. Потребує більше потужності декодування та підтримки ПК.</string>
+    <string name="summary_sharp_color">Передає кольори з повною деталізацією 4:4:4, щоб кольоровий текст і тонкі лінії інтерфейсу залишалися чіткими. Потребує потужнішого декодера та підтримки ПК.</string>
     <string-array name="sharp_color_names">
         <item>Вимкнено</item>
         <item>Увімкнено</item>
     </string-array>
     <string name="title_controllers">Контролери</string>
-    <string name="summary_controllers">Окремі гравці призначає кожному контролеру свій слот. Один гравець об’єднує всі контролери в Гравця 1; Вимкнено вимикає введення з контролерів.</string>
+    <string name="summary_controllers">«Окремі гравці» дає кожному контролеру власне місце. «Один гравець» об’єднує всі контролери в Гравця 1; «Вимкнено» вимикає введення з контролерів.</string>
     <string-array name="controllers_names">
         <item>Вимкнено</item>
         <item>Один гравець</item>
@@ -26,26 +26,26 @@
         <item>Продовжити останню гру</item>
         <item>Вибрана гра</item>
     </string-array>
-    <string name="summary_pace_calibration_row">Вимірює й зберігає найшвидший безпечний темп пакетів PyroWave для вашої мережі (корисно для USB Ethernet-доків). Триває 1-3 хвилини.</string>
-    <string name="summary_network_tests">Перевіряє затримку мережі, джитер, втрату пакетів і швидкість завантаження з ПК.</string>
+    <string name="summary_pace_calibration_row">Вимірює й зберігає найшвидший безпечний темп пакетів PyroWave для вашої мережі (корисно для док-станцій з USB Ethernet). Триває 1–3 хвилини.</string>
+    <string name="summary_network_tests">Перевіряє затримку мережі, джитер, втрати пакетів і швидкість завантаження з ПК.</string>
     <string name="settings_category_touch_mouse">Сенсор і миша</string>
     <string name="settings_category_connection">З’єднання</string>
     <string name="sharp_color_unavailable_pc">Цей ПК не підтримує повний колір 4:4:4.</string>
     <string name="sharp_color_unavailable_device">Цей пристрій не підтримує повний колір 4:4:4.</string>
-    <string name="sharp_color_stopped">Повний колір 4:4:4 зупинено. Перепід’єднання у стандартному кольорі.</string>
+    <string name="sharp_color_stopped">Повний колір 4:4:4 зупинено. Повторне підключення зі звичайним кольором.</string>
     <string name="sharp_color_hdr_dropped">Трансляція в SDR, оскільки цей ПК не підтримує HDR із повним кольором 4:4:4.</string>
-    <string name="hint_show_onscreen_controls">Показувати сенсорний геймпад поверх екрана для гри без фізичного контролера. Зменште Непрозорість, щоб краще бачити гру.</string>
+    <string name="hint_show_onscreen_controls">Показує поверх трансляції сенсорний геймпад для гри без фізичного контролера. Зменште «Непрозорість», щоб краще бачити гру.</string>
     <string name="hint_mouse_speed">Швидкість курсора для фізичної миші. Сенсорні режими мають окремі налаштування швидкості.</string>
-    <string name="hint_trackpad_speed">Швидкість вказівника й камери в сенсорних режимах трекпада та на екранному тачпаді. Вище — швидший рух, але менша точність.</string>
-    <string name="hint_local_cursor_speed">Швидкість вказівника в сенсорному режимі Локальний курсор. Стандартно відповідає руху пальця 1:1.</string>
-    <string name="hint_pc_keyboard_size">Висота екранної клавіатури ПК. Більша дає більші клавіші; менша відкриває більше гри.</string>
-    <string name="hint_pc_keyboard_opacity">Прозорість екранної клавіатури ПК. Менші значення краще показують гру під клавіатурою.</string>
-    <string name="hint_vibrate_osc">Вібрувати при натисканні сенсорних кнопок (якщо увімкнено системний тактильний відгук) і при вібрації гри без фізичного контролера.</string>
-    <string name="hint_show_guide_button">Додати кнопку Guide (Home/PS) на екранний геймпад.</string>
-    <string name="hint_host_audio">Відтворювати звук гри на динаміках ПК одночасно з цим пристроєм.</string>
+    <string name="hint_trackpad_speed">Швидкість вказівника й камери в режимах «Трекпад» та на екранному тачпаді. Що вона вища, то швидший рух, але менша точність.</string>
+    <string name="hint_local_cursor_speed">Швидкість вказівника в сенсорному режимі «Локальний курсор». За замовчуванням він рухається 1:1 із пальцем.</string>
+    <string name="hint_pc_keyboard_size">Висота екранної клавіатури ПК. Що вона більша, то більші клавіші; з меншою краще видно гру.</string>
+    <string name="hint_pc_keyboard_opacity">Непрозорість екранної клавіатури ПК. Що менше значення, то краще видно гру під клавіатурою.</string>
+    <string name="hint_vibrate_osc">Вібрує, коли ви натискаєте сенсорні кнопки (якщо в системі ввімкнено вібровідгук), а також для вібрації гри, якщо не підключено фізичного контролера.</string>
+    <string name="hint_show_guide_button">Додає на екранний геймпад кнопку Guide (Home/PS).</string>
+    <string name="hint_host_audio">Відтворює звук гри на динаміках ПК одночасно з цим пристроєм.</string>
     <string name="hint_overlay_position">Кут екрана для оверлея продуктивності.</string>
-    <string name="summary_reset_all">Скинути всі налаштування до стандартних. Спарені ПК, ігри, профілі та мова збережуться.</string>
+    <string name="summary_reset_all">Скидає всі налаштування до стандартних. Сполучені ПК, ігри, профілі та мова залишаться.</string>
     <string name="stream_controllers_off">«Контролери» вимкнено в налаштуваннях, тому жоден контролер не потрапляє на ПК.</string>
-    <string name="title_compact_overlay_device_info">Батарея й годинник у компактному оверлеї</string>
-    <string name="summary_compact_overlay_device_info">Показувати заряд батареї та місцевий час у компактному оверлеї продуктивності.</string>
+    <string name="title_compact_overlay_device_info">Заряд і годинник у компактному оверлеї</string>
+    <string name="summary_compact_overlay_device_info">Показує рівень заряду та місцевий час у компактному оверлеї продуктивності.</string>
 </resources>

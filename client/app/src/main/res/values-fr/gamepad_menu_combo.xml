@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_gamepad_menu_combo">Boutons pour afficher/masquer le Centre de contrôle</string>
-    <string name="summary_list_gamepad_menu_combo">Maintenez ces boutons ensemble pour ouvrir le Centre de contrôle depuis la manette, et à nouveau pour le fermer. Choisissez une combinaison que vos jeux n’utilisent pas ; celle qui quitte le stream ne peut pas être choisie.</string>
+    <string name="summary_list_gamepad_menu_combo">Maintenez ces boutons ensemble pour ouvrir le Centre de contrôle depuis la manette, et à nouveau pour le fermer. Choisissez une combinaison que vos jeux n’utilisent pas ; celle qui quitte le stream ne peut pas être choisie.</string>
     <string name="gamepad_menu_combo_unset">Non défini</string>
     <string name="gamepad_menu_combo_reset">Réinitialiser</string>
 </resources>

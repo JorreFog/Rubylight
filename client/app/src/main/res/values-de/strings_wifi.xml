@@ -26,7 +26,7 @@
     <string name="wifi_standard">Wi-Fi %1$d</string>
     <string name="wifi_standard_6e">Wi-Fi 6E</string>
     <string name="wifi_standard_legacy">802.11a/b/g</string>
-    <string name="wifi_line_lock">WLAN-Sperre für niedrige Latenz: %1$s</string>
+    <string name="wifi_line_lock">WLAN-Modus für niedrige Latenz: %1$s</string>
     <string name="wifi_lock_held">aktiv</string>
     <string name="wifi_lock_not_held">nicht aktiv</string>
     <string name="wifi_lock_unsupported">erfordert Android 10</string>

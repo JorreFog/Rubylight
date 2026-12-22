@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_stream_orientation">画面の向き</string>
-    <string name="summary_stream_orientation">配信中の画面回転を制御します。自動はスマホを横向きに固定し、タブレットの回転を許可します。</string>
+    <string name="summary_stream_orientation">ストリーミング中の画面の回転を制御します。「自動」はスマートフォンを横向きに固定し、タブレットの回転を許可します。</string>
     <string-array name="stream_orientation_names">
         <item>自動</item>
         <item>横向き</item>
@@ -12,6 +12,6 @@
     </string-array>
     <string name="stream_orientation_scaled">この PC はストリーミング中にストリームの形を変更できないため、回転した画面に合わせて映像を表示します。</string>
     <string name="stream_orientation_decoder_limit">このデバイスのデコーダーは回転後のサイズに対応していないため、ストリームの形は変わらず、画面に合わせて表示します。</string>
-    <string name="stream_flip_screen">画面を 180° 反転</string>
-    <string name="stream_flip_unavailable">ウィンドウ表示中や外部ディスプレイでは画面を反転できません。</string>
+    <string name="stream_flip_screen">画面を 180° 回転</string>
+    <string name="stream_flip_unavailable">ウィンドウ表示中や外部ディスプレイでは画面を回転できません。</string>
 </resources>

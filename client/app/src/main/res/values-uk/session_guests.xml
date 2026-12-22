@@ -9,10 +9,10 @@
     <string name="guests_view">Лише перегляд</string>
     <string name="guests_controller">Контролер</string>
     <string name="guests_keyboard_mouse">Контролер, клавіатура й миша</string>
-    <string name="guests_give_keyboard">Віддати клавіатуру</string>
+    <string name="guests_give_keyboard">Передати клавіатуру</string>
     <string name="guests_take_keyboard">Забрати клавіатуру</string>
-    <string name="guests_has_keyboard">має клавіатуру</string>
-    <string name="guests_away">відійшов</string>
+    <string name="guests_has_keyboard">керує клавіатурою</string>
+    <string name="guests_away">не на місці</string>
     <string name="guests_kick">Вигнати</string>
     <string name="guests_block">Заблокувати</string>
     <string name="guests_failed">Не вдалося змінити гостей</string>
@@ -21,7 +21,7 @@
     <string name="guest_full">У цій грі немає місця для ще одного гостя. Спробуйте ще раз, коли хтось вийде.</string>
     <string name="guest_game_ended">Гру завершено. Ви зможете приєднатися знову, коли хтось гратиме на цьому ПК.</string>
     <string name="guest_blocked">Той, хто грає, заблокував цей пристрій для цієї гри. Ви зможете попроситися знову, коли він запустить іншу.</string>
-    <string name="guest_removed">Той, хто грає, вилучив вас із гри. Запитайте його, перш ніж приєднуватися знову.</string>
+    <string name="guest_removed">Той, хто грає, вигнав вас із гри. Запитайте його, перш ніж приєднуватися знову.</string>
     <string name="guest_time_ended">Ваш гостьовий час минув. Попросіть того, хто грає, впустити вас знову.</string>
     <string name="guest_nothing_to_join">Ви можете приєднатися лише до гри, у яку хтось грає на цьому ПК. Попросіть запустити гру, а потім виберіть її тут.</string>
     <string name="guest_waiting">Очікування, доки той, хто грає, впустить вас…</string>

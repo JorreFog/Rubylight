@@ -11,12 +11,12 @@
     <string name="pin_mode_off">Desactivado</string>
     <string name="pin_mode_app">Al abrir Nightjar</string>
     <string name="pin_mode_streams">Al iniciar cualquier transmisión</string>
-    <string name="pin_mode_selected">Al iniciar una transmisión en los PCs seleccionados</string>
-    <string name="pin_pcs_title">PCs seleccionados</string>
+    <string name="pin_mode_selected">Al iniciar una transmisión en los PC seleccionados</string>
+    <string name="pin_pcs_title">PC seleccionados</string>
     <string name="pin_pcs_none">Ninguno seleccionado</string>
     <plurals name="pin_pcs_selected">
         <item quantity="one">%d PC</item>
-        <item quantity="other">%d PCs</item>
+        <item quantity="other">%d PC</item>
     </plurals>
     <string name="pin_pcs_empty">Aún no se ha añadido ningún PC.</string>
     <string name="pin_grace_title">Volver a pedir tras</string>
@@ -28,7 +28,7 @@
     <string name="pin_grace_hour">1 hora</string>
     <string name="pin_remove_title">¿Quitar el PIN?</string>
     <string name="pin_remove_message">Nightjar dejará de pedir un PIN.</string>
-    <string name="pin_footer">Si olvidas el PIN, la única forma de restablecerlo es borrar los datos de Nightjar en los ajustes de Android. Eso también elimina tus PCs vinculados, así que tendrás que vincularlos de nuevo.</string>
+    <string name="pin_footer">Si olvidas el PIN, la única forma de restablecerlo es borrar los datos de Nightjar en los ajustes de Android. Eso también elimina tus PC vinculados, así que tendrás que vincularlos de nuevo.</string>
     <string name="pin_title_app">Nightjar está bloqueado</string>
     <string name="pin_title_enter">Introduce tu PIN</string>
     <string name="pin_title_choose">Elige un PIN</string>
@@ -50,7 +50,7 @@
     <string name="pin_key_delete">Borrar</string>
     <string name="pin_key_confirm">Confirmar</string>
     <string name="pin_dots_description">%1$d de %2$d dígitos introducidos</string>
-    <string name="pin_pcs_none_off">No hay PC seleccionados; bloqueo desactivado.</string>
+    <string name="pin_pcs_none_off">No hay ningún PC seleccionado; bloqueo desactivado.</string>
     <string name="pin_save_failed">No se pudo guardar el PIN. Inténtalo de nuevo.</string>
     <string name="pin_hint">Arriba y Abajo eligen una fila. Izquierda, Aceptar y Derecha pulsan sus teclas.</string>
     <string name="pin_row_1">Fila 1: 1, 2, 3</string>

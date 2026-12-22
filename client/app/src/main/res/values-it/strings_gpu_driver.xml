@@ -12,12 +12,12 @@
     <string name="gpu_driver_imported">Importato e selezionato: %1$s</string>
     <string name="gpu_driver_working">Verifica del driver…</string>
     <string name="gpu_driver_error">Operazione sul driver non riuscita: %1$s</string>
-    <string name="gpu_driver_failed_open">Driver personalizzato non riuscito: Android non ha permesso a Nightjar di caricarlo. Viene usato il driver GPU di sistema.</string>
-    <string name="gpu_driver_failed_load">Driver personalizzato non riuscito: la sua libreria non si è caricata su questo telefono, spesso perché richiede una libreria che manca in questa versione di Android. Viene usato il driver GPU di sistema.</string>
-    <string name="gpu_driver_failed_start">Driver personalizzato non riuscito: si è caricato ma non ha avviato Vulkan su questo telefono. Viene usato il driver GPU di sistema.</string>
-    <string name="gpu_driver_failed_no_gpu">Driver personalizzato non riuscito: si è caricato ma non ha trovato su questo telefono nessuna GPU supportata. Viene usato il driver GPU di sistema.</string>
-    <string name="gpu_driver_failed_not_vulkan">Driver personalizzato non riuscito: la sua libreria non è un driver Vulkan per Android, forse compilato per un altro sistema. Viene usato il driver GPU di sistema.</string>
-    <string name="gpu_driver_failed_features">Driver personalizzato non riuscito: funziona su questa GPU ma mancano funzioni necessarie a PyroWave. Viene usato il driver GPU di sistema.</string>
-    <string name="gpu_driver_failed_hdr">Driver personalizzato non riuscito: non ha un’uscita HDR per PyroWave. Viene usato il driver GPU di sistema; uno stream SDR può ancora usare il driver personalizzato.</string>
-    <string name="gpu_driver_failed_stream">Driver personalizzato non riuscito: ha superato il controllo ma non ha avviato lo stream. Viene usato il driver GPU di sistema.</string>
+    <string name="gpu_driver_failed_open">Errore del driver personalizzato: Android non ha permesso a Nightjar di caricarlo. Viene usato il driver GPU di sistema.</string>
+    <string name="gpu_driver_failed_load">Errore del driver personalizzato: la sua libreria non si è caricata su questo telefono, spesso perché richiede una libreria che manca in questa versione di Android. Viene usato il driver GPU di sistema.</string>
+    <string name="gpu_driver_failed_start">Errore del driver personalizzato: si è caricato ma non ha avviato Vulkan su questo telefono. Viene usato il driver GPU di sistema.</string>
+    <string name="gpu_driver_failed_no_gpu">Errore del driver personalizzato: si è caricato ma non ha trovato su questo telefono nessuna GPU supportata. Viene usato il driver GPU di sistema.</string>
+    <string name="gpu_driver_failed_not_vulkan">Errore del driver personalizzato: la sua libreria non è un driver Vulkan per Android, forse compilato per un altro sistema. Viene usato il driver GPU di sistema.</string>
+    <string name="gpu_driver_failed_features">Errore del driver personalizzato: funziona su questa GPU ma mancano funzioni necessarie a PyroWave. Viene usato il driver GPU di sistema.</string>
+    <string name="gpu_driver_failed_hdr">Errore del driver personalizzato: non ha un’uscita HDR per PyroWave. Viene usato il driver GPU di sistema; uno stream SDR può ancora usare il driver personalizzato.</string>
+    <string name="gpu_driver_failed_stream">Errore del driver personalizzato: ha superato il controllo ma non ha avviato lo stream. Viene usato il driver GPU di sistema.</string>
 </resources>

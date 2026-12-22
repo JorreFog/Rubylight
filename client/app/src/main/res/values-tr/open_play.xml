@@ -4,9 +4,9 @@
     <string name="summary_open_on_start">Açılışta ne açılacağını seçin: Ana sayfa, bilgisayar listesi veya son ya da favori oyununuzu başlatmak için iptal edilebilir 3 saniyelik geri sayım.</string>
     <string name="open_play_menu">Nightjar başlayınca bunu aç</string>
     <string name="open_play_menu_stop">Nightjar başlayınca bunu açma</string>
-    <string name="open_play_countdown">%1$s üzerinde %2$d içinde başlıyor</string>
+    <string name="open_play_countdown">%1$s üzerinde %2$d sn içinde başlıyor</string>
     <string name="open_play_skipped">%1$s geçen sefer başlamadı, bu yüzden Nightjar her zamanki gibi açıldı.</string>
-    <string name="open_play_continue">%1$s devam et</string>
+    <string name="open_play_continue">Devam et: %1$s</string>
     <string name="open_play_not_listed">%1$s artık bu oyunu listelemiyor</string>
     <string name="open_play_no_list">%1$s oyun listesini göndermedi</string>
     <string name="open_play_other_device">%1$s üzerindeki bir oyun başka bir cihazda oynanıyor, bu yüzden Nightjar her zamanki gibi açıldı.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stats_decode_submission">Отправка CPU: %1$s ms · Ожидание вывода: %2$s ms</string>
-    <string name="perf_overlay_pyrowave_submit">Время отправки CPU: %1$s ms</string>
+    <string name="stats_decode_submission">Отправка CPU: %1$s мс · Ожидание вывода: %2$s мс</string>
+    <string name="perf_overlay_pyrowave_submit">Время отправки CPU: %1$s мс</string>
     <string name="latency_pyrowave_completed_decode">Полное декодирование</string>
     <string name="stats_waiting">Ожидание статистики трансляции…</string>
     <string name="stats_frame_rates">Отрисовано: %1$s FPS · Получено: %2$s FPS</string>

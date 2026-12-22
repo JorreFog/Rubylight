@@ -31,7 +31,7 @@
     <string name="folders_no_picker">To urządzenie nie ma do tego selektora plików.</string>
     <string name="folders_downloading">Pobieranie %1$s: %2$s z %3$s</string>
     <string name="folders_uploading">Wysyłanie %1$s: %2$s z %3$s</string>
-    <string name="folders_downloaded">Zapisano %1$s w Pobranych</string>
+    <string name="folders_downloaded">Zapisano %1$s w folderze Pobrane</string>
     <string name="folders_saved">Zapisano %1$s</string>
     <string name="folders_uploaded">Wysłano jako %1$s</string>
     <string name="folders_cancelled">Przesyłanie anulowane.</string>

@@ -7,8 +7,8 @@
     <string name="away_network_blocks">Không thể kết nối trực tiếp với PC từ mạng này. Hãy thử mạng khác hoặc điểm phát sóng của điện thoại, hoặc dùng VPN như Tailscale.</string>
     <string name="away_ready">Đã sẵn sàng để chơi khi không ở nhà: Nightjar tự kết nối với PC này qua internet khi PC đang bật. Hãy thử một lần từ mạng khác trước khi bạn cần đến.</string>
     <string name="away_ready_turn_on_here">Có thể kết nối với PC này qua internet, nhưng tính năng đó đang tắt trên thiết bị này. Hãy bật “Chơi qua internet” trong cài đặt của Nightjar.</string>
-    <string name="away_ready_turn_on_pc">Còn một bước trên PC: bật “Play over the internet” trong giao diện web của PC, tại “All settings” › “Network”, rồi khởi động lại ứng dụng phát trực tuyến. Sau đó mở Nightjar một lần ở nhà.</string>
+    <string name="away_ready_turn_on_pc">Còn một bước trên PC: bật “Play over the internet” trong giao diện web của PC, tại “All settings” › “Network”, rồi khởi động lại ứng dụng stream. Sau đó mở Nightjar một lần ở nhà.</string>
     <string name="away_ready_connect_at_home">Sắp xong: hãy mở Nightjar một lần trong mạng gia đình khi PC đang bật. Sau đó, thiết bị này có thể kết nối với PC từ các mạng khác.</string>
-    <string name="away_ready_not_offered">Ứng dụng phát trực tuyến của PC này không có “Chơi qua internet”. Để chơi khi không ở nhà, hãy dùng VPN như Tailscale trên PC và trên thiết bị này.</string>
+    <string name="away_ready_not_offered">Ứng dụng stream của PC này không có “Chơi qua internet”. Để chơi khi không ở nhà, hãy dùng VPN như Tailscale trên PC và trên thiết bị này.</string>
     <string name="away_wake_unlikely">Thiết bị này không ở trong mạng của %1$s, nên tín hiệu đánh thức gửi từ đây thường không đến được. Hãy nhờ người ở nhà bật PC hoặc để PC bật trước khi bạn ra ngoài.</string>
 </resources>

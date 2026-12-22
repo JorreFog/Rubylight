@@ -2,18 +2,18 @@
 <resources>
     <string name="host_display_menu">電腦顯示模式</string>
     <string name="host_display_controls_virtual">由電腦顯示模式控制：%1$s</string>
-    <string name="host_display_title">%1$s 上的顯示</string>
+    <string name="host_display_title">%1$s 上的顯示設定</string>
     <string name="host_display_default">使用電腦設定</string>
-    <string name="host_display_exclusive">獨佔 — 僅虛擬顯示器 (關閉電腦螢幕)</string>
+    <string name="host_display_exclusive">獨佔 — 僅虛擬顯示器（關閉電腦的實體顯示器）</string>
     <string name="host_display_extended_primary">延伸 — 將虛擬顯示器設為主要顯示器</string>
     <string name="host_display_extended">延伸 — 保留電腦顯示器為主要顯示器</string>
     <string name="host_display_extended_isolated">延伸並分隔 — 電腦維持為主要顯示器</string>
     <string name="host_display_extended_primary_isolated">延伸並分隔 — 虛擬顯示器為主要顯示器</string>
-    <string name="host_display_physical">實體顯示器 (無虛擬顯示器)</string>
+    <string name="host_display_physical">實體顯示器（無虛擬顯示器）</string>
     <string name="host_display_save">儲存顯示模式</string>
-    <string name="host_display_explanation">選擇模式並點選「儲存顯示模式」，變更會在下次串流時套用。\n\n「使用電腦設定」會遵循主機設定。「獨佔」在串流時會關閉實體螢幕。「延伸」會維持實體螢幕開啟，並選擇虛擬顯示器或電腦螢幕作為主要顯示器（遊戲開啟位置）。分隔模式會將虛擬顯示器放在游標無法觸及的位置。「實體顯示器」會直接串流你的螢幕。\n\n需要主機支援；在其他電腦上，則由「虛擬顯示器」控制此行為。</string>
+    <string name="host_display_explanation">選擇模式並輕觸「儲存顯示模式」，變更會在下次串流時生效。\n\n「使用電腦設定」會沿用主機的設定。「獨佔」會在串流時關閉實體顯示器。「延伸」會讓實體顯示器保持開啟；你可以選擇以虛擬顯示器或電腦顯示器作為主要顯示器（遊戲開啟的位置）。「延伸並分隔」會將虛擬顯示器放在游標無法觸及的位置。「實體顯示器」會直接串流你的顯示器。\n\n需要主機支援；在其他電腦上，則由「虛擬顯示器」控制此行為。</string>
     <string name="host_administration_menu">開啟電腦的網頁 UI</string>
-    <string name="host_administration_help">在電腦的網頁 UI 中管理其應用程式、已配對的裝置和串流設定。請使用網頁 UI 本身的帳戶登入；配對並不會讓你登入。遠端存取需要可連線的網頁 UI 通訊埠。\n\n%1$s</string>
+    <string name="host_administration_help">在電腦的網頁 UI 中管理其應用程式、已配對的裝置和串流設定。請使用網頁 UI 本身的帳戶登入；配對並不會讓你登入。若要遠端存取，網頁 UI 的連接埠必須能從外部連線。\n\n%1$s</string>
     <string name="host_administration_open">在瀏覽器中開啟</string>
     <string name="host_administration_no_browser">沒有瀏覽器可以開啟電腦的網頁 UI。請複製其位址並在其他裝置上開啟。</string>
 </resources>

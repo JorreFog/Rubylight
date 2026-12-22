@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_list_gamepad_menu_combo">Кнопки для показу/приховання Центру керування</string>
-    <string name="summary_list_gamepad_menu_combo">Утримуйте ці кнопки разом, щоб відкрити Центр керування з контролера, і ще раз, щоб закрити його. Виберіть комбінацію, якої не використовують ваші ігри; комбінацію для виходу з трансляції вибрати не можна.</string>
+    <string name="title_list_gamepad_menu_combo">Кнопки, що відкривають і закривають Центр керування</string>
+    <string name="summary_list_gamepad_menu_combo">Утримуйте цю комбінацію, щоб відкрити Центр керування, і ще раз, щоб закрити його. Виберіть комбінацію, якої не використовують ваші ігри; комбінацію для виходу з трансляції вибрати не можна.</string>
     <string name="gamepad_menu_combo_unset">Не задано</string>
     <string name="gamepad_menu_combo_reset">Скинути</string>
 </resources>

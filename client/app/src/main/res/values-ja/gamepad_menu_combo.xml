@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_gamepad_menu_combo">コントロールセンターを表示/非表示にするボタン</string>
-    <string name="summary_list_gamepad_menu_combo">これらのボタンを同時に長押しするとコントローラーからコントロールセンターを開き、もう一度で閉じます。ゲームで使わない組み合わせを選んでください（ストリームを終了する組み合わせは選べません）。</string>
+    <string name="summary_list_gamepad_menu_combo">このボタンの組み合わせを長押しするとコントロールセンターが開き、もう一度長押しすると閉じます。ゲームで使わない組み合わせを選んでください（ストリームを終了する組み合わせは選べません）。</string>
     <string name="gamepad_menu_combo_unset">未設定</string>
     <string name="gamepad_menu_combo_reset">リセット</string>
 </resources>

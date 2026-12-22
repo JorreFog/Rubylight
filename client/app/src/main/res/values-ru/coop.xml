@@ -14,10 +14,10 @@
     <string name="coop_player_free">Свободно</string>
     <string name="coop_player_unnamed">Устройство</string>
     <string name="coop_player_you">%1$s (это устройство)</string>
-    <string name="coop_player_away">%1$s, отошёл</string>
+    <string name="coop_player_away">%1$s, отсутствует</string>
     <string name="coop_end_ended">Сеанс завершён.</string>
     <string name="coop_end_empty">Все игроки вышли.</string>
-    <string name="coop_end_crashed">Экземпляр игры аварийно завершился.</string>
+    <string name="coop_end_crashed">Одна из копий игры аварийно завершилась.</string>
     <string name="coop_end_failed">Игра не запустилась.</string>
     <string name="coop_end_unknown">Сеанс окончен.</string>
     <string name="coop_join">Присоединиться</string>
@@ -33,7 +33,7 @@
     <string name="coop_refresh">Проверить снова</string>
     <string name="coop_joining">Присоединение к %1$s…</string>
     <string name="coop_unavailable_no_reason">ПК сейчас не может запускать кооперативные сеансы.</string>
-    <string name="coop_problem_permission">«Can join co-op games» отключено для этого устройства</string>
+    <string name="coop_problem_permission">«Участие в кооперативных играх» отключено для этого устройства</string>
     <string name="coop_problem_refused">%1$s отклонил присоединение</string>
     <string name="coop_problem_gone">Кооперативного сеанса больше нет</string>
     <string name="coop_problem_busy">Кооператив занят на %1$s</string>

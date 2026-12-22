@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_open_on_start">Начальный экран</string>
-    <string name="summary_open_on_start">Выберите, что открывать при запуске: Главную, список ПК или отменяемый 3-секундный отсчёт до последней или любимой игры.</string>
+    <string name="summary_open_on_start">Выберите, что открывать при запуске: Главную, список ПК или последнюю либо любимую игру (после 3-секундного отсчёта, который можно отменить).</string>
     <string name="open_play_menu">Открывать при запуске Nightjar</string>
     <string name="open_play_menu_stop">Не открывать при запуске Nightjar</string>
     <string name="open_play_countdown">Запуск на %1$s через %2$d</string>
-    <string name="open_play_skipped">%1$s не запустилась в прошлый раз, поэтому Nightjar открылся как обычно.</string>
+    <string name="open_play_skipped">В прошлый раз не удалось запустить %1$s, поэтому Nightjar открылся как обычно.</string>
     <string name="open_play_continue">Продолжить %1$s</string>
     <string name="open_play_not_listed">На %1$s больше нет этой игры</string>
     <string name="open_play_no_list">%1$s не передал список игр</string>

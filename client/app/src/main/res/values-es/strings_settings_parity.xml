@@ -9,7 +9,7 @@
         <item>Activado</item>
     </string-array>
     <string name="title_controllers">Mandos</string>
-    <string name="summary_controllers">Jugadores separados asigna un puesto a cada mando. Un jugador combina todos los mandos en el Jugador 1; Desactivado deshabilita la entrada de mando.</string>
+    <string name="summary_controllers">Jugadores separados asigna un puesto a cada mando. Un jugador combina todos los mandos en el Jugador 1; Desactivado bloquea la entrada de mando.</string>
     <string-array name="controllers_names">
         <item>Desactivado</item>
         <item>Un jugador</item>
@@ -26,8 +26,8 @@
         <item>Continuar mi último juego</item>
         <item>Un juego elegido</item>
     </string-array>
-    <string name="summary_pace_calibration_row">Mide y guarda el ritmo de paquetes de PyroWave más rápido y seguro para tu red (útil con bases USB Ethernet). Tarda 1-3 minutos.</string>
-    <string name="summary_network_tests">Comprueba latencia de red, fluctuación, pérdida de paquetes y velocidad de descarga hacia tu PC.</string>
+    <string name="summary_pace_calibration_row">Mide y guarda el ritmo de paquetes de PyroWave más rápido que tu red admite sin problemas (útil con bases USB Ethernet). Tarda de 1 a 3 minutos.</string>
+    <string name="summary_network_tests">Comprueba la latencia de red, el jitter, la pérdida de paquetes y la velocidad de descarga hacia tu PC.</string>
     <string name="settings_category_touch_mouse">Táctil y ratón</string>
     <string name="settings_category_connection">Conexión</string>
     <string name="sharp_color_unavailable_pc">Este PC no admite color completo 4:4:4.</string>
@@ -44,7 +44,7 @@
     <string name="hint_show_guide_button">Añade un botón Guide (Home/PS) al mando en pantalla.</string>
     <string name="hint_host_audio">Mantiene el audio del juego sonando en los altavoces del PC además de en este dispositivo.</string>
     <string name="hint_overlay_position">Esquina de la pantalla para la superposición de rendimiento.</string>
-    <string name="summary_reset_all">Restablece todos los ajustes a sus valores predeterminados. Se conservan los PC emparejados, juegos, perfiles e idioma.</string>
+    <string name="summary_reset_all">Restablece todos los ajustes a sus valores predeterminados. Se conservan los PC vinculados, juegos, perfiles e idioma.</string>
     <string name="stream_controllers_off">Mandos está desactivado en Ajustes, así que ningún mando llega al PC.</string>
     <string name="title_compact_overlay_device_info">Batería y reloj en superposición compacta</string>
     <string name="summary_compact_overlay_device_info">Muestra el porcentaje de batería y la hora local dentro de la superposición compacta.</string>

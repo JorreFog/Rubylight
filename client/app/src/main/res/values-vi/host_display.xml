@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="host_display_menu">Chế độ màn hình PC</string>
-    <string name="host_display_controls_virtual">Do chế độ hiển thị của PC điều khiển: %1$s</string>
+    <string name="host_display_menu">Chế độ hiển thị của PC</string>
+    <string name="host_display_controls_virtual">Do “Chế độ hiển thị của PC” quyết định: %1$s</string>
     <string name="host_display_title">Hiển thị trên %1$s</string>
     <string name="host_display_default">Dùng cài đặt của PC</string>
     <string name="host_display_exclusive">Độc quyền — chỉ màn hình ảo (tắt màn hình PC)</string>
     <string name="host_display_extended_primary">Mở rộng — đặt màn hình ảo làm màn hình chính</string>
     <string name="host_display_extended">Mở rộng — giữ màn hình PC làm màn hình chính</string>
-    <string name="host_display_extended_isolated">Mở rộng và tách biệt — PC vẫn là màn hình chính</string>
+    <string name="host_display_extended_isolated">Mở rộng và tách biệt — màn hình PC vẫn là màn hình chính</string>
     <string name="host_display_extended_primary_isolated">Mở rộng và tách biệt — màn hình ảo là màn hình chính</string>
     <string name="host_display_physical">Màn hình vật lý (không có màn hình ảo)</string>
     <string name="host_display_save">Lưu chế độ hiển thị</string>
-    <string name="host_display_explanation">Chọn chế độ rồi nhấn Lưu chế độ hiển thị; thay đổi áp dụng từ luồng tiếp theo.\n\nDùng cài đặt của PC theo cấu hình máy chủ. Độc quyền tắt màn hình vật lý khi phát. Mở rộng giữ màn hình vật lý bật; chọn màn hình ảo hay màn hình PC làm màn hình chính (nơi game mở). Các chế độ tách biệt đặt màn hình ảo ngoài tầm con trỏ. Màn hình vật lý phát trực tiếp màn hình của bạn.\n\nCần máy chủ hỗ trợ; trên PC khác, Màn hình ảo kiểm soát hành vi này.</string>
+    <string name="host_display_explanation">Chọn chế độ rồi nhấn Lưu chế độ hiển thị; thay đổi áp dụng từ stream tiếp theo.\n\nDùng cài đặt của PC làm theo cấu hình trên PC. Độc quyền tắt các màn hình vật lý khi stream. Mở rộng vẫn bật màn hình vật lý; bạn chọn màn hình ảo hay màn hình PC làm màn hình chính (nơi trò chơi mở ra). Các chế độ tách biệt đặt màn hình ảo ngoài tầm con trỏ. Màn hình vật lý stream trực tiếp màn hình của bạn.\n\nCần PC hỗ trợ; trên các PC khác, cài đặt Màn hình ảo quyết định việc này.</string>
     <string name="host_administration_menu">Mở giao diện web của PC</string>
-    <string name="host_administration_help">Quản lý ứng dụng, thiết bị đã ghép đôi và cài đặt stream của PC trong giao diện web. Đăng nhập bằng tài khoản riêng của giao diện web; ghép đôi không đăng nhập cho bạn. Truy cập từ xa cần cổng giao diện web có thể truy cập được.\n\n%1$s</string>
+    <string name="host_administration_help">Quản lý ứng dụng, thiết bị đã ghép đôi và cài đặt stream của PC trong giao diện web. Hãy đăng nhập bằng tài khoản riêng của giao diện web; việc ghép đôi không tự đăng nhập cho bạn. Để truy cập từ xa, cổng của giao diện web phải truy cập được từ bên ngoài.\n\n%1$s</string>
     <string name="host_administration_open">Mở trong trình duyệt</string>
     <string name="host_administration_no_browser">Không có trình duyệt nào mở được giao diện web của PC. Hãy sao chép địa chỉ và mở trên thiết bị khác.</string>
 </resources>

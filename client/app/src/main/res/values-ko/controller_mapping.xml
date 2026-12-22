@@ -2,8 +2,8 @@
 <resources>
     <string name="controller_mapping_title">버튼 리매핑</string>
     <string name="controller_mapping_summary">버튼과 스틱을 다시 매핑하거나, 게임에 버튼 아이콘이 잘못 표시될 때 PC에 보고되는 컨트롤러 유형을 변경합니다.</string>
-    <string name="controller_mapping_intro">“버튼 매핑”을 탭한 후 다시 매핑할 컨트롤러 버튼을 누르세요.\n변경 사항은 다음 스트림부터 적용됩니다.</string>
-    <string name="controller_mapping_waiting">컨트롤러를 연결한 후 “버튼 매핑”을 탭하세요.</string>
+    <string name="controller_mapping_intro">‘버튼 매핑’을 탭한 후 다시 매핑할 컨트롤러 버튼을 누르세요.\n변경 사항은 다음 스트림부터 적용됩니다.</string>
+    <string name="controller_mapping_waiting">컨트롤러를 연결한 후 ‘버튼 매핑’을 탭하세요.</string>
     <string name="controller_mapping_unnamed">컨트롤러</string>
     <string name="controller_mapping_none">모든 버튼이 기본 매핑을 사용합니다.</string>
     <string name="controller_mapping_row">%1$s 전송</string>
@@ -19,7 +19,7 @@
     <string name="controller_button_number">버튼 %1$d</string>
     <string name="controller_button_touchpad">터치패드 클릭</string>
     <string name="controller_button_misc">공유 / 캡처</string>
-    <string name="controller_button_paddle">후면 버튼 %1$d</string>
+    <string name="controller_button_paddle">패들 %1$d</string>
     <string name="controller_connect_as">연결 유형</string>
     <string name="controller_connect_as_automatic">자동</string>
     <string name="controller_connect_as_xbox_summary">Xbox (모션 센서 및 터치패드 없음)</string>

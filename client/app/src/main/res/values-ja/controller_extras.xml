@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Controller and keyboard options -->
-    <string name="title_checkbox_mouse_emulation_fixed_step">ステップ移動コントローラーマウス</string>
-    <string name="summary_checkbox_mouse_emulation_fixed_step">コントローラーのマウスモードで X を押しながら操作すると、細かい UI 用に固定ピクセル単位でカーソルを動かせます。Y でステップ幅 (1-128 px) を切り替えます。</string>
+    <string name="title_checkbox_mouse_emulation_fixed_step">コントローラーマウスのステップ移動</string>
+    <string name="summary_checkbox_mouse_emulation_fixed_step">コントローラーのマウスモードで X を押しながら操作すると、細かい UI 用に固定ピクセル単位でカーソルを動かせます。Y でステップ幅（1～128 px）を切り替えます。</string>
     <string name="title_checkbox_capture_system_keys">システムキーを送信</string>
     <string name="title_checkbox_back_as_meta">キーボードの戻るキーで Windows キーを送信</string>
-    <string name="summary_checkbox_back_as_meta">物理キーボードの Back キーを Esc ではなく Windows キーに割り当てます。Android の戻るジェスチャーとコントロールセンターのホットキーは引き続き機能します。</string>
+    <string name="summary_checkbox_back_as_meta">物理キーボードの戻るキーを Esc ではなく Windows キーに割り当てます。Android の戻るジェスチャーとコントロールセンターのショートカットキーは引き続き機能します。</string>
     <string name="title_checkbox_right_alt_as_meta">右 Alt を Windows キーとして使用</string>
     <string name="summary_checkbox_right_alt_as_meta">右 Alt を Windows/Command キーに割り当てます。特殊文字入力に AltGr が必要な場合はオフのままにしてください。</string>
     <string name="title_checkbox_keyboard_follows_text_fields">テキスト入力欄でキーボードを自動表示</string>
-    <string name="summary_checkbox_keyboard_follows_text_fields">PC 上のテキスト入力欄にフォーカスすると自動で画面キーボードを開き、終了後に閉じます。PC の対応が必要です。</string>
+    <string name="summary_checkbox_keyboard_follows_text_fields">PC 上のテキスト入力欄が選択されると画面キーボードを自動で開き、終わると閉じます。PC の対応が必要です。</string>
 
     <!-- Controller test page -->
-    <string name="controller_test_title">コントローラのテスト</string>
+    <string name="controller_test_title">コントローラーのテスト</string>
     <string name="controller_test_summary">ボタン押下、スティック操作、トリガー、振動、ライト、モーションセンサーをリアルタイムでテストします。</string>
-    <string name="controller_test_open">コントローラをテスト</string>
+    <string name="controller_test_open">コントローラーをテスト</string>
     <string name="controller_test_hint">ボタンを押したりスティックを動かしたりしてください。十字キーと A でもこのページ内を移動できます。終了するには B か Back を 1 秒間長押しします。</string>
-    <string name="controller_test_waiting">コントローラを接続して、いずれかのボタンを押してください。</string>
-    <string name="controller_test_waiting_short">コントローラがまだありません。</string>
-    <string name="controller_test_usb_device">USB コントローラ %1$s (Nightjar USB ドライバ)</string>
+    <string name="controller_test_waiting">コントローラーを接続して、いずれかのボタンを押してください。</string>
+    <string name="controller_test_waiting_short">コントローラーがまだありません。</string>
+    <string name="controller_test_usb_device">USB コントローラー %1$s（Nightjar USB ドライバー）</string>
     <string name="controller_test_buttons">ボタン</string>
     <string name="controller_test_pressed">押下中: %1$s</string>
     <string name="controller_test_pressed_none">何も押されていません</string>
@@ -32,7 +32,7 @@
     <string name="controller_test_rumble_left_trigger">左トリガー</string>
     <string name="controller_test_rumble_right_trigger">右トリガー</string>
     <string name="controller_test_rumble_stop">停止</string>
-    <string name="controller_test_rumble_disabled_note">[振動を無効化] がオンなので、ストリーム中は振動しません。このテストでは振動します。</string>
+    <string name="controller_test_rumble_disabled_note">「振動」が「オフ」なので、ストリーム中は振動しません。このテストでは振動します。</string>
     <string name="controller_test_lights">ライト</string>
     <string name="controller_test_light_red">赤</string>
     <string name="controller_test_light_green">緑</string>
@@ -41,16 +41,16 @@
     <string name="controller_test_light_reset">リセット</string>
     <string name="controller_test_motion">モーションセンサー</string>
     <string name="controller_test_motion_values">ジャイロ\n%1$s\n加速度センサー\n%2$s</string>
-    <string name="controller_test_waiting_motion">コントローラを動かしてください</string>
+    <string name="controller_test_waiting_motion">コントローラーを動かしてください</string>
     <string name="controller_test_touchpad">タッチパッド</string>
     <string name="controller_test_touch_none">タッチパッドに触れると位置が表示されます。</string>
     <string name="controller_test_touch_at">指の位置: 横 %1$d%%、縦 %2$d%%</string>
     <string name="controller_test_misc">Share</string>
-    <string name="controller_test_not_available">このコントローラでは利用できません。</string>
+    <string name="controller_test_not_available">このコントローラーでは利用できません。</string>
     <string name="controller_test_needs_android_12">Android 12 以降が必要です。</string>
 
     <!-- USB Switch Pro driver -->
-    <string name="title_usb_switch_pro">USB Switch Pro ドライバ</string>
+    <string name="title_usb_switch_pro">USB Switch Pro ドライバー</string>
     <string name="summary_usb_switch_pro">有線 Switch Pro のジャイロ、振動、Home、キャプチャーボタンに Nightjar の USB ドライバーを使います。Bluetooth では通常の Android 入力を使用します。</string>
     <string name="usb_switch_pro_denied">USB にアクセスできないため、Switch Pro Controller は Android の入力を使用します。\n再試行するにはケーブルを接続し直してください。</string>
     <string name="title_seekbar_mouse_emulation_sensitivity">コントローラーマウス感度</string>

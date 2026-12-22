@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_rumble_feel">Вібрація</string>
-    <string name="summary_list_rumble_feel">Регулює силу вібрації. Стандартна використовує оригінальну вібрацію гри; Сильна підсилює слабку вібрацію на малих моторах, М’яка пом’якшує різку вібрацію.</string>
+    <string name="summary_list_rumble_feel">Регулює силу вібрації. «Стандартна» — оригінальна вібрація гри; «Сильна» підсилює слабку вібрацію для малих моторів, «М’яка» пом’якшує різку.</string>
     <string name="rumble_feel_standard">Стандартна</string>
     <string name="rumble_feel_strong">Сильна</string>
     <string name="rumble_feel_subtle">М’яка</string>

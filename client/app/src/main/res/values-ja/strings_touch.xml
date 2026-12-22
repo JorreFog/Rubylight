@@ -3,7 +3,7 @@
     <string name="stream_touch_off_help">タッチはオフです。戻るジェスチャーまたは戻るボタンでコントロールセンターを開きます。</string>
     <string name="title_local_cursor_speed">ローカルカーソルの速度</string>
     <string name="title_trackpad_acceleration">トラックパッドの加速</string>
-    <string name="summary_trackpad_acceleration">ゆっくりスワイプすると精密に狙え、速くスワイプすると大きく移動します。1:1 の動きにするにはオフにしてください（次回配信から適用）。</string>
+    <string name="summary_trackpad_acceleration">ゆっくりスワイプすると精密に狙え、速くスワイプすると大きく移動します。1:1 の動きにするにはオフにしてください（次のストリームから適用）。</string>
     <string-array name="trackpad_acceleration_curve_names">
         <item>@string/settings_choice_off</item>
         <item>弱</item>
@@ -11,7 +11,7 @@
         <item>強</item>
     </string-array>
     <string name="title_trackpad_momentum">トラックパッドのフリック慣性</string>
-    <string name="summary_trackpad_momentum">素早いフリック後にカーソルが少し滑るようにし、再タッチで即停止します。トラックパッドとローカルカーソルモードに適用されます。</string>
+    <string name="summary_trackpad_momentum">素早くフリックした後にカーソルが少し滑るようにします。もう一度触れるとすぐに止まります。「トラックパッド」と「ローカルカーソル」のモードに適用されます。</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
         <item>短い</item>
@@ -19,7 +19,7 @@
         <item>長い</item>
     </string-array>
     <string name="title_trackpad_area">トラックパッドの範囲</string>
-    <string name="summary_trackpad_area">トラックパッドとローカルカーソルのジェスチャーを受け付ける画面領域です。片側のみ選ぶともう片方の親指を楽に置けます。</string>
+    <string name="summary_trackpad_area">「トラックパッド」と「ローカルカーソル」のジェスチャーを受け付ける画面の範囲です。片側だけを選ぶと、もう片方の親指を画面に置いておけます。</string>
     <string-array name="trackpad_area_names">
         <item>画面全体</item>
         <item>右半分</item>
@@ -28,7 +28,7 @@
         <item>上半分</item>
     </string-array>
     <string name="title_three_finger_tap">3 本指タップ</string>
-    <string name="summary_three_finger_tap">素早い3本指タップの動作です。Android キーボード、PC キーボード（Fキー/Ctrl/Win 付き）、キーボードとマウスパネル、中クリック、またはオフ。</string>
+    <string name="summary_three_finger_tap">3 本指で素早くタップしたときの動作です。システムキーボード、PC キーボード（F キー/Ctrl/Win 付き）、キーボードとマウスのパネル、中クリック、オフから選べます。</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
         <item>中クリック</item>
@@ -37,12 +37,12 @@
         <item>@string/pc_keyboard_title</item>
     </string-array>
     <string name="stream_cursor_shape_rejected">Nightjar は PC のカーソル形状を描画できないため、標準の矢印を表示します。</string>
-    <string name="title_four_finger_tap">4本指タップ</string>
-    <string name="summary_four_finger_tap">素早い4本指タップの動作です。Android キーボード、PC キーボード（Fキー/Ctrl/Win 付き）、キーボードとマウスパネル、中クリック、またはオフ。</string>
-    <string name="title_multi_touch_finger_taps">マルチタッチモード中の指タップ</string>
-    <string name="title_finger_tap_on_cancel">キャンセルされたマルチフィンガータップを回復</string>
-    <string name="summary_finger_tap_on_cancel">Android がジェスチャーを途中でキャンセルしても3本指・4本指タップを実行します。マルチフィンガータップが反応しない場合のみオンにしてください。</string>
-    <string name="summary_multi_touch_finger_taps">マルチタッチモード中に3本指・4本指タップを PC へ送らず、ショートカットとして動作させます。</string>
-    <string name="title_pinch_to_zoom">ピンチしてズーム</string>
-    <string name="summary_pinch_to_zoom">タッチモード中に2本指のピンチでいつでも拡大縮小・移動できます。2本指ジェスチャーをスクロール専用にする場合はオフのままにしてください。</string>
+    <string name="title_four_finger_tap">4 本指タップ</string>
+    <string name="summary_four_finger_tap">4 本指で素早くタップしたときの動作です。システムキーボード、PC キーボード（F キー/Ctrl/Win 付き）、キーボードとマウスのパネル、中クリック、オフから選べます。</string>
+    <string name="title_multi_touch_finger_taps">マルチタッチモードでの指タップ</string>
+    <string name="title_finger_tap_on_cancel">キャンセルされた複数指タップも実行</string>
+    <string name="summary_finger_tap_on_cancel">Android がジェスチャーを途中でキャンセルしても、3 本指・4 本指タップの動作を実行します。複数指でのタップが反応しない場合のみオンにしてください。</string>
+    <string name="summary_multi_touch_finger_taps">マルチタッチモード中に 3 本指・4 本指タップを PC へ送らず、ショートカットとして動作させます。</string>
+    <string name="title_pinch_to_zoom">ピンチでズーム</string>
+    <string name="summary_pinch_to_zoom">タッチモードが「マルチタッチ」と「タッチオフ」以外のとき、2 本指のピンチでいつでもストリームを拡大・移動できます。2 本指ジェスチャーをスクロール専用にする場合はオフのままにしてください。</string>
 </resources>

@@ -237,7 +237,7 @@ fn a_chosen_bitrate_below_pyrowaves_minimum_is_warned_in_the_settings() {
     assert_eq!(
         german.as_deref(),
         Some(
-            "PyroWave liegt unter dem Niveau, auf dem die Testbilder des Projekts Details behielten: 187 Mbit/s oder mehr bei 1920x1080, 60 fps. Text und Texturen können Details verlieren; erhöhe die Bitrate oder nutze HEVC oder AV1."
+            "PyroWave liegt unter dem Niveau, auf dem die Testbilder des Projekts Details behielten: 187 Mbit/s oder mehr bei 1920x1080, 60 FPS. Text und Texturen können Details verlieren; erhöhe die Bitrate oder nutze HEVC oder AV1."
         )
     );
     assert_eq!(
@@ -307,7 +307,7 @@ fn a_pyrowave_link_notice_names_the_mode_the_rate_and_the_link() {
     });
     assert_eq!(
         german,
-        "PyroWave bei 3840×2160 mit 120 fps verlangt 1493 Mbps; das kann mehr sein, als diese Verbindung trägt (900 Mbps). Senke die Auflösung oder Bildrate oder nutze HEVC oder AV1."
+        "PyroWave bei 3840×2160 mit 120 FPS verlangt 1493 Mbit/s; das ist vielleicht mehr, als diese Verbindung schafft (900 Mbit/s). Senke die Auflösung oder Bildrate oder nutze HEVC oder AV1."
     );
     // 1080p60 is far under the unknown link's cap, and a chosen rate above it is named too.
     assert_eq!(
@@ -902,7 +902,7 @@ fn a_codec_this_device_does_not_decode_is_told_with_the_one_streamed() {
     });
     assert_eq!(
         german.map(|(_, n)| n).as_deref(),
-        Some("Dieses Gerät decodiert HEVC nicht, daher nutzt Nightjar H.264.")
+        Some("Dieses Gerät dekodiert HEVC nicht, daher nutzt Nightjar H.264.")
     );
 }
 
@@ -972,7 +972,7 @@ fn packed_full_chroma_on_av1_that_streams_hevc_is_told() {
     assert_eq!(
         german.map(|(_, n)| n).as_deref(),
         Some(
-            "4:4:4-Vollfarbe kann AV1 mit diesem PC und Gerät nicht nutzen, daher nutzt Nightjar HEVC."
+            "4:4:4-Vollfarbe geht mit diesem PC und Gerät nicht mit AV1, daher nutzt Nightjar HEVC."
         )
     );
 }

@@ -3,13 +3,13 @@
     <string name="stream_auto_bitrate_help">Ajusta a taxa de bits à sua conexão.\nSalvo para este PC; alterações manuais a desativam.</string>
     <string name="stream_pyrowave_bitrate_help">Ajusta o PyroWave automaticamente para este PC.\nA taxa de bits manual desativa isto.</string>
     <string name="stream_auto_bitrate_failed">Falha temporária ao atualizar a taxa de bits. Tentando novamente de forma automática.</string>
-    <string name="stream_auto_bitrate_unavailable">Este PC não informa a taxa de bits da transmissão. Taxa de bits adaptativa está desativada nesta transmissão.</string>
+    <string name="stream_auto_bitrate_unavailable">Este PC não informa a taxa de bits da transmissão. A Taxa de bits adaptativa está desativada nesta transmissão.</string>
     <string name="stream_auto_bitrate_status">Taxa de bits atual: %1$.1f Mbps</string>
     <string name="stream_bitrate_busy">PC ocupado. Tente novamente em instantes.</string>
     <string name="stream_host_abr_failed">O PC não iniciou a taxa de bits automática: %1$s</string>
     <string name="title_auto_bitrate">Taxa de bits adaptativa</string>
     <string name="title_thermal_protection">Proteção térmica</string>
-    <string name="dialog_thermal_protection">Reduz taxa de bits e resolução quando o dispositivo aquece (requer Taxa de bits adaptativa Agressiva ou Qualidade adaptativa). Ative se o dispositivo superaquecer.</string>
+    <string name="dialog_thermal_protection">Reduz a taxa de bits e a resolução quando este dispositivo esquenta (requer a Taxa de bits adaptativa em Agressivo ou a Qualidade adaptativa). Ative se o dispositivo superaquecer.</string>
     <string name="title_automatic_bitrate">Taxa de bits automática</string>
-    <string name="dialog_automatic_bitrate">Escolhe automaticamente uma taxa de bits ideal para sua resolução, taxa de quadros e codec. Desative para definir uma taxa de bits personalizada.</string>
+    <string name="dialog_automatic_bitrate">Escolhe automaticamente uma taxa de bits adequada à sua resolução, taxa de quadros e codec. Desative para definir uma taxa de bits personalizada.</string>
 </resources>

@@ -7,5 +7,5 @@
     <string name="network_grace_20">20 秒</string>
     <string name="network_grace_30">30 秒</string>
     <string name="network_grace_60">60 秒</string>
-    <string name="network_grace_gave_up">接続が途切れた時間が %1$d 秒の許容時間を超えたか、PC がセッションを終了しました。PC が先にあきらめた場合は、PC 側のクライアントタイムアウトも延ばしてください。</string>
+    <string name="network_grace_gave_up">接続が途切れた時間が %1$d 秒の許容時間を超えたか、PC がセッションを終了しました。PC が先に接続を打ち切った場合は、PC 側のクライアントタイムアウトも延ばしてください。</string>
 </resources>

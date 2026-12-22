@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Controller and keyboard options -->
-    <string name="title_checkbox_mouse_emulation_fixed_step">Покрокова миша контролера</string>
-    <string name="summary_checkbox_mouse_emulation_fixed_step">У режимі миші контролера утримуйте X, щоб зміщувати курсор фіксованими кроками в пікселях для дрібних елементів. Натискайте Y для зміни кроку (1-128 px).</string>
+    <string name="title_checkbox_mouse_emulation_fixed_step">Покрокова миша з контролера</string>
+    <string name="summary_checkbox_mouse_emulation_fixed_step">У режимі миші з контролера утримуйте X, щоб зміщувати курсор фіксованими кроками й точно влучати в дрібні елементи. Натискайте Y, щоб змінити крок (1–128 пікс.).</string>
     <string name="title_checkbox_capture_system_keys">Надсилати системні клавіші</string>
     <string name="title_checkbox_back_as_meta">«Назад» на клавіатурі як клавіша Windows</string>
-    <string name="summary_checkbox_back_as_meta">Призначити клавішу «Назад» фізичної клавіатури як клавішу Windows замість Esc. Жест «Назад» Android і гаряча клавіша Центру керування працюватимуть далі.</string>
+    <string name="summary_checkbox_back_as_meta">Клавіша «Назад» фізичної клавіатури працюватиме як клавіша Windows замість Esc. Жест «Назад» в Android і гаряча клавіша Центру керування працюють як раніше.</string>
     <string name="title_checkbox_right_alt_as_meta">Правий Alt як клавіша Windows</string>
-    <string name="summary_checkbox_right_alt_as_meta">Призначити правий Alt як клавішу Windows/Command. Залиште вимкненим, якщо потрібен AltGr для введення спецсимволів.</string>
-    <string name="title_checkbox_keyboard_follows_text_fields">Автовідкриття клавіатури в полях тексту</string>
-    <string name="summary_checkbox_keyboard_follows_text_fields">Автоматично відкриває екранну клавіатуру при фокусі на текстовому полі на ПК і закриває після. Потрібна підтримка ПК.</string>
+    <string name="summary_checkbox_right_alt_as_meta">Правий Alt працюватиме як клавіша Windows/Command. Залиште вимкненим, якщо вводите спецсимволи через AltGr.</string>
+    <string name="title_checkbox_keyboard_follows_text_fields">Автоматично відкривати клавіатуру в текстових полях</string>
+    <string name="summary_checkbox_keyboard_follows_text_fields">Автоматично відкриває екранну клавіатуру, коли на ПК вибрано текстове поле, і потім закриває її. Потрібна підтримка ПК.</string>
 
     <!-- Controller test page -->
     <string name="controller_test_title">Перевірка контролера</string>
-    <string name="controller_test_summary">Перевірте наживо натискання кнопок, рух стіків, курки, вібрацію, підсвітку та датчики руху.</string>
+    <string name="controller_test_summary">Перевірте наживо натискання кнопок, рух стіків, тригери, вібрацію, підсвічування та датчики руху.</string>
     <string name="controller_test_open">Перевірити контролер</string>
-    <string name="controller_test_hint">Натискайте кнопки й рухайте стіки. Хрестовина й A також переміщують цією сторінкою; щоб вийти, утримуйте B або Back одну секунду.</string>
+    <string name="controller_test_hint">Натискайте кнопки й рухайте стіки. Хрестовина та A також працюють на цій сторінці; щоб вийти, утримуйте B або Back одну секунду.</string>
     <string name="controller_test_waiting">Підключіть контролер і натисніть будь-яку кнопку.</string>
-    <string name="controller_test_waiting_short">Контролер ще не знайдено.</string>
+    <string name="controller_test_waiting_short">Контролера ще немає.</string>
     <string name="controller_test_usb_device">USB-контролер %1$s (USB-драйвер Nightjar)</string>
     <string name="controller_test_buttons">Кнопки</string>
     <string name="controller_test_pressed">Натиснуто: %1$s</string>
@@ -28,16 +28,16 @@
     <string name="controller_test_rumble_strong">Сильний мотор</string>
     <string name="controller_test_rumble_weak">Слабкий мотор</string>
     <string name="controller_test_rumble_all">Обидва мотори</string>
-    <string name="controller_test_rumble_any">Вібрувати</string>
+    <string name="controller_test_rumble_any">Вібрація</string>
     <string name="controller_test_rumble_left_trigger">Лівий тригер</string>
     <string name="controller_test_rumble_right_trigger">Правий тригер</string>
     <string name="controller_test_rumble_stop">Стоп</string>
-    <string name="controller_test_rumble_disabled_note">Увімкнено «Вимкнути вібрацію», тому трансляції не вібруватимуть. Ці перевірки однаково вібрують.</string>
+    <string name="controller_test_rumble_disabled_note">Увімкнено «Вимкнути вібрацію», тому під час трансляції вібрації не буде. Ці перевірки все одно вібрують.</string>
     <string name="controller_test_lights">Підсвічування</string>
     <string name="controller_test_light_red">Червоний</string>
     <string name="controller_test_light_green">Зелений</string>
     <string name="controller_test_light_blue">Синій</string>
-    <string name="controller_test_light_off">Вимк.</string>
+    <string name="controller_test_light_off">Вимкнено</string>
     <string name="controller_test_light_reset">Скинути</string>
     <string name="controller_test_motion">Датчики руху</string>
     <string name="controller_test_motion_values">Гіроскоп\n%1$s\nАкселерометр\n%2$s</string>
@@ -51,8 +51,8 @@
 
     <!-- USB Switch Pro driver -->
     <string name="title_usb_switch_pro">Драйвер Switch Pro через USB</string>
-    <string name="summary_usb_switch_pro">Використовувати USB-драйвер Nightjar для гіроскопа, вібрації та кнопок Home і Capture дротового Switch Pro. Bluetooth використовує стандартне введення Android.</string>
-    <string name="usb_switch_pro_denied">Немає доступу до USB; Switch Pro Controller працює через введення Android.\nПерепідключіть кабель, щоб повторити.</string>
-    <string name="title_seekbar_mouse_emulation_sensitivity">Чутливість миші контролера</string>
-    <string name="summary_seekbar_mouse_emulation_sensitivity">Швидкість курсора в режимі миші контролера. Менші значення полегшують точне наведення.</string>
+    <string name="summary_usb_switch_pro">Використовує USB-драйвер Nightjar для гіроскопа, вібрації та кнопок Home і Capture на Switch Pro, підключеному кабелем. Через Bluetooth діє стандартне введення Android.</string>
+    <string name="usb_switch_pro_denied">Немає доступу до USB; Switch Pro Controller працює через стандартне введення Android.\nПідключіть кабель ще раз, щоб повторити.</string>
+    <string name="title_seekbar_mouse_emulation_sensitivity">Чутливість миші з контролера</string>
+    <string name="summary_seekbar_mouse_emulation_sensitivity">Швидкість курсора в режимі миші з контролера. З меншими значеннями легше точно наводитися.</string>
 </resources>

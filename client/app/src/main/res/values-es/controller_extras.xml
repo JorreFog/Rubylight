@@ -6,7 +6,7 @@
     <string name="title_checkbox_capture_system_keys">Enviar teclas del sistema</string>
     <string name="title_checkbox_back_as_meta">Atrás del teclado envía la tecla Windows</string>
     <string name="summary_checkbox_back_as_meta">Asigna la tecla Atrás de un teclado físico a la tecla Windows en lugar de Esc. El gesto Atrás de Android y el atajo del Centro de control siguen funcionando.</string>
-    <string name="title_checkbox_right_alt_as_meta">Alt derecha como tecla Windows</string>
+    <string name="title_checkbox_right_alt_as_meta">Alt derecho como tecla Windows</string>
     <string name="summary_checkbox_right_alt_as_meta">Asigna Alt derecho a la tecla Windows/Command. Déjalo desactivado si necesitas AltGr para escribir caracteres especiales.</string>
     <string name="title_checkbox_keyboard_follows_text_fields">Abrir teclado automáticamente en campos de texto</string>
     <string name="summary_checkbox_keyboard_follows_text_fields">Abre automáticamente el teclado en pantalla al enfocar un campo de texto en el PC y lo cierra después. Requiere soporte en el PC.</string>
@@ -15,15 +15,15 @@
     <string name="controller_test_title">Prueba del mando</string>
     <string name="controller_test_summary">Prueba en tiempo real botones, sticks, gatillos, vibración, luces y sensores de movimiento.</string>
     <string name="controller_test_open">Probar mando</string>
-    <string name="controller_test_hint">Pulsa botones y mueve los joysticks. La cruceta y A también sirven para moverte por esta página; mantén pulsado B o Back un segundo para salir.</string>
+    <string name="controller_test_hint">Pulsa botones y mueve los sticks. La cruceta y A también sirven para moverte por esta página; mantén pulsado B o Back un segundo para salir.</string>
     <string name="controller_test_waiting">Conecta un mando y pulsa cualquier botón.</string>
     <string name="controller_test_waiting_short">Aún no hay ningún mando.</string>
     <string name="controller_test_usb_device">Mando USB %1$s (controlador USB de Nightjar)</string>
     <string name="controller_test_buttons">Botones</string>
     <string name="controller_test_pressed">Pulsado: %1$s</string>
     <string name="controller_test_pressed_none">Nada pulsado</string>
-    <string name="controller_test_sticks">Joysticks y gatillos</string>
-    <string name="controller_test_stick_values">Joystick izquierdo  %1$+.2f %2$+.2f\nJoystick derecho  %3$+.2f %4$+.2f\nLT %5$d%%  RT %6$d%%</string>
+    <string name="controller_test_sticks">Sticks y gatillos</string>
+    <string name="controller_test_stick_values">Stick izquierdo  %1$+.2f %2$+.2f\nStick derecho  %3$+.2f %4$+.2f\nLT %5$d %%  RT %6$d %%</string>
     <string name="controller_test_rumble">Vibración</string>
     <string name="controller_test_rumble_strong">Motor fuerte</string>
     <string name="controller_test_rumble_weak">Motor débil</string>
@@ -44,8 +44,8 @@
     <string name="controller_test_waiting_motion">Mueve el mando</string>
     <string name="controller_test_touchpad">Panel táctil</string>
     <string name="controller_test_touch_none">Toca el panel táctil para ver dónde.</string>
-    <string name="controller_test_touch_at">Dedo al %1$d%% en horizontal y al %2$d%% en vertical</string>
-    <string name="controller_test_misc">Share</string>
+    <string name="controller_test_touch_at">Dedo al %1$d %% en horizontal y al %2$d %% en vertical</string>
+    <string name="controller_test_misc">Compartir</string>
     <string name="controller_test_not_available">No disponible en este mando.</string>
     <string name="controller_test_needs_android_12">Requiere Android 12 o posterior.</string>
 

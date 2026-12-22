@@ -43,7 +43,7 @@
     <string name="desktop_controls_shortcut_down">아래로 이동</string>
     <string name="desktop_controls_reset">패널 초기화</string>
     <string name="desktop_controls_reset_title">데스크톱 컨트롤을 초기화할까요?</string>
-    <string name="desktop_controls_reset_message">패널의 크기, 모양, 컨트롤을 원래대로 복원합니다. 저장한 키보드 단축키와 스트리밍 설정은 유지됩니다.</string>
+    <string name="desktop_controls_reset_message">패널의 크기, 모양, 컨트롤을 원래대로 되돌립니다. 저장한 키보드 단축키와 스트림 설정은 유지됩니다.</string>
     <string name="desktop_controls_apply">적용</string>
     <string name="desktop_controls_no_shortcuts">아래에서 단축키를 추가하세요. 저장한 단축키는 키보드 단축키 설정과 공유됩니다.</string>
     <string name="desktop_controls_space">스페이스</string>

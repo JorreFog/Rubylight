@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library_search">Rechercher des jeux</string>
-    <string name="library_options">Options bibliothèque</string>
+    <string name="library_options">Options de la bibliothèque</string>
     <string name="library_more_for">Plus d’options pour %1$s</string>
     <string name="library_play">Jouer</string>
     <string name="library_open">Ouvrir la bibliothèque</string>

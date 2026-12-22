@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="touch_layout_title">此游戏的控制按钮</string>
+    <string name="touch_layout_title">此游戏的控件</string>
     <string name="touch_layout_show">显示游戏按钮</string>
     <string name="touch_layout_hide">隐藏游戏按钮</string>
     <string name="touch_layout_add">添加控件</string>

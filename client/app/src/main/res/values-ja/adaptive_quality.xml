@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_adaptive_quality">適応品質</string>
-    <string name="summary_adaptive_quality">混雑・デコード遅延・発熱時に解像度や FPS を自動で下げ、解消後に戻します。ホスト対応が必要で、PyroWave では利用できません。</string>
+    <string name="title_adaptive_quality">画質の自動調整</string>
+    <string name="summary_adaptive_quality">回線の混雑、デコードの遅れ、発熱が起きると解像度や FPS を自動で下げ、解消すると元に戻します。ホストの対応が必要です。PyroWave では利用できません。</string>
     <string name="title_adaptive_quality_min_resolution">最小解像度</string>
-    <string name="summary_adaptive_quality_min_resolution">適応品質で下げる最低解像度です。</string>
+    <string name="summary_adaptive_quality_min_resolution">画質の自動調整で下げる解像度の下限です。</string>
     <string name="title_adaptive_quality_min_fps">最小フレームレート</string>
-    <string name="summary_adaptive_quality_min_fps">適応品質で下げる最低フレームレートです。</string>
+    <string name="summary_adaptive_quality_min_fps">画質の自動調整で下げるフレームレートの下限です。</string>
     <string name="quality_off">オフ</string>
     <string name="quality_motion">動きを優先</string>
     <string name="quality_detail">精細さを優先</string>
-    <string name="quality_battery">バッテリーを長持ち</string>
+    <string name="quality_battery">バッテリーを優先</string>
     <string name="quality_use_settings">アプリの設定を使用</string>
     <string name="quality_about">仕組み</string>
-    <string name="quality_stream_help">この PC 用に保存されます。[動き] は先に解像度を、[精細さ] は先に FPS を下げます。[バッテリー] は最小値の範囲内で、処理を最大 60 FPS、短辺 1080 ピクセルまで徐々に制限します。コーデック、HDR、ディスプレイの選択はネゴシエートされたまま変わりません。</string>
-    <string name="quality_unavailable">適応品質はオフです：この PC またはデバイスはストリーム中に解像度とフレームレートを変更できません。</string>
-    <string name="quality_request_failed">適応品質を停止しました：PC が新しい解像度を適用できませんでした。コントロールセンターで別のモードを選んでください。</string>
-    <string name="quality_status">適応品質：%1$s · %2$d × %3$d · 目標 %4$d FPS</string>
+    <string name="quality_stream_help">この PC 用に保存されます。「動きを優先」は先に解像度を、「精細さを優先」は先に FPS を下げます。「バッテリーを優先」は、設定した下限の範囲内で、最大 60 FPS、短辺 1080 ピクセルまで処理を徐々に抑えます。コーデック、HDR、ディスプレイの選択は接続時に決まったままです。</string>
+    <string name="quality_unavailable">画質の自動調整はオフです。この PC またはデバイスは、ストリーミング中に解像度とフレームレートを変更できません。</string>
+    <string name="quality_request_failed">画質の自動調整を停止しました。PC が新しい解像度を適用できませんでした。コントロールセンターで別のモードを選んでください。</string>
+    <string name="quality_status">画質の自動調整: %1$s · %2$d × %3$d · 目標 %4$d FPS</string>
 </resources>

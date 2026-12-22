@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="host_update_available">Atualização do Rubylight %1$s disponível</string>
-    <string name="host_update_stream_notice">O Rubylight %1$s está disponível. Atualize-o na interface web do PC, em “Settings”.</string>
+    <string name="host_update_stream_notice">O Rubylight %1$s está disponível. Atualize-o na interface web do PC, em “Configurações”.</string>
     <string name="update_stream_notice">O Nightjar %1$s está disponível. Abra as configurações do Nightjar para atualizar.</string>
     <string name="title_check_updates">Verificar atualizações automaticamente</string>
     <string name="summary_check_updates">Verifica atualizações automaticamente ao iniciar sem instalar nada sozinho.</string>
@@ -29,10 +29,10 @@
     <string name="update_error_install_start">Não foi possível iniciar a atualização.</string>
     <string name="update_error_install">Não foi possível instalar a atualização: %1$s</string>
     <string name="update_error_install_blocked">O Android não abriu a tela de instalação. Tente a atualização novamente.</string>
-    <string name="host_update_pill">Atualizar %1$s</string>
-    <string name="host_update_pill_a11y">Atualizar o aplicativo de transmissão em %1$s para %2$s</string>
+    <string name="host_update_pill">Atualizar para %1$s</string>
+    <string name="host_update_pill_a11y">Atualizar o app de transmissão em %1$s para %2$s</string>
     <string name="host_update_stream_notice_in_app">O Rubylight %1$s está disponível. Atualize pela Central de controle ou pelo cartão do PC.</string>
     <string name="host_update_stream_action">Atualizar host para %1$s</string>
-    <string name="host_update_stream_detail">Encerra a transmissão e reinicia o aplicativo de transmissão do PC</string>
-    <string name="host_update_stream_confirm">Isso encerra sua transmissão e reinicia o aplicativo de transmissão do PC para instalar a versão %1$s.</string>
+    <string name="host_update_stream_detail">Encerra a transmissão e reinicia o app de transmissão do PC</string>
+    <string name="host_update_stream_confirm">Isso encerra sua transmissão e reinicia o app de transmissão do PC para instalar a versão %1$s.</string>
 </resources>

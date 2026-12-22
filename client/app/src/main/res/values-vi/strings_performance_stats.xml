@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stats_decode_submission">Gửi từ CPU: %1$s ms · Chờ hiển thị: %2$s ms</string>
-    <string name="perf_overlay_pyrowave_submit">Thời gian gửi từ CPU: %1$s ms</string>
+    <string name="stats_decode_submission">Gửi giải mã từ CPU: %1$s ms · Chờ hiển thị: %2$s ms</string>
+    <string name="perf_overlay_pyrowave_submit">Thời gian gửi giải mã từ CPU: %1$s ms</string>
     <string name="latency_pyrowave_completed_decode">Giải mã hoàn tất</string>
     <string name="stats_waiting">Đang chờ thống kê stream…</string>
     <string name="stats_frame_rates">Kết xuất: %1$s FPS · Nhận: %2$s FPS</string>
     <string name="stats_throughput">Dữ liệu video: %1$s Mbps · Mất gói: %2$s%%</string>
     <string name="stats_wire">Trên đường truyền: %1$s Mbps gồm FEC và âm thanh</string>
     <string name="stats_network">RTT mạng: %1$s ms (±%2$s ms)</string>
-    <string name="stats_host">Xử lý trên máy chủ: %1$s ms</string>
-    <string name="stats_host_network">Máy chủ kèm gửi: %1$s ms</string>
+    <string name="stats_host">Xử lý trên PC: %1$s ms</string>
+    <string name="stats_host_network">PC gồm cả gửi: %1$s ms</string>
     <string name="stats_client">Giải mã: %1$s ms · Chờ hiển thị: %2$s ms</string>
     <string name="hardware_title">Phần cứng PC (tất cả GPU)</string>
     <string name="hardware_cpu">CPU của PC: %1$s%%</string>
-    <string name="hardware_gpu_summary">GPU của PC %1$d: %2$s%% · %3$s °C · %4$s W</string>
+    <string name="hardware_gpu_summary">GPU %1$d của PC: %2$s%% · %3$s °C · %4$s W</string>
     <string name="hardware_gpu_summary_named">%1$s: %2$s%% · %3$s °C · %4$s W</string>
     <string name="hardware_sample">Mẫu từ PC: %1$d ms kể từ Unix epoch · Chu kỳ: %2$d ms</string>
     <string name="hardware_gpu_name">GPU %1$d · %2$s</string>

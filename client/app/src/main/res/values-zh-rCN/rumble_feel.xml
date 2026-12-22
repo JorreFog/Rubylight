@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_rumble_feel">振动</string>
-    <string name="summary_list_rumble_feel">调整震动强度。标准保持游戏原始震动；强可增强小马达的微弱震动；柔和可减轻过强震动。</string>
+    <string name="summary_list_rumble_feel">调整振动强度。“标准”保持游戏的原始振动；“强”可增强小马达的微弱振动；“柔和”可减轻过强的振动。</string>
     <string name="rumble_feel_standard">标准</string>
     <string name="rumble_feel_strong">强</string>
     <string name="rumble_feel_subtle">柔和</string>

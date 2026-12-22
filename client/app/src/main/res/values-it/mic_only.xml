@@ -5,7 +5,7 @@
     <string name="mic_only_on">Microfono attivo</string>
     <string name="mic_only_paused_call">In pausa per una chiamata</string>
     <string name="mic_only_stop">Interrompi</string>
-    <string name="mic_only_stopped">Microfono spento</string>
+    <string name="mic_only_stopped">Microfono disattivato</string>
     <string name="mic_only_failed">Connessione a %1$s terminata</string>
     <string name="mic_only_denied">Nessun accesso al microfono</string>
     <string name="mic_only_unavailable">Microfono non disponibile</string>

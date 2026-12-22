@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="touch_presets_send_pc">タッチプリセットをPCに送信</string>
-    <string name="touch_presets_from_pc">PCからタッチプリセットを読み込む</string>
-    <string name="touch_presets_none_pc">PCの転送フォルダーに .njpresets ファイルがありません。</string>
+    <string name="touch_presets_send_pc">タッチプリセットを PC に送信</string>
+    <string name="touch_presets_from_pc">PC からタッチプリセットをインポート</string>
+    <string name="touch_presets_none_pc">PC の転送フォルダーに .njpresets ファイルがありません。</string>
 </resources>

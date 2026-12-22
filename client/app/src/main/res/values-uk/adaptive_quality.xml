@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_adaptive_quality">Адаптивна якість</string>
-    <string name="summary_adaptive_quality">Автоматично знижує роздільну здатність або FPS під час перевантаження мережі, повільного декодування чи нагрівання, а потім відновлює. Потрібна підтримка хоста; недоступно з PyroWave.</string>
-    <string name="title_adaptive_quality_min_resolution">Мінімальна роздільна здатність</string>
-    <string name="summary_adaptive_quality_min_resolution">Найнижча роздільність, до якої опускатиметься Адаптивна якість.</string>
+    <string name="summary_adaptive_quality">Автоматично знижує роздільність або FPS, коли мережа перевантажена, декодування повільне чи пристрій нагрівається, а потім повертає їх. Потрібна підтримка хоста; недоступно з PyroWave.</string>
+    <string name="title_adaptive_quality_min_resolution">Мінімальна роздільність</string>
+    <string name="summary_adaptive_quality_min_resolution">Найнижча роздільність, до якої знижуватиме «Адаптивна якість».</string>
     <string name="title_adaptive_quality_min_fps">Мінімальна частота кадрів</string>
-    <string name="summary_adaptive_quality_min_fps">Найнижча частота кадрів, до якої опускатиметься Адаптивна якість.</string>
+    <string name="summary_adaptive_quality_min_fps">Найнижча частота кадрів, до якої знижуватиме «Адаптивна якість».</string>
     <string name="quality_off">Вимкнено</string>
     <string name="quality_motion">Плавність руху</string>
     <string name="quality_detail">Деталізація</string>
     <string name="quality_battery">Економія заряду</string>
     <string name="quality_use_settings">Налаштування застосунку</string>
     <string name="quality_about">Як це працює</string>
-    <string name="quality_stream_help">Зберігається для цього ПК. «Плавність руху» спершу знижує роздільну здатність; «Деталізація» спершу знижує FPS. «Економія заряду» поступово обмежує навантаження до 60 FPS і короткої сторони 1080 пікселів, у межах ваших мінімальних значень. Кодек, HDR і вибір дисплея лишаються такими, як узгоджено.</string>
-    <string name="quality_unavailable">Адаптивну якість вимкнено: цей ПК або пристрій не може змінювати роздільну здатність і частоту кадрів під час трансляції.</string>
-    <string name="quality_request_failed">Адаптивну якість зупинено: ПК не зміг застосувати нову роздільну здатність. Виберіть інший режим у Центрі керування.</string>
+    <string name="quality_stream_help">Зберігається для цього ПК. «Плавність руху» спершу знижує роздільність; «Деталізація» спершу знижує FPS. «Економія заряду» поступово обмежує навантаження до 60 FPS і короткої сторони 1080 пікселів, у межах ваших мінімальних значень. Кодек, HDR і вибір дисплея лишаються такими, як узгоджено.</string>
+    <string name="quality_unavailable">Адаптивну якість вимкнено: цей ПК або пристрій не може змінювати роздільність і частоту кадрів під час трансляції.</string>
+    <string name="quality_request_failed">Адаптивну якість зупинено: ПК не зміг застосувати нову роздільність. Виберіть інший режим у Центрі керування.</string>
     <string name="quality_status">Адаптивна якість: %1$s · %2$d × %3$d · ціль %4$d FPS</string>
 </resources>

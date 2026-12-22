@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_dual_screen">Режим двух экранов</string>
-    <string name="summary_checkbox_dual_screen">Дублировать поток на подключённый второй экран (звук и контроллеры остаются на основном). Требует поддержки ПК.</string>
+    <string name="summary_checkbox_dual_screen">Дублирует трансляцию на подключённом втором экране (звук и контроллеры остаются на основном). Требует поддержки ПК.</string>
     <string name="title_resolution_screen2">Разрешение второго экрана</string>
     <string name="summary_resolution_screen2">Разрешение видео, отправляемое на второй экран.</string>
     <string name="resolution_screen2_native">Собственный размер второго экрана</string>

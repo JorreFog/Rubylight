@@ -9,7 +9,7 @@
     <string name="mic_status_unavailable">Mikrofon: kullanılamıyor</string>
     <string name="mic_status_no_permission">Mikrofon: izin gerekli</string>
     <string name="title_list_mic_echo_cancel">Yankı giderme</string>
-    <string name="summary_list_mic_echo_cancel">Akış sesinin mikrofonunuza yankı yapmasını önler. Otomatik kulaklıkta kapanır; yankı sürüyorsa Açık seçin.</string>
+    <string name="summary_list_mic_echo_cancel">Yayın sesinin mikrofonunuza yankı yapmasını önler. Otomatik kulaklıkta kapanır; yankı sürüyorsa Açık seçin.</string>
     <string name="mic_echo_auto">Otomatik</string>
     <string name="mic_echo_on">Açık</string>
     <string name="mic_echo_off">Kapalı</string>
@@ -20,8 +20,8 @@
     <string name="title_seekbar_mic_gain">Mikrofon kazancı</string>
     <string name="summary_seekbar_mic_gain">Bilgisayara göndermeden önce mikrofon ses düzeyini ayarlar.</string>
     <string name="title_checkbox_mic_button">Mikrofon düğmesi</string>
-    <string name="summary_checkbox_mic_button">Mikrofonunuzu tek dokunuşla sessize almak veya açmak için akış üzerinde sürüklenebilir yüzen bir düğme gösterir.</string>
-    <string name="mic_button_mute">Mikrofonu sustur</string>
+    <string name="summary_checkbox_mic_button">Mikrofonunuzu tek dokunuşla sessize almak veya açmak için yayın üzerinde sürüklenebilir, kayan bir düğme gösterir.</string>
+    <string name="mic_button_mute">Mikrofonu sessize al</string>
     <string name="mic_button_unmute">Mikrofonu aç</string>
     <string name="stream_mic_button_show">Mikrofon düğmesini göster</string>
     <string name="stream_mic_button_hide">Mikrofon düğmesini gizle</string>

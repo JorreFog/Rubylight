@@ -22,10 +22,10 @@
     <string name="console_host_offline">Offline</string>
     <string name="console_host_no_library">Giochi non ancora caricati</string>
     <string name="console_empty_title">Ancora nessun PC</string>
-    <string name="console_empty_body">Associa Nightjar a un PC per vedere qui i suoi giochi.</string>
+    <string name="console_empty_body">Accoppia Nightjar con un PC per vedere qui i suoi giochi.</string>
     <string name="console_empty_open_hosts">Vai ai PC</string>
     <string name="console_detail_profile">Impostazioni dello stream</string>
-    <string name="console_detail_replaces">%1$s è in esecuzione. Avviare questo gioco lo chiude.</string>
+    <string name="console_detail_replaces">%1$s è in esecuzione e verrà chiuso se avvii questo gioco.</string>
     <string name="console_profile_values">%1$d × %2$d, %3$d FPS, %4$s Mbps</string>
     <string name="console_profile_main">Impostazioni principali</string>
     <!-- tv-redesign-4 -->
@@ -65,7 +65,7 @@
     <string name="console_wake_timeout">%1$s non si è riattivato in tempo. Controlla che Wake-on-LAN sia configurato e riprova.</string>
     <string name="console_choose_pc">Su quale PC vuoi giocare?</string>
     <string name="pc_status_online">Online</string>
-    <string name="pc_status_not_paired">Non associato</string>
+    <string name="pc_status_not_paired">Non accoppiato</string>
     <string name="pc_action_wake">Riattiva</string>
     <string name="console_filter_only_pc">Mostra solo questo PC nella Home</string>
     <string name="console_filter_all_pcs">Mostra tutti i PC nella Home</string>

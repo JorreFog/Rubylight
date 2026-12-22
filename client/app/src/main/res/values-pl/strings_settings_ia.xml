@@ -17,7 +17,7 @@
     <string name="settings_latency_benchmark_summary">Zmierz lokalne opóźnienie dekodowania i wyświetlania obrazu na tym urządzeniu bez łączenia z komputerem.</string>
     <string name="upscaling_hdr_short">Nieużywane z HDR</string>
     <string name="upscaling_pyrowave_short">PyroWave używa SGSR</string>
-    <string name="settings_touch_mode_help">Touchpad: przeciągnij, aby przesunąć kursor, dotknij, aby kliknąć.\nTouchpad (gesty jak w touchpadzie): dodaje dotknięcie z przeciągnięciem, przewijanie dwoma palcami i bezwładność.\nMysz bezpośrednia: klika w miejscu dotknięcia.\nWielodotyk: wysyła natywne wejście dotykowe (bez obsługi działa jak Mysz bezpośrednia).\nKursor lokalny: rysuje lokalny wskaźnik podążający za palcem; dotknij, aby kliknąć.\nDotyk wyłączony: ignoruje dotyk podczas gry z kontrolerem.</string>
+    <string name="settings_touch_mode_help">Touchpad: przeciągnij, aby przesunąć kursor, dotknij, aby kliknąć.\nTouchpad (gesty jak w touchpadzie): dodaje dotknięcie z przeciągnięciem, przewijanie dwoma palcami i bezwładność.\nMysz bezpośrednia: klika w miejscu dotknięcia.\nWielodotyk: wysyła natywny dotyk (jeśli nie jest obsługiwany, działa jak Mysz bezpośrednia).\nLokalny kursor: rysuje lokalny wskaźnik podążający za palcem; dotknij, aby kliknąć.\nDotyk wyłączony: ignoruje dotyk podczas gry z kontrolerem.</string>
     <string name="resolution_screen">Rozmiar ekranu (%1$s)</string>
     <string name="resolution_screen_cutout">Rozmiar ekranu z pominięciem wycięcia aparatu (%1$s)</string>
     <string name="resolution_screen_portrait">Rozmiar ekranu, pionowo (%1$s)</string>

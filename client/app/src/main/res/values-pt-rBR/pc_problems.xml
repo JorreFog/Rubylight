@@ -6,10 +6,10 @@
     <string name="pc_problem_sound_unavailable">O PC não consegue captar o próprio som agora, por isso a transmissão está sem som. Ele continua tentando. Se o som não voltar, verifique a saída de áudio do PC e reconecte.</string>
     <string name="pc_problem_sound_not_connected">A conexão de som deste dispositivo não chegou ao PC. Reconecte. Se continuar sem som, um firewall ou uma VPN pode estar bloqueando-a.</string>
     <string name="pc_problem_controller_driver">O driver de controle virtual do PC não está funcionando, por isso os jogos não veem seu controle. Reconecte. Se não resolver, execute de novo no PC a instalação do app de transmissão e selecione o driver de controle.</string>
-    <string name="pc_problem_input_not_ready">O PC ainda não está pronto para todos os seus controles. Se isso não mudar em alguns segundos, reconecte.</string>
-    <string name="pc_problem_input_blocked">O Windows no PC recusou parte dos seus comandos. Isso acontece quando o PC está bloqueado ou pede permissão. Entre no PC ou responda à pergunta nele.</string>
-    <string name="pc_problem_input_not_allowed">O PC ignora parte dos comandos deste dispositivo porque as permissões dele não os aceitam. No PC, abra o console do app de transmissão, selecione este dispositivo em “Devices” e permita teclado, mouse ou controles. Depois, reconecte.</string>
-    <string name="pc_problem_games_on_monitor">Os jogos abrem no monitor do PC, e não nesta transmissão. No PC, abra o console do app de transmissão, selecione este dispositivo em “Devices” e defina “Monitor layout while streaming” como “Exclusive”. Depois, reconecte.</string>
+    <string name="pc_problem_input_not_ready">O PC ainda não está pronto para todos os seus comandos. Se isso não mudar em alguns segundos, reconecte.</string>
+    <string name="pc_problem_input_blocked">O Windows no PC recusou parte dos seus comandos. Isso acontece quando o PC está bloqueado ou pede permissão. Faça login no PC ou responda à pergunta nele.</string>
+    <string name="pc_problem_input_not_allowed">O PC ignora parte dos comandos deste dispositivo porque as permissões dele não os aceitam. No PC, abra a interface web do app de transmissão, selecione este dispositivo em “Dispositivos” e permita teclado, mouse ou controles. Depois, reconecte.</string>
+    <string name="pc_problem_games_on_monitor">Os jogos abrem no monitor do PC, e não nesta transmissão. No PC, abra a interface web do app de transmissão, selecione este dispositivo em “Dispositivos” e defina “Layout dos monitores ao transmitir” como “Exclusivo”. Depois, reconecte.</string>
     <string name="stream_problem_sound_off">O som da transmissão está desativado neste dispositivo. Ative-o de novo em “Áudio”.</string>
     <string name="stream_problem_device_volume">O volume deste dispositivo está em zero. Aumente-o para ouvir a transmissão.</string>
 </resources>

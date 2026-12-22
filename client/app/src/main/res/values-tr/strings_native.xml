@@ -26,7 +26,7 @@
     <string name="native_notice_unavailable">Ayarlar şu anda kullanılamıyor. Yeniden deneniyor.</string>
     <string name="native_notice_adlx">Bilgisayar grafik sürücüsü arayüzünü yükleyemedi.</string>
     <string name="native_notice_external">Bazı ayarlar için bilgisayardaki grafik sürücüsünün denetim masasında bir kez kurulum gerekir.</string>
-    <string name="native_notice_host_control">Bu ayarları değiştirmek için bilgisayarın web arayüzünde bu cihaza ana makine denetimini açın.</string>
+    <string name="native_notice_host_control">Bu ayarları değiştirmek için bilgisayarın web arayüzünde bu cihaza “Ana bilgisayar denetimi” iznini verin.</string>
     <string name="native_notice_session">Oturum bu cihazdayken bu ayarları değiştirebilirsiniz.</string>
     <string name="native_row_unsupported">Bu GPU veya sürücü tarafından desteklenmiyor</string>
     <string name="native_row_unavailable">Şu anda kullanılamıyor</string>
@@ -38,7 +38,7 @@
     <string name="native_error_invalid_value">Bilgisayar bu değeri kabul etmiyor.</string>
     <string name="native_error_not_writable">Bu ayar değiştirilemez.</string>
     <string name="native_error_driver_rejected">Grafik sürücüsü bu değişikliği reddetti.</string>
-    <string name="native_error_host_control">Bilgisayarın web arayüzünde bu cihaza ana makine denetimini açın.</string>
+    <string name="native_error_host_control">Bilgisayarın web arayüzünde bu cihaza “Ana bilgisayar denetimi” iznini verin.</string>
     <string name="native_error_no_session">Ayarları değiştirmek için bir oturum başlatın veya sürdürün.</string>
     <string name="native_error_busy">Bilgisayar meşgul. Birazdan yeniden deneyin.</string>
     <string name="native_error_unreachable">Bilgisayara ulaşılamıyor.</string>

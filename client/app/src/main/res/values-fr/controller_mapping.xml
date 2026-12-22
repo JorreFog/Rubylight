@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="controller_mapping_title">Réassignation des boutons</string>
-    <string name="controller_mapping_summary">Réassignez boutons et sticks ou changez le type de manette signalé au PC lorsque les jeux affichent de mauvaises icônes.</string>
-    <string name="controller_mapping_intro">Appuyez sur « Attribuer un bouton », puis sur le bouton de la manette à réattribuer.\nLes modifications s’appliquent au prochain stream.</string>
-    <string name="controller_mapping_waiting">Connectez une manette, puis appuyez sur « Attribuer un bouton ».</string>
+    <string name="controller_mapping_title">Réattribution des boutons</string>
+    <string name="controller_mapping_summary">Réattribuez les boutons et les sticks, ou changez le type de manette signalé au PC lorsque les jeux affichent les mauvaises icônes de boutons.</string>
+    <string name="controller_mapping_intro">Appuyez sur « Attribuer un bouton », puis sur le bouton de la manette à réattribuer.\nLes modifications s’appliquent au prochain stream.</string>
+    <string name="controller_mapping_waiting">Connectez une manette, puis appuyez sur « Attribuer un bouton ».</string>
     <string name="controller_mapping_unnamed">Manette</string>
     <string name="controller_mapping_none">Tous les boutons utilisent leur attribution par défaut.</string>
     <string name="controller_mapping_row">Envoie %1$s</string>
@@ -18,7 +18,7 @@
     <string name="controller_button_guide">Guide</string>
     <string name="controller_button_number">Bouton %1$d</string>
     <string name="controller_button_touchpad">Clic du pavé tactile</string>
-    <string name="controller_button_misc">Partage / Capture</string>
+    <string name="controller_button_misc">Partager / Capture</string>
     <string name="controller_button_paddle">Palette %1$d</string>
     <string name="controller_connect_as">Connecter en tant que</string>
     <string name="controller_connect_as_automatic">Automatique</string>

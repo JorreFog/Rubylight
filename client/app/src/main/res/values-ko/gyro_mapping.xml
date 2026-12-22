@@ -23,10 +23,10 @@
     <string name="gyro_profile_name">프로필 이름</string>
     <string name="gyro_profile_name_required">이름을 입력하세요</string>
     <string name="gyro_profile_axes_unique">X, Y, Z를 각각 한 번씩 사용하세요.</string>
-    <string name="gyro_profile_axis_x">위아래 (X)</string>
-    <string name="gyro_profile_axis_y">좌우 (Y)</string>
-    <string name="gyro_profile_axis_z">기울이기 (Z)</string>
-    <string name="gyro_profile_source_axis">%2$s 축의 %1$s</string>
+    <string name="gyro_profile_axis_x">위아래(X)</string>
+    <string name="gyro_profile_axis_y">좌우(Y)</string>
+    <string name="gyro_profile_axis_z">기울이기(Z)</string>
+    <string name="gyro_profile_source_axis">%1$s: %2$s 축 사용</string>
     <string name="gyro_profile_invert">반전</string>
     <string name="gyro_profile_horizontal">좌우 감도</string>
     <string name="gyro_profile_vertical">위아래 감도</string>
@@ -47,5 +47,5 @@
     <string name="gyro_diag_share_title">모션 값 공유</string>
     <string name="gyro_diag_hide">숨기기</string>
     <string name="gyro_diag_show">표시</string>
-    <string name="gyro_diag_cap_reached">%1$d 기록을 중지했습니다.</string>
+    <string name="gyro_diag_cap_reached">%1$d행에서 기록을 중지했습니다.</string>
 </resources>

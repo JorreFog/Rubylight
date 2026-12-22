@@ -3,13 +3,13 @@
      opens, group names, row hints and notices. -->
 <resources>
     <string name="title_sharp_color">Pełny kolor 4:4:4</string>
-    <string name="summary_sharp_color">Używa pełnej szczegółowości kolorów 4:4:4, dzięki czemu kolorowy tekst i cienkie linie interfejsu są ostre. Wymaga większej mocy dekodowania i wsparcia komputera.</string>
+    <string name="summary_sharp_color">Używa pełnej szczegółowości kolorów 4:4:4, dzięki czemu kolorowy tekst i cienkie linie interfejsu są ostre. Wymaga większej mocy dekodowania i obsługi przez komputer.</string>
     <string-array name="sharp_color_names">
-        <item>Wyłączone</item>
+        <item>Wył.</item>
         <item>Wł.</item>
     </string-array>
     <string name="title_controllers">Kontrolery</string>
-    <string name="summary_controllers">Osobni gracze przypisuje każdemu kontrolerowi osobne miejsce. Jeden gracz łączy wszystkie kontrolery w Gracza 1; Wyłączone wyłącza obsługę kontrolerów.</string>
+    <string name="summary_controllers">„Osobni gracze” przypisuje każdemu kontrolerowi osobne miejsce. „Jeden gracz” łączy wszystkie kontrolery w Gracza 1; „Wyłączone” wyłącza obsługę kontrolerów.</string>
     <string-array name="controllers_names">
         <item>Wyłączone</item>
         <item>Jeden gracz</item>
@@ -26,7 +26,7 @@
         <item>Kontynuuj ostatnią grę</item>
         <item>Wybrana gra</item>
     </string-array>
-    <string name="summary_pace_calibration_row">Mierzy i zapisuje najszybsze bezpieczne tempo pakietów PyroWave dla twojej sieci (przydatne przy stacjach USB Ethernet). Trwa 1-3 minuty.</string>
+    <string name="summary_pace_calibration_row">Mierzy i zapisuje najszybsze bezpieczne tempo pakietów PyroWave dla twojej sieci (przydatne przy stacjach USB Ethernet). Trwa 1–3 minuty.</string>
     <string name="summary_network_tests">Testuje opóźnienie sieci, zmienność opóźnień, utratę pakietów i prędkość pobierania z komputera.</string>
     <string name="settings_category_touch_mouse">Dotyk i mysz</string>
     <string name="settings_category_connection">Połączenie</string>
@@ -34,18 +34,18 @@
     <string name="sharp_color_unavailable_device">To urządzenie nie obsługuje pełnego koloru 4:4:4.</string>
     <string name="sharp_color_stopped">Pełny kolor 4:4:4 został zatrzymany. Ponowne łączenie w standardowym kolorze.</string>
     <string name="sharp_color_hdr_dropped">Strumieniowanie w SDR, ponieważ ten komputer nie obsługuje HDR z pełnym kolorem 4:4:4.</string>
-    <string name="hint_show_onscreen_controls">Wyświetlaj ekranową nakładkę gamepada do gry bez fizycznego kontrolera. Zmniejsz Przezroczystość, aby widzieć więcej gry.</string>
+    <string name="hint_show_onscreen_controls">Wyświetlaj na ekranie gamepada do gry bez fizycznego kontrolera. Zmniejsz „Krycie”, aby widzieć więcej gry.</string>
     <string name="hint_mouse_speed">Szybkość kursora dla fizycznej myszy. Tryby dotykowe mają osobne ustawienia szybkości.</string>
-    <string name="hint_trackpad_speed">Szybkość wskaźnika i kamery w trybach dotykowych gładzika oraz na ekranowym touchpadzie. Wyższa przyspiesza ruch kosztem precyzji.</string>
-    <string name="hint_local_cursor_speed">Szybkość wskaźnika w trybie dotykowym Lokalny kursor. Domyślna odpowiada ruchowi palca 1:1.</string>
+    <string name="hint_trackpad_speed">Szybkość wskaźnika i kamery w trybach dotyku „Touchpad” oraz na ekranowym touchpadzie. Wyższa przyspiesza ruch kosztem precyzji.</string>
+    <string name="hint_local_cursor_speed">Szybkość wskaźnika w trybie dotyku „Lokalny kursor”. Domyślna odpowiada ruchowi palca 1:1.</string>
     <string name="hint_pc_keyboard_size">Wysokość ekranowej klawiatury PC. Większa daje większe klawisze; mniejsza odsłania więcej gry.</string>
-    <string name="hint_pc_keyboard_opacity">Przezroczystość ekranowej klawiatury PC. Niższe wartości lepiej odsłaniają obraz gry.</string>
+    <string name="hint_pc_keyboard_opacity">Krycie ekranowej klawiatury PC. Niższe wartości lepiej odsłaniają obraz gry.</string>
     <string name="hint_vibrate_osc">Wibruj przy naciskaniu przycisków dotykowych (gdy włączone są wibracje dotykowe systemu) oraz przy wibracjach gry bez fizycznego kontrolera.</string>
     <string name="hint_show_guide_button">Dodaj przycisk Guide (Home/PS) do ekranowego gamepada.</string>
     <string name="hint_host_audio">Odtwarzaj dźwięk z gry na głośnikach komputera równocześnie z tym urządzeniem.</string>
     <string name="hint_overlay_position">Róg ekranu dla nakładki wydajności.</string>
     <string name="summary_reset_all">Przywróć wszystkie ustawienia do domyślnych. Sparowane komputery, gry, profile i język zostaną zachowane.</string>
-    <string name="stream_controllers_off">Kontrolery są wyłączone w Ustawieniach, więc żaden kontroler nie trafia do PC.</string>
+    <string name="stream_controllers_off">Kontrolery są wyłączone w Ustawieniach, więc żaden kontroler nie trafia do komputera.</string>
     <string name="title_compact_overlay_device_info">Bateria i zegar w kompaktowej nakładce</string>
     <string name="summary_compact_overlay_device_info">Wyświetla procent baterii i lokalną godzinę w kompaktowej nakładce wydajności.</string>
 </resources>

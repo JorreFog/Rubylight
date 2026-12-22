@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="controller_live_try">Pressione botões ou arraste os analógicos</string>
-    <string name="controller_live_edit">Toque em um controle para remapeá-lo</string>
+    <string name="controller_live_edit">Toque em um botão ou analógico para remapeá-lo</string>
     <string name="controller_live_start">Testar entradas</string>
     <string name="controller_live_end">Encerrar teste</string>
     <string name="controller_live_capture">Navegação pausada. Segure B por um segundo ou pressione Voltar para encerrar o teste.</string>

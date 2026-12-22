@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_hotkeys_title">ストリームのショートカットキー</string>
-    <string name="stream_hotkeys_summary">配信中の Nightjar ローカルショートカット（コントロールセンターを開くなど）です。ゲームと競合するキーは変更してください。</string>
+    <string name="stream_hotkeys_summary">ストリーミング中に Nightjar を操作するショートカットです（コントロールセンターを開くなど）。ゲームと競合するものは変更してください。</string>
     <string name="stream_hotkey_change">変更</string>
     <string name="stream_hotkey_off">オフ</string>
     <string name="stream_hotkey_reset">リセット</string>
     <string name="stream_hotkey_record">新しいキーを押してください</string>
-    <string name="stream_hotkey_taken">%1$sで使用中</string>
-    <string name="stream_hotkey_length">2～4個のキーを使ってください。</string>
-    <string name="stream_hotkey_modifier">Windowsキーを使わずに、Ctrl、Alt、Shiftのいずれかを使ってください。</string>
-    <string name="stream_hotkey_one_key">Ctrl、Alt、Shift以外のキーを1つ使ってください。</string>
-    <string name="stream_hotkey_reserved">この組み合わせはWindowsが使用します。</string>
+    <string name="stream_hotkey_taken">%1$s で使用中</string>
+    <string name="stream_hotkey_length">2～4 個のキーを使ってください。</string>
+    <string name="stream_hotkey_modifier">Windows キーを使わずに、Ctrl、Alt、Shift のいずれかを使ってください。</string>
+    <string name="stream_hotkey_one_key">Ctrl、Alt、Shift 以外のキーを 1 つ使ってください。</string>
+    <string name="stream_hotkey_reserved">この組み合わせは Windows が使用します。</string>
     <string name="stream_hotkey_typing">この組み合わせは文字入力に使われます。</string>
     <!-- Key names in a chord, as desktop Nightjar's tables say them (a desktop test compares them). -->
     <string name="key_cap_ctrl">Ctrl</string>
     <string name="key_cap_shift">Shift</string>
     <string name="key_cap_enter">Enter</string>
     <string name="key_cap_del">Del</string>
-    <string name="stream_hotkey_unsupported">対応していないキー：%1$s</string>
-    <string name="stream_hotkey_repeated">重複したキー：%1$s</string>
+    <string name="stream_hotkey_unsupported">対応していないキー: %1$s</string>
+    <string name="stream_hotkey_repeated">重複したキー: %1$s</string>
     <string name="stream_hotkey_action_quit">切断</string>
     <string name="stream_hotkey_action_capture">入力の解放またはキャプチャ</string>
-    <string name="stream_hotkey_action_overlay">パフォーマンス オーバーレイ</string>
+    <string name="stream_hotkey_action_overlay">パフォーマンスオーバーレイ</string>
     <string name="stream_hotkey_action_stream_menu">コントロールセンター</string>
     <string name="stream_hotkey_action_cursor">カーソルの表示/非表示</string>
     <string name="stream_hotkey_action_mouse_mode">マウスモードを切り替え</string>
     <string name="stream_hotkey_action_mouse_mode_lock">マウスモードの固定/解除</string>
-    <string name="stream_hotkey_moved">%1$sは%2$sになりました</string>
+    <string name="stream_hotkey_moved">%1$s は %2$s になりました</string>
     <string name="stream_hotkeys_unavailable">ストリームのショートカットキーを使用できません: %1$s</string>
 </resources>

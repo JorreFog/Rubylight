@@ -7,7 +7,7 @@
     <string name="mic_only_stop">停止</string>
     <string name="mic_only_stopped">麥克風已關閉</string>
     <string name="mic_only_failed">與 %1$s 的連線已結束</string>
-    <string name="mic_only_denied">無法使用麥克風</string>
+    <string name="mic_only_denied">沒有麥克風存取權</string>
     <string name="mic_only_unavailable">麥克風無法使用</string>
     <string name="mic_only_not_accepted">%1$s 未接受麥克風</string>
     <string name="mic_only_busy">其他裝置正在使用麥克風</string>

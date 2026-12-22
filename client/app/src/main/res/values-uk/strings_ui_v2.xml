@@ -10,14 +10,14 @@
     <string name="settings_version">Версія %1$s</string>
     <string name="settings_source">Вихідний код і ліцензії</string>
     <string name="settings_support_development">Підтримати розробку</string>
-    <string name="settings_csv_summary">Експортувати останні результати тесту затримки як файл CSV.</string>
-    <string name="host_profile_footer">Збережіть налаштування трансляції, перш ніж вийти. Режим дисплея зберігається окремо кнопкою «Зберегти режим дисплея» в його діалоговому вікні. Зміни застосуються до наступної трансляції.</string>
+    <string name="settings_csv_summary">Експортує останні результати тесту затримки у файл CSV.</string>
+    <string name="host_profile_footer">Збережіть налаштування трансляції, перш ніж вийти. Режим дисплея зберігається окремо, кнопкою «Зберегти режим дисплея» в його вікні. Зміни діятимуть із наступної трансляції.</string>
     <string name="stream_overlay_menu">Оверлей</string>
     <string name="stream_bitrate_manual">Задати бітрейт</string>
     <string-array name="stream_preset_names">
-        <item>Рідна (рекомендовано)</item>
+        <item>Нативний (рекомендовано)</item>
         <item>Ентузіаст</item>
-        <item>Плавний ТБ</item>
+        <item>Плавно на телевізорі</item>
         <item>Wi-Fi / Поза домом</item>
         <item>Економія заряду</item>
     </string-array>

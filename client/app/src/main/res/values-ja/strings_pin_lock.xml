@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pin_lock_title">PIN ロック</string>
-    <string name="pin_lock_summary">Nightjar を開く時や配信開始時に PIN を要求します。</string>
+    <string name="pin_lock_summary">Nightjar を開くときやストリームを開始するときに PIN を要求します。</string>
     <string name="pin_set">PIN を設定</string>
     <string name="pin_change">PIN を変更</string>
     <string name="pin_remove">PIN を削除</string>
-    <string name="pin_set_summary">4 〜 8 桁の数字を選んでください。</string>
+    <string name="pin_set_summary">4～8 桁の数字を選んでください。</string>
     <string name="pin_is_set_summary">PIN が設定されています。変更または削除には現在の PIN が必要です。</string>
     <string name="pin_mode_title">ロック</string>
     <string name="pin_mode_off">オフ</string>
@@ -35,7 +35,7 @@
     <string name="pin_subtitle_stream">ストリームの開始に必要です</string>
     <string name="pin_subtitle_stream_pc">%1$s でストリームを開始するために必要です</string>
     <string name="pin_subtitle_verify">PIN ロックの変更に必要です</string>
-    <string name="pin_subtitle_choose">4 〜 8 桁を使用してください</string>
+    <string name="pin_subtitle_choose">4～8 桁を使用してください</string>
     <string name="pin_subtitle_confirm">同じ PIN をもう一度入力してください</string>
     <string name="pin_wrong">PIN が違います。もう一度お試しください。</string>
     <string name="pin_locked_out">失敗が多すぎます。%1$s 後にもう一度お試しください。</string>
@@ -51,8 +51,8 @@
     <string name="pin_pcs_none_off">PC が選択されていないため、ロックをオフにしました。</string>
     <string name="pin_save_failed">PIN を保存できませんでした。もう一度お試しください。</string>
     <string name="pin_hint">上と下で行を選び、左、決定、右でその行のキーを押します。</string>
-    <string name="pin_row_1">1 行目: 1, 2, 3</string>
-    <string name="pin_row_2">2 行目: 4, 5, 6</string>
-    <string name="pin_row_3">3 行目: 7, 8, 9</string>
-    <string name="pin_row_4">4 行目: 削除, 0, 確定</string>
+    <string name="pin_row_1">1 行目: 1、2、3</string>
+    <string name="pin_row_2">2 行目: 4、5、6</string>
+    <string name="pin_row_3">3 行目: 7、8、9</string>
+    <string name="pin_row_4">4 行目: 削除、0、確定</string>
 </resources>

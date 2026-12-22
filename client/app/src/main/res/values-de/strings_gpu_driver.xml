@@ -1,7 +1,7 @@
 <resources>
     <string name="gpu_driver_title">Eigener GPU-Treiber</string>
     <string name="gpu_driver_system">System-GPU-Treiber</string>
-    <string name="gpu_driver_explanation">Lädt ein benutzerdefiniertes Adreno- oder Mali-(MediaTek)-Vulkan-Treiber-ZIP (mit meta.json und arm64-Bibliotheken) für PyroWave und Vulkan-Rendering. Nutze nur vertrauenswürdige Pakete passend zu deiner GPU und Android-Version. Gilt ab dem nächsten Stream nur für Nightjar und fällt nach einem Ladefehler oder Absturz auf den Systemtreiber zurück.</string>
+    <string name="gpu_driver_explanation">Lädt einen eigenen Vulkan-Treiber für Adreno oder Mali (MediaTek) als ZIP (mit meta.json und arm64-Bibliotheken) für PyroWave und Vulkan-Rendering. Nutze nur Pakete, denen du vertraust und die zu deiner GPU und Android-Version passen. Gilt ab dem nächsten Stream nur für Nightjar und wechselt nach einem Ladefehler oder Absturz zurück zum Systemtreiber.</string>
     <string name="gpu_driver_unsupported">Eigene Treiber benötigen Android 10 oder neuer, eine 64-Bit-arm64-App und eine Adreno- oder Mali-(MediaTek)-GPU. Dieses Gerät verwendet den System-GPU-Treiber.</string>
     <string name="gpu_driver_system_fallback">Nach einem Fehler mit einem eigenen Treiber wird der System-GPU-Treiber verwendet.</string>
     <string name="gpu_driver_import">Treiber-ZIP importieren</string>

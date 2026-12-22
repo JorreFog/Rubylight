@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_network_grace">Tempo limite de queda de rede</string>
-    <string name="summary_network_grace">Quanto tempo aguardar durante uma queda de rede antes de encerrar a transmissão. Aumente se quedas breves desconectarem; o tempo no PC deve ser igual.</string>
+    <string name="summary_network_grace">Quanto tempo aguardar durante uma queda de rede antes de encerrar a transmissão. Aumente se quedas breves encerrarem sua transmissão; o tempo limite no PC deve ser igual.</string>
     <string name="network_grace_off">Desativado (10 segundos)</string>
     <string name="network_grace_15">15 segundos</string>
     <string name="network_grace_20">20 segundos</string>

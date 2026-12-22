@@ -5,9 +5,9 @@
     <string name="settings_scope_game">여기서 변경한 내용은 이 게임에만 적용됩니다.</string>
     <string name="settings_scope_pc">여기서 변경한 내용은 이 PC에만 적용됩니다.</string>
     <string name="settings_from_main">기본 설정에서 가져옴</string>
-    <string name="settings_show_details">세부 정보 표시</string>
-    <string name="settings_hide_details">세부 정보 숨기기</string>
-    <string name="settings_essentials">기본 설정</string>
+    <string name="settings_show_details">세부정보 표시</string>
+    <string name="settings_hide_details">세부정보 숨기기</string>
+    <string name="settings_essentials">필수 설정</string>
     <string name="settings_defaults_scope">따로 설정하지 않으면 모든 PC와 게임에 적용됩니다</string>
     <string name="settings_customize">PC나 게임별로 설정</string>
     <string name="settings_only_changes">여기서 변경한 설정만 기본값보다 우선합니다.</string>

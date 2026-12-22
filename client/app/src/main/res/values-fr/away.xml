@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="away_set_up_at_home">Cet appareil n’est pas sur le réseau de ce PC, et le PC n’est pas encore configuré pour jouer hors de chez vous. De retour chez vous, ouvrez « Jouer hors de chez vous » pour ce PC dans Nightjar.</string>
+    <string name="away_set_up_at_home">Cet appareil n’est pas sur le réseau de ce PC, et le PC n’est pas encore configuré pour jouer hors de chez vous. De retour chez vous, ouvrez « Jouer hors de chez vous » pour ce PC dans Nightjar.</string>
     <string name="away_check_vpn">Cet appareil n’est pas sur le réseau de ce PC. Si vous utilisez un VPN comme Tailscale, activez-le ici et vérifiez qu’il fonctionne sur le PC.</string>
-    <string name="away_turn_on_here">Cet appareil n’est pas sur le réseau de ce PC. Activez « Jouer par internet » dans les réglages de Nightjar pour le joindre d’ici.</string>
+    <string name="away_turn_on_here">Cet appareil n’est pas sur le réseau de ce PC. Activez « Jouer par internet » dans les paramètres de Nightjar pour le joindre d’ici.</string>
     <string name="away_pc_silent">Le PC n’a pas répondu par internet. Il est peut-être éteint, en veille ou sans internet. Réveillez-le ou faites-le allumer, puis vérifiez à nouveau.</string>
     <string name="away_network_blocks">Aucune connexion directe au PC n’est possible depuis ce réseau. Essayez un autre réseau ou le partage de connexion d’un téléphone, ou utilisez un VPN comme Tailscale.</string>
-    <string name="away_ready">Prêt pour jouer hors de chez vous : Nightjar joint ce PC par internet de lui-même tant qu’il est allumé. Essayez une fois depuis un autre réseau avant d’en avoir besoin.</string>
-    <string name="away_ready_turn_on_here">Ce PC est joignable par internet, mais c’est désactivé sur cet appareil. Activez « Jouer par internet » dans les réglages de Nightjar.</string>
-    <string name="away_ready_turn_on_pc">Il reste une étape sur le PC : activez « Play over the internet » dans son interface web, sous « All settings » › « Network », puis redémarrez l’application de streaming. Ouvrez ensuite Nightjar une fois chez vous.</string>
-    <string name="away_ready_connect_at_home">Presque prêt : ouvrez Nightjar une fois sur votre réseau domestique avec le PC allumé. Ensuite, cet appareil pourra joindre le PC depuis d’autres réseaux.</string>
-    <string name="away_ready_not_offered">L’application de streaming de ce PC ne propose pas « Jouer par internet ». Pour jouer hors de chez vous, utilisez un VPN comme Tailscale sur le PC et sur cet appareil.</string>
+    <string name="away_ready">Prêt pour jouer hors de chez vous : Nightjar joint ce PC par internet de lui-même tant qu’il est allumé. Essayez une fois depuis un autre réseau avant d’en avoir besoin.</string>
+    <string name="away_ready_turn_on_here">Ce PC est joignable par internet, mais c’est désactivé sur cet appareil. Activez « Jouer par internet » dans les paramètres de Nightjar.</string>
+    <string name="away_ready_turn_on_pc">Il reste une étape sur le PC : activez « Jouer par internet » dans son interface Web, sous Paramètres › Réseau, puis redémarrez l’application de streaming. Ouvrez ensuite Nightjar une fois chez vous.</string>
+    <string name="away_ready_connect_at_home">Presque prêt : ouvrez Nightjar une fois sur votre réseau domestique avec le PC allumé. Ensuite, cet appareil pourra joindre le PC depuis d’autres réseaux.</string>
+    <string name="away_ready_not_offered">L’application de streaming de ce PC ne propose pas « Jouer par internet ». Pour jouer hors de chez vous, utilisez un VPN comme Tailscale sur le PC et sur cet appareil.</string>
     <string name="away_wake_unlikely">Cet appareil n’est pas sur le réseau de %1$s : un signal de réveil envoyé d’ici n’arrive généralement pas. Demandez à quelqu’un sur place d’allumer le PC, ou laissez-le allumé avant de partir.</string>
 </resources>

@@ -8,7 +8,7 @@
     <string name="native_info_host">PC</string>
     <string name="native_info_codec">Codec</string>
     <string name="native_info_resolution">Độ phân giải</string>
-    <string name="native_info_bitrate">Bitrate</string>
+    <string name="native_info_bitrate">Tốc độ bit</string>
     <string name="native_info_link">Đường truyền</string>
     <string name="native_info_resolution_value">%1$d × %2$d ở %3$d fps</string>
     <string name="native_info_bitrate_value">%1$s Mbps</string>
@@ -24,9 +24,9 @@
     <string name="native_notice_read_only">Bạn chỉ xem được các cài đặt này, không thể thay đổi.</string>
     <string name="native_notice_unsupported">GPU hoặc trình điều khiển này không hỗ trợ các cài đặt này.</string>
     <string name="native_notice_unavailable">Hiện chưa dùng được các cài đặt. Đang thử lại.</string>
-    <string name="native_notice_adlx">PC không tải được giao diện trình điều khiển đồ họa.</string>
+    <string name="native_notice_adlx">PC không nạp được giao diện của trình điều khiển đồ họa.</string>
     <string name="native_notice_external">Một số cài đặt cần thiết lập một lần trong bảng điều khiển của trình điều khiển đồ họa trên PC.</string>
-    <string name="native_notice_host_control">Để thay đổi các cài đặt này, hãy bật điều khiển máy chủ cho thiết bị này trong giao diện web của PC.</string>
+    <string name="native_notice_host_control">Để thay đổi các cài đặt này, hãy bật “Điều khiển PC” cho thiết bị này trong giao diện web của PC.</string>
     <string name="native_notice_session">Bạn có thể thay đổi các cài đặt này khi thiết bị này đang giữ phiên.</string>
     <string name="native_row_unsupported">GPU hoặc trình điều khiển này không hỗ trợ</string>
     <string name="native_row_unavailable">Hiện chưa dùng được</string>
@@ -38,7 +38,7 @@
     <string name="native_error_invalid_value">PC không chấp nhận giá trị này.</string>
     <string name="native_error_not_writable">Không thể thay đổi cài đặt này.</string>
     <string name="native_error_driver_rejected">Trình điều khiển đồ họa đã từ chối thay đổi này.</string>
-    <string name="native_error_host_control">Hãy bật điều khiển máy chủ cho thiết bị này trong giao diện web của PC.</string>
+    <string name="native_error_host_control">Hãy bật “Điều khiển PC” cho thiết bị này trong giao diện web của PC.</string>
     <string name="native_error_no_session">Hãy bắt đầu hoặc tiếp tục một phiên để thay đổi cài đặt.</string>
     <string name="native_error_busy">PC đang bận. Hãy thử lại sau giây lát.</string>
     <string name="native_error_unreachable">Không kết nối được với PC.</string>

@@ -2,7 +2,7 @@
 <resources>
     <!-- 設定 › コントロール › ジャイロの割り当て (GyroProfileEditor) -->
     <string name="title_gyro_mapping">ジャイロの割り当て</string>
-    <string name="summary_gyro_mapping">コントローラーごとにモーションエイムの軸と感度を調整します。向きが逆だったり速すぎ・遅すぎなければ「標準」のままにしてください。</string>
+    <string name="summary_gyro_mapping">コントローラーごとにモーションエイムの軸と感度を調整します。照準が逆に動く場合や速すぎたり遅すぎたりする場合を除き、「標準」のままにしてください。</string>
     <string name="gyro_mapping_device_row">%1$s: %2$s</string>
     <string name="gyro_mapping_choice_title">%1$s のジャイロ</string>
     <string name="gyro_choice_standard">標準</string>
@@ -16,17 +16,17 @@
     <string name="gyro_profile_delete">削除</string>
     <string name="gyro_profile_copy_name">%1$s のコピー</string>
     <string name="gyro_profile_delete_title">このプロファイルを削除しますか？</string>
-    <string name="gyro_profile_delete_message">%1$s を使うコントローラは標準に戻ります。</string>
+    <string name="gyro_profile_delete_message">%1$s を使うコントローラーは「標準」に戻ります。</string>
     <string name="gyro_profile_create_title">新しいジャイロプロファイル</string>
     <string name="gyro_profile_edit_title">ジャイロプロファイルを編集</string>
-    <string name="gyro_profile_help">ゲームが読み取る方向ごとに、それを動かすコントローラの軸を選び、逆向きなら反転します。各軸は一度ずつ使ってください。感度はモーションの照準を速くしたり遅くしたりします。</string>
+    <string name="gyro_profile_help">ゲームが読み取る方向ごとに、それを動かすコントローラーの軸を選び、逆向きなら反転します。各軸は一度ずつ使ってください。感度を変えると、モーションエイムが速くなったり遅くなったりします。</string>
     <string name="gyro_profile_name">プロファイル名</string>
     <string name="gyro_profile_name_required">名前を入力してください</string>
     <string name="gyro_profile_axes_unique">X、Y、Z をそれぞれ一度ずつ使ってください。</string>
     <string name="gyro_profile_axis_x">上下（X）</string>
     <string name="gyro_profile_axis_y">左右（Y）</string>
     <string name="gyro_profile_axis_z">傾き（Z）</string>
-    <string name="gyro_profile_source_axis">%2$s による%1$s</string>
+    <string name="gyro_profile_source_axis">%2$s による %1$s</string>
     <string name="gyro_profile_invert">反転</string>
     <string name="gyro_profile_horizontal">左右の感度</string>
     <string name="gyro_profile_vertical">上下の感度</string>
@@ -35,14 +35,14 @@
     <string name="title_show_gyro_diagnostics">モーションの値を表示</string>
     <string name="summary_show_gyro_diagnostics">左上にコントローラーのジャイロ測定値と CSV 記録をオーバーレイ表示します。モーションエイムのトラブルシューティング時のみオンにしてください。</string>
     <string name="gyro_diag_title">モーションの値</string>
-    <string name="gyro_diag_waiting">コントローラの動きを待っています…</string>
+    <string name="gyro_diag_waiting">コントローラーの動きを待っています…</string>
     <string name="gyro_diag_record">記録</string>
     <string name="gyro_diag_stop">停止</string>
     <string name="gyro_diag_recording">記録中</string>
     <string name="gyro_diag_mapping_settings">マッピング: 設定</string>
     <string name="gyro_diag_mapping_flydigi">マッピング: Flydigi</string>
-    <string name="gyro_diag_identify">コントローラ</string>
-    <string name="gyro_diag_devices">接続中のコントローラ</string>
+    <string name="gyro_diag_identify">コントローラー</string>
+    <string name="gyro_diag_devices">接続中のコントローラー</string>
     <string name="gyro_diag_share">CSV を共有</string>
     <string name="gyro_diag_share_title">モーションの値を共有</string>
     <string name="gyro_diag_hide">非表示</string>

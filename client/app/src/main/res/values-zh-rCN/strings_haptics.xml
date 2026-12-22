@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_haptics">音频转触觉振动</string>
-    <string name="summary_checkbox_audio_haptics">将解码后的串流音频实时转换为本机或已连接手柄的振动。兼容任意串流主机，游戏原生振动始终优先。</string>
+    <string name="summary_checkbox_audio_haptics">将解码后的串流音频实时转换为此设备或已连接手柄的振动。它在此设备上运行，与主机自带的音频转触觉相互独立；游戏原生振动始终优先。</string>
     <string name="title_list_audio_haptics_scene">音频转触觉场景模式</string>
-    <string name="summary_list_audio_haptics_scene">游戏模式侧重持续低频与冲击感，音乐模式突出节奏鼓点，自动识别会在两者间平滑切换。</string>
+    <string name="summary_list_audio_haptics_scene">“游戏”侧重持续低频与冲击感，“音乐”突出节奏鼓点，“自动识别”会在两者间平滑切换。</string>
     <string name="audio_haptics_scene_auto">自动识别</string>
     <string name="audio_haptics_scene_game">游戏</string>
     <string name="audio_haptics_scene_music">音乐</string>
     <string name="title_list_audio_haptics_target">音频转触觉输出目标</string>
-    <string name="summary_list_audio_haptics_target">选择由本机马达、已连接手柄或两者同时输出音频振动。</string>
+    <string name="summary_list_audio_haptics_target">选择音频转触觉让此设备、已连接的手柄或两者同时振动。在手柄上，它会让位于游戏振动和主机的波形触觉。</string>
     <string name="audio_haptics_target_device">本机马达</string>
     <string name="audio_haptics_target_controller">手柄</string>
     <string name="audio_haptics_target_both">两者同时</string>
@@ -19,14 +19,14 @@
     <string name="stream_audio_haptics_menu">音频转触觉振动</string>
     <string name="audio_haptics_sheet_toggle">启用音频转触觉振动</string>
     <string name="audio_haptics_sheet_scene">场景模式</string>
-    <string name="audio_haptics_sheet_detected">自动识别当前已适配：%1$s</string>
+    <string name="audio_haptics_sheet_detected">自动识别当前适配：%1$s</string>
     <string name="audio_haptics_sheet_target">输出目标</string>
     <string name="audio_haptics_sheet_tuning">强度与门限</string>
     <string name="audio_haptics_sheet_intensity">强度</string>
     <string name="audio_haptics_sheet_noise_gate">噪声门限</string>
     <string name="audio_haptics_sheet_priority_note">游戏原生振动与硬件波形触觉始终优先于音频转触觉振动。</string>
     <string name="title_waveform_rumble_fallback">波形触觉转常规振动</string>
-    <string name="summary_waveform_rumble_fallback">在不支持硬件波形触觉的手柄上，将收到的 DualSense 波形触觉转换为平滑的标准双马达振动。</string>
+    <string name="summary_waveform_rumble_fallback">在不支持硬件波形触觉的手柄上，将收到的 DualSense 波形触觉转换为平滑的常规振动。主机的音频转触觉也会由此播放，并在手柄上优先于此设备的音频转触觉。</string>
     <string name="stream_waveform_haptics_menu">波形触觉</string>
     <string name="waveform_haptics_sheet_routes">USB 波形触觉手柄</string>
     <string name="waveform_haptics_sheet_none">未检测到 USB 连接的 DualSense 或 Razer Kishi Sensa HD 手柄。请通过 USB 连接以使用硬件波形触觉。</string>
@@ -42,6 +42,6 @@
     <string name="waveform_haptics_grant_permission">授予 USB 访问权限</string>
     <string name="waveform_haptics_test_pulse">测试脉冲（左 → 右）</string>
     <string name="waveform_haptics_stop_test">停止测试脉冲</string>
-    <string name="waveform_haptics_fallback_section">标准振动回退</string>
-    <string name="waveform_haptics_fallback_note">在没有硬件波形触觉的手柄上，将 DualSense 波形数据包转换为平滑的双马达振动。若串流启动时未协商波形触觉，请重新连接。</string>
+    <string name="waveform_haptics_fallback_section">转为常规振动</string>
+    <string name="waveform_haptics_fallback_note">在没有硬件波形触觉的手柄上，将 DualSense 波形数据包转换为平滑的双马达振动。主机的音频转触觉也会由此播放，并在手柄上优先于此设备的音频转触觉。若串流启动时未协商波形触觉，请重新连接。</string>
 </resources>

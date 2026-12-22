@@ -2,7 +2,7 @@
 <resources>
     <string name="console_title">首頁</string>
     <string name="console_section_favourites">我的最愛</string>
-    <string name="console_section_continue">繼續遊戲</string>
+    <string name="console_section_continue">繼續玩</string>
     <string name="console_section_library">遊戲庫</string>
     <string name="console_section_hosts">電腦</string>
     <string name="console_hint_options">選項</string>
@@ -15,29 +15,29 @@
     <string name="console_favourite_description">我的最愛</string>
     <string name="console_badge_running">執行中</string>
     <string name="console_badge_suspended">已暫停</string>
-    <string name="console_card_on_host">位於 %1$s</string>
-    <string name="console_card_on_hosts">位於 %1$d 台電腦</string>
+    <string name="console_card_on_host">在 %1$s 上</string>
+    <string name="console_card_on_hosts">在 %1$d 台電腦上</string>
     <string name="console_host_games">遊戲：%1$d</string>
     <string name="console_host_saved_games">已離線。已儲存的遊戲：%1$d</string>
-    <string name="console_host_offline">已離線</string>
+    <string name="console_host_offline">離線</string>
     <string name="console_host_no_library">遊戲尚未載入</string>
     <string name="console_empty_title">還沒有電腦</string>
-    <string name="console_empty_body">將 Nightjar 與 PC 配對後，即可在此查看其遊戲。</string>
+    <string name="console_empty_body">將 Nightjar 與電腦配對後，即可在此查看其遊戲。</string>
     <string name="console_empty_open_hosts">前往電腦</string>
     <string name="console_detail_profile">串流設定</string>
-    <string name="console_detail_replaces">%1$s 正在執行。開始此遊戲會將其關閉。</string>
+    <string name="console_detail_replaces">%1$s 正在執行。玩這款遊戲會將它關閉。</string>
     <string name="console_profile_values">%1$d × %2$d, %3$d FPS, %4$s Mbps</string>
     <string name="console_profile_main">主要設定</string>
     <!-- tv-redesign-4 -->
     <string name="console_row_recent">最近玩過</string>
     <string name="console_row_other">其他應用程式</string>
-    <string name="console_row_unadded">在你的 PC 上，尚未加入</string>
+    <string name="console_row_unadded">在你的電腦上，尚未新增</string>
     <string name="console_chip_not_installed">未安裝</string>
-    <string name="console_chip_not_added">未加入</string>
-    <string name="console_add_on_pc">請在 PC 上加入</string>
-    <string name="console_adding">正在加入 %1$s…</string>
-    <string name="console_add_failed">無法加入 %1$s</string>
-    <string name="console_detail_not_installed">未安裝於 %1$s</string>
+    <string name="console_chip_not_added">未新增</string>
+    <string name="console_add_on_pc">請在電腦上新增</string>
+    <string name="console_adding">正在新增 %1$s…</string>
+    <string name="console_add_failed">無法新增 %1$s</string>
+    <string name="console_detail_not_installed">未安裝在 %1$s 上</string>
     <string name="console_detail_not_launchable">%1$s 無法啟動此遊戲</string>
     <string name="console_filter_all">全部</string>
     <string name="console_filter_installed">已安裝</string>
@@ -56,7 +56,7 @@
     <string name="console_detail_installed">已安裝</string>
     <string name="console_wake_and_play">喚醒電腦並開始玩</string>
     <string name="console_wake_waiting">正在等待 %1$s 喚醒…</string>
-    <string name="console_wake_timeout">%1$s 未能及時喚醒。請檢查是否已設定 Wake-on-LAN，然後重試。</string>
+    <string name="console_wake_timeout">%1$s 未能及時醒來。請檢查是否已設定 Wake-on-LAN，然後再試一次。</string>
     <string name="console_choose_pc">要在哪部電腦上玩？</string>
     <string name="pc_status_online">線上</string>
     <string name="pc_status_not_paired">未配對</string>
@@ -65,6 +65,6 @@
     <string name="console_filter_all_pcs">在首頁上顯示所有電腦</string>
     <string name="console_empty_wake_pc">喚醒</string>
     <string name="console_pc_off_body">請確認電腦已喚醒且已連上網路，並正在執行串流應用程式。</string>
-    <string name="console_pc_off_title">無法連線至電腦</string>
+    <string name="console_pc_off_title">無法連線到電腦</string>
     <string name="console_host_cached_games">已儲存的遊戲：%1$d</string>
 </resources>

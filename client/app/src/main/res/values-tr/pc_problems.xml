@@ -5,11 +5,11 @@
     <string name="pc_problem_sound_stopped">Bilgisayar ses göndermeyi bıraktı. Sesi geri getirmek için yeniden bağlanın.</string>
     <string name="pc_problem_sound_unavailable">Bilgisayar şu anda kendi sesini alamıyor, bu yüzden yayın sessiz. Denemeye devam ediyor. Ses gelmezse bilgisayarın ses çıkışını denetleyip yeniden bağlanın.</string>
     <string name="pc_problem_sound_not_connected">Bu cihazın ses bağlantısı bilgisayara ulaşmadı. Yeniden bağlanın. Hâlâ ses yoksa bir güvenlik duvarı veya VPN engelliyor olabilir.</string>
-    <string name="pc_problem_controller_driver">Bilgisayarın sanal kumanda sürücüsü çalışmıyor, bu yüzden oyunlar kumandanızı görmüyor. Yeniden bağlanın. İşe yaramazsa bilgisayarda yayın uygulamasının kurulumunu yeniden çalıştırıp oyun kumandası sürücüsünü seçin.</string>
+    <string name="pc_problem_controller_driver">Bilgisayarın sanal kumanda sürücüsü çalışmıyor, bu yüzden oyunlar kumandanızı görmüyor. Yeniden bağlanın. İşe yaramazsa bilgisayarda yayın uygulamasının kurulumunu yeniden çalıştırıp kumanda sürücüsünü seçin.</string>
     <string name="pc_problem_input_not_ready">Bilgisayar henüz tüm kontrolleriniz için hazır değil. Birkaç saniye içinde değişmezse yeniden bağlanın.</string>
     <string name="pc_problem_input_blocked">Bilgisayardaki Windows girişlerinizin bir kısmını reddetti. Bu, bilgisayar kilitliyken veya izin isterken olur. Bilgisayarda oturum açın veya oradaki soruyu yanıtlayın.</string>
-    <string name="pc_problem_input_not_allowed">Bilgisayar, izinleri olanak vermediği için bu cihazın bazı girişlerini yok sayıyor. Bilgisayarda yayın uygulamasının konsolunu açın, “Devices” altında bu cihazı seçin ve klavyeye, fareye veya kumandalara izin verin. Ardından yeniden bağlanın.</string>
-    <string name="pc_problem_games_on_monitor">Oyunlar bu yayın yerine bilgisayarın kendi monitöründe açılıyor. Bilgisayarda yayın uygulamasının konsolunu açın, “Devices” altında bu cihazı seçin ve “Monitor layout while streaming” ayarını “Exclusive” yapın. Ardından yeniden bağlanın.</string>
+    <string name="pc_problem_input_not_allowed">Bilgisayar, izinleri olanak vermediği için bu cihazın bazı girişlerini yok sayıyor. Bilgisayarda yayın uygulamasının web arayüzünü açın, “Cihazlar” altında bu cihazı seçin ve klavyeye, fareye veya kumandalara izin verin. Ardından yeniden bağlanın.</string>
+    <string name="pc_problem_games_on_monitor">Oyunlar bu yayın yerine bilgisayarın kendi monitöründe açılıyor. Bilgisayarda yayın uygulamasının web arayüzünü açın, “Cihazlar” altında bu cihazı seçin ve “Yayın sırasında monitör düzeni” ayarını “Tek ekran” yapın. Ardından yeniden bağlanın.</string>
     <string name="stream_problem_sound_off">Yayının sesi bu cihazda kapalı. “Ses” altından yeniden açın.</string>
     <string name="stream_problem_device_volume">Bu cihazın ses düzeyi sıfırda. Yayını duymak için sesi açın.</string>
 </resources>

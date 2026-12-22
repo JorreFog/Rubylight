@@ -27,9 +27,9 @@
     <string name="files_upload_name">%1$s → %2$s</string>
     <string name="files_checking">正在询问电脑…</string>
     <string name="files_check_failed">无法询问电脑：%1$s</string>
-    <string name="files_no_upload_permission">本设备不能向这台电脑发送文件。请在电脑上打开网页界面的“Devices”页面，为本设备允许“Upload files”。</string>
-    <string name="files_no_download_permission">本设备不能下载这台电脑的文件。请在电脑上打开网页界面的“Devices”页面，为本设备允许“Download files”。</string>
-    <string name="files_off">这台电脑已关闭文件传输。请在电脑的网页界面中“File transfer”下开启。</string>
+    <string name="files_no_upload_permission">本设备不能向这台电脑发送文件。请在电脑上打开网页界面的“设备”页面，为本设备允许“上传文件”。</string>
+    <string name="files_no_download_permission">本设备不能下载这台电脑的文件。请在电脑上打开网页界面的“设备”页面，为本设备允许“下载文件”。</string>
+    <string name="files_off">这台电脑已关闭文件传输。请在电脑网页界面的“文件传输”下开启。</string>
     <string name="files_unavailable">这台电脑的串流应用不支持文件传输。</string>
     <string name="files_no_library">此版本的 Nightjar 无法传输文件。</string>
     <string name="files_offline">电脑不在线。</string>
@@ -40,7 +40,7 @@
         <item quantity="other">%1$d 个共享项目未发送：只能发送其他应用的文件。</item>
     </plurals>
     <string name="files_size_unknown">%1$s 未发送：大小未知。</string>
-    <string name="files_problem_no_permission">本设备缺少权限；请在电脑的网页界面“Devices”下允许。</string>
+    <string name="files_problem_no_permission">本设备缺少权限；请在电脑网页界面的“设备”下允许。</string>
     <string name="files_problem_transfer_off">电脑已关闭文件传输；请在其网页界面中开启。</string>
     <string name="files_problem_invalid_name">电脑拒绝了该文件名。</string>
     <string name="files_problem_interrupted">上传在完成前中断了。</string>

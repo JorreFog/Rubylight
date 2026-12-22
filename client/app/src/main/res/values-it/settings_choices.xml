@@ -4,17 +4,17 @@
     <string name="lower_bitrate_pc">Predefinito del PC</string>
     <string name="lower_bitrate_lost">Aggressivo</string>
     <string name="lower_bitrate_keep">Disattivato (bitrate fisso)</string>
-    <string name="summary_lower_bitrate">Disattivato (bitrate fisso) può bloccarsi su reti deboli. Predefinito del PC abbassa il bitrate se perde pacchetti; Aggressivo lo abbassa prima per evitare scatti.</string>
+    <string name="summary_lower_bitrate">Disattivato (bitrate fisso) può bloccare l’immagine su reti deboli. Predefinito del PC abbassa il bitrate quando si perdono pacchetti; Aggressivo lo abbassa prima per evitare scatti.</string>
     <string name="title_back_button">Pulsante Indietro</string>
     <string name="back_button_back">Indietro</string>
     <string name="back_button_menu">Centro di controllo</string>
     <string name="back_button_guide">Guide</string>
-    <string name="summary_back_button">Scegli l’azione del tasto Back/Select: invia Back al PC, apri il Centro di controllo o invia Guide (Home/PS).</string>
+    <string name="summary_back_button">Scegli cosa fa il pulsante Back/Select: inviare Back al PC, aprire il Centro di controllo o inviare Guide (Home/PS).</string>
     <string name="settings_choice_off">Disattivata</string>
     <string name="system_keys_always">Sempre</string>
     <string name="system_keys_full_screen">A schermo intero</string>
-    <string name="summary_system_keys">Invia scorciatoie di sistema come Alt+Tab e tasto Windows al PC dove Android lo consente. Solo a schermo intero le cattura solo in quella modalità.</string>
+    <string name="summary_system_keys">Invia scorciatoie di sistema come Alt+Tab e tasto Windows al PC dove Android lo consente. «A schermo intero» le cattura solo in quella modalità.</string>
     <string name="roaming_not_metered">Tranne i dati mobili</string>
     <string name="roaming_any_network">Qualsiasi rete</string>
-    <string name="summary_roaming">Mantiene attivo lo stream quando cambi rete invece di interromperlo. Qualsiasi rete passa anche ai dati mobili; richiede supporto sul PC.</string>
+    <string name="summary_roaming">Mantiene attivo lo stream quando cambi rete invece di interromperlo. Qualsiasi rete passa anche ai dati mobili; richiede il supporto del PC.</string>
 </resources>

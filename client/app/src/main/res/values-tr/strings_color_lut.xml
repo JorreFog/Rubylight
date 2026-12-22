@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="color_lut_title">Renk kalibrasyonu (3D LUT)</string>
-    <string name="color_lut_summary">SDR ve HDR10 renk kalibrasyonu için ekran başına Adobe .cube 3D LUT içe aktar</string>
+    <string name="color_lut_summary">SDR ve HDR10 renk kalibrasyonu için her ekrana ayrı Adobe .cube 3D LUT içe aktarın</string>
     <string name="color_lut_off">Kapalı</string>
     <string name="color_lut_disabled">Devre dışı</string>
     <string name="color_lut_display_header">Ekran: %1$s</string>
-    <string name="color_lut_explanation">Bu ekran için SDR ve HDR10 adına ayrı Adobe .cube 3D LUT dosyaları (en fazla 65×65×65) içe aktarın. Ton eşleme, ölçekleme ve Frame Warp sonrasında uygulanır; katmanlar etkilenmez.</string>
+    <string name="color_lut_explanation">Bu ekranda SDR ve HDR10 için ayrı Adobe .cube 3D LUT dosyaları (en fazla 65×65×65) içe aktarın. Ton eşleme, ölçeklendirme ve Frame Warp sonrasında uygulanır; katmanlar etkilenmez.</string>
     <string name="color_lut_inherited_note">Bu ekran için bir LUT içe aktarana kadar genel dahili ekran kalibrasyonu kullanılır.</string>
     <string name="color_lut_sdr_title">SDR renk LUT\'u</string>
     <string name="color_lut_hdr_title">HDR10 renk LUT\'u</string>
     <string name="color_lut_not_assigned">Atanmadı</string>
     <string name="color_lut_status_enabled">Etkin</string>
     <string name="color_lut_status_disabled">Devre dışı</string>
-    <string name="color_lut_status_missing">Dosya eksik — .cube dosyasını yeniden içe aktarın</string>
+    <string name="color_lut_status_missing">Dosya eksik — .cube’u yeniden içe aktarın</string>
     <string name="color_lut_enable_toggle">Bu ekran için etkinleştir</string>
     <string name="color_lut_import">.cube içe aktar</string>
     <string name="color_lut_remove">Kaldır</string>
@@ -27,9 +27,9 @@
     <string name="color_lut_missing_file_notice">Kaydedilen 3D LUT dosyası eksik; Ayarlar\'dan yeniden içe aktarın</string>
     <string name="color_lut_corrupt_notice">Kaydedilen 3D LUT dosyası yüklenemedi; Ayarlar\'dan yeniden içe aktarın</string>
     <string name="color_lut_reconnect_required">Bu ekranın 3D LUT\'unu uygulamak için yayına yeniden bağlanın</string>
-    <string name="stream_color_lut">Renk LUT</string>
+    <string name="stream_color_lut">Renk LUT\'u</string>
     <string name="color_lut_gpu_failed_notice">3D LUT kalibrasyonu bu GPU\'da uygulanamadı</string>
     <string name="color_lut_direct_fallback_notice">Doğrudan çıkışa geçildikten sonra 3D LUT kalibrasyonu duraklatıldı</string>
-    <string name="color_lut_unknown_display">Harici ekran kimliği kullanılamıyor; bu ekranda renk LUT kalibrasyonu devre dışı bırakıldı.</string>
-    <string name="color_lut_save_failed">Renk LUT ayarları kaydedilemedi</string>
+    <string name="color_lut_unknown_display">Harici ekranın kimliği alınamıyor; bu ekranda renk LUT\'u kalibrasyonu devre dışı.</string>
+    <string name="color_lut_save_failed">Renk LUT\'u ayarları kaydedilemedi</string>
 </resources>

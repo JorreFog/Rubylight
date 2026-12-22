@@ -9,10 +9,10 @@
     <string name="mic_status_unavailable">마이크: 사용할 수 없음</string>
     <string name="mic_status_no_permission">마이크: 권한 필요</string>
     <string name="title_list_mic_echo_cancel">에코 제거</string>
-    <string name="summary_list_mic_echo_cancel">스트림 소리가 마이크로 다시 울려 들어가는 현상을 방지합니다. 자동은 헤드폰 사용 시 꺼지며, 에코가 계속 들리면 켜기를 선택하세요.</string>
+    <string name="summary_list_mic_echo_cancel">스트림 소리가 마이크로 다시 울려 들어가는 현상을 방지합니다. ‘자동’은 헤드폰을 쓰면 꺼지며, 에코가 계속 들리면 ‘사용’을 선택하세요.</string>
     <string name="mic_echo_auto">자동</string>
-    <string name="mic_echo_on">켜기</string>
-    <string name="mic_echo_off">끄기</string>
+    <string name="mic_echo_on">사용</string>
+    <string name="mic_echo_off">사용 안함</string>
     <string name="title_checkbox_mic_noise_suppression">소음 억제</string>
     <string name="summary_checkbox_mic_noise_suppression">마이크에서 팬 소음 같은 일정한 배경 잡음을 줄입니다.</string>
     <string name="title_checkbox_mic_auto_gain">자동 게인</string>
@@ -42,6 +42,6 @@
     <string name="mic_input_sheet_not_connected">연결되지 않음</string>
     <string name="mic_input_sheet_a2dp_protected">내장 마이크를 사용하여 기존 Bluetooth 헤드폰의 스테레오 음질을 유지합니다.</string>
     <string name="mic_input_sheet_bt_sco_active">기존 Bluetooth 헤드셋 마이크가 활성화되었습니다(게임 오디오는 모노 핸즈프리 프로필 사용).</string>
-    <string name="mic_input_sheet_bt_blocked">기존 Bluetooth 헤드셋에서 녹음하려면 아래의 \"Bluetooth 헤드셋 마이크 허용\"을 켜세요.</string>
+    <string name="mic_input_sheet_bt_blocked">기존 Bluetooth 헤드셋에서 녹음하려면 아래의 ‘Bluetooth 헤드셋 마이크 허용’을 켜세요.</string>
     <string name="mic_input_sheet_bt_tradeoff">활성화하면 기존 Bluetooth 헤드셋 마이크를 사용할 수 있지만, 음소거 해제 중 기존 Bluetooth 오디오가 스테레오(A2DP)에서 모노(HFP)로 전환됩니다. LE Audio는 스테레오를 유지합니다.</string>
 </resources>

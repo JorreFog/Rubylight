@@ -4,9 +4,9 @@
     <string name="summary_checkbox_mouse_emulation_fixed_step">Im Controller-Mausmodus X halten, um den Cursor in festen Pixelschritten für kleine UI-Ziele zu bewegen. Y wechselt die Schrittgröße (1–128 px).</string>
     <string name="title_checkbox_capture_system_keys">Systemtasten senden</string>
     <string name="title_checkbox_back_as_meta">Tastatur-Zurück sendet Windows-Taste</string>
-    <string name="summary_checkbox_back_as_meta">Belegt die Zurück-Taste einer physischen Tastatur mit der Windows-Taste statt Esc. Androids Zurück-Geste und Kontrollzentrum-Kürzel funktionieren weiter.</string>
+    <string name="summary_checkbox_back_as_meta">Belegt die Zurück-Taste einer physischen Tastatur mit der Windows-Taste statt mit Esc. Die Zurück-Geste von Android und das Tastenkürzel für das Kontrollzentrum funktionieren weiter.</string>
     <string name="title_checkbox_right_alt_as_meta">Rechte Alt-Taste als Windows-Taste</string>
-    <string name="summary_checkbox_right_alt_as_meta">Belegt Rechte Alt-Taste als Windows-/Command-Taste. Aus lassen, wenn du AltGr für Sonderzeichen brauchst.</string>
+    <string name="summary_checkbox_right_alt_as_meta">Belegt die rechte Alt-Taste mit der Windows-/Command-Taste. Aus lassen, wenn du AltGr für Sonderzeichen brauchst.</string>
     <string name="title_checkbox_keyboard_follows_text_fields">Tastatur bei Textfeldern automatisch öffnen</string>
     <string name="summary_checkbox_keyboard_follows_text_fields">Öffnet die Bildschirmtastatur automatisch, wenn auf dem PC ein Textfeld fokussiert ist, und schließt sie danach. Erfordert PC-Unterstützung.</string>
 
@@ -30,7 +30,7 @@
     <string name="controller_test_rumble_left_trigger">Linker Trigger</string>
     <string name="controller_test_rumble_right_trigger">Rechter Trigger</string>
     <string name="controller_test_rumble_stop">Stopp</string>
-    <string name="controller_test_rumble_disabled_note">„Vibration ausschalten“ ist an, Streams vibrieren also nicht. Diese Tests schon.</string>
+    <string name="controller_test_rumble_disabled_note">„Vibration“ steht auf „Aus“, Streams vibrieren also nicht. Diese Tests schon.</string>
     <string name="controller_test_lights">Leuchten</string>
     <string name="controller_test_light_red">Rot</string>
     <string name="controller_test_light_green">Grün</string>
@@ -49,8 +49,8 @@
 
     <!-- USB Switch Pro driver -->
     <string name="title_usb_switch_pro">Switch Pro per USB</string>
-    <string name="summary_usb_switch_pro">Nutzt den Nightjar-USB-Treiber für Gyro, Vibration, Home- und Aufnahmetaste beim kabelgebundenen Switch Pro. Bluetooth nutzt Standard-Android-Eingabe.</string>
-    <string name="usb_switch_pro_denied">Kein USB-Zugriff; der Switch Pro Controller nutzt weiter Androids Eingabe.\nVerbinde das Kabel erneut.</string>
+    <string name="summary_usb_switch_pro">Nutzt den USB-Treiber von Nightjar für Gyro, Vibration sowie Home- und Aufnahmetaste eines per Kabel verbundenen Switch Pro Controllers. Über Bluetooth läuft die normale Android-Eingabe.</string>
+    <string name="usb_switch_pro_denied">Kein USB-Zugriff; der Switch Pro Controller nutzt weiter die Android-Eingabe.\nStecke das Kabel neu ein, um es noch einmal zu versuchen.</string>
     <string name="title_seekbar_mouse_emulation_sensitivity">Empfindlichkeit der Controller-Maus</string>
-    <string name="summary_seekbar_mouse_emulation_sensitivity">Cursortempo im Controller-Mausmodus. Niedrigere Werte erleichtern präzises Zielen.</string>
+    <string name="summary_seekbar_mouse_emulation_sensitivity">Zeigergeschwindigkeit im Controller-Mausmodus. Niedrigere Werte erleichtern präzises Zielen.</string>
 </resources>

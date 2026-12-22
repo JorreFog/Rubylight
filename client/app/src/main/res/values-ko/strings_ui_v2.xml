@@ -6,17 +6,17 @@
     <string name="settings_debug_summary">문제 해결 및 진단</string>
     <string name="settings_custom">사용자 지정</string>
     <string name="setting_help">%1$s 정보</string>
-    <string name="stream_presets_help_title">사전 설정 정보</string>
+    <string name="stream_presets_help_title">프리셋 정보</string>
     <string name="settings_version">버전 %1$s</string>
     <string name="settings_source">소스 및 라이선스</string>
     <string name="settings_support_development">개발 후원</string>
-    <string name="settings_csv_summary">최근 지연 벤치마크 결과를 CSV 파일로 내보냅니다.</string>
-    <string name="host_profile_footer">나가기 전에 스트림 설정을 저장하세요. 디스플레이 모드는 해당 대화상자의 디스플레이 모드 저장으로 따로 저장됩니다. 변경 사항은 다음 스트림부터 적용됩니다.</string>
+    <string name="settings_csv_summary">최근 지연 시간 벤치마크 결과를 CSV 파일로 내보냅니다.</string>
+    <string name="host_profile_footer">나가기 전에 스트림 설정을 저장하세요. 디스플레이 모드는 해당 대화상자의 ‘디스플레이 모드 저장’으로 따로 저장됩니다. 변경 사항은 다음 스트림부터 적용됩니다.</string>
     <string name="stream_overlay_menu">오버레이</string>
     <string name="stream_bitrate_manual">비트레이트 설정</string>
     <string-array name="stream_preset_names">
-        <item>기본 해상도(권장)</item>
-        <item>매니아</item>
+        <item>기본 해상도(추천)</item>
+        <item>마니아</item>
         <item>부드러운 TV</item>
         <item>Wi-Fi / 외부</item>
         <item>배터리 절약</item>

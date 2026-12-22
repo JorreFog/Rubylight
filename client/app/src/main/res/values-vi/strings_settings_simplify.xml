@@ -4,7 +4,7 @@
     <string name="title_adaptive_quality_setting">Chất lượng thích ứng</string>
     <string name="summary_adaptive_quality_setting">Tự động hạ độ phân giải hoặc FPS khi mạng hoặc thiết bị quá tải, rồi khôi phục khi ổn định. Cần PC hỗ trợ.</string>
     <string name="settings_category_compatibility">Tương thích</string>
-    <string name="theme_high_contrast_note">Độ tương phản cao giữ ứng dụng màu đen</string>
+    <string name="theme_high_contrast_note">“Độ tương phản cao” giữ ứng dụng màu đen</string>
     <string name="title_performance_overlay">Lớp phủ hiệu năng</string>
     <string name="overlay_off">Tắt</string>
     <string name="title_theme">Giao diện</string>

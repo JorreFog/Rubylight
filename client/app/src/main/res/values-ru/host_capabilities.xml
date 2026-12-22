@@ -17,7 +17,7 @@
     <string name="host_feature_network_path">Проверка сетевого маршрута</string>
     <string name="host_feature_frame_limiter">Статус ограничителя кадров</string>
     <string name="host_feature_controller_preparation">Переподключение контроллеров</string>
-    <string name="host_feature_remote_sessions">Remote Monitor и только ввод</string>
+    <string name="host_feature_remote_sessions">Remote Monitor и «Только ввод»</string>
     <string name="host_feature_web_ui">Веб-интерфейс</string>
     <string name="host_feature_reason_update">Обновите приложение для трансляции на ПК</string>
     <string name="host_feature_reason_pair">Сначала выполните сопряжение с этим ПК</string>
@@ -30,10 +30,10 @@
     <string name="host_feature_reason_hardware_metrics_off">Включите показатели оборудования в веб-интерфейсе ПК</string>
     <string name="host_feature_reason_sleep_permission">Этому устройству не разрешено переводить ПК в спящий режим</string>
     <string name="host_feature_reason_restart_shutdown_permission">Этому устройству нельзя перезагружать или выключать ПК</string>
-    <string name="host_feature_reason_pairing_approve_permission">Нужно «Approve new devices» в разделе Devices на ПК</string>
+    <string name="host_feature_reason_pairing_approve_permission">Нужно разрешение «Подтверждение новых устройств» на странице «Устройства» на ПК</string>
     <string name="host_feature_reason_file_permission">Нет доступа к файлам: разрешите в веб-интерфейсе ПК</string>
     <string name="host_feature_reason_usb_permission">USB-устройства запрещены: разрешите в веб-интерфейсе ПК</string>
-    <string name="host_feature_reason_folder_permission">Общие папки запрещены: разрешите их в веб-интерфейсе хоста</string>
+    <string name="host_feature_reason_folder_permission">Общие папки запрещены: разрешите их в веб-интерфейсе ПК</string>
     <string name="host_feature_unknown">Работает, если ПК это поддерживает</string>
     <string name="host_details_software_apollo">Приложение для трансляции, совместимое с Apollo</string>
     <string name="host_details_software_vibepollo">Приложение для трансляции, совместимое с Vibepollo</string>

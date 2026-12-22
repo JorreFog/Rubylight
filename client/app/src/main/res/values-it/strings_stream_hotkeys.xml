@@ -20,7 +20,7 @@
     <string name="stream_hotkey_unsupported">Tasto non supportato: %1$s</string>
     <string name="stream_hotkey_repeated">Tasto ripetuto: %1$s</string>
     <string name="stream_hotkey_action_quit">Disconnetti</string>
-    <string name="stream_hotkey_action_capture">Rilasciare o catturare l’input</string>
+    <string name="stream_hotkey_action_capture">Rilascia o cattura l’input</string>
     <string name="stream_hotkey_action_overlay">Overlay prestazioni</string>
     <string name="stream_hotkey_action_stream_menu">Centro di controllo</string>
     <string name="stream_hotkey_action_cursor">Mostra o nascondi il cursore</string>

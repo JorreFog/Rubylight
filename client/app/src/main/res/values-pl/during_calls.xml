@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_during_calls">Podczas rozmów</string>
-    <string name="summary_list_during_calls">„Graj dalej” zostawia włączony dźwięk gry i mikrofon podczas rozmów w innych aplikacjach, np. na czacie głosowym, ale Android może przydzielić mikrofon tylko rozmowie. Połączenie telefoniczne zawsze wstrzymuje jedno i drugie.</string>
+    <string name="summary_list_during_calls">„Graj dalej” zostawia włączony dźwięk gry i mikrofon podczas rozmów w innych aplikacjach, np. na czacie głosowym, choć Android może przydzielić mikrofon tylko rozmowie. Połączenie telefoniczne zawsze wstrzymuje i dźwięk, i mikrofon.</string>
     <string name="during_calls_pause">Wstrzymaj dźwięk i mikrofon</string>
     <string name="during_calls_keep">Graj dalej</string>
     <string name="call_paused_stream">Dźwięk gry i mikrofon są wstrzymane na czas rozmowy</string>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Controller and keyboard options -->
     <string name="title_checkbox_mouse_emulation_fixed_step">단계별 컨트롤러 마우스</string>
-    <string name="summary_checkbox_mouse_emulation_fixed_step">컨트롤러 마우스 모드에서 X를 길게 누르면 작은 UI를 맞추기 쉽도록 커서가 고정 픽셀 단위로 이동합니다. Y를 눌러 단계 크기(1-128 px)를 전환합니다.</string>
+    <string name="summary_checkbox_mouse_emulation_fixed_step">컨트롤러 마우스 모드에서 X를 누르고 있으면 커서가 고정된 픽셀 단위로 움직여 작은 UI를 맞추기 쉽습니다. Y를 누르면 단계 크기(1~128 px)가 바뀝니다.</string>
     <string name="title_checkbox_capture_system_keys">시스템 키 보내기</string>
     <string name="title_checkbox_back_as_meta">키보드 뒤로 키로 Windows 키 보내기</string>
     <string name="summary_checkbox_back_as_meta">물리 키보드의 Back 키를 Esc 대신 Windows 키로 매핑합니다. Android 뒤로 제스처와 제어 센터 단축키는 그대로 작동합니다.</string>
@@ -32,7 +32,7 @@
     <string name="controller_test_rumble_left_trigger">왼쪽 트리거</string>
     <string name="controller_test_rumble_right_trigger">오른쪽 트리거</string>
     <string name="controller_test_rumble_stop">중지</string>
-    <string name="controller_test_rumble_disabled_note">진동 끄기가 켜져 있어 스트리밍 중에는 진동하지 않습니다. 이 테스트에서는 진동합니다.</string>
+    <string name="controller_test_rumble_disabled_note">‘진동’이 ‘사용 안함’으로 설정되어 스트리밍 중에는 진동하지 않습니다. 이 테스트에서는 진동합니다.</string>
     <string name="controller_test_lights">조명</string>
     <string name="controller_test_light_red">빨강</string>
     <string name="controller_test_light_green">초록</string>
@@ -51,7 +51,7 @@
 
     <!-- USB Switch Pro driver -->
     <string name="title_usb_switch_pro">USB Switch Pro 드라이버</string>
-    <string name="summary_usb_switch_pro">유선 Switch Pro의 자이로, 진동, Home, 캡처 버튼에 Nightjar USB 드라이버를 사용합니다. 블루투스는 기본 Android 입력을 사용합니다.</string>
+    <string name="summary_usb_switch_pro">유선 Switch Pro의 자이로, 진동, Home, 캡처 버튼에 Nightjar USB 드라이버를 사용합니다. Bluetooth는 기본 Android 입력을 사용합니다.</string>
     <string name="usb_switch_pro_denied">USB 접근 권한이 없어 Switch Pro Controller는 Android 입력을 사용합니다.\n다시 시도하려면 케이블을 다시 연결하세요.</string>
     <string name="title_seekbar_mouse_emulation_sensitivity">컨트롤러 마우스 감도</string>
     <string name="summary_seekbar_mouse_emulation_sensitivity">컨트롤러 마우스 모드의 커서 속도입니다. 낮추면 세밀한 조준이 쉬워집니다.</string>

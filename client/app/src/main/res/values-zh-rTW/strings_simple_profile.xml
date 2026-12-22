@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="simple_reset_title">要重設串流設定嗎？</string>
-    <string name="simple_reset_message">這會覆寫自訂的解析度、影格率、位元率、編解碼器、HDR、流暢度和畫質設定。也會清除各台電腦的自動位元率設定。主機模式維持不變。</string>
+    <string name="simple_reset_message">這會取代自訂的解析度、影格率、位元速率、編解碼器、HDR、流暢度和畫質設定，也會清除個別電腦的自動位元速率選擇。主機模式維持不變。</string>
 </resources>

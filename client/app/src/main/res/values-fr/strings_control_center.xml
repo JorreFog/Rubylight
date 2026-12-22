@@ -5,8 +5,8 @@
     <string name="control_center_audio">Audio</string>
     <string name="control_center_clips">Clips</string>
     <string name="control_center_pc">PC</string>
-    <string name="control_center_controls_pc">Commandes &amp; PC</string>
+    <string name="control_center_controls_pc">Commandes et PC</string>
     <string name="control_center_controller">Manette</string>
     <string name="control_center_guests">Invités</string>
-    <string name="control_center_power">Énergie</string>
+    <string name="control_center_power">Alimentation</string>
 </resources>

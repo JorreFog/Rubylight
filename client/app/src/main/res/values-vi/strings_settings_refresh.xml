@@ -11,5 +11,5 @@
     <string name="settings_profile_saved_context">Thay đổi áp dụng cho PC này sau khi bạn lưu.</string>
     <string name="settings_profile_unsaved_context">Có thay đổi chưa lưu cho PC này</string>
     <string name="settings_profile_reset_message">Dùng giá trị mặc định cho tất cả PC. Lưu để áp dụng thay đổi này cho PC này.</string>
-    <string name="settings_profile_display_immediate">Chế độ hiển thị được lưu riêng trong hộp thoại của nó.</string>
+    <string name="settings_profile_display_immediate">Chế độ hiển thị được lưu riêng trong hộp thoại Chế độ hiển thị.</string>
 </resources>

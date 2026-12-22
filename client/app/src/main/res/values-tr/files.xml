@@ -27,9 +27,9 @@
     <string name="files_upload_name">%1$s → %2$s</string>
     <string name="files_checking">Bilgisayara soruluyor…</string>
     <string name="files_check_failed">Bilgisayara sorulamadı: %1$s</string>
-    <string name="files_no_upload_permission">Bu cihaz bu bilgisayara dosya gönderemez. Bilgisayarda web arayüzünün “Devices” sayfasını açın ve bu cihaz için “Upload files” iznini verin.</string>
-    <string name="files_no_download_permission">Bu cihaz bu bilgisayarın dosyalarını indiremez. Bilgisayarda web arayüzünün “Devices” sayfasını açın ve bu cihaz için “Download files” iznini verin.</string>
-    <string name="files_off">Bu bilgisayarda dosya aktarımı kapalı. Bilgisayarın web arayüzünde “File transfer” altından açın.</string>
+    <string name="files_no_upload_permission">Bu cihaz bu bilgisayara dosya gönderemez. Bilgisayarda web arayüzünün “Cihazlar” sayfasını açın ve bu cihaz için “Dosya yükleme” iznini verin.</string>
+    <string name="files_no_download_permission">Bu cihaz bu bilgisayarın dosyalarını indiremez. Bilgisayarda web arayüzünün “Cihazlar” sayfasını açın ve bu cihaz için “Dosya indirme” iznini verin.</string>
+    <string name="files_off">Bu bilgisayarda dosya aktarımı kapalı. Bilgisayarın web arayüzünde “Dosya aktarımı” altından açın.</string>
     <string name="files_unavailable">Bu bilgisayarın yayın uygulamasında dosya aktarımı yok.</string>
     <string name="files_no_library">Nightjar’ın bu sürümü dosya aktaramaz.</string>
     <string name="files_offline">Bilgisayar çevrimiçi değil.</string>
@@ -41,7 +41,7 @@
         <item quantity="other">%1$d paylaşılan öge gönderilmedi: yalnızca başka bir uygulamanın dosyaları gönderilebilir.</item>
     </plurals>
     <string name="files_size_unknown">%1$s gönderilmedi: boyutu bilinmiyor.</string>
-    <string name="files_problem_no_permission">Bu cihazın izni yok; bilgisayarın web arayüzünde “Devices” altından izin verin.</string>
+    <string name="files_problem_no_permission">Bu cihazın izni yok; bilgisayarın web arayüzünde “Cihazlar” altından izin verin.</string>
     <string name="files_problem_transfer_off">Bilgisayarda dosya aktarımı kapalı; web arayüzünden açın.</string>
     <string name="files_problem_invalid_name">Bilgisayar dosya adını reddetti.</string>
     <string name="files_problem_interrupted">Yükleme bitmeden durdu.</string>
@@ -50,7 +50,7 @@
     <string name="files_problem_no_console_user">Bilgisayarda oturum açmış kimse yok.</string>
     <string name="files_problem_busy">Bilgisayar başka aktarımlarla meşgul; birazdan tekrar deneyin.</string>
     <string name="files_problem_not_found">Dosya artık bilgisayarda değil.</string>
-    <string name="files_problem_network">Bilgisayar ile bağlantı başarısız oldu.</string>
+    <string name="files_problem_network">Bilgisayarla bağlantı kurulamadı veya kesildi.</string>
     <string name="files_problem_local">Bu cihazdaki dosya okunamadı veya yazılamadı.</string>
     <string name="files_problem_host">Bilgisayar bir hatayla yanıt verdi.</string>
     <string name="files_save_lost">Kaydetme penceresi açıkken indirme kayboldu, bu yüzden hiçbir şey kaydedilmedi. Yeniden İndir’e dokunun.</string>

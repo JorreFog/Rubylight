@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_gamepad_radial_wheel">Roda radial ao segurar Start</string>
-    <string name="summary_gamepad_radial_wheel">Segure Start por cerca de 0,4 segundo para abrir uma roda rápida de 8 setores para Centro de Controle, modo mouse, teclado, estatísticas de desempenho, captura de tela, salvar clipe, silenciar microfone e desconexão cancelável. Um toque curto continua indo ao jogo, sem atraso extra quando desativada.</string>
-    <string name="radial_wheel_control_center">Centro de\nControle</string>
+    <string name="summary_gamepad_radial_wheel">Segure Start por cerca de 0,4 segundo para abrir a roda. Você pode abrir a Central de controle, alternar o modo mouse, abrir o teclado de PC, alterar a sobreposição de desempenho, fazer uma captura de tela, salvar um clipe, silenciar o microfone ou desconectar com a chance de cancelar. Um toque curto continua indo para o jogo, sem atraso extra quando a roda está desativada.</string>
+    <string name="radial_wheel_control_center">Central de\ncontrole</string>
     <string name="radial_wheel_mouse">Mouse</string>
     <string name="radial_wheel_keyboard">Teclado</string>
     <string name="radial_wheel_hud">HUD</string>
@@ -14,7 +14,7 @@
     <string name="radial_wheel_disconnect">Desconectar</string>
     <string name="radial_wheel_cancel">Cancelar</string>
     <string name="radial_wheel_release_to_run">Solte Start</string>
-    <string name="radial_wheel_flick_hint">Mova o analógico ou D-pad</string>
+    <string name="radial_wheel_flick_hint">Mova o analógico ou o direcional</string>
     <string name="radial_wheel_disconnect_cancel_hint">Pressione B ou toque para cancelar</string>
     <string name="hud_customize_title">Personalizar HUD de desempenho</string>
     <string name="hud_customize_summary">Escolha estilo Mini, Padrão, Detalhado ou Clássico, alterne métricas, reforce o contraste HDR ou redefina a posição</string>
@@ -36,9 +36,9 @@
     <string name="stick_calibration_title">Calibrar analógicos</string>
     <string name="stick_calibration_summary">Meça o centro em repouso e o alcance circular completo por controle para eliminar o drift</string>
     <string name="stick_calibration_waiting">Mova o analógico de um controle conectado para começar</string>
-    <string name="stick_calibration_step_center_badge">Passo 1 de 2 · Centro em repouso</string>
+    <string name="stick_calibration_step_center_badge">Etapa 1 de 2 · Centro em repouso</string>
     <string name="stick_calibration_step_center_help">Deixe ambos os analógicos parados em repouso e selecione Capturar centro.</string>
-    <string name="stick_calibration_step_range_badge">Passo 2 de 2 · Alcance externo</string>
+    <string name="stick_calibration_step_range_badge">Etapa 2 de 2 · Alcance externo</string>
     <string name="stick_calibration_step_range_help">Gire lentamente ambos os analógicos em círculos completos pela borda externa e selecione Salvar calibração.</string>
     <string name="stick_calibration_capture_center">Capturar centro</string>
     <string name="stick_calibration_save">Salvar calibração</string>

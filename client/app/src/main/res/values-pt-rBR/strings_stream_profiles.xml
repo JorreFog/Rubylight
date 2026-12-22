@@ -11,7 +11,7 @@
     <string name="profiles_new">Novo perfil</string>
     <string name="profiles_new_summary">Começa vazio: defina só os valores que ele deve mudar.</string>
     <string name="profiles_name">Nome do perfil</string>
-    <string name="profiles_name_empty">Insira um nome</string>
+    <string name="profiles_name_empty">Digite um nome</string>
     <string name="profiles_name_too_long">Use no máximo %1$d caracteres</string>
     <string name="profiles_name_taken">Outro perfil já tem este nome</string>
     <string name="profiles_too_many">Você pode ter até %1$d perfis.</string>
@@ -66,7 +66,7 @@
 
     <!-- Bitrate on mobile data (Settings → Video) -->
     <string name="title_mobile_bitrate">Limite de taxa de bits nos dados móveis</string>
-    <string name="summary_mobile_bitrate">Taxa de bits máxima usada em dados móveis ou roteadores limitados para economizar dados. Desativado usa sua taxa normal em todas as redes.</string>
+    <string name="summary_mobile_bitrate">Taxa de bits máxima usada em dados móveis ou pontos de acesso limitados para economizar dados. Desativado usa sua taxa de bits normal em todas as redes.</string>
     <string name="mobile_bitrate_off">Desativado</string>
 
     <!-- Stream values of a profile or a game (the PC settings screen in another mode) -->
@@ -112,16 +112,16 @@
     <!-- Presets for one game's stream settings -->
     <string name="game_preset_title">Predefinição</string>
     <string name="game_preset_competitive">Competitivo</string>
-    <string name="game_preset_competitive_summary">Define o frame pacing para a menor latência. Nada mais muda.</string>
+    <string name="game_preset_competitive_summary">Define o ritmo de quadros para a menor latência. Nada mais muda.</string>
     <string name="game_preset_smoothness">Fluidez</string>
-    <string name="game_preset_smoothness_summary">Define o frame pacing mais suave, que retém quadros e adiciona atraso, e desativa a taxa de atualização adaptável para este jogo. A taxa de bits não muda.</string>
+    <string name="game_preset_smoothness_summary">Define o ritmo de quadros mais fluido, que retém quadros e adiciona atraso, e desativa a taxa de atualização variável neste jogo. A taxa de bits não muda.</string>
     <string name="game_preset_quality">Qualidade</string>
-    <string name="game_preset_quality_summary" formatted="false">Define a taxa de bits em 150% da do PC, ou das configurações principais se o PC não tiver uma, até o limite do PC. O frame pacing e a taxa de atualização adaptável não mudam; em uma conexão fraca, os quadros maiores podem adicionar atraso.</string>
+    <string name="game_preset_quality_summary" formatted="false">Define a taxa de bits em 150% da do PC, ou da configurada nas configurações principais se o PC não tiver uma, até o limite do PC. O ritmo de quadros e a taxa de atualização variável não mudam; em uma conexão fraca, os quadros maiores podem adicionar atraso.</string>
     <string name="game_preset_custom">Personalizado</string>
     <string name="game_preset_custom_summary">Seus próprios valores, definidos abaixo.</string>
     <string name="profiles_screen">Perfil para esta tela</string>
     <string name="profiles_screen_none">Nenhum perfil para esta tela</string>
-    <string name="profiles_screen_summary">O Nightjar está em %1$s. Um stream iniciado nela usa este perfil, antes da rede e do perfil em uso.</string>
+    <string name="profiles_screen_summary">O Nightjar está em %1$s. Uma transmissão iniciada nela usa este perfil, com prioridade sobre a rede e o perfil em uso.</string>
     <string name="profiles_screen_built_in">Tela deste dispositivo</string>
     <string name="profiles_marker_screen">Guardado para %1$s</string>
     <string name="profiles_screen_forget">Esquecer tela</string>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="simple_reset_title">Đặt lại cài đặt phát trực tuyến?</string>
-    <string name="simple_reset_message">Thao tác này sẽ thay thế các tùy chỉnh về độ phân giải, tốc độ khung hình, tốc độ bit, bộ mã hóa, HDR, độ mượt và chất lượng hình ảnh. Các tùy chọn tốc độ bit tự động riêng cho từng PC cũng sẽ bị xóa. Chế độ máy chơi game không thay đổi.</string>
+    <string name="simple_reset_title">Đặt lại cài đặt stream?</string>
+    <string name="simple_reset_message">Thao tác này thay thế các tùy chỉnh về độ phân giải, tốc độ khung hình, tốc độ bit, codec, HDR, độ mượt và chất lượng hình ảnh. Lựa chọn tốc độ bit tự động riêng cho từng PC cũng bị xóa. Chế độ console không thay đổi.</string>
 </resources>

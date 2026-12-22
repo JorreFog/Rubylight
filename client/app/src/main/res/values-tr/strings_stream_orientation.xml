@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_stream_orientation">Yönlendirme</string>
-    <string name="summary_stream_orientation">Akış sırasında ekran döndürmeyi denetler. Otomatik, telefonları yataya kilitler ve tabletlerin dönmesine izin verir.</string>
+    <string name="title_stream_orientation">Ekran yönü</string>
+    <string name="summary_stream_orientation">Yayın sırasında ekran döndürmeyi denetler. Otomatik, telefonları yataya kilitler ve tabletlerin dönmesine izin verir.</string>
     <string-array name="stream_orientation_names">
         <item>Otomatik</item>
         <item>Yatay</item>
@@ -10,8 +10,8 @@
         <item>Ters yatay</item>
         <item>Yatay (her iki yön)</item>
     </string-array>
-    <string name="stream_orientation_scaled">Bu bilgisayar yayın sürerken biçimini korur; bu yüzden görüntü döndürülmüş ekrana sığacak şekilde ölçeklenir.</string>
-    <string name="stream_orientation_decoder_limit">Bu cihazın kod çözücüsü döndürülmüş boyutu desteklemiyor; yayın biçimini korur ve ekrana sığdırılır.</string>
+    <string name="stream_orientation_scaled">Bu bilgisayar yayının biçimini yayın sürerken değiştirmez; bu yüzden görüntü, döndürülen ekrana sığacak şekilde ölçeklenir.</string>
+    <string name="stream_orientation_decoder_limit">Bu cihazın kod çözücüsü döndürülmüş boyutu desteklemiyor; bu yüzden yayın biçimini korur ve ekrana sığdırılır.</string>
     <string name="stream_flip_screen">Ekranı 180° çevir</string>
     <string name="stream_flip_unavailable">Ekran çevirme pencere modunda veya harici ekranda kullanılamaz.</string>
 </resources>

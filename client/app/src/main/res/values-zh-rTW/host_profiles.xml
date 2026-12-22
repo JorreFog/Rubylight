@@ -4,10 +4,10 @@
     <string name="host_profile_status_custom">將所有值改回所有電腦的設定。</string>
     <string name="host_profile_width">寬度</string>
     <string name="host_profile_height">高度</string>
-    <string name="host_profile_native">螢幕大小 (跟隨這個螢幕)</string>
-    <string name="host_profile_refresh">影格速率 (FPS)</string>
-    <string name="host_profile_bitrate">位元速率 (Mbps)</string>
-    <string name="host_profile_scale">電腦轉譯解析度 (%)</string>
+    <string name="host_profile_native">螢幕大小（跟隨這個螢幕）</string>
+    <string name="host_profile_refresh">影格率（FPS）</string>
+    <string name="host_profile_bitrate">位元速率（Mbps）</string>
+    <string name="host_profile_scale">電腦算繪解析度（%）</string>
     <string name="host_profile_hdr">HDR</string>
     <string name="host_profile_save">儲存</string>
     <string name="host_profile_saved">已儲存電腦串流設定</string>

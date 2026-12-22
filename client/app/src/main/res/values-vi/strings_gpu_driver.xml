@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="gpu_driver_title">Driver GPU tùy chỉnh</string>
-    <string name="gpu_driver_system">Driver GPU hệ thống</string>
-    <string name="gpu_driver_explanation">Tải gói ZIP trình điều khiển Vulkan tùy chỉnh cho Adreno hoặc Mali (MediaTek) (gồm meta.json và thư viện arm64) cho PyroWave và kết xuất Vulkan. Chỉ dùng gói đáng tin cậy khớp với GPU và phiên bản Android của bạn. Áp dụng từ luồng tiếp theo chỉ cho Nightjar, và tự quay về trình điều khiển hệ thống sau lỗi tải hoặc sự cố.</string>
-    <string name="gpu_driver_unsupported">Driver tùy chỉnh yêu cầu Android 10 trở lên, ứng dụng arm64 64 bit và GPU Adreno hoặc Mali (MediaTek). Thiết bị này dùng driver GPU hệ thống.</string>
-    <string name="gpu_driver_system_fallback">Đang dùng driver GPU hệ thống sau khi driver tùy chỉnh gặp lỗi.</string>
-    <string name="gpu_driver_import">Nhập tệp ZIP driver</string>
-    <string name="gpu_driver_no_picker">Hãy cài đặt một trình chọn tệp để nhập tệp ZIP driver.</string>
-    <string name="gpu_driver_remove">Xóa một driver</string>
-    <string name="gpu_driver_removed">Đã xóa driver.</string>
+    <string name="gpu_driver_title">Trình điều khiển GPU tùy chỉnh</string>
+    <string name="gpu_driver_system">Trình điều khiển GPU hệ thống</string>
+    <string name="gpu_driver_explanation">Nạp tệp ZIP chứa trình điều khiển Vulkan tùy chỉnh cho Adreno hoặc Mali (MediaTek) (có meta.json và thư viện arm64) để dùng cho PyroWave và kết xuất Vulkan. Chỉ dùng gói bạn tin cậy, khớp với GPU và phiên bản Android của bạn. Chỉ áp dụng cho Nightjar, từ stream tiếp theo; nếu nạp lỗi hoặc gặp sự cố, trình điều khiển hệ thống sẽ được dùng lại.</string>
+    <string name="gpu_driver_unsupported">Trình điều khiển tùy chỉnh yêu cầu Android 10 trở lên, ứng dụng arm64 64-bit và GPU Adreno hoặc Mali (MediaTek). Thiết bị này dùng trình điều khiển GPU hệ thống.</string>
+    <string name="gpu_driver_system_fallback">Đang dùng trình điều khiển GPU hệ thống sau khi trình điều khiển tùy chỉnh gặp lỗi.</string>
+    <string name="gpu_driver_import">Nhập tệp ZIP trình điều khiển</string>
+    <string name="gpu_driver_no_picker">Hãy cài đặt một trình chọn tệp để nhập tệp ZIP trình điều khiển.</string>
+    <string name="gpu_driver_remove">Xóa một trình điều khiển</string>
+    <string name="gpu_driver_removed">Đã xóa trình điều khiển.</string>
     <string name="gpu_driver_imported">Đã nhập và chọn: %1$s</string>
-    <string name="gpu_driver_working">Đang kiểm tra driver…</string>
-    <string name="gpu_driver_error">Thao tác với driver thất bại: %1$s</string>
-    <string name="gpu_driver_failed_open">Trình điều khiển tùy chỉnh lỗi: Android không cho Nightjar tải nó. Đang dùng trình điều khiển GPU hệ thống.</string>
-    <string name="gpu_driver_failed_load">Trình điều khiển tùy chỉnh lỗi: thư viện của nó không tải được trên điện thoại này, thường vì nó cần một thư viện mà phiên bản Android này không có. Đang dùng trình điều khiển GPU hệ thống.</string>
-    <string name="gpu_driver_failed_start">Trình điều khiển tùy chỉnh lỗi: đã tải nhưng không khởi động được Vulkan trên điện thoại này. Đang dùng trình điều khiển GPU hệ thống.</string>
-    <string name="gpu_driver_failed_no_gpu">Trình điều khiển tùy chỉnh lỗi: đã tải nhưng không tìm thấy GPU nào được hỗ trợ trên điện thoại này. Đang dùng trình điều khiển GPU hệ thống.</string>
-    <string name="gpu_driver_failed_not_vulkan">Trình điều khiển tùy chỉnh lỗi: thư viện của nó không phải trình điều khiển Vulkan cho Android, có thể được dựng cho hệ thống khác. Đang dùng trình điều khiển GPU hệ thống.</string>
+    <string name="gpu_driver_working">Đang kiểm tra trình điều khiển…</string>
+    <string name="gpu_driver_error">Thao tác với trình điều khiển thất bại: %1$s</string>
+    <string name="gpu_driver_failed_open">Trình điều khiển tùy chỉnh lỗi: Android không cho Nightjar nạp. Đang dùng trình điều khiển GPU hệ thống.</string>
+    <string name="gpu_driver_failed_load">Trình điều khiển tùy chỉnh lỗi: không nạp được thư viện trên điện thoại này, thường vì cần một thư viện mà phiên bản Android này không có. Đang dùng trình điều khiển GPU hệ thống.</string>
+    <string name="gpu_driver_failed_start">Trình điều khiển tùy chỉnh lỗi: đã nạp nhưng không khởi động được Vulkan trên điện thoại này. Đang dùng trình điều khiển GPU hệ thống.</string>
+    <string name="gpu_driver_failed_no_gpu">Trình điều khiển tùy chỉnh lỗi: đã nạp nhưng không hỗ trợ GPU nào trên điện thoại này. Đang dùng trình điều khiển GPU hệ thống.</string>
+    <string name="gpu_driver_failed_not_vulkan">Trình điều khiển tùy chỉnh lỗi: thư viện không phải là trình điều khiển Vulkan cho Android, có thể được tạo cho hệ thống khác. Đang dùng trình điều khiển GPU hệ thống.</string>
     <string name="gpu_driver_failed_features">Trình điều khiển tùy chỉnh lỗi: chạy được trên GPU này nhưng thiếu tính năng PyroWave cần. Đang dùng trình điều khiển GPU hệ thống.</string>
-    <string name="gpu_driver_failed_hdr">Trình điều khiển tùy chỉnh lỗi: không có đầu ra HDR cho PyroWave. Đang dùng trình điều khiển GPU hệ thống; luồng SDR vẫn có thể dùng trình điều khiển tùy chỉnh.</string>
-    <string name="gpu_driver_failed_stream">Trình điều khiển tùy chỉnh lỗi: đã qua bước kiểm tra nhưng không khởi động được luồng. Đang dùng trình điều khiển GPU hệ thống.</string>
+    <string name="gpu_driver_failed_hdr">Trình điều khiển tùy chỉnh lỗi: không có đầu ra HDR cho PyroWave. Đang dùng trình điều khiển GPU hệ thống; stream SDR vẫn có thể dùng trình điều khiển tùy chỉnh.</string>
+    <string name="gpu_driver_failed_stream">Trình điều khiển tùy chỉnh lỗi: đã qua bước kiểm tra nhưng không khởi động được stream. Đang dùng trình điều khiển GPU hệ thống.</string>
 </resources>

@@ -7,7 +7,7 @@
     <string name="pc_settings_needs_online">Disponibile quando il PC è online</string>
     <string name="pc_settings_test_speed">Ping, jitter, perdita e velocità di download</string>
     <string name="pc_settings_test_delay">Ping, jitter e perdita</string>
-    <string name="pc_settings_remote_summary">Configura lo streaming via Internet</string>
+    <string name="pc_settings_remote_summary">Configura lo streaming via internet</string>
     <string name="pc_settings_wake">Wake-on-LAN</string>
     <string name="pc_settings_wake_ready">Questo dispositivo può riattivare il PC dal relativo menu</string>
     <string name="pc_settings_wake_unknown">Accoppia mentre il PC è acceso, poi attiva Wake-on-LAN sul PC</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_gamepad_radial_wheel">Круговое меню по удержанию Start</string>
-    <string name="summary_gamepad_radial_wheel">Удерживайте Start около 0,4 секунды, чтобы открыть 8-секторное меню для Центра управления, мыши, клавиатуры, смены HUD, снимка экрана, сохранения клипа, отключения микрофона и отменяемого отключения. Короткое нажатие передаётся в игру, а при выключении задержки нет.</string>
+    <string name="summary_gamepad_radial_wheel">Удерживайте Start около 0,4 секунды, чтобы открыть круговое меню. В нём можно открыть Центр управления, переключить режим мыши, открыть клавиатуру ПК, сменить оверлей производительности, сделать снимок экрана, сохранить клип, выключить микрофон или отключиться (это можно отменить). Короткое нажатие по-прежнему уходит в игру, а если меню выключено, задержки нет.</string>
     <string name="radial_wheel_control_center">Центр\nуправления</string>
     <string name="radial_wheel_mouse">Мышь</string>
     <string name="radial_wheel_keyboard">Клавиатура</string>
@@ -11,13 +11,13 @@
     <string name="radial_wheel_mic_mute">Выкл. микр.</string>
     <string name="radial_wheel_mic_unmute">Вкл.\nмикр.</string>
     <string name="radial_wheel_save_clip">Сохранить клип</string>
-    <string name="radial_wheel_disconnect">Отключить</string>
+    <string name="radial_wheel_disconnect">Отключиться</string>
     <string name="radial_wheel_cancel">Отмена</string>
     <string name="radial_wheel_release_to_run">Отпустите Start</string>
     <string name="radial_wheel_flick_hint">Сдвиньте стик или крестовину</string>
     <string name="radial_wheel_disconnect_cancel_hint">Нажмите B или коснитесь для отмены</string>
     <string name="hud_customize_title">Настроить HUD производительности</string>
-    <string name="hud_customize_summary">Выберите стиль Мини, Стандартный, Подробный или Классический, переключите метрики, усильте контраст HDR или сбросьте позицию</string>
+    <string name="hud_customize_summary">Выберите стиль «Мини», «Стандартный», «Подробный» или «Классический», включите нужные метрики, усильте контраст HDR или сбросьте положение</string>
     <string name="hud_style_heading">Стиль HUD</string>
     <string name="hud_style_mini">Мини</string>
     <string name="hud_style_standard">Стандартный</string>
@@ -31,15 +31,15 @@
     <string name="hud_metric_rtt_loss">RTT и потеря кадров</string>
     <string name="hud_metric_host_hw">CPU и GPU хоста</string>
     <string name="hud_hdr_contrast">Усиление контраста HDR</string>
-    <string name="hud_drag_hint">Перетаскивайте HUD по экрану во время трансляции с магнитными направляющими по краям и центру.</string>
-    <string name="hud_reset_position">Сбросить перетащенную позицию</string>
+    <string name="hud_drag_hint">Перетащите HUD по экрану во время трансляции; он выравнивается по краям и центру.</string>
+    <string name="hud_reset_position">Сбросить положение</string>
     <string name="stick_calibration_title">Калибровка аналоговых стиков</string>
-    <string name="stick_calibration_summary">Замер центра покоя и полного кругового хода для каждого геймпада для устранения дрифта</string>
-    <string name="stick_calibration_waiting">Сдвиньте стик подключённого геймпада, чтобы начать</string>
+    <string name="stick_calibration_summary">Измеряет центр покоя и полный круговой ход стиков каждого контроллера, чтобы устранить дрифт</string>
+    <string name="stick_calibration_waiting">Сдвиньте стик подключённого контроллера, чтобы начать</string>
     <string name="stick_calibration_step_center_badge">Шаг 1 из 2 · Центр покоя</string>
-    <string name="stick_calibration_step_center_help">Оставьте оба стика в покое, не касаясь их, затем выберите Зафиксировать центр.</string>
+    <string name="stick_calibration_step_center_help">Оставьте оба стика в покое, не касаясь их, затем выберите «Зафиксировать центр».</string>
     <string name="stick_calibration_step_range_badge">Шаг 2 из 2 · Внешний ход</string>
-    <string name="stick_calibration_step_range_help">Медленно прокрутите оба стика по полному внешнему кругу, затем выберите Сохранить калибровку.</string>
+    <string name="stick_calibration_step_range_help">Медленно проведите оба стика полным кругом по внешнему краю, затем выберите «Сохранить калибровку».</string>
     <string name="stick_calibration_capture_center">Зафиксировать центр</string>
     <string name="stick_calibration_save">Сохранить калибровку</string>
     <string name="stick_calibration_reset">Сбросить калибровку</string>

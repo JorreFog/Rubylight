@@ -2,18 +2,18 @@
 <resources>
     <!-- Controller and keyboard options -->
     <string name="title_checkbox_mouse_emulation_fixed_step">Пошаговая мышь с контроллера</string>
-    <string name="summary_checkbox_mouse_emulation_fixed_step">В режиме мыши контроллера удерживайте X, чтобы сдвигать курсор точными шагами по пикселям. Нажимайте Y для смены шага (1-128 px).</string>
+    <string name="summary_checkbox_mouse_emulation_fixed_step">В режиме мыши с контроллера удерживайте X, чтобы сдвигать курсор точными шагами по пикселям. Нажимайте Y для смены шага (1–128 пикс.).</string>
     <string name="title_checkbox_capture_system_keys">Отправлять системные клавиши</string>
     <string name="title_checkbox_back_as_meta">«Назад» на клавиатуре как клавиша Windows</string>
-    <string name="summary_checkbox_back_as_meta">Назначить клавишу «Назад» физической клавиатуры как клавишу Windows вместо Esc. Жест «Назад» Android и горячая клавиша Центра управления продолжат работать.</string>
+    <string name="summary_checkbox_back_as_meta">Клавиша «Назад» на физической клавиатуре работает как клавиша Windows, а не Esc. Жест «Назад» Android и горячая клавиша Центра управления продолжат работать.</string>
     <string name="title_checkbox_right_alt_as_meta">Правый Alt как клавиша Windows</string>
-    <string name="summary_checkbox_right_alt_as_meta">Назначить правый Alt как клавишу Windows/Command. Оставьте выключенным, если нужен AltGr для ввода спецсимволов.</string>
+    <string name="summary_checkbox_right_alt_as_meta">Правый Alt работает как клавиша Windows/Command. Оставьте выключенным, если нужен AltGr для ввода спецсимволов.</string>
     <string name="title_checkbox_keyboard_follows_text_fields">Автооткрытие клавиатуры в полях ввода</string>
-    <string name="summary_checkbox_keyboard_follows_text_fields">Автоматически открывает экранную клавиатуру при фокусе на текстовом поле на ПК и закрывает после. Требует поддержки ПК.</string>
+    <string name="summary_checkbox_keyboard_follows_text_fields">Автоматически открывает экранную клавиатуру, когда на ПК выбрано текстовое поле, и закрывает её потом. Требует поддержки ПК.</string>
 
     <!-- Controller test page -->
     <string name="controller_test_title">Проверка контроллера</string>
-    <string name="controller_test_summary">Проверьте в реальном времени кнопки, стики, курки, вибрацию, подсветку и датчики движения.</string>
+    <string name="controller_test_summary">Проверьте в реальном времени кнопки, стики, триггеры, вибрацию, подсветку и датчики движения.</string>
     <string name="controller_test_open">Проверить контроллер</string>
     <string name="controller_test_hint">Нажимайте кнопки и двигайте стики. Крестовина и A тоже перемещают по этой странице; чтобы выйти, удерживайте B или Back одну секунду.</string>
     <string name="controller_test_waiting">Подключите контроллер и нажмите любую кнопку.</string>
@@ -32,7 +32,7 @@
     <string name="controller_test_rumble_left_trigger">Левый триггер</string>
     <string name="controller_test_rumble_right_trigger">Правый триггер</string>
     <string name="controller_test_rumble_stop">Стоп</string>
-    <string name="controller_test_rumble_disabled_note">Включено «Отключить вибрацию», поэтому трансляции не будут вибрировать. Эти проверки всё равно вибрируют.</string>
+    <string name="controller_test_rumble_disabled_note">Вибрация выключена в настройках, поэтому трансляции не будут вибрировать. Эти проверки всё равно работают.</string>
     <string name="controller_test_lights">Подсветка</string>
     <string name="controller_test_light_red">Красный</string>
     <string name="controller_test_light_green">Зелёный</string>
@@ -53,6 +53,6 @@
     <string name="title_usb_switch_pro">Драйвер USB Switch Pro</string>
     <string name="summary_usb_switch_pro">Использовать USB-драйвер Nightjar для гироскопа, вибрации и кнопок Home и Capture проводного Switch Pro. По Bluetooth используется стандартный ввод Android.</string>
     <string name="usb_switch_pro_denied">Нет доступа к USB; Switch Pro Controller работает через ввод Android.\nПереподключите кабель, чтобы повторить.</string>
-    <string name="title_seekbar_mouse_emulation_sensitivity">Чувствительность мыши контроллера</string>
-    <string name="summary_seekbar_mouse_emulation_sensitivity">Скорость курсора в режиме мыши контроллера. Меньшие значения облегчают точное наведение.</string>
+    <string name="title_seekbar_mouse_emulation_sensitivity">Чувствительность мыши с контроллера</string>
+    <string name="summary_seekbar_mouse_emulation_sensitivity">Скорость курсора в режиме мыши с контроллера. Меньшие значения облегчают точное наведение.</string>
 </resources>

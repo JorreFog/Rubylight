@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_dual_screen">Chế độ hai màn hình</string>
-    <string name="summary_checkbox_dual_screen">Phản chiếu luồng sang màn hình thứ hai đang kết nối (âm thanh và tay cầm vẫn ở màn hình chính). Cần PC hỗ trợ.</string>
+    <string name="summary_checkbox_dual_screen">Chiếu cả stream lên màn hình thứ hai đang kết nối (âm thanh và tay cầm vẫn ở màn hình chính). Cần PC hỗ trợ.</string>
     <string name="title_resolution_screen2">Độ phân giải màn hình thứ hai</string>
     <string name="summary_resolution_screen2">Độ phân giải video gửi tới màn hình thứ hai.</string>
     <string name="resolution_screen2_native">Kích thước gốc của màn hình thứ hai</string>

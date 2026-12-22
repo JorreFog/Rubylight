@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_mouse_mode_desktop_locked">Souris : pointeur de bureau, verrouillé</string>
-    <string name="stream_mouse_mode_captured_locked">Souris : capturée, verrouillée</string>
-    <string name="stream_mouse_mode_automatic">Souris : automatique</string>
-    <string name="stream_mouse_status_automatic_desktop">Souris : automatique, pointeur de bureau</string>
-    <string name="stream_mouse_status_automatic_captured">Souris : automatique, capturée</string>
-    <string name="stream_mouse_status_desktop_locked">Souris : pointeur de bureau (verrouillé)</string>
-    <string name="stream_mouse_status_captured_locked">Souris : capturée (verrouillée)</string>
-    <string name="stream_mouse_status_unsupported">Souris : capturée (ce PC ne peut pas changer de mode)</string>
-    <string name="stream_mouse_status_waiting">Souris : capturée (en attente du PC)</string>
+    <string name="stream_mouse_mode_desktop_locked">Souris : pointeur de bureau, verrouillé</string>
+    <string name="stream_mouse_mode_captured_locked">Souris : capturée, verrouillée</string>
+    <string name="stream_mouse_mode_automatic">Souris : automatique</string>
+    <string name="stream_mouse_status_automatic_desktop">Souris : automatique, pointeur de bureau</string>
+    <string name="stream_mouse_status_automatic_captured">Souris : automatique, capturée</string>
+    <string name="stream_mouse_status_desktop_locked">Souris : pointeur de bureau (verrouillé)</string>
+    <string name="stream_mouse_status_captured_locked">Souris : capturée (verrouillée)</string>
+    <string name="stream_mouse_status_unsupported">Souris : capturée (ce PC ne peut pas changer de mode)</string>
+    <string name="stream_mouse_status_waiting">Souris : capturée (en attente du PC)</string>
 </resources>

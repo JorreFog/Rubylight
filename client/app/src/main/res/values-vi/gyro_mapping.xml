@@ -2,10 +2,10 @@
 <resources>
     <!-- Cài đặt › Điều khiển › Gán con quay hồi chuyển (GyroProfileEditor) -->
     <string name="title_gyro_mapping">Gán con quay hồi chuyển</string>
-    <string name="summary_gyro_mapping">Chỉnh trục và độ nhạy ngắm chuyển động cho từng tay cầm. Giữ Tiêu chuẩn trừ khi hướng ngắm bị ngược hoặc quá nhanh/chậm.</string>
+    <string name="summary_gyro_mapping">Chỉnh trục và độ nhạy ngắm bằng chuyển động cho từng tay cầm. Giữ Tiêu chuẩn trừ khi hướng ngắm bị ngược hoặc quá nhanh/chậm.</string>
     <string name="gyro_mapping_device_row">%1$s: %2$s</string>
     <string name="gyro_mapping_choice_title">Con quay hồi chuyển của %1$s</string>
-    <string name="gyro_choice_standard">Mặc định</string>
+    <string name="gyro_choice_standard">Tiêu chuẩn</string>
     <string name="gyro_choice_flydigi">Flydigi Apex 4 và Vader 4 Pro (chế độ Switch)</string>
     <string name="gyro_choice_custom">%1$s (tùy chỉnh)</string>
     <string name="gyro_choice_new">Hồ sơ tùy chỉnh mới…</string>
@@ -16,13 +16,13 @@
     <string name="gyro_profile_delete">Xóa</string>
     <string name="gyro_profile_copy_name">Bản sao của %1$s</string>
     <string name="gyro_profile_delete_title">Xóa hồ sơ này?</string>
-    <string name="gyro_profile_delete_message">Tay cầm dùng %1$s sẽ quay lại Mặc định.</string>
-    <string name="gyro_profile_create_title">Hồ sơ con quay mới</string>
-    <string name="gyro_profile_edit_title">Sửa hồ sơ con quay</string>
-    <string name="gyro_profile_help">Với mỗi hướng mà trò chơi đọc, hãy chọn trục tay cầm điều khiển hướng đó và đảo lại nếu nó đi sai chiều. Dùng mỗi trục một lần. Các độ nhạy tăng hoặc giảm tốc độ ngắm bằng chuyển động.</string>
+    <string name="gyro_profile_delete_message">Tay cầm dùng %1$s sẽ quay lại Tiêu chuẩn.</string>
+    <string name="gyro_profile_create_title">Hồ sơ con quay hồi chuyển mới</string>
+    <string name="gyro_profile_edit_title">Sửa hồ sơ con quay hồi chuyển</string>
+    <string name="gyro_profile_help">Với mỗi hướng mà trò chơi đọc, hãy chọn trục của tay cầm dùng cho hướng đó và đảo chiều nếu bị ngược. Mỗi trục chỉ dùng một lần. Độ nhạy làm việc ngắm nhanh hơn hoặc chậm lại.</string>
     <string name="gyro_profile_name">Tên hồ sơ</string>
     <string name="gyro_profile_name_required">Nhập tên</string>
-    <string name="gyro_profile_axes_unique">Dùng X, Y và Z mỗi trục một lần.</string>
+    <string name="gyro_profile_axes_unique">Dùng mỗi trục X, Y và Z đúng một lần.</string>
     <string name="gyro_profile_axis_x">Lên và xuống (X)</string>
     <string name="gyro_profile_axis_y">Trái và phải (Y)</string>
     <string name="gyro_profile_axis_z">Nghiêng (Z)</string>
@@ -33,14 +33,14 @@
 
     <!-- Cài đặt › Nâng cao › Chẩn đoán › Hiện các giá trị chuyển động (GyroDiagnosticOverlay) -->
     <string name="title_show_gyro_diagnostics">Hiện các giá trị chuyển động</string>
-    <string name="summary_show_gyro_diagnostics">Hiển thị trực tiếp thông số con quay hồi chuyển tay cầm kèm ghi CSV ở góc trên trái. Chỉ bật khi khắc phục sự cố ngắm chuyển động.</string>
+    <string name="summary_show_gyro_diagnostics">Hiển thị trực tiếp giá trị con quay hồi chuyển của tay cầm ở góc trên bên trái, có thể ghi ra CSV. Chỉ bật khi khắc phục sự cố ngắm bằng chuyển động.</string>
     <string name="gyro_diag_title">Giá trị chuyển động</string>
     <string name="gyro_diag_waiting">Đang chờ chuyển động của tay cầm…</string>
     <string name="gyro_diag_record">Ghi</string>
     <string name="gyro_diag_stop">Dừng</string>
     <string name="gyro_diag_recording">Đang ghi</string>
-    <string name="gyro_diag_mapping_settings">Gán: cài đặt</string>
-    <string name="gyro_diag_mapping_flydigi">Gán: Flydigi</string>
+    <string name="gyro_diag_mapping_settings">Cách gán: cài đặt</string>
+    <string name="gyro_diag_mapping_flydigi">Cách gán: Flydigi</string>
     <string name="gyro_diag_identify">Tay cầm</string>
     <string name="gyro_diag_devices">Tay cầm đã kết nối</string>
     <string name="gyro_diag_share">Chia sẻ CSV</string>

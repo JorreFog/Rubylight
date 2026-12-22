@@ -15,11 +15,11 @@
     <string name="stream_clipboard_not_copied">Text nicht kopiert: Der Stream wurde beendet</string>
     <string name="stream_clipboard_image_not_copied">Bild nicht kopiert: Der Stream wurde beendet</string>
     <string name="folders_title">Freigegebene Ordner</string>
-    <string name="folders_on_pc">Ordner, die %1$s mit diesem Gerät teilt</string>
+    <string name="folders_on_pc">Ordner, die %1$s für dieses Gerät freigibt</string>
     <string name="folders_loading">Wird geladen…</string>
     <string name="folders_pair_first">Kopple zuerst diesen PC.</string>
-    <string name="folders_disabled">Dieser PC gibt keine Ordner frei. Gib einen in der Web-Oberfläche des PCs frei und erlaube diesem Gerät den Zugriff.</string>
-    <string name="folders_no_grant">Dieser PC teilt keine Ordner mit diesem Gerät. Erlaube den Zugriff in der Web-Oberfläche des PCs.</string>
+    <string name="folders_disabled">Dieser PC gibt keine Ordner frei. Gib einen in der Web-UI des PCs frei und erlaube diesem Gerät den Zugriff.</string>
+    <string name="folders_no_grant">Dieser PC gibt für dieses Gerät keine Ordner frei. Erlaube den Zugriff in der Web-UI des PCs.</string>
     <string name="folders_read_only">Nur lesen</string>
     <string name="folders_read_write">Lesen und schreiben</string>
     <string name="folders_all">Alle Ordner</string>
@@ -48,7 +48,7 @@
     <string name="folders_no_console_user">Am PC ist niemand angemeldet.</string>
     <string name="folders_busy">Eine andere Übertragung von diesem Gerät läuft. Versuche es danach erneut.</string>
     <string name="folders_size_unknown">Die Größe der Datei ist unbekannt, daher kann sie nicht hochgeladen werden.</string>
-    <string name="folders_unsupported">Dieser PC bietet keine geteilten Ordner an: Seine Streaming-App ist zu alt dafür oder er teilt noch keinen. Teile einen in der Web-UI des PCs.</string>
+    <string name="folders_unsupported">Dieser PC bietet keine freigegebenen Ordner an: Seine Streaming-App ist zu alt dafür oder er gibt noch keinen frei. Gib einen in der Web-UI des PCs frei.</string>
     <string name="folders_save_lost">Die zu speichernde Datei ging verloren, während der Speichern-Dialog offen war. Nichts wurde gespeichert.</string>
     <string name="folders_partial_left">%1$s Eine unvollständige Datei liegt noch unter %2$s.</string>
     <string name="folders_bad_path">Diesen Pfad kann Nightjar nicht öffnen: %1$s</string>

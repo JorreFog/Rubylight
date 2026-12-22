@@ -4,14 +4,14 @@
     <string name="host_display_controls_virtual">Bilgisayar ekran modu tarafından denetleniyor: %1$s</string>
     <string name="host_display_title">%1$s üzerinde ekran</string>
     <string name="host_display_default">Bilgisayar ayarını kullan</string>
-    <string name="host_display_exclusive">Özel — yalnızca sanal ekran (bilgisayar monitörleri kapalı)</string>
+    <string name="host_display_exclusive">Tek ekran — yalnızca sanal ekran (bilgisayar monitörleri kapalı)</string>
     <string name="host_display_extended_primary">Genişlet — sanal ekranı birincil yap</string>
     <string name="host_display_extended">Genişlet — bilgisayar ekranı birincil kalsın</string>
     <string name="host_display_extended_isolated">Genişletilmiş ve ayrık — bilgisayar birincil kalır</string>
     <string name="host_display_extended_primary_isolated">Genişletilmiş ve ayrık — sanal ekran birincil</string>
     <string name="host_display_physical">Fiziksel ekran (sanal ekran yok)</string>
     <string name="host_display_save">Ekran modunu kaydet</string>
-    <string name="host_display_explanation">Bir mod seçin ve Ekran modunu kaydet’e dokunun; değişiklikler sonraki yayında geçerli olur.\n\nBilgisayar ayarını kullan, ana cihazın yapılandırmasını izler. Özel, yayın sırasında fiziksel monitörleri kapatır. Genişlet, fiziksel monitörleri açık tutar; sanal ekranın mı yoksa bilgisayar monitörünüzün mü birincil (oyunların açıldığı ekran) olacağını seçin. Ayrık modlar sanal ekranı imleç erişiminin dışına yerleştirir. Fiziksel ekran, monitörünüzü doğrudan yayınlar.\n\nAna cihaz desteği gerekir; diğer bilgisayarlarda bu davranışı Sanal ekran kontrol eder.</string>
+    <string name="host_display_explanation">Bir mod seçin ve “Ekran modunu kaydet”e dokunun; değişiklikler sonraki yayında geçerli olur.\n\n“Bilgisayar ayarını kullan”, bilgisayardaki yapılandırmayı izler. “Tek ekran”, yayın sırasında fiziksel monitörleri kapatır. “Genişlet”, fiziksel monitörleri açık tutar; sanal ekranın mı yoksa bilgisayar monitörünüzün mü birincil (oyunların açıldığı ekran) olacağını seçin. Ayrık modlar sanal ekranı imlecin ulaşamayacağı bir yere yerleştirir. “Fiziksel ekran”, monitörünüzü doğrudan yayınlar.\n\nBilgisayar desteği gerekir; diğer bilgisayarlarda bu davranışı “Sanal ekran” ayarı belirler.</string>
     <string name="host_administration_menu">Bilgisayarın web arayüzünü aç</string>
     <string name="host_administration_help">Bilgisayarın uygulamalarını, eşleştirilmiş cihazlarını ve yayın ayarlarını web arayüzünden yönetin. Web arayüzünün kendi hesabıyla oturum açın; eşleştirme sizi oturum açmış saymaz. Uzaktan erişim için web arayüzü bağlantı noktasına erişilebilmesi gerekir.\n\n%1$s</string>
     <string name="host_administration_open">Tarayıcıda aç</string>

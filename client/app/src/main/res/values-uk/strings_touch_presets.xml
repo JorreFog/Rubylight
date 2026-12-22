@@ -6,5 +6,5 @@
     <string name="touch_presets_added">Набори сенсорного керування додано</string>
     <string name="touch_presets_invalid">Дані наборів недійсні, не підтримуються або завеликі.</string>
     <string name="touch_presets_failed">Не вдалося зберегти набори. Перш ніж повторити спробу, перевірте збережені набори та вільне місце.</string>
-    <string name="touch_presets_missing">Кнопка перемикає на відсутній набір (%1$s). Відновіть його або змініть кнопку на вихідному пристрої.</string>
+    <string name="touch_presets_missing">Кнопка перемикає на набір, якого немає (%1$s). Відновіть його або змініть кнопку на пристрої, з якого експортували.</string>
 </resources>

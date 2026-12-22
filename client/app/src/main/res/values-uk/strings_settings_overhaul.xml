@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_main_title">Основні налаштування</string>
-    <string name="settings_using_main">Застосовано основні налаштування</string>
+    <string name="settings_using_main">Діють основні налаштування</string>
     <string name="settings_scope_game">Зміни стосуються лише цієї гри.</string>
     <string name="settings_scope_pc">Зміни стосуються лише цього ПК.</string>
     <string name="settings_from_main">З основних налаштувань</string>
     <string name="settings_show_details">Показати подробиці</string>
-    <string name="settings_hide_details">Приховати подробиці</string>
+    <string name="settings_hide_details">Сховати подробиці</string>
     <string name="settings_essentials">Основні</string>
     <string name="settings_defaults_scope">Діють для всіх ПК та ігор, якщо не задано окремих налаштувань</string>
     <string name="settings_customize">Налаштувати для одного ПК чи гри</string>
-    <string name="settings_only_changes">Лише змінені тут налаштування замінюють типові значення.</string>
-    <string name="settings_overrides">Винятки й профілі</string>
-    <string name="settings_reset_overrides">Скинути винятки</string>
+    <string name="settings_only_changes">Ваші стандартні налаштування замінюють лише ті, що змінено тут.</string>
+    <string name="settings_overrides">Окремі налаштування й профілі</string>
+    <string name="settings_reset_overrides">Скинути окремі налаштування</string>
     <string name="settings_categories">Переглянути за категоріями</string>
-    <string name="game_uses_defaults">Використовуються типові налаштування</string>
+    <string name="game_uses_defaults">Діють стандартні налаштування</string>
     <string name="game_uses_overrides">Окремі налаштування для цієї гри</string>
-    <string name="game_uses_pc">Використовуються налаштування цього ПК</string>
+    <string name="game_uses_pc">Діють налаштування цього ПК</string>
 </resources>

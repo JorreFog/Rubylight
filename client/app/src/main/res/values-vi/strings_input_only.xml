@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_input_only_any_host">Chỉ đầu vào trên mọi PC</string>
-    <string name="summary_checkbox_input_only_any_host">Cho phép phiên chỉ truyền đầu vào trên PC thiếu Remote Input gốc bằng một luồng nền rất nhỏ (&lt;1 Mbps).</string>
+    <string name="summary_checkbox_input_only_any_host">Cho phép phiên chỉ đầu vào trên PC không có sẵn Remote Input, bằng một stream nền rất nhỏ (&lt;1 Mbps).</string>
     <string name="input_only_start">Chỉ đầu vào</string>
     <string name="input_only_small_stream_note">Video vẫn được stream ở kích thước nhỏ nhất, khoảng %1$.1f Mbit/s (%2$d MB mỗi giờ), nhưng không được hiển thị</string>
-    <string name="input_only_reason_input_permission">Hãy cho phép thiết bị này nhập liệu trên PC</string>
-    <string name="input_only_small_stream_status">Chỉ đầu vào\nDùng cảm ứng, phím hoặc tay cầm điều khiển.\nPC vẫn stream video nhỏ (khoảng %1$.1f Mbit/s); video không được hiển thị.\nQuay lại sẽ mở Trung tâm điều khiển.</string>
-    <string name="input_only_small_stream_refused">Trên PC này, Chỉ đầu vào dùng một stream thường cỡ nhỏ và PC đã từ chối. Một số ứng dụng stream chỉ cho phép một stream mỗi lúc: hãy kết thúc stream kia hoặc cho phép nhiều hơn trong phần cài đặt hoặc giao diện web của PC.</string>
-    <string name="input_only_other_game">Một trò chơi khác đang chạy trên PC. Chỉ đầu vào tham gia trò chơi đang chạy và không bao giờ thoát nó: hãy chọn trò chơi đó hoặc kết thúc nó trước.</string>
+    <string name="input_only_reason_input_permission">Hãy cho phép đầu vào từ thiết bị này trên PC</string>
+    <string name="input_only_small_stream_status">Chỉ đầu vào\nDùng cảm ứng, phím hoặc tay cầm.\nPC vẫn stream video nhỏ (khoảng %1$.1f Mbit/s); video không được hiển thị.\nNút Quay lại mở Trung tâm điều khiển.</string>
+    <string name="input_only_small_stream_refused">Trên PC này, “Chỉ đầu vào” dùng một stream thường cỡ nhỏ và PC đã từ chối. Một số ứng dụng stream chỉ cho phép một stream mỗi lúc: hãy kết thúc stream kia hoặc cho phép nhiều hơn trong cài đặt hoặc giao diện web của PC.</string>
+    <string name="input_only_other_game">Một trò chơi khác đang chạy trên PC. “Chỉ đầu vào” tham gia trò chơi đang chạy và không bao giờ thoát trò chơi đó: hãy chọn trò chơi đó hoặc kết thúc trước.</string>
 </resources>

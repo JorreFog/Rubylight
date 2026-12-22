@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings sections -->
-    <string name="settings_section_display">Display und Bild</string>
+    <string name="settings_section_display">Anzeige &amp; Bild</string>
     <string name="settings_display_adaptive">Variable Bildwiederholrate</string>
     <string name="settings_display_no_upscaling">Ohne Hochskalierung</string>
     <string name="settings_section_audio">Audio</string>
     <string name="settings_section_streaming">Streaming</string>
-    <string name="settings_section_streaming_summary">Overlay, Bild-in-Bild und Netzwerkwiederherstellung</string>
+    <string name="settings_section_streaming_summary">Overlay, Bild im Bild und Netzwerkwiederherstellung</string>
 
     <!-- Groups inside a section -->
     <string name="settings_category_refresh">Bildwiederholrate</string>
@@ -19,12 +19,12 @@
     <!-- Short lines under a row -->
     <string name="settings_needs_host_support">Braucht Unterstützung durch den PC</string>
     <string name="settings_help_summary">Einrichtungsanleitung, Kopplungshinweise und häufige Lösungen.</string>
-    <string name="settings_latency_benchmark_summary">Misst die lokale Videodecodier- und Anzeigelatenz dieses Geräts ohne Verbindung zu einem PC.</string>
+    <string name="settings_latency_benchmark_summary">Misst ohne Verbindung zu einem PC, wie schnell dieses Gerät Video dekodiert und anzeigt.</string>
     <string name="upscaling_hdr_short">Nicht mit HDR</string>
     <string name="upscaling_pyrowave_short">PyroWave nutzt SGSR</string>
 
 
-    <string name="settings_touch_mode_help">Trackpad: Ziehen zum Bewegen des Mauszeigers, tippen zum Klicken.\nTrackpad (Touchpad-Gesten): ergänzt Tippen-Ziehen, Scrollen mit zwei Fingern und Wischschwung.\nDirekte Maussteuerung: klickt dort, wo du tippst.\nMultitouch: sendet native Touch-Eingaben (fällt bei fehlender Unterstützung auf Direkte Maussteuerung zurück).\nLokaler Mauszeiger: zeichnet einen lokalen Zeiger, der deinem Finger folgt; tippen zum Klicken.\nTouch aus: ignoriert Touch-Eingaben beim Spielen mit einem Controller.</string>
+    <string name="settings_touch_mode_help">Trackpad: Ziehen zum Bewegen des Mauszeigers, tippen zum Klicken.\nTrackpad (Touchpad-Gesten): dazu Tippen und Ziehen, Scrollen mit zwei Fingern und Nachgleiten nach schnellem Wischen.\nDirekte Maussteuerung: klickt dort, wo du tippst.\nMultitouch: sendet echte Touch-Eingaben (fällt bei fehlender Unterstützung auf Direkte Maussteuerung zurück).\nLokaler Mauszeiger: zeichnet einen lokalen Zeiger, der deinem Finger folgt; tippen zum Klicken.\nTouch aus: ignoriert Touch-Eingaben beim Spielen mit einem Controller.</string>
 
     <!-- Resolution and frame rate choices that come from this device's screen -->
     <string name="resolution_screen">Bildschirmgröße (%1$s)</string>

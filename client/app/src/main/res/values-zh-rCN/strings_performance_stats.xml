@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stats_decode_submission">CPU 提交: %1$s ms · 显示等待: %2$s ms</string>
-    <string name="perf_overlay_pyrowave_submit">CPU 提交时间: %1$s ms</string>
+    <string name="stats_decode_submission">CPU 提交：%1$s ms · 显示等待：%2$s ms</string>
+    <string name="perf_overlay_pyrowave_submit">CPU 提交时间：%1$s ms</string>
     <string name="latency_pyrowave_completed_decode">完整解码</string>
     <string name="stats_waiting">正在等待串流统计信息…</string>
     <string name="stats_frame_rates">渲染：%1$s FPS · 接收：%2$s FPS</string>
@@ -25,8 +25,8 @@
     <string name="hardware_gpu_memory">显存：%1$s MB（%2$s%%）</string>
     <string name="hardware_gpu_encoder_summary">编码器 %1$s%%</string>
     <string name="hardware_gpu_encoder">视频编码器：%1$s%%</string>
-    <string name="stats_capture_to_display">延迟：%1$s ms (±%2$s ms) 采集到显示</string>
-    <string name="stats_capture_to_submit">延迟：%1$s ms (±%2$s ms) 采集到提交</string>
-    <string name="stats_capture_to_display_short">显示用时 %1$.1f ms</string>
-    <string name="stats_capture_to_submit_short">提交用时 %1$.1f ms</string>
+    <string name="stats_capture_to_display">采集到显示延迟：%1$s ms（±%2$s ms）</string>
+    <string name="stats_capture_to_submit">采集到提交延迟：%1$s ms（±%2$s ms）</string>
+    <string name="stats_capture_to_display_short">到屏幕 %1$.1f ms</string>
+    <string name="stats_capture_to_submit_short">到提交 %1$.1f ms</string>
 </resources>

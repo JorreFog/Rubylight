@@ -10,7 +10,7 @@
         <item>Media</item>
         <item>Fuerte</item>
     </string-array>
-    <string name="title_trackpad_momentum">Inercia al deslizar en trackpad</string>
+    <string name="title_trackpad_momentum">Inercia al deslizar en el trackpad</string>
     <string name="summary_trackpad_momentum">Deja que el cursor siga deslizándose brevemente tras un gesto rápido; vuelve a tocar para frenarlo al instante. Se aplica a Trackpad y Cursor local.</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
@@ -28,7 +28,7 @@
         <item>Mitad superior</item>
     </string-array>
     <string name="title_three_finger_tap">Toque con tres dedos</string>
-    <string name="summary_three_finger_tap">Acción para un toque rápido de tres dedos: Teclado de Android, Teclado de PC (con teclas F/Ctrl/Win), Panel de teclado y ratón, Clic central o Desactivado.</string>
+    <string name="summary_three_finger_tap">Acción para un toque rápido con tres dedos: Teclado del sistema, Teclado de PC (con teclas F/Ctrl/Win), Teclado y ratón, Clic central o Desactivado.</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
         <item>Clic central</item>
@@ -38,7 +38,7 @@
     </string-array>
     <string name="stream_cursor_shape_rejected">Nightjar no puede dibujar la forma del cursor del PC y muestra la flecha predeterminada.</string>
     <string name="title_four_finger_tap">Toque con cuatro dedos</string>
-    <string name="summary_four_finger_tap">Acción para un toque rápido de cuatro dedos: Teclado de Android, Teclado de PC (con teclas F/Ctrl/Win), Panel de teclado y ratón, Clic central o Desactivado.</string>
+    <string name="summary_four_finger_tap">Acción para un toque rápido con cuatro dedos: Teclado del sistema, Teclado de PC (con teclas F/Ctrl/Win), Teclado y ratón, Clic central o Desactivado.</string>
     <string name="title_multi_touch_finger_taps">Toques de dedos en modo multitáctil</string>
     <string name="title_finger_tap_on_cancel">Recuperar toques multidedo cancelados</string>
     <string name="summary_finger_tap_on_cancel">Ejecuta acciones de tres y cuatro dedos aunque Android cancele el gesto antes de tiempo. Actívalo solo si estos toques no se detectan.</string>

@@ -22,7 +22,7 @@
     <string name="console_host_offline">Çevrimdışı</string>
     <string name="console_host_no_library">Oyunlar henüz yüklenmedi</string>
     <string name="console_empty_title">Henüz bilgisayar yok</string>
-    <string name="console_empty_body">Oyunlarını burada görmek için Nightjar’ı bir bilgisayarla eşleştir.</string>
+    <string name="console_empty_body">Oyunlarını burada görmek için Nightjar’ı bir bilgisayarla eşleştirin.</string>
     <string name="console_empty_open_hosts">Bilgisayarlar’a git</string>
     <string name="console_detail_profile">Yayın ayarları</string>
     <string name="console_detail_replaces">%1$s çalışıyor. Bu oyunu başlatmak onu kapatır.</string>
@@ -31,7 +31,7 @@
     <!-- tv-redesign-4 -->
     <string name="console_row_recent">Son oynananlar</string>
     <string name="console_row_other">Diğer uygulamalar</string>
-    <string name="console_row_unadded">Bilgisayarlarında, eklenmemiş</string>
+    <string name="console_row_unadded">Bilgisayarlarınızda, eklenmemiş</string>
     <string name="console_chip_not_installed">Yüklü değil</string>
     <string name="console_chip_not_added">Eklenmedi</string>
     <string name="console_add_on_pc">Bilgisayarda ekle</string>
@@ -45,11 +45,11 @@
     <string name="console_all_games_empty">Bu filtrede oyun yok.</string>
     <plurals name="console_all_tile_title">
         <item quantity="one">%1$d oyun</item>
-        <item quantity="other">Tüm %1$d oyun</item>
+        <item quantity="other">%1$d oyunun tümü</item>
     </plurals>
     <plurals name="console_all_tile_description">
         <item quantity="one">%1$s: %2$d oyun</item>
-        <item quantity="other">%1$s: tüm %2$d oyun</item>
+        <item quantity="other">%1$s: %2$d oyunun tümü</item>
     </plurals>
     <plurals name="console_filter_description">
         <item quantity="one">%1$s, %2$d oyun</item>
@@ -59,10 +59,10 @@
     <string name="console_detail_installed">Yüklü</string>
     <string name="console_wake_and_play">Bilgisayarı uyandır ve oyna</string>
     <string name="console_wake_waiting">%1$s uyanana kadar bekleniyor…</string>
-    <string name="console_wake_timeout">%1$s zamanında uyanmadı. Wake-on-LAN’ın kurulu olduğunu denetleyip yeniden deneyin.</string>
+    <string name="console_wake_timeout">%1$s zamanında uyanmadı. Wake-on-LAN’ın ayarlandığını kontrol edip tekrar deneyin.</string>
     <string name="console_choose_pc">Hangi bilgisayarda oynansın?</string>
     <string name="pc_status_online">Çevrimiçi</string>
-    <string name="pc_status_not_paired">Eşlenmedi</string>
+    <string name="pc_status_not_paired">Eşleştirilmedi</string>
     <string name="pc_action_wake">Uyandır</string>
     <string name="console_filter_only_pc">Ana sayfada yalnızca bu bilgisayarı göster</string>
     <string name="console_filter_all_pcs">Ana sayfada tüm bilgisayarları göster</string>

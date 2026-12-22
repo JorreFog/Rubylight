@@ -9,7 +9,7 @@
     <string name="stream_host_abr_failed">El PC no inició su tasa de bits automática: %1$s</string>
     <string name="title_auto_bitrate">Tasa de bits adaptable</string>
     <string name="title_thermal_protection">Protección térmica</string>
-    <string name="dialog_thermal_protection">Reduce tasa de bits y resolución cuando este dispositivo se calienta (requiere tasa adaptable Agresivo o Calidad adaptable). Actívalo si tu dispositivo se sobrecalienta.</string>
+    <string name="dialog_thermal_protection">Reduce la tasa de bits y la resolución cuando este dispositivo se calienta (requiere Tasa de bits adaptable en Agresivo o Calidad adaptable). Actívalo si tu dispositivo se sobrecalienta.</string>
     <string name="title_automatic_bitrate">Tasa de bits automática</string>
     <string name="dialog_automatic_bitrate">Elige automáticamente una tasa de bits acorde a tu resolución, tasa de fotogramas y códec. Desactívalo para fijar una tasa de bits manual.</string>
 </resources>

@@ -7,11 +7,11 @@
     <string name="open_play_countdown">%2$d 秒后在 %1$s 上启动</string>
     <string name="open_play_skipped">%1$s 上次未能启动，因此 Nightjar 照常打开。</string>
     <string name="open_play_continue">继续 %1$s</string>
-    <string name="open_play_not_listed">%1$s 不再列出此游戏</string>
+    <string name="open_play_not_listed">%1$s 的列表中已没有此游戏</string>
     <string name="open_play_no_list">%1$s 未发送游戏列表</string>
-    <string name="open_play_other_device">%1$s 上的游戏正在另一台设备上游玩,因此 Nightjar 照常打开。</string>
-    <string name="open_play_game_running">%1$s 上已有游戏在运行,因此 Nightjar 照常打开。</string>
-    <string name="open_play_no_network">没有网络,因此 Nightjar 照常打开。</string>
+    <string name="open_play_other_device">%1$s 上的游戏正在另一台设备上游玩，因此 Nightjar 照常打开。</string>
+    <string name="open_play_game_running">%1$s 上已有游戏在运行，因此 Nightjar 照常打开。</string>
+    <string name="open_play_no_network">没有网络，因此 Nightjar 照常打开。</string>
     <string name="open_play_waiting_network">正在等待网络…</string>
     <string name="open_play_no_answer">%1$s 未及时响应。</string>
 </resources>

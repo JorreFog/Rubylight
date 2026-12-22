@@ -15,13 +15,13 @@
     <string name="gyro_profile_duplicate">复制</string>
     <string name="gyro_profile_delete">删除</string>
     <string name="gyro_profile_copy_name">%1$s 的副本</string>
-    <string name="gyro_profile_delete_title">删除此配置？</string>
+    <string name="gyro_profile_delete_title">要删除此配置吗？</string>
     <string name="gyro_profile_delete_message">使用 %1$s 的手柄将回到“标准”。</string>
     <string name="gyro_profile_create_title">新建陀螺仪配置</string>
     <string name="gyro_profile_edit_title">编辑陀螺仪配置</string>
     <string name="gyro_profile_help">对于游戏读取的每个方向，选择驱动它的手柄轴，如果方向相反就将其反转。每个轴只能使用一次。灵敏度可加快或减慢体感瞄准。</string>
     <string name="gyro_profile_name">配置名称</string>
-    <string name="gyro_profile_name_required">输入名称</string>
+    <string name="gyro_profile_name_required">请输入名称</string>
     <string name="gyro_profile_axes_unique">X、Y、Z 各使用一次。</string>
     <string name="gyro_profile_axis_x">上下（X）</string>
     <string name="gyro_profile_axis_y">左右（Y）</string>
@@ -47,5 +47,5 @@
     <string name="gyro_diag_share_title">分享体感读数</string>
     <string name="gyro_diag_hide">隐藏</string>
     <string name="gyro_diag_show">显示</string>
-    <string name="gyro_diag_cap_reached">已在 %1$d 行处停止记录。</string>
+    <string name="gyro_diag_cap_reached">已在 %1$d 行处停止录制。</string>
 </resources>

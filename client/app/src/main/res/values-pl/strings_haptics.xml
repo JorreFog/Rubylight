@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_haptics">Haptyka z dźwięku</string>
-    <string name="summary_checkbox_audio_haptics">Zamienia dźwięk ze strumienia w wibracje na tym urządzeniu lub podłączonych kontrolerach. Działa z każdym hostem; prawdziwe wibracje z gry zawsze mają pierwszeństwo.</string>
+    <string name="summary_checkbox_audio_haptics">Zamienia dźwięk ze strumienia w wibracje na tym urządzeniu lub podłączonych kontrolerach. Działa na tym urządzeniu, niezależnie od haptyki z dźwięku na komputerze; prawdziwe wibracje z gry zawsze mają pierwszeństwo.</string>
     <string name="title_list_audio_haptics_scene">Tryb haptyki z dźwięku</string>
-    <string name="summary_list_audio_haptics_scene">Gra skupia się na niskim basie i uderzeniach, Muzyka podkreśla rytmiczny puls, a Automatyczne wykrywanie płynnie dostosowuje oba tryby.</string>
+    <string name="summary_list_audio_haptics_scene">„Gra” skupia się na niskim basie i uderzeniach, „Muzyka” podkreśla rytmiczny puls, a „Automatycznie” płynnie dostosowuje się między nimi.</string>
     <string name="audio_haptics_scene_auto">Automatycznie</string>
     <string name="audio_haptics_scene_game">Gra</string>
     <string name="audio_haptics_scene_music">Muzyka</string>
     <string name="title_list_audio_haptics_target">Wyjście haptyki z dźwięku</string>
-    <string name="summary_list_audio_haptics_target">Wybierz, czy wibrować ma to urządzenie, podłączone kontrolery, czy oba jednocześnie.</string>
+    <string name="summary_list_audio_haptics_target">Wybierz, czy wibrować ma to urządzenie, podłączone kontrolery, czy oba jednocześnie. Na kontrolerze pierwszeństwo mają wibracje z gry i haptyka falowa z komputera.</string>
     <string name="audio_haptics_target_device">Silnik urządzenia</string>
     <string name="audio_haptics_target_controller">Kontroler</string>
     <string name="audio_haptics_target_both">Oba</string>
@@ -19,21 +19,21 @@
     <string name="stream_audio_haptics_menu">Haptyka z dźwięku</string>
     <string name="audio_haptics_sheet_toggle">Włącz haptykę z dźwięku</string>
     <string name="audio_haptics_sheet_scene">Tryb sceny</string>
-    <string name="audio_haptics_sheet_detected">Automatyczne wykrywanie ustawione na: %1$s</string>
-    <string name="audio_haptics_sheet_target">Cel wyjścia</string>
+    <string name="audio_haptics_sheet_detected">Automatycznie wykryto: %1$s</string>
+    <string name="audio_haptics_sheet_target">Gdzie odtwarzać</string>
     <string name="audio_haptics_sheet_tuning">Siła i próg</string>
     <string name="audio_haptics_sheet_intensity">Siła</string>
     <string name="audio_haptics_sheet_noise_gate">Bramka szumów</string>
     <string name="audio_haptics_sheet_priority_note">Wibracje z gry oraz sprzętowa haptyka falowa zawsze mają pierwszeństwo przed haptyką z dźwięku.</string>
     <string name="title_waveform_rumble_fallback">Konwersja haptyki falowej na wibracje</string>
-    <string name="summary_waveform_rumble_fallback">Przekształca przychodzącą haptykę falową DualSense w płynne standardowe wibracje na kontrolerach bez wsparcia sprzętowego.</string>
+    <string name="summary_waveform_rumble_fallback">Przekształca haptykę falową DualSense w płynne standardowe wibracje na kontrolerach, które jej nie obsługują. Odtwarza też haptykę z dźwięku z komputera; na kontrolerze ma ona pierwszeństwo przed haptyką z dźwięku tego urządzenia.</string>
     <string name="stream_waveform_haptics_menu">Haptyka falowa</string>
     <string name="waveform_haptics_sheet_routes">Kontrolery USB z haptyką falową</string>
     <string name="waveform_haptics_sheet_none">Nie wykryto kontrolera USB DualSense ani Razer Kishi Sensa HD. Podłącz przez USB, aby używać sprzętowej haptyki falowej.</string>
     <string name="waveform_haptics_status_ready">Gotowy</string>
     <string name="waveform_haptics_status_active">Odtwarzanie fali</string>
     <string name="waveform_haptics_status_initializing">Inicjalizacja</string>
-    <string name="waveform_haptics_status_permission">Wymagane uprawnienie USB</string>
+    <string name="waveform_haptics_status_permission">Wymagany dostęp USB</string>
     <string name="waveform_haptics_status_association">Oczekiwanie na slot kontrolera</string>
     <string name="waveform_haptics_status_busy">Zajęte przez przekazywanie USB</string>
     <string name="waveform_haptics_status_unsupported">Nieobsługiwany układ USB lub wersja Androida</string>
@@ -43,5 +43,5 @@
     <string name="waveform_haptics_test_pulse">Impuls testowy (L → P)</string>
     <string name="waveform_haptics_stop_test">Zatrzymaj impuls testowy</string>
     <string name="waveform_haptics_fallback_section">Zastępcze wibracje standardowe</string>
-    <string name="waveform_haptics_fallback_note">Zamienia pakiety falowe DualSense w płynne wibracje dwóch silników na kontrolerach bez sprzętowego wsparcia. Połącz ponownie, jeśli haptyka falowa nie została wynegocjowana przy starcie.</string>
+    <string name="waveform_haptics_fallback_note">Zamienia dane haptyki falowej DualSense w płynne wibracje dwóch silników na kontrolerach, które jej nie obsługują. Odtwarza też haptykę z dźwięku z komputera; na kontrolerze ma ona pierwszeństwo przed haptyką z dźwięku tego urządzenia. Połącz ponownie, jeśli haptyka falowa nie została uzgodniona na początku strumienia.</string>
 </resources>

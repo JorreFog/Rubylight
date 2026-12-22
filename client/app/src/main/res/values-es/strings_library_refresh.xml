@@ -27,5 +27,5 @@
         <item quantity="many">%1$d juegos · incluidos los ocultos</item>
         <item quantity="other">%1$d juegos · incluidos los ocultos</item>
     </plurals>
-    <string name="library_empty_hint">Añade un juego o una aplicación en la app de streaming del PC y luego actualiza aquí la lista.</string>
+    <string name="library_empty_hint">Añade un juego o una aplicación en la aplicación de transmisión del PC y luego actualiza aquí la lista.</string>
 </resources>

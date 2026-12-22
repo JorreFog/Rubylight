@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="summary_display_arrangement">Choisit si le PC utilise son écran physique ou un écran virtuel, ainsi que le comportement des écrans pendant le flux. Nécessite la prise en charge du PC.</string>
+    <string name="summary_display_arrangement">Choisit si le PC utilise son écran physique ou un écran virtuel, ainsi que le comportement des écrans pendant le stream. Nécessite un PC compatible.</string>
 </resources>

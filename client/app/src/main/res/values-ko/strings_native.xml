@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="native_menu_row">세션 및 그래픽</string>
-    <string name="native_resume">다시 시작</string>
+    <string name="native_resume">재개</string>
     <string name="native_section_session">세션</string>
     <string name="native_section_connection">연결</string>
     <string name="native_section_radeon">그래픽 설정</string>
@@ -26,20 +26,20 @@
     <string name="native_notice_unavailable">지금은 설정을 사용할 수 없습니다. 다시 시도하는 중입니다.</string>
     <string name="native_notice_adlx">PC가 그래픽 드라이버 인터페이스를 불러오지 못했습니다.</string>
     <string name="native_notice_external">일부 설정은 PC의 그래픽 드라이버 제어판에서 한 번 설정해야 합니다.</string>
-    <string name="native_notice_host_control">이 설정을 변경하려면 PC 웹 UI에서 이 기기의 호스트 제어를 켜 주세요.</string>
+    <string name="native_notice_host_control">이 설정을 변경하려면 PC 웹 UI에서 이 기기의 ‘호스트 제어’를 켜세요.</string>
     <string name="native_notice_session">이 기기가 세션을 가지고 있는 동안 이 설정을 변경할 수 있습니다.</string>
     <string name="native_row_unsupported">이 GPU 또는 드라이버에서 지원하지 않음</string>
     <string name="native_row_unavailable">지금은 사용할 수 없음</string>
     <string name="native_row_external">드라이버 제어판에서 한 번 설정해야 함</string>
-    <string name="native_on">켬</string>
-    <string name="native_off">끔</string>
+    <string name="native_on">사용</string>
+    <string name="native_off">사용 안함</string>
     <string name="native_restore_hint">세션을 종료하면 %1$s(으)로 돌아갑니다</string>
     <string name="native_applying">적용 중…</string>
     <string name="native_error_invalid_value">PC가 이 값을 받아들이지 않습니다.</string>
     <string name="native_error_not_writable">이 설정은 변경할 수 없습니다.</string>
     <string name="native_error_driver_rejected">그래픽 드라이버가 이 변경을 거부했습니다.</string>
-    <string name="native_error_host_control">PC 웹 UI에서 이 기기의 호스트 제어를 켜 주세요.</string>
-    <string name="native_error_no_session">설정을 변경하려면 세션을 시작하거나 다시 시작하세요.</string>
+    <string name="native_error_host_control">PC 웹 UI에서 이 기기의 ‘호스트 제어’를 켜세요.</string>
+    <string name="native_error_no_session">설정을 변경하려면 세션을 시작하거나 재개하세요.</string>
     <string name="native_error_busy">PC가 사용 중입니다. 잠시 후 다시 시도하세요.</string>
     <string name="native_error_unreachable">PC에 연결할 수 없습니다.</string>
     <string name="native_error_generic">변경을 적용하지 못했습니다.</string>

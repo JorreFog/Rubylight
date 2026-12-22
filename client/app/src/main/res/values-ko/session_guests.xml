@@ -3,7 +3,7 @@
     <string name="guests_join">참가</string>
     <string name="guests_wants_to_join">%1$s 님이 게임에 참가하려고 합니다</string>
     <string name="guests_let_in">참가 허용</string>
-    <string name="guests_deny">거절</string>
+    <string name="guests_deny">거부</string>
     <string name="guests_title">게스트</string>
     <string name="guests_none">아직 참가한 사람이 없습니다</string>
     <string name="guests_view">보기만</string>
@@ -21,7 +21,7 @@
     <string name="guest_full">이 게임에는 게스트가 더 들어갈 자리가 없습니다. 누군가 나간 후 다시 시도하세요.</string>
     <string name="guest_game_ended">게임이 종료되었습니다. 이 PC에서 누군가 플레이하면 다시 참가할 수 있습니다.</string>
     <string name="guest_blocked">플레이 중인 사람이 이 게임에서 이 기기를 차단했습니다. 다른 게임을 시작하면 다시 요청할 수 있습니다.</string>
-    <string name="guest_removed">플레이 중인 사람이 회원님을 게임에서 내보냈습니다. 다시 참가하기 전에 그 사람에게 물어보세요.</string>
+    <string name="guest_removed">플레이 중인 사람이 이 기기를 게임에서 내보냈습니다. 다시 참가하기 전에 그 사람에게 물어보세요.</string>
     <string name="guest_time_ended">게스트로 참가할 수 있는 시간이 끝났습니다. 플레이 중인 사람에게 다시 들여보내 달라고 하세요.</string>
     <string name="guest_nothing_to_join">이 PC에서 누군가 플레이 중인 게임에만 참가할 수 있습니다. 게임을 시작해 달라고 한 후 여기에서 선택하세요.</string>
     <string name="guest_waiting">플레이 중인 사람이 참가를 허용하기를 기다리는 중…</string>

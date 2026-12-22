@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_rate_change">變更位元速率 / 影格速率</string>
-    <string name="stream_rate_change_help">位元速率和畫面更新率僅對本次工作階段有效。未變更的值會維持不變。</string>
-    <string name="stream_rate_change_fps">影格速率 (fps)</string>
-    <string name="stream_rate_change_fps_invalid">請輸入 10 到 500 fps 之間的影格速率</string>
-    <string name="stream_rate_change_nothing">請先變更位元速率或影格速率</string>
+    <string name="stream_rate_change">變更位元速率 / 影格率</string>
+    <string name="stream_rate_change_help">位元速率和影格率僅對本次工作階段有效。未變更的值會維持不變。</string>
+    <string name="stream_rate_change_fps">影格率（fps）</string>
+    <string name="stream_rate_change_fps_invalid">請輸入 10 到 500 fps 之間的影格率</string>
+    <string name="stream_rate_change_nothing">請先變更位元速率或影格率</string>
     <string name="stream_rate_change_not_sent">無法將變更傳送至電腦。</string>
     <string name="stream_rate_change_stream_ended">串流在傳送變更之前就已結束。未做任何變更。</string>
     <string name="stream_rate_change_bitrate_applied">位元速率：%1$.1f Mbps</string>
     <string name="stream_rate_change_bitrate_clamped">位元速率：%1$.1f Mbps，低於要求值。%2$s</string>
     <string name="stream_rate_change_bitrate_refused">位元速率未變更，仍為 %1$.1f Mbps。%2$s</string>
-    <string name="stream_rate_change_fps_applied">影格速率：%1$s fps</string>
-    <string name="stream_rate_change_fps_clamped">影格速率：%1$s fps，低於要求值。%2$s</string>
-    <string name="stream_rate_change_fps_refused">影格速率未變更，仍為 %1$s fps。%2$s</string>
-    <string name="stream_rate_change_reason_invalid">電腦不接受該值。</string>
-    <string name="stream_rate_change_reason_disabled">電腦已關閉這些變更。</string>
-    <string name="stream_rate_change_reason_codec">此串流的視訊格式無法在串流期間變更它。</string>
+    <string name="stream_rate_change_fps_applied">影格率：%1$s fps</string>
+    <string name="stream_rate_change_fps_clamped">影格率：%1$s fps，低於要求值。%2$s</string>
+    <string name="stream_rate_change_fps_refused">影格率未變更，仍為 %1$s fps。%2$s</string>
+    <string name="stream_rate_change_reason_invalid">電腦未接受該值。</string>
+    <string name="stream_rate_change_reason_disabled">電腦已停用這類變更。</string>
+    <string name="stream_rate_change_reason_codec">此串流的視訊格式無法在串流期間變更該值。</string>
     <string name="stream_rate_change_reason_host_limit">這已是電腦或此裝置允許的最大值。</string>
     <string name="stream_rate_change_reason_encoder_limit">這已是電腦的編碼器在此解析度下能達到的最大值。</string>
     <string name="stream_rate_change_reason_encoder_failed">電腦的編碼器無法以此值執行，因此串流維持原狀。</string>
@@ -25,5 +25,5 @@
     <string name="stream_rate_change_auto_not_sent">此串流已停止依封包遺失調整位元速率：無法將變更傳送至電腦。</string>
     <string name="stream_rate_change_no_answer">電腦沒有回應此變更。</string>
     <string name="stream_rate_change_auto_no_answer">此串流已停止依封包遺失調整位元速率：電腦沒有回應一項變更。</string>
-    <string name="summary_rate_change_bitrate">出現掉格時立即降低位元速率，網路順暢後再提高，用來取代自適應位元速率。需要電腦支援。</string>
+    <string name="summary_rate_change_bitrate">一掉格就立即降低位元速率，網路順暢後再提高，用來取代自適應位元速率。需要電腦支援。</string>
 </resources>

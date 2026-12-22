@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_auto_reconnect">Автоперепід’єднання</string>
-    <string name="summary_auto_reconnect">Автоматично перепід’єднується до запущеної гри при обриві зв’язку (до 5 спроб за хвилину).</string>
-    <string name="stream_recovery_attempt">Повторне підключення · Спроба %1$d з %2$d</string>
+    <string name="title_auto_reconnect">Автоматичне повторне підключення</string>
+    <string name="summary_auto_reconnect">Автоматично підключається до запущеної гри знову, якщо зв’язок обірвався (до 5 спроб за хвилину).</string>
+    <string name="stream_recovery_attempt">Повторне підключення · Спроба %1$d із %2$d</string>
     <string name="stream_recovery_session_changed">Попередній ігровий сеанс більше недоступний. Автоматичне відновлення зупинено, щоб не запустити й не замінити гру.</string>
     <string name="continue_here_browser_stream">Інший пристрій грає в цю гру в браузері, і ця трансляція не може працювати паралельно. Спочатку завершіть ту трансляцію.</string>
     <string name="stream_recovery_exhausted">Автоматичному відновленню не вдалося підключитися протягом однієї хвилини. Гру не закрито. Перевірте з’єднання та виберіть «Підключитися знову», щоб повторити спробу.</string>
     <string name="stream_recovery_paused">Автоматичне відновлення зупинено, коли ви вийшли з трансляції. Виберіть «Підключитися знову», щоб продовжити.</string>
-    <string name="stream_stop_timeout">Попереднє з’єднання ще не завершено. Спробуйте ще раз за мить.</string>
+    <string name="stream_stop_timeout">Попереднє з’єднання ще не закрито. Спробуйте ще раз трохи згодом.</string>
     <plurals name="startup_launch_timeout">
         <item quantity="one">ПК не відповів на запуск за %1$d с. Спробуйте ще раз або перевірте, чим зайнятий ПК.</item>
         <item quantity="few">ПК не відповів на запуск за %1$d с. Спробуйте ще раз або перевірте, чим зайнятий ПК.</item>
         <item quantity="many">ПК не відповів на запуск за %1$d с. Спробуйте ще раз або перевірте, чим зайнятий ПК.</item>
         <item quantity="other">ПК не відповів на запуск за %1$d с. Спробуйте ще раз або перевірте, чим зайнятий ПК.</item>
     </plurals>
-    <string name="stream_recovery_stopped">Автоматичне перепідключення зупинено. Гру не закрито; перевірте з’єднання й спробуйте ще раз.</string>
+    <string name="stream_recovery_stopped">Автоматичне повторне підключення зупинено. Гру не закрито; перевірте з’єднання й спробуйте ще раз.</string>
     <string name="stream_recovery_unreachable">Не вдалося зв’язатися з ПК.</string>
 </resources>

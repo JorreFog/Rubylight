@@ -147,7 +147,7 @@ public class PerformanceOverlayTest {
         String text = PerformanceOverlay.statisticsText(context(Locale.GERMANY), "1920×1080 · HEVC · SDR",
                 59.94f, 60, 20.4f, 0.14f, 8, 1, 2.1f, -1, 4.6f, 1.2f, false).toString();
         assertTrue(text.contains("Gerendert: 59,9 FPS"));
-        assertTrue(text.contains("Videodaten: 20,4 Mbit/s · Verlust: 0,14%"));
+        assertTrue(text.contains("Videodaten: 20,4 Mbit/s · Verlust: 0,14 %"));
         assertTrue(text.contains("Host-Verarbeitung: 2,1 ms"));
     }
 
@@ -439,7 +439,7 @@ public class PerformanceOverlayTest {
         CharSequence text = PerformanceOverlay.compactText(context(Locale.US), 103, 101.5f, 120, 60, 8, 0, 4);
         assertEquals("● 103.0 FPS · 60 Hz screen · 8 ms RTT · 0.0% loss", text.toString());
         assertEquals(PerformanceOverlay.Health.GOOD, healthOf(text));
-        assertEquals("● 103,0 FPS · 60-Hz-Bildschirm · 8 ms RTT · 0,0% Verlust",
+        assertEquals("● 103,0 FPS · 60-Hz-Bildschirm · 8 ms RTT · 0,0 % Verlust",
                 PerformanceOverlay.compactText(context(Locale.GERMANY), 103, 101.5f, 120, 60, 8, 0, 4).toString());
         // Without a known refresh rate the dot judges the received rate as before.
         assertEquals(PerformanceOverlay.Health.POOR, PerformanceOverlay.health(60, 120, -1, 8, 0, 4));
@@ -542,7 +542,7 @@ public class PerformanceOverlayTest {
     @Test
     public void germanCompactUsesLocalizedNumbersAndWords() {
         CharSequence text = PerformanceOverlay.compactText(context(Locale.GERMANY), 59.94f, 60, 8, 0.14f, 4.6f);
-        assertEquals("● 59,9 FPS · 8 ms RTT · 0,1% Verlust", text.toString());
+        assertEquals("● 59,9 FPS · 8 ms RTT · 0,1 % Verlust", text.toString());
         assertTrue(PerformanceOverlay.describeCompact(context(Locale.GERMANY), text).startsWith("Stream läuft gut: "));
     }
 
@@ -602,9 +602,9 @@ public class PerformanceOverlayTest {
 
         // Localized named GPU lines keep each locale's punctuation and units.
         String de = PerformanceOverlay.withHardwareMetrics(context(Locale.GERMANY), "S", metrics, false).toString();
-        assertTrue(de, de.contains("Radeon 780M: 0,0% · 73,0 °C · 35,0 W"));
+        assertTrue(de, de.contains("Radeon 780M: 0,0 % · 73,0 °C · 35,0 W"));
         String fr = PerformanceOverlay.withHardwareMetrics(context(Locale.FRANCE), "S", metrics, false).toString();
-        assertTrue(fr, fr.contains("RTX 4070 Laptop GPU : 74,9 % · — °C · — W"));
+        assertTrue(fr, fr.contains("RTX 4070 Laptop GPU\u00a0: 74,9\u00a0% · — °C · — W"));
     }
 
 
@@ -643,9 +643,9 @@ public class PerformanceOverlayTest {
         HardwareMetrics metrics = HardwareMetrics.parse("{\"version\":1,\"sampled_at_unix_ms\":1000,\"interval_ms\":1000," +
                 "\"cpu\":{\"cpu_usage_percent\":41.6},\"gpus\":[{\"id\":7,\"name\":\"\",\"metrics\":{}}]}");
         String text = PerformanceOverlay.withHardwareMetrics(context(Locale.GERMANY), "Stream", metrics, true).toString();
-        assertTrue(text.contains("PC-CPU: 41,6%"));
+        assertTrue(text.contains("PC-CPU: 41,6 %"));
         assertTrue(text.contains("GPU 7 · Unbenannte GPU"));
-        assertTrue(text.contains("Lüfter: — U/min (—%)"));
+        assertTrue(text.contains("Lüfter: — U/min (— %)"));
         HardwareMetrics empty = HardwareMetrics.parse("{\"version\":1,\"sampled_at_unix_ms\":2000,\"interval_ms\":1000,\"cpu\":{},\"gpus\":[]}");
         assertEquals("Stream\nPC CPU: —%", PerformanceOverlay.withHardwareMetrics(context(Locale.US), "Stream", empty, false).toString());
         CharSequence base = PerformanceOverlay.statisticsText(context(Locale.US), "AV1", 60, 60, 20, 0, 8, 1, 2, -1, 4, 1, false);
@@ -715,7 +715,7 @@ public class PerformanceOverlayTest {
     public void framePacingUsesTheLocaleAndIsLeftOutWithoutAWindow() {
         String text = PerformanceOverlay.presentJitterText(context(Locale.GERMANY), pacingWindow());
         assertTrue(text, text.startsWith("Bildtakt: "));
-        assertTrue(text, text.contains("Ruckler 5,0%"));
+        assertTrue(text, text.contains("Ruckler 5,0 %"));
         assertTrue(text, text.contains("VSyncs pro Bild: 0: 2,5% · 1: 95,0% · 3: 2,5%"));
         assertNull(PerformanceOverlay.presentJitterText(context(Locale.US), null));
     }

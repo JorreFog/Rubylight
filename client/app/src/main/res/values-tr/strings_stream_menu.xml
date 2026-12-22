@@ -11,10 +11,10 @@
     <string name="overlay_opacity_section">Opaklık</string>
     <string name="overlay_compact_waiting">Video bekleniyor</string>
     <string name="link_notice_lowered">Bilgisayar bit hızını %1$s Mbps’ye düşürdü: ağ</string>
-    <string name="link_notice_keep">PC bit hızını %1$s Mbps’ye düşürdü. Bit hızınızı korumak için Kontrol Merkezini açın ve “Bit hızımı koru”yu açın.</string>
-    <string name="link_notice_lowered_only">PC ağ nedeniyle bit hızını %1$s Mbps’ye düşürdü.</string>
+    <string name="link_notice_keep">Bilgisayar bit hızını %1$s Mbps’ye düşürdü. Bit hızınızı korumak için Kontrol Merkezini açın ve “Bit hızımı koru”yu açın.</string>
+    <string name="link_notice_lowered_only">Bilgisayar ağ nedeniyle bit hızını %1$s Mbps’ye düşürdü.</string>
     <string name="stream_keep_bitrate">Bit hızımı koru</string>
-    <string name="stream_keep_bitrate_off">Bir sonraki yayından itibaren PC karar verir; bu yayın bit hızını korur.</string>
+    <string name="stream_keep_bitrate_off">Bir sonraki yayından itibaren bilgisayar karar verir; bu yayın bit hızını korur.</string>
     <string name="overlay_health_good">Yayın iyi</string>
     <string name="overlay_health_fair">Yayın zorlanıyor</string>
     <string name="overlay_health_poor">Yayın zayıf</string>
@@ -31,7 +31,7 @@
     <string name="stream_quit_game">Oyundan çık</string>
     <string name="stream_quit_game_confirm">Bilgisayardaki oyundan çıkılsın mı?\nKaydedilmemiş ilerleme kaybolur.</string>
     <string name="stream_end_session">Oturumu sonlandır</string>
-    <string name="stream_end_session_confirm">PC üzerindeki oturum sonlandırılsın mı?\nPC ekranını ve sesini geri alır. Oyun orada çalışmaya devam eder.</string>
+    <string name="stream_end_session_confirm">Bilgisayardaki oturum sonlandırılsın mı?\nBilgisayar kendi ekranını ve sesini geri alır. Oyun orada çalışmaya devam eder.</string>
     <string name="stream_close_game">Oyundan çık</string>
     <string name="stream_close_game_confirm">Bilgisayardaki oyundan çıkılsın mı?\nKaydedilmemiş ilerleme kaybolur.</string>
     <string name="stream_choice_selected">Seçili</string>
@@ -41,7 +41,7 @@
     <string name="stream_menu_hint_swipe">ekran kenarından geri kaydırın</string>
     <string name="stream_menu_hint_buttons">alttan yukarı kaydırıp Geri’ye dokunun</string>
     <string name="stream_menu_hint_back">Geri’ye basın</string>
-    <string name="stream_menu_hint_controller">kumandada %1$s’ye basın</string>
+    <string name="stream_menu_hint_controller">kumandada şuna basın: %1$s</string>
     <string name="stream_menu_hint_keyboard">%1$s tuşlarına basın</string>
     <string name="stream_menu_hint_or">%1$s veya %2$s</string>
     <string name="stream_menu_hint_list">%1$s, %2$s</string>
@@ -62,7 +62,7 @@
     <string name="title_floating_menu_button">Kayan menü düğmesi</string>
     <string name="summary_floating_menu_button">Tek dokunuşla Kontrol Merkezini açan, sürüklenebilir bir ekran düğmesi gösterir.</string>
     <string name="stream_tile_keyboard">Klavye</string>
-    <string name="stream_tile_pc_keyboard">PC klavyesi</string>
+    <string name="stream_tile_pc_keyboard">Bilgisayar klavyesi</string>
     <string name="stream_tile_mouse">Fare</string>
     <string name="stream_tile_overlay">Katman</string>
     <string name="stream_tile_shortcuts">Kısayollar</string>
@@ -72,9 +72,9 @@
     <string name="stream_tile_quality">Kalite</string>
     <string name="stream_tile_video_output">Video çıkışı</string>
     <string name="stream_tile_zoom">Yakınlaştırma</string>
-    <string name="stream_tile_send_clipboard">Pano gönder</string>
-    <string name="stream_tile_get_clipboard">Pano al</string>
-    <string name="stream_tile_pc_commands">PC komutları</string>
+    <string name="stream_tile_send_clipboard">Panoyu gönder</string>
+    <string name="stream_tile_get_clipboard">Panoyu al</string>
+    <string name="stream_tile_pc_commands">Bilgisayar komutları</string>
     <string name="stream_tile_diagnostics">Tanılama</string>
     <string name="stream_tile_session_graphics">Oturum ve grafik</string>
     <string name="stream_tile_suspend_game">Oyunu duraklat</string>
@@ -89,7 +89,7 @@
     <string name="stream_shortcut_key_unsupported">%1$s bir kısayolda kullanılamaz: çıkarmak için dokunun.</string>
     <string name="stream_shortcut_no_keyboard">Kısayol gönderilmedi: bu cihazın bilgisayara klavye girişi gönderme izni yok.</string>
     <string name="stream_shortcut_not_sent">Kısayol gönderilmedi: yayın şu anda giriş kabul etmiyor.</string>
-    <string name="stream_diagnostics">Akış ve cihaz tanılaması</string>
+    <string name="stream_diagnostics">Yayın ve cihaz tanılaması</string>
     <string name="diagnostics_copy">Tanılamayı kopyala</string>
     <string name="diagnostics_copied">Tanılama kopyalandı</string>
     <string name="stream_leave_and_quit">Ayrıl ve kapat</string>
@@ -111,7 +111,7 @@
     <string name="stream_switch_display_item_res">Ekran %1$d · %2$d × %3$d</string>
     <string name="stream_switch_display_primary">Birincil</string>
     <string name="stream_switch_display_active">Etkin</string>
-    <string name="stream_switch_display_done">%1$s ekranına geçildi</string>
+    <string name="stream_switch_display_done">Geçilen ekran: %1$s</string>
     <string name="stream_switch_display_failed">Ekran değiştirilemedi: %1$s</string>
     <string name="stream_screenshot">Ekran görüntüsü</string>
     <string name="stream_screenshot_saved">Ekran görüntüsü Pictures/Nightjar klasörüne kaydedildi</string>
@@ -122,14 +122,14 @@
     <string name="dvr_clips_loading">Kayıtlı klipler yükleniyor…</string>
     <string name="dvr_clips_empty">Bu bilgisayarda henüz kayıtlı klip yok.</string>
     <string name="dvr_clips_downloading">%1$s indiriliyor…</string>
-    <string name="dvr_clips_save">Filmler klasörüne kaydet</string>
+    <string name="dvr_clips_save">Movies klasörüne kaydet</string>
     <string name="dvr_clips_save_and_share">Kaydet ve paylaş</string>
     <string name="dvr_clips_saved">Movies/Nightjar klasörüne kaydedildi: %1$s</string>
     <string name="dvr_clips_share_title">Klibi paylaş</string>
     <string name="dvr_clips_delete">Klibi sil</string>
     <string name="dvr_clips_delete_confirm">%2$s üzerinden %1$s silinsin mi? Bu işlem geri alınamaz.</string>
     <string name="dvr_clips_deleted">Klip silindi</string>
-    <string name="dvr_clips_delete_permission">Klipleri silmek için bilgisayarda bu cihazın ana makine denetimini açın.</string>
+    <string name="dvr_clips_delete_permission">Klipleri silmek için bilgisayarda bu cihaza “Ana bilgisayar denetimi” iznini verin.</string>
     <string name="dvr_clips_load_more">Daha fazla yükle</string>
     <string name="dvr_clips_kind_replay">Tekrar</string>
     <string name="dvr_clips_kind_manual">Kayıt</string>
@@ -139,7 +139,7 @@
     <string name="dvr_clips_delete_failed">Klip silinemedi: %1$s</string>
     <string name="dvr_clips_no_share_app">Bu videoyu paylaşacak uygulama bulunamadı.</string>
     <string name="stream_privacy_curtain_unread">Okunamadı · Yeniden dene</string>
-    <string name="stream_audio_passthrough_volume">Doğrudan geçiş</string>
+    <string name="stream_audio_passthrough_volume">Ses geçişi</string>
     <string name="dvr_clips_downloading_progress">%1$s indiriliyor… %%%2$d (%3$s / %4$s)</string>
     <string name="dvr_clips_cancelling">İptal ediliyor…</string>
     <string name="dvr_clips_download_cancelled">İndirme iptal edildi</string>

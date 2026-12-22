@@ -17,7 +17,7 @@
     <string name="host_feature_network_path">網路路徑檢查</string>
     <string name="host_feature_frame_limiter">影格限制器狀態</string>
     <string name="host_feature_controller_preparation">控制器重新連線</string>
-    <string name="host_feature_remote_sessions">遠端監看和僅限輸入</string>
+    <string name="host_feature_remote_sessions">遠端顯示器和僅限輸入</string>
     <string name="host_feature_web_ui">網頁 UI</string>
     <string name="host_feature_reason_update">請更新電腦的串流應用程式以使用此功能</string>
     <string name="host_feature_reason_pair">請先與這部電腦配對</string>
@@ -29,12 +29,12 @@
     <string name="host_feature_reason_virtual_display_driver">電腦的虛擬顯示器驅動程式尚未就緒</string>
     <string name="host_feature_reason_hardware_metrics_off">請在電腦的網頁 UI 中開啟硬體指標</string>
     <string name="host_feature_reason_sleep_permission">此裝置無權讓電腦睡眠</string>
-    <string name="host_feature_reason_restart_shutdown_permission">此裝置無權重新啟動或關閉這台電腦</string>
-    <string name="host_feature_reason_pairing_approve_permission">需要在電腦網頁 UI 的 Devices 頁面開啟「Approve new devices」</string>
+    <string name="host_feature_reason_restart_shutdown_permission">此裝置無權將這台電腦重新啟動或關機</string>
+    <string name="host_feature_reason_pairing_approve_permission">需要在電腦的「裝置」頁面開啟「核准新裝置」</string>
     <string name="host_feature_reason_file_permission">此裝置沒有檔案權限，請在電腦的網頁 UI 中允許</string>
     <string name="host_feature_reason_usb_permission">此裝置沒有 USB 權限，請在電腦的網頁 UI 中允許</string>
-    <string name="host_feature_reason_folder_permission">此裝置沒有共用資料夾權限，請在主機的網頁 UI 中允許</string>
-    <string name="host_feature_unknown">電腦支援時才會套用</string>
+    <string name="host_feature_reason_folder_permission">此裝置沒有共用資料夾權限，請在電腦的網頁 UI 中允許</string>
+    <string name="host_feature_unknown">電腦支援時才會生效</string>
     <string name="host_details_software_apollo">與 Apollo 相容的串流應用程式</string>
     <string name="host_details_software_vibepollo">與 Vibepollo 相容的串流應用程式</string>
     <string name="host_details_software_unknown">與 Moonlight 相容的串流應用程式</string>

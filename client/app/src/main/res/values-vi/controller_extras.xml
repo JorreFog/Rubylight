@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Controller and keyboard options -->
-    <string name="title_checkbox_mouse_emulation_fixed_step">Chuột tay cầm theo bước</string>
-    <string name="summary_checkbox_mouse_emulation_fixed_step">Ở chế độ chuột bằng tay cầm, giữ X để nhích con trỏ theo từng bước pixel cố định cho mục tiêu nhỏ. Nhấn Y để đổi cỡ bước (1-128 px).</string>
+    <string name="title_checkbox_mouse_emulation_fixed_step">Chuột bằng tay cầm theo từng bước</string>
+    <string name="summary_checkbox_mouse_emulation_fixed_step">Ở chế độ chuột bằng tay cầm, giữ X để nhích con trỏ theo từng bước pixel cố định khi cần trỏ vào mục nhỏ. Nhấn Y để đổi cỡ bước (1-128 px).</string>
     <string name="title_checkbox_capture_system_keys">Gửi phím hệ thống</string>
-    <string name="title_checkbox_back_as_meta">Phím Quay lại trên bàn phím gửi phím Windows</string>
-    <string name="summary_checkbox_back_as_meta">Ánh xạ phím Back của bàn phím thật thành phím Windows thay vì Esc. Cử chỉ Quay lại của Android và phím tắt Trung tâm điều khiển vẫn hoạt động.</string>
-    <string name="title_checkbox_right_alt_as_meta">Alt phải làm phím Windows</string>
-    <string name="summary_checkbox_right_alt_as_meta">Ánh xạ phím Alt phải thành phím Windows/Command. Hãy để tắt nếu bạn cần AltGr để gõ ký tự đặc biệt.</string>
-    <string name="title_checkbox_keyboard_follows_text_fields">Tự mở bàn phím ở ô nhập chữ</string>
-    <string name="summary_checkbox_keyboard_follows_text_fields">Tự động mở bàn phím ảo khi chọn ô nhập chữ trên PC và đóng lại sau đó. Cần PC hỗ trợ.</string>
+    <string name="title_checkbox_back_as_meta">Phím Back trên bàn phím gửi phím Windows</string>
+    <string name="summary_checkbox_back_as_meta">Phím Back của bàn phím vật lý gửi phím Windows thay vì Esc. Cử chỉ Quay lại của Android và phím tắt Trung tâm điều khiển vẫn hoạt động.</string>
+    <string name="title_checkbox_right_alt_as_meta">Dùng Alt phải làm phím Windows</string>
+    <string name="summary_checkbox_right_alt_as_meta">Alt phải hoạt động như phím Windows/Command. Hãy để tắt nếu bạn cần AltGr để gõ ký tự đặc biệt.</string>
+    <string name="title_checkbox_keyboard_follows_text_fields">Tự mở bàn phím ở ô nhập văn bản</string>
+    <string name="summary_checkbox_keyboard_follows_text_fields">Tự động mở bàn phím ảo khi chọn ô nhập văn bản trên PC và đóng lại sau đó. Cần PC hỗ trợ.</string>
 
     <!-- Controller test page -->
     <string name="controller_test_title">Kiểm tra tay cầm</string>
-    <string name="controller_test_summary">Kiểm tra trực tiếp bấm nút, chuyển động cần, cò, rung, đèn và cảm biến chuyển động.</string>
+    <string name="controller_test_summary">Kiểm tra trực tiếp việc nhấn nút, chuyển động cần analog, cò, rung, đèn và cảm biến chuyển động.</string>
     <string name="controller_test_open">Kiểm tra tay cầm</string>
-    <string name="controller_test_hint">Nhấn các nút và di chuyển cần. D-pad và A cũng di chuyển trong trang này; giữ B hoặc Back một giây để thoát.</string>
-    <string name="controller_test_waiting">Kết nối tay cầm điều khiển và nhấn nút bất kỳ.</string>
+    <string name="controller_test_hint">Nhấn các nút và di chuyển cần analog. D-pad và A cũng dùng để di chuyển trong trang này; giữ B hoặc Back một giây để thoát.</string>
+    <string name="controller_test_waiting">Kết nối tay cầm và nhấn nút bất kỳ.</string>
     <string name="controller_test_waiting_short">Chưa có tay cầm.</string>
-    <string name="controller_test_usb_device">Tay cầm USB %1$s (driver USB của Nightjar)</string>
+    <string name="controller_test_usb_device">Tay cầm USB %1$s (trình điều khiển USB của Nightjar)</string>
     <string name="controller_test_buttons">Nút</string>
     <string name="controller_test_pressed">Đang nhấn: %1$s</string>
     <string name="controller_test_pressed_none">Không nhấn nút nào</string>
-    <string name="controller_test_sticks">Cần và cò</string>
-    <string name="controller_test_stick_values">Cần trái  %1$+.2f %2$+.2f\nCần phải  %3$+.2f %4$+.2f\nLT %5$d%%  RT %6$d%%</string>
+    <string name="controller_test_sticks">Cần analog và cò</string>
+    <string name="controller_test_stick_values">Cần analog trái  %1$+.2f %2$+.2f\nCần analog phải  %3$+.2f %4$+.2f\nLT %5$d%%  RT %6$d%%</string>
     <string name="controller_test_rumble">Rung</string>
     <string name="controller_test_rumble_strong">Mô-tơ mạnh</string>
     <string name="controller_test_rumble_weak">Mô-tơ yếu</string>
@@ -32,7 +32,7 @@
     <string name="controller_test_rumble_left_trigger">Cò trái</string>
     <string name="controller_test_rumble_right_trigger">Cò phải</string>
     <string name="controller_test_rumble_stop">Dừng</string>
-    <string name="controller_test_rumble_disabled_note">Tắt rung đang bật nên khi stream sẽ không rung. Các bài kiểm tra này vẫn rung.</string>
+    <string name="controller_test_rumble_disabled_note">“Rung” đang đặt là “Tắt” nên tay cầm không rung khi stream. Các bài kiểm tra này vẫn rung.</string>
     <string name="controller_test_lights">Đèn</string>
     <string name="controller_test_light_red">Đỏ</string>
     <string name="controller_test_light_green">Xanh lá</string>
@@ -42,17 +42,17 @@
     <string name="controller_test_motion">Cảm biến chuyển động</string>
     <string name="controller_test_motion_values">Con quay hồi chuyển\n%1$s\nGia tốc kế\n%2$s</string>
     <string name="controller_test_waiting_motion">Hãy di chuyển tay cầm</string>
-    <string name="controller_test_touchpad">Touchpad</string>
-    <string name="controller_test_touch_none">Chạm vào touchpad để xem vị trí.</string>
+    <string name="controller_test_touchpad">Bàn di chuột</string>
+    <string name="controller_test_touch_none">Chạm vào bàn di chuột để xem vị trí.</string>
     <string name="controller_test_touch_at">Ngón tay ở %1$d%% chiều ngang, %2$d%% chiều dọc</string>
     <string name="controller_test_misc">Share</string>
     <string name="controller_test_not_available">Không khả dụng trên tay cầm này.</string>
     <string name="controller_test_needs_android_12">Cần Android 12 trở lên.</string>
 
     <!-- USB Switch Pro driver -->
-    <string name="title_usb_switch_pro">Driver Switch Pro qua USB</string>
-    <string name="summary_usb_switch_pro">Dùng trình điều khiển USB của Nightjar cho con quay hồi chuyển, rung, nút Home và nút chụp trên Switch Pro cắm dây. Bluetooth dùng đầu vào Android tiêu chuẩn.</string>
+    <string name="title_usb_switch_pro">Trình điều khiển Switch Pro qua USB</string>
+    <string name="summary_usb_switch_pro">Dùng trình điều khiển USB của Nightjar cho con quay hồi chuyển, rung, nút Home và nút Capture trên Switch Pro cắm dây. Bluetooth dùng đầu vào Android tiêu chuẩn.</string>
     <string name="usb_switch_pro_denied">Không có quyền truy cập USB; Switch Pro Controller vẫn dùng đầu vào của Android.\nHãy cắm lại cáp để thử lại.</string>
-    <string name="title_seekbar_mouse_emulation_sensitivity">Độ nhạy chuột tay cầm</string>
+    <string name="title_seekbar_mouse_emulation_sensitivity">Độ nhạy chuột bằng tay cầm</string>
     <string name="summary_seekbar_mouse_emulation_sensitivity">Tốc độ con trỏ trong chế độ chuột bằng tay cầm. Giá trị thấp giúp trỏ chính xác hơn.</string>
 </resources>

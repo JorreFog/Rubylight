@@ -24,8 +24,8 @@
     <string name="desktop_controls_forward_button">Botón Adelante del ratón</string>
     <string name="desktop_controls_key_height">Altura de las teclas: %1$d dp</string>
     <string name="desktop_controls_panel_height">Altura del panel: %1$d dp</string>
-    <string name="desktop_controls_opacity">Opacidad del fondo: %1$d%%</string>
-    <string name="desktop_controls_speed">Velocidad del puntero: %1$d%%</string>
+    <string name="desktop_controls_opacity">Opacidad del fondo: %1$d %%</string>
+    <string name="desktop_controls_speed">Velocidad del puntero: %1$d %%</string>
     <string name="desktop_controls_left_handed">Panel táctil a la izquierda en diseños anchos</string>
     <string name="desktop_controls_natural_scroll">Desplazamiento natural</string>
     <string name="desktop_controls_tap_to_click">Tocar para hacer clic</string>

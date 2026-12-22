@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pc_problem_picture_stopped">L’immagine si è fermata sul PC, che la sta riavviando. Se resta ferma per mezzo minuto, riconnetti.</string>
-    <string name="pc_problem_display_lost">Lo schermo mostrato da questo stream è scomparso sul PC. Il PC aspetta che torni. Se non torna, riconnetti.</string>
-    <string name="pc_problem_sound_stopped">Il PC non invia più l’audio. Riconnetti per riaverlo.</string>
-    <string name="pc_problem_sound_unavailable">Al momento il PC non riesce a catturare il proprio audio, quindi lo stream è muto. Continua a provare. Se l’audio non torna, controlla l’uscita audio del PC e riconnetti.</string>
-    <string name="pc_problem_sound_not_connected">La connessione audio di questo dispositivo non ha raggiunto il PC. Riconnetti. Se resta muto, forse la blocca un firewall o una VPN.</string>
-    <string name="pc_problem_controller_driver">Il driver del controller virtuale del PC non funziona, quindi i giochi non vedono il tuo controller. Riconnetti. Se non basta, esegui di nuovo sul PC l’installazione dell’app di streaming e seleziona il driver del gamepad.</string>
-    <string name="pc_problem_input_not_ready">Il PC non è ancora pronto per tutti i tuoi comandi. Se non cambia entro qualche secondo, riconnetti.</string>
+    <string name="pc_problem_picture_stopped">L’immagine si è fermata sul PC, che la sta riavviando. Se resta ferma per mezzo minuto, riconnettiti.</string>
+    <string name="pc_problem_display_lost">Lo schermo mostrato da questo stream è scomparso sul PC. Il PC aspetta che torni. Se non torna, riconnettiti.</string>
+    <string name="pc_problem_sound_stopped">Il PC non invia più l’audio. Riconnettiti per riaverlo.</string>
+    <string name="pc_problem_sound_unavailable">Al momento il PC non riesce a acquisire il proprio audio, quindi lo stream è muto. Continua a provare. Se l’audio non torna, controlla l’uscita audio del PC e riconnettiti.</string>
+    <string name="pc_problem_sound_not_connected">La connessione audio di questo dispositivo non ha raggiunto il PC. Riconnettiti. Se l’audio continua a mancare, forse lo blocca un firewall o una VPN.</string>
+    <string name="pc_problem_controller_driver">Il driver del controller virtuale del PC non funziona, quindi i giochi non vedono il tuo controller. Riconnettiti. Se non basta, esegui di nuovo sul PC l’installazione dell’app di streaming e seleziona il driver del gamepad.</string>
+    <string name="pc_problem_input_not_ready">Il PC non è ancora pronto per tutti i tuoi comandi. Se non cambia entro qualche secondo, riconnettiti.</string>
     <string name="pc_problem_input_blocked">Windows sul PC ha rifiutato alcuni dei tuoi comandi. Succede quando il PC è bloccato o chiede un’autorizzazione. Accedi al PC o rispondi lì alla domanda.</string>
-    <string name="pc_problem_input_not_allowed">Il PC ignora alcuni comandi di questo dispositivo perché le sue autorizzazioni non li consentono. Sul PC, apri la console dell’app di streaming, seleziona questo dispositivo in «Devices» e consenti tastiera, mouse o controller. Poi riconnetti.</string>
-    <string name="pc_problem_games_on_monitor">I giochi si aprono sul monitor del PC invece che in questo stream. Sul PC, apri la console dell’app di streaming, seleziona questo dispositivo in «Devices» e imposta «Monitor layout while streaming» su «Exclusive». Poi riconnetti.</string>
+    <string name="pc_problem_input_not_allowed">Il PC ignora alcuni comandi di questo dispositivo perché le sue autorizzazioni non li consentono. Sul PC, apri la console dell’app di streaming, seleziona questo dispositivo in «Dispositivi» e consenti tastiera, mouse o controller. Poi riconnettiti.</string>
+    <string name="pc_problem_games_on_monitor">I giochi si aprono sul monitor del PC invece che in questo stream. Sul PC, apri la console dell’app di streaming, seleziona questo dispositivo in «Dispositivi» e imposta «Disposizione dei monitor durante lo stream» su «Esclusiva». Poi riconnettiti.</string>
     <string name="stream_problem_sound_off">L’audio dello stream è disattivato su questo dispositivo. Riattivalo in «Audio».</string>
     <string name="stream_problem_device_volume">Il volume di questo dispositivo è a zero. Alzalo per sentire lo stream.</string>
 </resources>

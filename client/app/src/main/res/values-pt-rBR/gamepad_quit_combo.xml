@@ -2,8 +2,8 @@
 <resources>
     <string name="title_list_gamepad_quit_combo">Atalho para sair da transmissão</string>
     <string name="summary_list_gamepad_quit_combo">Segure esta combinação para sair da transmissão sem abrir a Central de controle. Escolha uma combinação que seus jogos não usem.</string>
-    <string name="gamepad_quit_combo_off">Desligado</string>
+    <string name="gamepad_quit_combo_off">Desativado</string>
     <string name="stream_controller_mouse">Mouse no controle</string>
-    <string name="title_list_guide_menu_hold">Segurar Guide para a Central de controle</string>
+    <string name="title_list_guide_menu_hold">Segurar Guide para abrir a Central de controle</string>
     <string name="summary_list_guide_menu_hold">Tempo que você segura o botão Guide para abrir a Central de controle (toques curtos vão para o PC). Deixe em Desativado se jogos usarem toque longo no Guide.</string>
 </resources>

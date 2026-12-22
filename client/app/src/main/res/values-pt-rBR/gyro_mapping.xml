@@ -2,7 +2,7 @@
 <resources>
     <!-- Ajustes › Controles › Mapeamento do giroscópio (GyroProfileEditor) -->
     <string name="title_gyro_mapping">Mapeamento do giroscópio</string>
-    <string name="summary_gyro_mapping">Ajusta eixos e sensibilidade da mira por movimento por controle. Deixe em Padrão a menos que a mira vá para o lado errado ou pareça rápida ou lenta demais.</string>
+    <string name="summary_gyro_mapping">Ajusta, para cada controle, os eixos e a sensibilidade da mira por movimento. Deixe em Padrão a menos que a mira vá para o lado errado ou pareça rápida ou lenta demais.</string>
     <string name="gyro_mapping_device_row">%1$s: %2$s</string>
     <string name="gyro_mapping_choice_title">Giroscópio de %1$s</string>
     <string name="gyro_choice_standard">Padrão</string>
@@ -14,7 +14,7 @@
     <string name="gyro_profile_edit">Editar</string>
     <string name="gyro_profile_duplicate">Duplicar</string>
     <string name="gyro_profile_delete">Excluir</string>
-    <string name="gyro_profile_copy_name">Cópia de %1$s</string>
+    <string name="gyro_profile_copy_name">%1$s (cópia)</string>
     <string name="gyro_profile_delete_title">Excluir este perfil?</string>
     <string name="gyro_profile_delete_message">Os controles que usam %1$s voltam para Padrão.</string>
     <string name="gyro_profile_create_title">Novo perfil de giroscópio</string>
@@ -26,14 +26,14 @@
     <string name="gyro_profile_axis_x">Para cima e para baixo (X)</string>
     <string name="gyro_profile_axis_y">Esquerda e direita (Y)</string>
     <string name="gyro_profile_axis_z">Inclinação (Z)</string>
-    <string name="gyro_profile_source_axis">%1$s com %2$s</string>
+    <string name="gyro_profile_source_axis">%1$s: eixo %2$s</string>
     <string name="gyro_profile_invert">Inverter</string>
-    <string name="gyro_profile_horizontal">Sensibilidade esquerda e direita</string>
+    <string name="gyro_profile_horizontal">Sensibilidade para a esquerda e a direita</string>
     <string name="gyro_profile_vertical">Sensibilidade para cima e para baixo</string>
 
     <!-- Ajustes › Avançado › Diagnóstico › Mostrar leituras de movimento (GyroDiagnosticOverlay) -->
     <string name="title_show_gyro_diagnostics">Mostrar leituras de movimento</string>
-    <string name="summary_show_gyro_diagnostics">Sobrepõe leituras ao vivo do giroscópio do controle com gravação CSV no canto superior esquerdo. Ative apenas ao diagnosticar a mira por movimento.</string>
+    <string name="summary_show_gyro_diagnostics">Mostra as leituras do giroscópio do controle em tempo real, com gravação em CSV, no canto superior esquerdo. Ative apenas para diagnosticar problemas na mira por movimento.</string>
     <string name="gyro_diag_title">Leituras de movimento</string>
     <string name="gyro_diag_waiting">Aguardando o movimento do controle…</string>
     <string name="gyro_diag_record">Gravar</string>

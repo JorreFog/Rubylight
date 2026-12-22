@@ -7,7 +7,7 @@
     <string name="away_network_blocks">Z tej sieci nie można połączyć się bezpośrednio z komputerem. Spróbuj innej sieci lub hotspotu w telefonie albo użyj VPN, na przykład Tailscale.</string>
     <string name="away_ready">Gotowe do grania poza domem: Nightjar sam łączy się z tym komputerem przez internet, gdy jest włączony. Wypróbuj to raz z innej sieci, zanim będzie potrzebne.</string>
     <string name="away_ready_turn_on_here">Z tym komputerem można łączyć się przez internet, ale na tym urządzeniu jest to wyłączone. Włącz „Graj przez internet” w ustawieniach Nightjar.</string>
-    <string name="away_ready_turn_on_pc">Na komputerze został jeden krok: w jego interfejsie WWW, w „All settings” › „Network”, włącz „Play over the internet” i uruchom ponownie aplikację do strumieniowania. Potem otwórz raz Nightjar w domu.</string>
+    <string name="away_ready_turn_on_pc">Na komputerze został jeden krok: w jego interfejsie WWW, w Ustawienia › Sieć, włącz „Graj przez internet” i uruchom ponownie aplikację do strumieniowania. Potem otwórz raz Nightjar w domu.</string>
     <string name="away_ready_connect_at_home">Prawie gotowe: otwórz raz Nightjar w sieci domowej, gdy komputer jest włączony. Potem to urządzenie połączy się z nim także z innych sieci.</string>
     <string name="away_ready_not_offered">Aplikacja do strumieniowania na tym komputerze nie oferuje „Graj przez internet”. Aby grać poza domem, użyj VPN, na przykład Tailscale, na komputerze i na tym urządzeniu.</string>
     <string name="away_wake_unlikely">To urządzenie nie jest w sieci komputera %1$s, więc sygnał wybudzenia wysłany stąd zwykle nie dociera. Poproś kogoś w domu o włączenie komputera albo zostaw go włączonego przed wyjściem.</string>

@@ -8,5 +8,5 @@
     <string name="stream_mouse_status_desktop_locked">마우스: 데스크톱 포인터(고정)</string>
     <string name="stream_mouse_status_captured_locked">마우스: 캡처(고정)</string>
     <string name="stream_mouse_status_unsupported">마우스: 캡처(이 PC는 전환할 수 없음)</string>
-    <string name="stream_mouse_status_waiting">마우스: 캡처(PC 대기 중)</string>
+    <string name="stream_mouse_status_waiting">마우스: 캡처(PC 응답 대기 중)</string>
 </resources>

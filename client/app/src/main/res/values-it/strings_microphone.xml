@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_enable_mic">Inoltro microfono</string>
-    <string name="summary_checkbox_enable_mic">Invia il microfono di questo dispositivo al PC per la chat vocale. Attiva o disattiva il muto dal Centro di controllo; richiede supporto sul PC.</string>
+    <string name="summary_checkbox_enable_mic">Invia il microfono di questo dispositivo al PC per la chat vocale. Attiva o disattiva il muto dal Centro di controllo; richiede il supporto del PC.</string>
     <string name="mic_permission_denied">L’accesso al microfono non è stato consentito, quindi il microfono resta disattivato. Consentilo nelle impostazioni di Android per parlare tramite il PC.</string>
     <string name="mic_status_sending">Microfono: in invio</string>
     <string name="mic_status_muted">Microfono: disattivato</string>
     <string name="mic_status_not_offered">Microfono: non offerto dal PC</string>
     <string name="mic_status_unavailable">Microfono: non disponibile</string>
     <string name="mic_status_no_permission">Microfono: autorizzazione necessaria</string>
-    <string name="title_list_mic_echo_cancel">Cancellazione dell\'eco</string>
+    <string name="title_list_mic_echo_cancel">Cancellazione dell’eco</string>
     <string name="summary_list_mic_echo_cancel">Evita che l’audio dello stream rientri come eco nel microfono. Automatico si disattiva con le cuffie; scegli Attivo se l’eco persiste.</string>
-    <string name="mic_echo_auto">Automatica</string>
-    <string name="mic_echo_on">Attiva</string>
-    <string name="mic_echo_off">Disattiva</string>
+    <string name="mic_echo_auto">Automatico</string>
+    <string name="mic_echo_on">Attivo</string>
+    <string name="mic_echo_off">Disattivato</string>
     <string name="title_checkbox_mic_noise_suppression">Riduzione del rumore</string>
     <string name="summary_checkbox_mic_noise_suppression">Riduce i rumori di fondo costanti come le ventole dal microfono.</string>
     <string name="title_checkbox_mic_auto_gain">Guadagno automatico</string>
@@ -20,7 +20,7 @@
     <string name="title_seekbar_mic_gain">Guadagno del microfono</string>
     <string name="summary_seekbar_mic_gain">Regola il volume del microfono prima di inviarlo al PC.</string>
     <string name="title_checkbox_mic_button">Pulsante del microfono</string>
-    <string name="summary_checkbox_mic_button">Mostra un pulsante mobile trascinabile sullo stream per silenziare o riattivare il microfono con un tocco.</string>
+    <string name="summary_checkbox_mic_button">Mostra un pulsante flottante trascinabile sullo stream per silenziare o riattivare il microfono con un tocco.</string>
     <string name="mic_button_mute">Silenzia microfono</string>
     <string name="mic_button_unmute">Riattiva microfono</string>
     <string name="stream_mic_button_show">Mostra pulsante del microfono</string>
@@ -36,12 +36,12 @@
     <string name="mic_input_usb">Microfono USB</string>
     <string name="mic_input_bluetooth">Cuffie Bluetooth</string>
     <string name="title_checkbox_mic_allow_bluetooth">Consenti microfono delle cuffie Bluetooth</string>
-    <string name="summary_checkbox_mic_allow_bluetooth">Acquisisce da cuffie Bluetooth classiche (HFP/SCO). Mentre è attivo, l\'audio di gioco Bluetooth classico passa da stereo a mono vivavoce; le cuffie LE Audio restano in stereo.</string>
+    <string name="summary_checkbox_mic_allow_bluetooth">Acquisisce da cuffie Bluetooth classiche (HFP/SCO). Mentre è attivo, l’audio di gioco Bluetooth classico passa da stereo a mono vivavoce; le cuffie LE Audio restano in stereo.</string>
     <string name="stream_mic_input_menu">Ingresso microfono</string>
     <string name="mic_input_sheet_active">Ingresso attivo: %1$s</string>
     <string name="mic_input_sheet_not_connected">Non connesso</string>
     <string name="mic_input_sheet_a2dp_protected">Le cuffie Bluetooth classiche restano in stereo (uso del microfono integrato).</string>
-    <string name="mic_input_sheet_bt_sco_active">Il microfono Bluetooth classico è attivo (l\'audio di gioco usa il profilo mono vivavoce).</string>
-    <string name="mic_input_sheet_bt_blocked">Attiva \"Consenti microfono delle cuffie Bluetooth\" qui sotto per acquisire da cuffie Bluetooth classiche.</string>
-    <string name="mic_input_sheet_bt_tradeoff">Consente la cattura da cuffie Bluetooth classiche, passando l\'audio Bluetooth classico da stereo (A2DP) a mono (HFP) quando attivo. LE Audio resta in stereo.</string>
+    <string name="mic_input_sheet_bt_sco_active">Il microfono Bluetooth classico è attivo (l’audio di gioco usa il profilo mono vivavoce).</string>
+    <string name="mic_input_sheet_bt_blocked">Attiva «Consenti microfono delle cuffie Bluetooth» qui sotto per acquisire da cuffie Bluetooth classiche.</string>
+    <string name="mic_input_sheet_bt_tradeoff">Consente la cattura da cuffie Bluetooth classiche, passando l’audio Bluetooth classico da stereo (A2DP) a mono (HFP) quando attivo. LE Audio resta in stereo.</string>
 </resources>

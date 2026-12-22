@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="host_display_menu">Mode d’affichage du PC</string>
-    <string name="host_display_controls_virtual">Contrôlé par le mode d’affichage du PC : %1$s</string>
+    <string name="host_display_controls_virtual">Contrôlé par le mode d’affichage du PC : %1$s</string>
     <string name="host_display_title">Affichage sur %1$s</string>
     <string name="host_display_default">Utiliser le réglage du PC</string>
     <string name="host_display_exclusive">Exclusif — écran virtuel uniquement (écrans du PC éteints)</string>
@@ -11,9 +11,9 @@
     <string name="host_display_extended_primary_isolated">Étendu et séparé — écran virtuel principal</string>
     <string name="host_display_physical">Écran physique (sans écran virtuel)</string>
     <string name="host_display_save">Enregistrer le mode d’affichage</string>
-    <string name="host_display_explanation">Choisissez un mode et appuyez sur Enregistrer le mode d’affichage ; les changements s’appliquent au prochain flux.\n\nUtiliser le réglage du PC suit la configuration de l’hôte. Exclusif éteint les écrans physiques pendant le flux. Étendre laisse les écrans physiques allumés ; choisissez si l’écran virtuel ou l’écran du PC est principal (où s’ouvrent les jeux). Les modes séparés placent l’écran virtuel hors de portée du curseur. Écran physique diffuse votre moniteur directement.\n\nNécessite la prise en charge de l’hôte ; sur les autres PC, Écran virtuel contrôle ce comportement.</string>
+    <string name="host_display_explanation">Choisissez un mode et appuyez sur « Enregistrer le mode d’affichage » ; les changements s’appliquent au prochain stream.\n\n« Utiliser le réglage du PC » suit la configuration de l’hôte. « Exclusif » éteint les écrans physiques pendant le stream. « Étendre » les laisse allumés ; choisissez si l’écran principal (où s’ouvrent les jeux) est l’écran virtuel ou celui du PC. Les modes séparés placent l’écran virtuel hors de portée du curseur. « Écran physique » diffuse directement votre écran.\n\nNécessite un hôte compatible ; sur les autres PC, « Écran virtuel » contrôle ce comportement.</string>
     <string name="host_administration_menu">Ouvrir l’interface Web du PC</string>
-    <string name="host_administration_help">Gérez les applications, les appareils associés et les paramètres de streaming du PC dans son interface Web. Connectez-vous avec le compte propre à l’interface Web ; l’association ne vous connecte pas. L’accès à distance nécessite un port d’interface Web joignable.\n\n%1$s</string>
+    <string name="host_administration_help">Gérez les applications, les appareils associés et les paramètres de streaming du PC dans son interface Web. Connectez-vous avec le compte propre à l’interface Web ; l’association ne vous connecte pas. L’accès à distance nécessite un port d’interface Web joignable.\n\n%1$s</string>
     <string name="host_administration_open">Ouvrir dans le navigateur</string>
     <string name="host_administration_no_browser">Aucun navigateur n’a pu ouvrir l’interface Web du PC. Copiez son adresse et ouvrez-la sur un autre appareil.</string>
 </resources>

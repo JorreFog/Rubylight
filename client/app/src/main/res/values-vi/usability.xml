@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="startup_connection_failed">Không thể kết nối với PC. Hãy kiểm tra ứng dụng stream của PC đang chạy, hai thiết bị có thể kết nối với nhau và tường lửa của PC cho phép stream. Sau đó thử lại.</string>
-    <string name="startup_permission_denied">PC đã từ chối yêu cầu này. Trong giao diện web của PC, hãy bật thiết bị này và cho phép xem hoặc mở ứng dụng.</string>
+    <string name="startup_connection_failed">Không thể kết nối với PC. Hãy kiểm tra xem ứng dụng stream của PC có đang chạy, hai thiết bị có kết nối được với nhau và tường lửa của PC có cho phép stream không. Sau đó thử lại.</string>
+    <string name="startup_permission_denied">PC đã từ chối yêu cầu này. Trong giao diện web của PC, hãy bật thiết bị này và cho phép xem stream hoặc mở ứng dụng.</string>
     <string name="startup_host_error">PC không thể bắt đầu stream này (lỗi %1$d). Hãy kiểm tra trạng thái trong giao diện web của PC, làm mới danh sách ứng dụng rồi thử lại.</string>
     <string name="startup_invalid_host">PC trả về thông tin phiên bản không hợp lệ. Hãy cập nhật hoặc khởi động lại ứng dụng stream của PC rồi thử lại.</string>
-    <string name="startup_virtual_display_unavailable">PC này không có màn hình ảo nên sẽ stream màn hình của chính nó.</string>
+    <string name="startup_virtual_display_unavailable">PC này không có màn hình ảo nên sẽ stream màn hình của PC.</string>
     <string name="startup_not_paired">Thiết bị này không còn được ghép đôi. Hãy quay lại danh sách PC và ghép đôi lại.</string>
     <string name="startup_app_missing">Ứng dụng này không còn trong thư viện của PC. Hãy làm mới danh sách ứng dụng và chọn ứng dụng khác.</string>
     <string name="startup_resume_missing">Phiên này không còn khả dụng. Hãy làm mới danh sách ứng dụng và chọn một phiên.</string>
@@ -13,16 +13,16 @@
     <string name="startup_hdr_unavailable">PC và thiết bị này không có codec HDR chung nên stream dùng SDR.</string>
     <string name="startup_pyrowave_hdr_unavailable">PyroWave HDR không dùng được trên thiết bị này (%1$s) nên HDR dùng codec khác.</string>
     <string name="startup_resume_failed">Không thể tiếp tục phiên. Hãy kiểm tra ứng dụng trên PC rồi thử lại.</string>
-    <string name="startup_session_owner">Một thiết bị khác đang sở hữu phiên này. Hãy kết thúc phiên trên thiết bị đó hoặc trên PC rồi thử lại.</string>
-    <string name="startup_app_minimized">Ứng dụng đang bị thu nhỏ. Hãy khôi phục ứng dụng trên PC, hoặc thoát phiên rồi bắt đầu lại.</string>
-    <string name="startup_quit_failed">Không thể thoát phiên trước. Hãy kết thúc phiên trên PC rồi thử lại.</string>
-    <string name="startup_launch_failed">Không thể mở ứng dụng. Hãy kiểm tra ứng dụng mở được trên PC rồi thử lại.</string>
-    <string name="applist_permission_required">Trong ứng dụng phát trực tuyến trên PC, hãy cho phép thiết bị này xem danh sách ứng dụng rồi làm mới tại đây.</string>
-    <string name="applist_load_failed">Không thể tải thư viện. Hãy kiểm tra ứng dụng phát trực tuyến và kết nối của PC rồi thử lại.</string>
+    <string name="startup_session_owner">Một thiết bị khác đang giữ phiên này. Hãy kết thúc phiên trên thiết bị đó hoặc trên PC rồi thử lại.</string>
+    <string name="startup_app_minimized">Ứng dụng đang bị thu nhỏ. Hãy mở lại cửa sổ ứng dụng trên PC, hoặc kết thúc phiên rồi bắt đầu lại.</string>
+    <string name="startup_quit_failed">Không thể kết thúc phiên trước. Hãy kết thúc phiên đó trên PC rồi thử lại.</string>
+    <string name="startup_launch_failed">Không thể mở ứng dụng. Hãy kiểm tra xem ứng dụng có mở được trên PC không, rồi thử lại.</string>
+    <string name="applist_permission_required">Trong ứng dụng stream trên PC, hãy cho phép thiết bị này xem danh sách ứng dụng rồi làm mới tại đây.</string>
+    <string name="applist_load_failed">Không thể tải thư viện. Hãy kiểm tra ứng dụng stream và kết nối của PC rồi thử lại.</string>
     <string name="host_profile_unsaved_title">Lưu cài đặt stream?</string>
     <string name="host_profile_unsaved_message">Các thay đổi cài đặt stream của PC này chưa được lưu. Chế độ hiển thị đã xác nhận trong hộp thoại riêng được lưu riêng.</string>
-    <string name="host_profile_discard">Hủy thay đổi</string>
-    <string name="preset_replace_settings">Thao tác này thay độ phân giải, tốc độ khung hình, tốc độ bit, nhịp độ khung hình, nâng cấp độ phân giải, VRR và cài đặt hiệu năng bằng giá trị của cấu hình sẵn này. Lựa chọn codec và HDR được giữ nguyên.</string>
+    <string name="host_profile_discard">Bỏ thay đổi</string>
+    <string name="preset_replace_settings">Thao tác này thay độ phân giải, tốc độ khung hình, tốc độ bit, nhịp độ khung hình, nâng độ phân giải, VRR và cài đặt hiệu năng bằng giá trị của cấu hình sẵn này. Lựa chọn codec và HDR được giữ nguyên.</string>
     <string name="pair_otp_incorrect_pin">Mã PIN bị từ chối. Hãy lấy mã PIN dùng một lần mới từ PC này rồi nhập mã đó cùng cụm mật khẩu tương ứng.</string>
     <string name="pc_accessibility_actions">Thao tác với PC</string>
     <string name="app_details">Tên: %1$s\nHỗ trợ HDR: %2$s\nID ứng dụng: %3$d</string>

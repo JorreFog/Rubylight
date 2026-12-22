@@ -2,9 +2,9 @@
 <resources>
     <string name="fps_show_supported">Afficher seulement les fréquences d’images prises en charge</string>
     <string name="title_adaptive_quality_setting">Qualité adaptative</string>
-    <string name="summary_adaptive_quality_setting">Baisse automatiquement la résolution ou les FPS si le réseau ou l’appareil peine, puis les rétablit dès que tout est stable. Nécessite la prise en charge du PC.</string>
+    <string name="summary_adaptive_quality_setting">Baisse automatiquement la résolution ou les FPS si le réseau ou l’appareil peine, puis les rétablit dès que tout est stable. Nécessite un PC compatible.</string>
     <string name="settings_category_compatibility">Compatibilité</string>
-    <string name="theme_high_contrast_note">Le contraste élevé garde l’app en noir</string>
+    <string name="theme_high_contrast_note">Le contraste élevé garde l’application en noir</string>
     <string name="title_performance_overlay">Superposition des performances</string>
     <string name="overlay_off">Désactivée</string>
     <string name="title_theme">Thème</string>

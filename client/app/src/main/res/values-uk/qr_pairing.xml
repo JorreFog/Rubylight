@@ -2,14 +2,14 @@
 <resources>
     <string name="addpc_scan_qr">Сканувати QR-код</string>
     <string name="addpc_scan_code">Сканувати код сполучення</string>
-    <string name="addpc_qr_hint">Покажіть QR-код сполучення на сторінці «Devices» ПК і відскануйте його, щоб додати ПК і виконати сполучення одразу.</string>
+    <string name="addpc_qr_hint">Покажіть QR-код сполучення на сторінці «Пристрої» ПК і відскануйте його, щоб додати ПК і виконати сполучення одразу.</string>
     <string name="addpc_qr_invalid">Це недійсний код сполучення. Покажіть новий QR-код на ПК і відскануйте його ще раз.</string>
     <string name="addpc_link_ended">Android перезапустив цей екран до завершення. Якщо ПК немає у вашому списку, відкрийте посилання ще раз або відскануйте новий QR-код.</string>
     <string name="pair_link_address">Адреса: %1$s</string>
     <string name="addpc_qr_camera_denied">Для сканування потрібна камера. Дозвольте її в налаштуваннях Android для цього застосунку або введіть адресу ПК.</string>
     <string name="addpc_qr_paired">ПК додано й сполучено</string>
     <string name="qr_scan_title">Сканувати QR-код ПК</string>
-    <string name="qr_scan_help">Наведіть камеру на QR-код на сторінці «Devices» ПК.</string>
+    <string name="qr_scan_help">Наведіть камеру на QR-код на сторінці «Пристрої» ПК.</string>
     <string name="qr_scan_not_pairing">Цей QR-код не є кодом сполучення ПК.</string>
     <string name="qr_scan_camera_failed">Камера не змогла запуститися. Введіть натомість адресу ПК.</string>
     <string name="pair_qr_cert_mismatch">Сертифікат цього ПК не збігається з QR-кодом, тому Nightjar не виконав сполучення. Скануйте лише коди, показані вашим власним ПК.</string>

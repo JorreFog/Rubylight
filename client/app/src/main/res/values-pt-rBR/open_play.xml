@@ -4,7 +4,7 @@
     <string name="summary_open_on_start">Escolha o que abre ao iniciar: Início, lista de PCs ou uma contagem regressiva cancelável de 3 segundos para abrir seu último jogo ou favorito.</string>
     <string name="open_play_menu">Abrir isto ao iniciar o Nightjar</string>
     <string name="open_play_menu_stop">Parar de abrir isto ao iniciar o Nightjar</string>
-    <string name="open_play_countdown">Iniciando em %1$s em %2$d</string>
+    <string name="open_play_countdown">Iniciando em %1$s daqui a %2$d s</string>
     <string name="open_play_skipped">%1$s não iniciou da última vez, então o Nightjar abriu normalmente.</string>
     <string name="open_play_continue">Continuar %1$s</string>
     <string name="open_play_not_listed">%1$s não lista mais este jogo</string>

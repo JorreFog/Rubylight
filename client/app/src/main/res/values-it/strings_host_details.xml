@@ -7,7 +7,7 @@
     <string name="host_details_state">Connessione</string>
     <string name="host_details_pairing">Accoppiamento</string>
     <string name="host_details_paired">Accoppiato</string>
-    <string name="host_details_not_paired">Non associato</string>
+    <string name="host_details_not_paired">Non accoppiato</string>
     <string name="host_details_running">App in esecuzione</string>
     <string name="host_details_running_none">Nessuna</string>
     <string name="host_details_running_app">App %1$d</string>

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_haptics">Áudio para háptica</string>
-    <string name="summary_checkbox_audio_haptics">Converte o áudio do stream em vibração em tempo real neste dispositivo ou em controles conectados. Funciona com qualquer host; a vibração real do jogo sempre tem prioridade.</string>
+    <string name="summary_checkbox_audio_haptics">Converte o áudio da transmissão em vibração em tempo real neste dispositivo ou nos controles conectados. Roda neste dispositivo e é independente do áudio para háptica do próprio host; a vibração real do jogo sempre tem prioridade.</string>
     <string name="title_list_audio_haptics_scene">Cena de áudio para háptica</string>
     <string name="summary_list_audio_haptics_scene">Jogo destaca graves contínuos e impactos, Música realça batidas rítmicas e Detecção automática alterna suavemente entre ambos.</string>
-    <string name="audio_haptics_scene_auto">Automático</string>
+    <string name="audio_haptics_scene_auto">Detecção automática</string>
     <string name="audio_haptics_scene_game">Jogo</string>
     <string name="audio_haptics_scene_music">Música</string>
     <string name="title_list_audio_haptics_target">Saída de áudio para háptica</string>
-    <string name="summary_list_audio_haptics_target">Escolha se a vibração vai para este dispositivo, controles conectados ou ambos simultaneamente.</string>
+    <string name="summary_list_audio_haptics_target">Escolha se o áudio para háptica faz vibrar este dispositivo, os controles conectados ou ambos ao mesmo tempo. Em um controle, a vibração do jogo e a háptica de forma de onda do host têm prioridade.</string>
     <string name="audio_haptics_target_device">Motor do dispositivo</string>
     <string name="audio_haptics_target_controller">Controle</string>
     <string name="audio_haptics_target_both">Ambos</string>
     <string name="title_seekbar_audio_haptics_intensity">Intensidade de áudio para háptica</string>
     <string name="summary_seekbar_audio_haptics_intensity" formatted="false">Ajusta a força da vibração de 10% a 200%.</string>
     <string name="title_seekbar_audio_haptics_noise_gate">Corte de ruído de áudio para háptica</string>
-    <string name="summary_seekbar_audio_haptics_noise_gate">Ignora sons baixos de fundo abaixo desse limite para manter diálogos e ambiente calmos.</string>
+    <string name="summary_seekbar_audio_haptics_noise_gate">Ignora sons de fundo abaixo deste limite para que diálogos e sons ambientes não causem vibração.</string>
     <string name="stream_audio_haptics_menu">Áudio para háptica</string>
     <string name="audio_haptics_sheet_toggle">Ativar áudio para háptica</string>
     <string name="audio_haptics_sheet_scene">Modo de cena</string>
@@ -24,14 +24,14 @@
     <string name="audio_haptics_sheet_tuning">Intensidade e limite</string>
     <string name="audio_haptics_sheet_intensity">Intensidade</string>
     <string name="audio_haptics_sheet_noise_gate">Corte de ruído</string>
-    <string name="audio_haptics_sheet_priority_note">A vibração real do jogo e a háptica de onda por hardware sempre têm prioridade sobre áudio para háptica.</string>
-    <string name="title_waveform_rumble_fallback">Conversão de onda para vibração</string>
-    <string name="summary_waveform_rumble_fallback">Converte a háptica de onda DualSense em vibração padrão suave em controles sem suporte por hardware.</string>
-    <string name="stream_waveform_haptics_menu">Háptica de onda</string>
-    <string name="waveform_haptics_sheet_routes">Controles USB com háptica de onda</string>
-    <string name="waveform_haptics_sheet_none">Nenhum controle USB DualSense ou Razer Kishi Sensa HD detectado. Conecte por USB para usar háptica de onda por hardware.</string>
+    <string name="audio_haptics_sheet_priority_note">A vibração criada para o jogo e a háptica de forma de onda por hardware sempre têm prioridade sobre o áudio para háptica.</string>
+    <string name="title_waveform_rumble_fallback">Converter forma de onda em vibração</string>
+    <string name="summary_waveform_rumble_fallback">Converte a háptica de forma de onda do DualSense em vibração padrão suave nos controles sem suporte por hardware. Também reproduz o áudio para háptica do host e, no controle, tem prioridade sobre o áudio para háptica deste dispositivo.</string>
+    <string name="stream_waveform_haptics_menu">Háptica de forma de onda</string>
+    <string name="waveform_haptics_sheet_routes">Controles USB com háptica de forma de onda</string>
+    <string name="waveform_haptics_sheet_none">Nenhum controle USB DualSense ou Razer Kishi Sensa HD detectado. Conecte por USB para usar a háptica de forma de onda por hardware.</string>
     <string name="waveform_haptics_status_ready">Pronto</string>
-    <string name="waveform_haptics_status_active">Reproduzindo onda</string>
+    <string name="waveform_haptics_status_active">Reproduzindo forma de onda</string>
     <string name="waveform_haptics_status_initializing">Inicializando</string>
     <string name="waveform_haptics_status_permission">Permissão USB necessária</string>
     <string name="waveform_haptics_status_association">Aguardando slot de controle</string>
@@ -42,6 +42,6 @@
     <string name="waveform_haptics_grant_permission">Permitir acesso USB</string>
     <string name="waveform_haptics_test_pulse">Pulso de teste (E → D)</string>
     <string name="waveform_haptics_stop_test">Parar pulso de teste</string>
-    <string name="waveform_haptics_fallback_section">Fallback de vibração padrão</string>
-    <string name="waveform_haptics_fallback_note">Converte pacotes de onda DualSense em vibração suave de dois motores em controles sem suporte por hardware. Reconecte se a háptica de onda não foi negociada ao iniciar o stream.</string>
+    <string name="waveform_haptics_fallback_section">Vibração padrão como alternativa</string>
+    <string name="waveform_haptics_fallback_note">Converte os pacotes de forma de onda do DualSense em vibração suave de dois motores nos controles sem suporte por hardware. Também reproduz o áudio para háptica do host e, no controle, tem prioridade sobre o áudio para háptica deste dispositivo. Reconecte se a háptica de forma de onda não foi negociada ao iniciar a transmissão.</string>
 </resources>

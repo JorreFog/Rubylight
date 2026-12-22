@@ -13,7 +13,7 @@
     <string name="library_no_matches">検索に一致するゲームはありません。</string>
     <string name="library_clear_search">検索をクリア</string>
     <string name="library_all_hidden">すべてのゲームが非表示です</string>
-    <string name="library_no_apps">共有中のアプリはありません</string>
+    <string name="library_no_apps">共有されているアプリはまだありません</string>
     <string name="library_offline">この PC はオフラインです。保存済みのライブラリは引き続き表示されます。プレイするには再接続してください。</string>
     <string name="library_hidden_notice">ゲームをライブラリで非表示にしました</string>
     <string name="library_undo">元に戻す</string>
@@ -23,5 +23,5 @@
     <plurals name="library_showing_hidden">
         <item quantity="other">%1$d 本のゲーム · 非表示を含む</item>
     </plurals>
-    <string name="library_empty_hint">PC の配信アプリでゲームやアプリを追加してから、ここで一覧を更新してください。</string>
+    <string name="library_empty_hint">PC のストリーミングアプリでゲームやアプリを追加してから、ここで一覧を更新してください。</string>
 </resources>

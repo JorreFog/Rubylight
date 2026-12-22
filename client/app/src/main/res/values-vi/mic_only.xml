@@ -6,7 +6,7 @@
     <string name="mic_only_paused_call">Tạm dừng vì có cuộc gọi</string>
     <string name="mic_only_stop">Dừng</string>
     <string name="mic_only_stopped">Micrô đã tắt</string>
-    <string name="mic_only_failed">Đã ngắt kết nối với %1$s</string>
+    <string name="mic_only_failed">Kết nối với %1$s đã kết thúc</string>
     <string name="mic_only_denied">Không có quyền dùng micrô</string>
     <string name="mic_only_unavailable">Micrô không khả dụng</string>
     <string name="mic_only_not_accepted">%1$s không nhận micrô</string>

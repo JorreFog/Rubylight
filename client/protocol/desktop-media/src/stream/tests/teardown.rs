@@ -35,7 +35,7 @@ fn the_pipeline_line_says_each_stage_in_fps() {
     crate::strings::set(crate::strings::Lang::De);
     assert_eq!(
         pipeline_rates_line(&report),
-        "119.9 Quelle, 240.0 erfasst, 120.0 kodiert, 120.0 gesendet, 0.0 wiederholt fps"
+        "FPS: 119.9 Quelle, 240.0 erfasst, 120.0 kodiert, 120.0 gesendet, 0.0 wiederholt"
     );
 }
 

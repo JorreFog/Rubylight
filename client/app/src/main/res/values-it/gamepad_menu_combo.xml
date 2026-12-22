@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_gamepad_menu_combo">Pulsanti per mostrare/nascondere il Centro di controllo</string>
-    <string name="summary_list_gamepad_menu_combo">Tieni premuti insieme questi pulsanti per aprire il Centro di controllo dal controller, e di nuovo per chiuderlo. Scegli una combinazione che i tuoi giochi non usano; quella che lascia lo stream non si può scegliere.</string>
+    <string name="summary_list_gamepad_menu_combo">Tieni premuti insieme questi pulsanti per aprire il Centro di controllo dal controller, e di nuovo per chiuderlo. Scegli una combinazione che i tuoi giochi non usano; quella per uscire dallo stream non si può scegliere.</string>
     <string name="gamepad_menu_combo_unset">Non impostato</string>
     <string name="gamepad_menu_combo_reset">Ripristina</string>
 </resources>

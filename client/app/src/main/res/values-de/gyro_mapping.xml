@@ -2,7 +2,7 @@
 <resources>
     <!-- Einstellungen › Steuerung › Gyroskop-Zuordnung (GyroProfileEditor) -->
     <string name="title_gyro_mapping">Gyroskop-Zuordnung</string>
-    <string name="summary_gyro_mapping">Passt Achsen und Empfindlichkeit der Bewegungssteuerung pro Controller an. Auf Standard belassen, außer Zielen geht falsch herum oder ist zu schnell/langsam.</string>
+    <string name="summary_gyro_mapping">Passt Achsen und Empfindlichkeit beim Zielen per Bewegung pro Controller an. Auf „Standard“ lassen, solange das Zielen nicht in die falsche Richtung geht oder zu schnell oder zu langsam ist.</string>
     <string name="gyro_mapping_device_row">%1$s: %2$s</string>
     <string name="gyro_mapping_choice_title">Gyroskop von %1$s</string>
     <string name="gyro_choice_standard">Standard</string>

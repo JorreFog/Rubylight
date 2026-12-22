@@ -22,11 +22,11 @@
     <string name="console_host_offline">Не в сети</string>
     <string name="console_host_no_library">Игры ещё не загружены</string>
     <string name="console_empty_title">ПК пока нет</string>
-    <string name="console_empty_body">Свяжите Nightjar с ПК, чтобы увидеть здесь его игры.</string>
+    <string name="console_empty_body">Выполните сопряжение с ПК, чтобы увидеть здесь его игры.</string>
     <string name="console_empty_open_hosts">Перейти к ПК</string>
     <string name="console_detail_profile">Настройки трансляции</string>
-    <string name="console_detail_replaces">%1$s запущена. Если начать эту игру, она закроется.</string>
-    <string name="console_profile_values">%1$d × %2$d, %3$d FPS, %4$s Mbps</string>
+    <string name="console_detail_replaces">Сейчас идёт %1$s. При запуске этой игры текущая закроется.</string>
+    <string name="console_profile_values">%1$d × %2$d, %3$d FPS, %4$s Мбит/с</string>
     <string name="console_profile_main">Основные настройки</string>
     <!-- tv-redesign-4 -->
     <string name="console_row_recent">Недавно запускались</string>
@@ -73,7 +73,7 @@
     <string name="console_filter_only_pc">Показывать на главной только этот ПК</string>
     <string name="console_filter_all_pcs">Показывать на главной все ПК</string>
     <string name="console_empty_wake_pc">Разбудить</string>
-    <string name="console_pc_off_body">Убедитесь, что ПК не в спящем режиме, подключён к сети и на нём запущена программа для трансляции.</string>
+    <string name="console_pc_off_body">Убедитесь, что ПК не в спящем режиме, подключён к сети и на нём запущено приложение для трансляции.</string>
     <string name="console_pc_off_title">ПК недоступен</string>
     <string name="console_host_cached_games">Сохранённых игр: %1$d</string>
 </resources>

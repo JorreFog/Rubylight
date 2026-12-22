@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="health_title">Perché lo stream ha scattato?</string>
+    <string name="health_title">Perché lo stream è andato a scatti?</string>
     <string name="health_intro">Campioni attivi: %1$d. I dati coprono gli ultimi 30 secondi. Più fasi possono essere lente contemporaneamente; queste osservazioni suggeriscono delle cause, non una diagnosi certa. Non vengono registrati video né dati personali.</string>
     <string name="health_insufficient">Video recente insufficiente per una valutazione. Gioca per qualche secondo con il menu chiuso, poi torna qui subito dopo uno scatto.</string>
     <string name="health_no_issue">Nelle misurazioni disponibili non è stato osservato alcun collo di bottiglia ricorrente. Picchi brevi e fasi non misurate possono comunque causare uno scatto.</string>
-    <string name="health_network">Rete: perdita di frame o variazioni del tempo di andata e ritorno ripetute. Prova un bitrate più basso, un PC collegato via cavo o una connessione Wi-Fi meno congestionata.</string>
-    <string name="health_decoder">Decodifica: l’output ha richiesto ripetutamente almeno un intervallo di frame. Prova una risoluzione o un frame rate più bassi; ridurre solo il bitrate potrebbe non bastare.</string>
-    <string name="health_host">Host: i fotogrammi più lenti del PC hanno richiesto più dell’intervallo di frame. Quando il PC invia rapporti sui tempi, questo tempo va dal fotogramma all’ultimo pacchetto inviato, quindi include attesa e invio, non solo la codifica. Confronta il carico di gioco/GPU e un limite di frame del gioco più basso.</string>
-    <string name="health_presentation">Presentazione: i frame sono stati rilasciati più velocemente di quanto venissero mostrati, e sono arrivati tardi sullo schermo. Confronta le modalità di frame pacing e la frequenza di aggiornamento dello schermo.</string>
-    <string name="health_heat">Temperatura: Android ha segnalato un elevato carico termico. Riduci frame rate/risoluzione o disattiva le elaborazioni costose sul client; lascia raffreddare il dispositivo.</string>
-    <string name="health_evidence">Valori massimi osservati:\nPerdita di frame: %1$s %%\nDecodifica: %2$s ms\nElaborazione host p95: %3$s ms\nAttesa display p95: %4$s ms\nQueste fasi non si sommano alla latenza dall’input allo schermo.</string>
-    <string name="health_evidence_send">Valori massimi osservati:\nPerdita di frame: %1$s %%\nDecodifica: %2$s ms\nHost verso la rete p95: %3$s ms\nAttesa display p95: %4$s ms\nQueste fasi non si sommano alla latenza dall’input allo schermo.</string>
+    <string name="health_network">Rete: perdita di fotogrammi o variazioni del tempo di andata e ritorno ripetute. Prova un bitrate più basso, un PC collegato via cavo o una connessione Wi-Fi meno congestionata.</string>
+    <string name="health_decoder">Decodifica: l’output ha richiesto ripetutamente almeno un intervallo tra fotogrammi. Prova una risoluzione o una frequenza dei fotogrammi più bassa; ridurre solo il bitrate potrebbe non bastare.</string>
+    <string name="health_host">Host: i fotogrammi più lenti del PC hanno richiesto più dell’intervallo tra fotogrammi. Quando il PC invia rapporti sui tempi, questo tempo va dal fotogramma all’ultimo pacchetto inviato, quindi include attesa e invio, non solo la codifica. Confronta il carico di gioco/GPU e un limite FPS del gioco più basso.</string>
+    <string name="health_presentation">Presentazione: i fotogrammi sono stati rilasciati più velocemente di quanto venissero mostrati, e sono arrivati tardi sullo schermo. Confronta le modalità di frame pacing e la frequenza di aggiornamento dello schermo.</string>
+    <string name="health_heat">Temperatura: Android ha segnalato un elevato carico termico. Riduci frequenza dei fotogrammi/risoluzione o disattiva le elaborazioni costose sul client; lascia raffreddare il dispositivo.</string>
+    <string name="health_evidence">Valori massimi osservati:\nPerdita di fotogrammi: %1$s %%\nDecodifica: %2$s ms\nElaborazione host p95: %3$s ms\nAttesa display p95: %4$s ms\nQueste fasi non si sommano alla latenza dall’input allo schermo.</string>
+    <string name="health_evidence_send">Valori massimi osservati:\nPerdita di fotogrammi: %1$s %%\nDecodifica: %2$s ms\nDall’host alla rete p95: %3$s ms\nAttesa display p95: %4$s ms\nQueste fasi non si sommano alla latenza dall’input allo schermo.</string>
     <string name="health_bitrate_unavailable">Il PC non ha comunicato il bitrate attuale dell’encoder. La prova non è stata applicata.</string>
-    <string name="health_trial_replaced">Il bitrate del PC è cambiato dopo la prova. L’annullamento è stato cancellato per mantenere quella modifica.</string>
+    <string name="health_trial_replaced">Il bitrate del PC è cambiato dopo la prova. La prova non è stata annullata, per mantenere quella modifica.</string>
     <string name="health_bitrate_minimum">L’encoder è già al bitrate minimo di prova. Nessuna modifica effettuata.</string>
     <string name="health_periodic">Scatti ricorrenti: %2$d blocchi di rete negli ultimi 35 minuti, iniziati circa ogni %1$s. Un ritmo così regolare di solito deriva dalle ricerche Wi-Fi in background su questo dispositivo o sul PC. Per ridurle:\n• Android: Impostazioni → Posizione → Servizi di localizzazione, disattiva Ricerca di reti Wi-Fi e Ricerca di dispositivi Bluetooth.\n• Android: lascia attivo Opzioni sviluppatore → Limitazione ricerca Wi-Fi.\n• Durante lo stream chiudi le app che cercano reti o dispositivi nelle vicinanze.\n• PC: collegalo via cavo o interrompi gli strumenti che cercano reti Wi-Fi.\nNightjar mantiene già il blocco Wi-Fi a bassa latenza di Android durante lo stream, che chiede al sistema di ritardare le ricerche; alcuni dispositivi le eseguono comunque.</string>
     <plurals name="health_bursts">
@@ -32,7 +32,7 @@
     <string name="doctor_body_network">Il tuo Wi-Fi o la tua rete consegna i fotogrammi a raffiche irregolari o ne perde alcuni, causando brevi scatti. Un bitrate leggermente più basso di solito lo attenua.</string>
     <string name="doctor_body_host_send">Il PC ha inviato in ritardo fotogrammi già pronti, che sono arrivati a questo dispositivo in modo irregolare. Chiudere altre attività sul PC o un bitrate leggermente più basso di solito aiuta.</string>
     <string name="doctor_body_host">La GPU o l’encoder del tuo PC non ha tenuto il passo con la frequenza dei fotogrammi del gioco. Una risoluzione dello stream più bassa alleggerisce il PC.</string>
-    <string name="doctor_body_decode">Il decoder video di questo dispositivo ha impiegato più di un fotogramma per completare un’immagine. Una risoluzione o una frequenza dei fotogrammi più bassa mantiene fluido il movimento.</string>
+    <string name="doctor_body_decode">Il decoder video di questo dispositivo ha impiegato più della durata di un fotogramma per completare un’immagine. Una risoluzione o una frequenza dei fotogrammi più bassa mantiene fluido il movimento.</string>
     <string name="doctor_body_display">I fotogrammi sono arrivati e sono stati decodificati in tempo, ma lo schermo li ha mostrati in ritardo. Un’altra modalità di frame pacing o la frequenza di aggiornamento dello schermo di solito risolve.</string>
     <string name="doctor_body_receive_buffer">Questo dispositivo ha limitato il buffer di ricezione di rete sotto quanto serve al video ad alto bitrate, quindi raffiche di pacchetti sono andate perse. Un bitrate leggermente più basso ferma la perdita.</string>
     <string name="doctor_key_loss">Fino al %1$.1f%% dei fotogrammi perso</string>
@@ -59,7 +59,7 @@
     <string name="doctor_resize_kept">Il PC ha mantenuto la dimensione dello stream invece di %1$d×%2$d. Non è stato modificato nulla.</string>
     <string name="doctor_host_unread">Non è stato possibile leggere le misurazioni del PC: %1$s</string>
     <string name="doctor_advice_wifi">Usa un cavo o un canale Wi-Fi a 5 o 6 GHz meno affollato.</string>
-    <string name="doctor_advice_scans">Gli scatti si ripetevano circa ogni %1$s: le scansioni Wi-Fi in background su questo dispositivo o sul PC causano un ritmo simile.</string>
+    <string name="doctor_advice_scans">Gli scatti si ripetevano circa ogni %1$s: le ricerche Wi-Fi in background su questo dispositivo o sul PC causano un ritmo simile.</string>
     <string name="doctor_advice_receive_buffer">Un bitrate leggermente più basso mantiene le raffiche entro il buffer consentito da questo dispositivo.</string>
     <string name="doctor_advice_ease_pc">Chiudi altre attività sul PC o limita la frequenza dei fotogrammi del gioco.</string>
     <string name="doctor_advice_frame_rate">Riduci la frequenza dei fotogrammi nelle Impostazioni per il prossimo stream.</string>
@@ -73,6 +73,6 @@
     <string name="doctor_technical_hide">Nascondi misurazioni tecniche</string>
     <string name="doctor_technical_host">PC: %1$d immagini su %2$d in ritardo\nTempo perso in ms: acquisizione %3$s, conversione colore %4$s, codifica %5$s, pacchettizzazione %6$s, invio %7$s\nEncoder: %8$s</string>
     <string name="doctor_remedy_wifi_keepawake">Mantieni il Wi-Fi attivo (questo stream)</string>
-    <string name="doctor_undo_wifi_keepawake">Annulla mantieni Wi-Fi attivo</string>
+    <string name="doctor_undo_wifi_keepawake">Annulla «Mantieni il Wi-Fi attivo»</string>
     <string name="doctor_advice_wifi_keepawake">Attiva «Mantieni il Wi-Fi attivo» nelle Impostazioni se il risparmio energetico Wi-Fi continua a raggruppare i fotogrammi.</string>
 </resources>

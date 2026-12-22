@@ -15,15 +15,15 @@
     <string name="stream_rate_change_fps_refused">フレームレートは変更されず、%1$s fps のままです。%2$s</string>
     <string name="stream_rate_change_reason_invalid">PC はこの値を受け付けませんでした。</string>
     <string name="stream_rate_change_reason_disabled">PC でこれらの変更がオフになっています。</string>
-    <string name="stream_rate_change_reason_codec">このストリームのビデオ形式では、ストリーミング中に変更できません。</string>
+    <string name="stream_rate_change_reason_codec">このストリームの映像形式では、ストリーミング中に変更できません。</string>
     <string name="stream_rate_change_reason_host_limit">これが PC またはこのデバイスで許可される上限です。</string>
     <string name="stream_rate_change_reason_encoder_limit">これがこの解像度で PC のエンコーダーが対応できる上限です。</string>
     <string name="stream_rate_change_reason_encoder_failed">PC のエンコーダーがこの値で動作できなかったため、ストリームは元のままです。</string>
-    <string name="stream_rate_change_reason_superseded">新しい変更がそれを置き換えました。</string>
+    <string name="stream_rate_change_reason_superseded">新しい変更で上書きされました。</string>
     <string name="stream_rate_change_reason_other">PC が適用できませんでした。</string>
-    <string name="stream_rate_change_auto_stopped">このストリームでは損失に基づくビットレート調整を停止しました: PC が変更を拒否しました。%1$s</string>
-    <string name="stream_rate_change_auto_not_sent">このストリームでは損失に基づくビットレート調整を停止しました: 変更を PC に送信できませんでした。</string>
+    <string name="stream_rate_change_auto_stopped">このストリームでは、損失に基づくビットレート調整を停止しました。PC が変更を拒否しました。%1$s</string>
+    <string name="stream_rate_change_auto_not_sent">このストリームでは、損失に基づくビットレート調整を停止しました。変更を PC に送信できませんでした。</string>
     <string name="stream_rate_change_no_answer">PC が変更に応答しませんでした。</string>
-    <string name="stream_rate_change_auto_no_answer">このストリームでは損失に基づくビットレート調整を停止しました: PC が変更に応答しませんでした。</string>
-    <string name="summary_rate_change_bitrate">フレーム落ちが起きたら即座にビットレートを下げ、回線が回復したら上げます。適応ビットレートの代わりに使用され、PC 対応が必要です。</string>
+    <string name="stream_rate_change_auto_no_answer">このストリームでは、損失に基づくビットレート調整を停止しました。PC が変更に応答しませんでした。</string>
+    <string name="summary_rate_change_bitrate">フレーム落ちが起きるとすぐにビットレートを下げ、回線が回復すると上げます。「適応ビットレート」の代わりに使われます。PC の対応が必要です。</string>
 </resources>

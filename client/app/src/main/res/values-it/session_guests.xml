@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guests_join">Unisciti</string>
-    <string name="guests_wants_to_join">%1$s vuole unirsi al tuo gioco</string>
+    <string name="guests_wants_to_join">%1$s vuole unirsi alla tua partita</string>
     <string name="guests_let_in">Fai entrare</string>
     <string name="guests_deny">Rifiuta</string>
     <string name="guests_title">Ospiti</string>
-    <string name="guests_none">Nessuno si è unito al tuo gioco</string>
+    <string name="guests_none">Nessuno si è unito alla tua partita</string>
     <string name="guests_view">Solo visione</string>
     <string name="guests_controller">Controller</string>
     <string name="guests_keyboard_mouse">Controller, tastiera e mouse</string>
@@ -17,13 +17,13 @@
     <string name="guests_block">Blocca</string>
     <string name="guests_failed">Impossibile modificare gli ospiti</string>
     <string name="guest_denied">Chi sta giocando non ti ha fatto entrare. Chiedi a quella persona, poi riprova.</string>
-    <string name="guest_unanswered">Nessuno ha risposto alla tua richiesta. Chiedi a chi sta giocando di scegliere “Fai entrare” sul suo dispositivo, poi riprova.</string>
-    <string name="guest_full">In questo gioco non c’è posto per un altro ospite. Riprova quando qualcuno è uscito.</string>
-    <string name="guest_game_ended">Il gioco è terminato. Potrai unirti di nuovo quando qualcuno giocherà su questo PC.</string>
+    <string name="guest_unanswered">Nessuno ha risposto alla tua richiesta. Chiedi a chi sta giocando di scegliere «Fai entrare» sul suo dispositivo, poi riprova.</string>
+    <string name="guest_full">In questa partita non c’è posto per un altro ospite. Riprova quando qualcuno è uscito.</string>
+    <string name="guest_game_ended">La partita è terminata. Potrai unirti di nuovo quando qualcuno giocherà su questo PC.</string>
     <string name="guest_blocked">Chi sta giocando ha bloccato questo dispositivo per questo gioco. Potrai chiedere di nuovo quando ne avvierà un altro.</string>
-    <string name="guest_removed">Chi sta giocando ti ha rimosso dal gioco. Chiedi a quella persona prima di unirti di nuovo.</string>
+    <string name="guest_removed">Chi sta giocando ti ha rimosso dalla partita. Chiedi a quella persona prima di unirti di nuovo.</string>
     <string name="guest_time_ended">Il tuo tempo come ospite è scaduto. Chiedi a chi sta giocando di farti entrare di nuovo.</string>
-    <string name="guest_nothing_to_join">Puoi unirti solo a un gioco che qualcuno sta giocando su questo PC. Chiedi di avviarne uno, poi selezionalo qui.</string>
+    <string name="guest_nothing_to_join">Puoi unirti solo a una partita in corso su questo PC. Chiedi di avviare un gioco, poi selezionalo qui.</string>
     <string name="guest_waiting">In attesa che chi sta giocando ti faccia entrare…</string>
     <string name="session_error_permission">Questo dispositivo non è autorizzato a farlo. I suoi permessi sono nell’interfaccia web del PC, alla pagina Dispositivi.</string>
     <string name="session_error_no_session">Sul PC non è più in esecuzione alcun gioco.</string>

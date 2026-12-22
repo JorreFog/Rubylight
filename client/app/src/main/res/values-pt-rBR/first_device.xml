@@ -11,10 +11,10 @@
     <string name="crash_report_not_now">Agora não</string>
     <string name="stream_restore_help">Transmissão interrompida.\nAbra a lista de apps do seu PC para retomar.</string>
     <string name="stream_presets">Predefinições</string>
-    <string name="stream_presets_help">Nativo: resolução e taxa de atualização da tela com padrões de baixa latência.\nTV suave: resolução e taxa de atualização ajustadas para movimento mais fluido.\nWi-Fi / Fora de casa: 2/3 da resolução a 60 FPS para redes mais fracas.\nEconomia de bateria: 2/3 da resolução a 30 FPS.\nAs substituições por PC continuam com prioridade.</string>
-    <string name="summary_frame_pacing">Menor latência exibe os quadros imediatamente. Equilibrado e Mais suave aguardam a atualização da tela para movimento mais estável com latência um pouco maior.</string>
+    <string name="stream_presets_help">Nativo: resolução e taxa de atualização da tela com padrões de baixa latência.\nTV fluida: resolução e taxa de atualização da tela com ritmo ajustado para o movimento mais fluido.\nWi-Fi / Fora de casa: 2/3 da resolução a 60 FPS para redes mais fracas.\nEconomia de bateria: 2/3 da resolução a 30 FPS.\nAs exceções por PC continuam tendo prioridade.</string>
+    <string name="summary_frame_pacing">“Menor latência” exibe os quadros imediatamente. “Equilibrado” e “Vídeo mais fluido” aguardam a atualização da tela para um movimento mais estável, com latência um pouco maior.</string>
     <string name="summary_language">Idioma de exibição dos menus do Nightjar.</string>
-    <string name="overlay_mode_help">Desativado oculta a sobreposição. Compacta mostra uma linha: FPS renderizados, tempo de ida e volta da rede (RTT) e perda de quadros, atrás de um ponto que fica âmbar ou vermelho quando a transmissão tem dificuldades. Micro mostra os mesmos três números sem rótulos, em texto menor, para deixar a sobreposição sempre ligada. Estatísticas mostra medições da transmissão em tempo real. Depuração adiciona percentis de tempo e diagnósticos do decodificador; role para ver todos os detalhes. Você também pode alterá-la na Central de controle.</string>
+    <string name="overlay_mode_help">Desativada oculta a sobreposição. Compacta mostra uma linha com FPS renderizados, tempo de ida e volta da rede (RTT) e perda de quadros, precedida por um ponto que fica âmbar ou vermelho quando a transmissão tem dificuldades. Micro mostra os mesmos três números sem rótulos, em texto menor, para deixar a sobreposição sempre ativa. Estatísticas mostra medições da transmissão em tempo real. Depuração adiciona percentis de tempo e diagnósticos do decodificador; role para ver todos os detalhes. Você também pode alterá-la na Central de controle.</string>
     <string name="overlay_statistics">Estatísticas</string>
     <string name="overlay_debug">Depuração</string>
     <string name="overlay_copy">Copiar estatísticas</string>
@@ -29,8 +29,8 @@
     <string name="perf_overlay_presentdrops">Quadros perdidos na exibição (estimativa): %1$s (janela de 2 s até 5 s atrás)</string>
     <string name="perf_overlay_frame_pacing">Ritmo de quadros: %1$s ms · jitter %2$s ms · engasgos %3$s%%</string>
     <string name="perf_overlay_frame_pacing_release">Ritmo de quadros (na liberação): %1$s ms · jitter %2$s ms · engasgos %3$s%%</string>
-    <string name="perf_overlay_frame_pacing_fast">Ritmo de quadros: %1$s ms · jitter %2$s ms · engasgos não medidos: stream mais rápido que a tela</string>
-    <string name="perf_overlay_frame_pacing_release_fast">Ritmo de quadros (na liberação): %1$s ms · jitter %2$s ms · engasgos não medidos: stream mais rápido que a tela</string>
+    <string name="perf_overlay_frame_pacing_fast">Ritmo de quadros: %1$s ms · jitter %2$s ms · engasgos não medidos: transmissão mais rápida que a tela</string>
+    <string name="perf_overlay_frame_pacing_release_fast">Ritmo de quadros (na liberação): %1$s ms · jitter %2$s ms · engasgos não medidos: transmissão mais rápida que a tela</string>
     <string name="perf_overlay_vsyncs_per_frame">VSyncs por quadro: %1$s</string>
     <string name="perf_overlay_low_latency">Modo de baixa latência: %1$s</string>
     <string name="perf_overlay_low_latency_android_vendor">Android + fabricante do chip</string>
@@ -57,10 +57,10 @@
     <string name="pair_try_again">Tentar novamente</string>
     <string name="discovery_help">Ajuda com pareamento</string>
     <string name="wol_help_title">Configurar Wake-on-LAN</string>
-    <string name="wol_help_text">Desperta um PC em suspensão a partir deste dispositivo. O PC precisa do Wake-on-LAN ativado e de uma conexão de rede cabeada, e este dispositivo precisa ter se conectado a ele uma vez enquanto estava ligado.</string>
+    <string name="wol_help_text">Desperta um PC em suspensão a partir deste dispositivo. O PC precisa do Wake-on-LAN ativado e de uma conexão de rede cabeada, e este dispositivo precisa ter se conectado a ele uma vez enquanto o PC estava ligado.</string>
     <string name="connection_test_cant_connect">Não é possível conectar a este PC</string>
     <string name="connection_test_cant_connect_step">Verifique se o PC está ligado e nesta rede e tente novamente.</string>
-    <string name="connection_test_stutters">A transmissão vai travar</string>
+    <string name="connection_test_stutters">A transmissão vai engasgar</string>
     <string name="connection_test_step_loss">A rede está perdendo dados. Conecte este dispositivo ou o PC por cabo, ou aproxime-se do roteador.</string>
     <string name="connection_test_step_jitter">O atraso varia o tempo todo. Conecte por cabo ou pause outros downloads nesta rede.</string>
     <string name="connection_test_step_speed">A conexão é mais lenta do que a transmissão precisa. Reduza a taxa de bits em Configurações.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_gamepad_radial_wheel">Кругове меню при утриманні Start</string>
-    <string name="summary_gamepad_radial_wheel">Утримуйте Start приблизно 0,4 секунди, щоб відкрити 8-секторне меню для Центру керування, миші, клавіатури, перемикання HUD, знімка екрана, збереження кліпу, вимкнення мікрофона та скасовуваного відключення. Коротке натискання передається в гру без затримки, коли вимкнено.</string>
+    <string name="title_gamepad_radial_wheel">Кругове меню за утриманням Start</string>
+    <string name="summary_gamepad_radial_wheel">Утримуйте Start приблизно 0,4 секунди, щоб відкрити меню. У ньому можна відкрити Центр керування, перемкнути режим миші, відкрити клавіатуру ПК, змінити оверлей продуктивності, зробити знімок екрана, зберегти кліп, вимкнути мікрофон або відключитися (з можливістю скасувати). Коротке натискання й далі передається в гру; коли меню вимкнено, додаткової затримки немає.</string>
     <string name="radial_wheel_control_center">Центр\nкерування</string>
     <string name="radial_wheel_mouse">Миша</string>
     <string name="radial_wheel_keyboard">Клавіатура</string>
@@ -11,35 +11,35 @@
     <string name="radial_wheel_mic_mute">Вимк. мікр.</string>
     <string name="radial_wheel_mic_unmute">Увімк.\nмікр.</string>
     <string name="radial_wheel_save_clip">Зберегти кліп</string>
-    <string name="radial_wheel_disconnect">Відключити</string>
+    <string name="radial_wheel_disconnect">Відключитися</string>
     <string name="radial_wheel_cancel">Скасувати</string>
     <string name="radial_wheel_release_to_run">Відпустіть Start</string>
-    <string name="radial_wheel_flick_hint">Зсуньте стік або хрестовину</string>
-    <string name="radial_wheel_disconnect_cancel_hint">Натисніть B або торкніться для скасування</string>
+    <string name="radial_wheel_flick_hint">Відхиліть стік або натисніть хрестовину</string>
+    <string name="radial_wheel_disconnect_cancel_hint">Щоб скасувати, натисніть B або торкніться</string>
     <string name="hud_customize_title">Налаштувати HUD продуктивності</string>
-    <string name="hud_customize_summary">Виберіть стиль Міні, Стандартний, Детальний або Класичний, перемкніть метрики, підсильте контраст HDR або скиньте позицію</string>
+    <string name="hud_customize_summary">Виберіть стиль «Міні», «Стандартний», «Детальний» або «Класичний», перемкніть показники, підсильте контраст HDR або скиньте розташування</string>
     <string name="hud_style_heading">Стиль HUD</string>
     <string name="hud_style_mini">Міні</string>
     <string name="hud_style_standard">Стандартний</string>
     <string name="hud_style_detailed">Детальний</string>
     <string name="hud_style_classic">Класичний</string>
-    <string name="hud_metrics_heading">Видимі метрики</string>
+    <string name="hud_metrics_heading">Видимі показники</string>
     <string name="hud_metric_fps">FPS</string>
     <string name="hud_metric_decode">Час декодування (мс)</string>
     <string name="hud_metric_capture_latency">Затримка захоплення</string>
     <string name="hud_metric_bitrate">Бітрейт</string>
-    <string name="hud_metric_rtt_loss">RTT і втрата кадрів</string>
+    <string name="hud_metric_rtt_loss">RTT і втрати кадрів</string>
     <string name="hud_metric_host_hw">CPU та GPU хоста</string>
     <string name="hud_hdr_contrast">Підсилення контрасту HDR</string>
-    <string name="hud_drag_hint">Перетягуйте HUD по екрану під час трансляції з напрямними прив\'язки до країв і центру.</string>
-    <string name="hud_reset_position">Скинути перетягнуту позицію</string>
+    <string name="hud_drag_hint">Під час трансляції перетягніть HUD на екрані; напрямні допоможуть вирівняти його по краях і центру.</string>
+    <string name="hud_reset_position">Скинути розташування</string>
     <string name="stick_calibration_title">Калібрування аналогових стіків</string>
-    <string name="stick_calibration_summary">Виміряйте центр спокою та повний круговий діапазон для кожного контролера, щоб прибрати дрифт</string>
-    <string name="stick_calibration_waiting">Зсуньте стік підключеного контролера, щоб почати</string>
-    <string name="stick_calibration_step_center_badge">Крок 1 з 2 · Центр спокою</string>
-    <string name="stick_calibration_step_center_help">Залиште обидва стіки у спокої, не торкаючись їх, і виберіть Зафіксувати центр.</string>
+    <string name="stick_calibration_summary">Виміряйте центр і повний діапазон стіків кожного контролера, щоб прибрати дрифт</string>
+    <string name="stick_calibration_waiting">Щоб почати, порухайте стіком підключеного контролера</string>
+    <string name="stick_calibration_step_center_badge">Крок 1 з 2 · Центр</string>
+    <string name="stick_calibration_step_center_help">Не торкайтеся стіків, а потім виберіть «Зафіксувати центр».</string>
     <string name="stick_calibration_step_range_badge">Крок 2 з 2 · Зовнішній діапазон</string>
-    <string name="stick_calibration_step_range_help">Повільно прокрутіть обидва стіки по повному зовнішньому колу, а потім виберіть Зберегти калібрування.</string>
+    <string name="stick_calibration_step_range_help">Повільно проведіть обидва стіки повним колом по самому краю, а потім виберіть «Зберегти калібрування».</string>
     <string name="stick_calibration_capture_center">Зафіксувати центр</string>
     <string name="stick_calibration_save">Зберегти калібрування</string>
     <string name="stick_calibration_reset">Скинути калібрування</string>
@@ -48,6 +48,6 @@
     <string name="stick_calibration_reset_done">Калібрування стіків скинуто</string>
     <string name="stick_calibration_left_stick">Лівий стік</string>
     <string name="stick_calibration_right_stick">Правий стік</string>
-    <string name="radial_wheel_screenshot">Знімок</string>
+    <string name="radial_wheel_screenshot">Знімок екрана</string>
     <string name="radial_wheel_unavailable">Недоступно</string>
 </resources>

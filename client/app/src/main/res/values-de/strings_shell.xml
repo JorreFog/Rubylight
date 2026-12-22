@@ -7,17 +7,17 @@
     <string name="host_rename_help">Wird nur auf diesem Gerät angezeigt. Leer lassen, um den eigenen Namen des PCs zu verwenden.</string>
     <string name="host_rename_save">Speichern</string>
     <string name="host_rename_title">PC umbenennen</string>
-    <string name="host_unpair_title">Kopplung mit %1$s aufheben?</string>
+    <string name="host_unpair_title">%1$s entkoppeln?</string>
     <string name="host_unpair_message">Der PC vergisst dieses Gerät, und die gespeicherte Bibliothek wird hier gelöscht. Zum Streamen musst du erneut koppeln. Der PC bleibt in der Liste.</string>
     <string name="host_wake_needs_pairing">Kopple den PC einmal, solange er eingeschaltet ist, um „Aufwecken“ nutzen zu können.</string>
     <string name="host_menu_sleep">PC in Energiesparmodus</string>
     <string name="host_sleep_title">%1$s in den Energiesparmodus versetzen?</string>
-    <string name="host_sleep_message">Der PC geht nur in den Standby, solange keine App und kein Stream auf ihm läuft. Wecke ihn mit Aufwecken.</string>
+    <string name="host_sleep_message">Der PC geht nur in den Energiesparmodus, solange keine App und kein Stream auf ihm läuft. Wecke ihn mit „Aufwecken“.</string>
     <string name="host_sleep_asking">PC wird gefragt…</string>
     <string name="host_sleep_accepted">PC wechselt in den Energiesparmodus</string>
     <string name="host_sleep_unsupported">Dieser PC unterstützt keinen Energiesparmodus.</string>
-    <string name="host_sleep_permission_help">Um es zu erlauben, schalte in der Web-UI des PCs in den Einstellungen dieses Geräts „PC in Energiesparmodus“ ein.</string>
-    <string name="host_sleep_busy">Der PC kann gerade nicht in den Energiesparmodus. Beende Spiele und Streams auf ihm und versuche es erneut.</string>
+    <string name="host_sleep_permission_help">Um es zu erlauben, schalte in der Web-UI des PCs in den Einstellungen dieses Geräts „Energiesparmodus des PCs“ ein.</string>
+    <string name="host_sleep_busy">Der PC kann gerade nicht in den Energiesparmodus wechseln. Beende Spiele und Streams auf ihm und versuche es erneut.</string>
     <string name="host_sleep_refused">Der PC hat den Energiesparmodus abgelehnt (HTTP %1$d).</string>
     <string name="host_sleep_failed">Der PC war nicht erreichbar.</string>
     <string name="host_sleep_error">Der PC konnte nicht gefragt werden: %1$s</string>
@@ -25,8 +25,8 @@
     <string name="host_menu_shutdown">PC herunterfahren</string>
     <string name="host_menu_update">Streaming-App des PCs aktualisieren</string>
     <string name="host_menu_pair_another">Weiteres Gerät koppeln</string>
-    <string name="pairing_wants_to_pair">%1$s möchte sich koppeln</string>
-    <string name="pairing_many_want_to_pair">%1$d Geräte möchten sich koppeln</string>
+    <string name="pairing_wants_to_pair">%1$s möchte gekoppelt werden</string>
+    <string name="pairing_many_want_to_pair">%1$d Geräte möchten gekoppelt werden</string>
     <string name="pairing_approve">Zulassen</string>
     <string name="pairing_deny">Ablehnen</string>
     <string name="pairing_pin_from">Von %1$s, für %2$s</string>
@@ -38,7 +38,7 @@
     <string name="host_restart_title">%1$s neu starten?</string>
     <string name="host_shutdown_title">%1$s herunterfahren?</string>
     <string name="host_power_message">Apps mit ungespeicherter Arbeit auf dem PC können das verhindern.</string>
-    <string name="host_shutdown_no_wake">Einmal aus, startet dieser PC eventuell nur mit seinem Einschaltknopf.</string>
+    <string name="host_shutdown_no_wake">Danach lässt sich dieser PC vielleicht nur noch mit seinem Einschaltknopf starten.</string>
     <string name="host_restart_action">Neu starten</string>
     <string name="host_shutdown_action">Herunterfahren</string>
     <string name="host_restart_accepted">%1$s startet neu</string>
@@ -73,12 +73,12 @@
     <string name="reduce_motion_full">Voll</string>
     <!-- tv-mode-toggle -->
     <string name="title_ui_mode">Oberfläche</string>
-    <string name="summary_ui_mode">Automatisch passt sich deinem Gerät an. Wähle TV für große controllerfreundliche Zeilen auf externen Bildschirmen oder Handheld für Touch-Layout.</string>
+    <string name="summary_ui_mode">„Automatisch“ passt sich deinem Gerät an. Wähle „TV“ für große controllerfreundliche Zeilen auf externen Bildschirmen oder „Handheld“ für Touch-Layout.</string>
     <string name="ui_mode_auto">Automatisch</string>
     <string name="ui_mode_tv">TV</string>
     <string name="ui_mode_handheld">Handheld</string>
     <string name="title_control_center_scale">Größe des Kontrollzentrums</string>
-    <string name="summary_control_center_scale">Passt die Größe des Kontrollzentrums im Stream an, ohne das Spielvideo zu skalieren. Automatisch folgt der Oberflächengröße.</string>
+    <string name="summary_control_center_scale">Passt die Größe des Kontrollzentrums im Stream an, ohne das Spielvideo zu skalieren. „Automatisch“ folgt der Oberflächengröße.</string>
     <string name="host_menu_hibernate">PC in Ruhezustand versetzen</string>
     <string name="host_hibernate_title">%1$s in den Ruhezustand versetzen?</string>
     <string name="host_hibernate_message">Der PC speichert seine Sitzung auf der Festplatte und schaltet sich aus.</string>
@@ -86,7 +86,7 @@
     <string name="host_hibernate_accepted">%1$s wechselt in den Ruhezustand</string>
     <string name="host_hibernate_refused_title">%1$s konnte nicht in den Ruhezustand versetzt werden</string>
     <string name="host_hibernate_unconfirmed_title">%1$s wechselt möglicherweise noch in den Ruhezustand</string>
-    <string name="title_home_artwork">Start-Hintergrundbild</string>
-    <string name="summary_home_artwork">Zeigt Artwork des hervorgehobenen Spiels hinter Start. Ausschalten für einen schlichten Hintergrund; Kachelcover und Spielseiten bleiben unverändert.</string>
+    <string name="title_home_artwork">Spielbild auf der Startseite</string>
+    <string name="summary_home_artwork">Zeigt hinter der Startseite das Bild des hervorgehobenen Spiels. Ausschalten für einen schlichten Hintergrund; Kachelcover und Spielseiten bleiben unverändert.</string>
     <string name="host_menu_manage">PC verwalten</string>
 </resources>

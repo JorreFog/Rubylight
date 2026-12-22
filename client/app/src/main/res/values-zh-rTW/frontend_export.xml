@@ -17,11 +17,11 @@
     <string name="scut_invalid_entry">無法使用遊戲檔案。\n請在 %1$s 中重新新增遊戲。</string>
     <string name="frontend_export_update">更新遊戲</string>
     <string name="frontend_setup_title">設定說明</string>
-    <string name="frontend_setup_copy">複製啟動命令</string>
-    <string name="frontend_setup_beacon">在 Beacon 中新增 Custom 平台。將 Player app 設為 %1$s，ROMs folder 設為匯出的 butterpollo 資料夾，並在副檔名中加入 .art。在 Advanced 中將檔案處理設為 Default，啟用 Use custom launch 並貼上下方命令。儲存並掃描平台。</string>
+    <string name="frontend_setup_copy">複製啟動指令</string>
+    <string name="frontend_setup_beacon">在 Beacon 中新增 Custom 平台。將 Player app 設為 %1$s，ROMs folder 設為匯出的 butterpollo 資料夾，並在副檔名中加入 .art。在 Advanced 中將檔案處理設為 Default，啟用 Use custom launch 並貼上下方指令。儲存並掃描平台。</string>
     <string name="frontend_setup_esde">重新啟動 ES-DE 以載入 Nightjar 系統。如果略過了設定資料夾，請在下次匯出時選取它，以新增系統和已快取的封面。</string>
     <string name="frontend_setup_daijisho">為匯出的 butterpollo 資料夾中的 .art 檔案建立平台。使用下方 intent 參數新增 Android 播放器，然後掃描資料夾。</string>
-    <string name="frontend_setup_pegasus">使用匯出的 butterpollo 資料夾與 .art 檔案。在收藏集的中繼資料中設定下方啟動命令。</string>
+    <string name="frontend_setup_pegasus">使用匯出的 butterpollo 資料夾與 .art 項目。在收藏集的中繼資料中設定下方的啟動指令。</string>
     <string name="frontend_sync_title">%1$s · 保持同步</string>
     <string name="frontend_sync_stop">停止同步</string>
     <string name="frontend_sync_summary">保持同步：%1$s</string>

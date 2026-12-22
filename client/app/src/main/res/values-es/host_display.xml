@@ -5,15 +5,15 @@
     <string name="host_display_title">Pantalla en %1$s</string>
     <string name="host_display_default">Usar ajuste del PC</string>
     <string name="host_display_exclusive">Exclusivo — solo pantalla virtual (monitores del PC apagados)</string>
-    <string name="host_display_extended_primary">Ampliar — pantalla virtual como principal</string>
-    <string name="host_display_extended">Ampliar — mantener la pantalla del PC como principal</string>
-    <string name="host_display_extended_isolated">Ampliado y separado — el PC sigue como principal</string>
-    <string name="host_display_extended_primary_isolated">Ampliado y separado — pantalla virtual principal</string>
+    <string name="host_display_extended_primary">Extender — pantalla virtual como principal</string>
+    <string name="host_display_extended">Extender — mantener la pantalla del PC como principal</string>
+    <string name="host_display_extended_isolated">Extendido y separado — el PC sigue como principal</string>
+    <string name="host_display_extended_primary_isolated">Extendido y separado — pantalla virtual principal</string>
     <string name="host_display_physical">Pantalla física (sin pantalla virtual)</string>
     <string name="host_display_save">Guardar modo de pantalla</string>
-    <string name="host_display_explanation">Elige un modo y toca Guardar modo de pantalla; los cambios se aplican en la próxima transmisión.\n\nUsar ajuste del PC sigue la configuración del host. Exclusivo apaga los monitores físicos durante la transmisión. Ampliar mantiene encendidos los monitores físicos; elige si la pantalla virtual o el monitor del PC es la principal (donde se abren los juegos). Los modos separados colocan la pantalla virtual fuera del alcance del cursor. Pantalla física transmite tu monitor directamente.\n\nRequiere soporte del host; en otros PC, Pantalla virtual controla este comportamiento.</string>
+    <string name="host_display_explanation">Elige un modo y toca Guardar modo de pantalla; los cambios se aplican en la próxima transmisión.\n\nUsar ajuste del PC sigue la configuración del PC. Exclusivo apaga los monitores físicos durante la transmisión. Extender mantiene encendidos los monitores físicos; elige si la pantalla virtual o el monitor del PC es la principal (donde se abren los juegos). Los modos separados colocan la pantalla virtual fuera del alcance del cursor. Pantalla física transmite tu monitor directamente.\n\nRequiere soporte en el PC; en otros PC, Pantalla virtual controla este comportamiento.</string>
     <string name="host_administration_menu">Abrir la interfaz web del PC</string>
     <string name="host_administration_help">Gestiona las aplicaciones, los dispositivos vinculados y los ajustes de transmisión del PC en su interfaz web. Inicia sesión con la cuenta propia de la interfaz web; la vinculación no inicia sesión por ti. El acceso remoto requiere que el puerto de la interfaz web sea accesible.\n\n%1$s</string>
     <string name="host_administration_open">Abrir en el navegador</string>
-    <string name="host_administration_no_browser">Ningún navegador ha podido abrir la interfaz web del PC. Copia su dirección y ábrela en otro dispositivo.</string>
+    <string name="host_administration_no_browser">Ningún navegador pudo abrir la interfaz web del PC. Copia su dirección y ábrela en otro dispositivo.</string>
 </resources>

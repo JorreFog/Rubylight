@@ -10,8 +10,8 @@
     <string name="pin_mode_title">Blokada</string>
     <string name="pin_mode_off">Wyłączona</string>
     <string name="pin_mode_app">Przy otwieraniu Nightjar</string>
-    <string name="pin_mode_streams">Przy uruchamianiu każdego streamu</string>
-    <string name="pin_mode_selected">Przy uruchamianiu streamu na wybranych komputerach</string>
+    <string name="pin_mode_streams">Przy uruchamianiu każdego strumienia</string>
+    <string name="pin_mode_selected">Przy uruchamianiu strumienia na wybranych komputerach</string>
     <string name="pin_pcs_title">Wybrane komputery</string>
     <string name="pin_pcs_none">Nic nie wybrano</string>
     <plurals name="pin_pcs_selected">
@@ -38,8 +38,8 @@
     <string name="pin_title_choose">Wybierz PIN</string>
     <string name="pin_title_confirm">Potwierdź PIN</string>
     <string name="pin_subtitle_app">Podaj PIN, aby kontynuować</string>
-    <string name="pin_subtitle_stream">Wymagany do uruchomienia streamu</string>
-    <string name="pin_subtitle_stream_pc">Wymagany do uruchomienia streamu na %1$s</string>
+    <string name="pin_subtitle_stream">Wymagany do uruchomienia strumienia</string>
+    <string name="pin_subtitle_stream_pc">Wymagany do uruchomienia strumienia na %1$s</string>
     <string name="pin_subtitle_verify">Wymagany do zmiany blokady PIN-em</string>
     <string name="pin_subtitle_choose">Użyj od 4 do 8 cyfr</string>
     <string name="pin_subtitle_confirm">Wpisz ten sam PIN jeszcze raz</string>

@@ -34,8 +34,8 @@
     <string name="desktop_touchpad_help">Video harici ekranınızda. Bu ekranı dokunmatik yüzey olarak kullanın. Klavye, oyun düğmeleri ve Kontrol Merkezi burada kullanılabilir.</string>
     <string name="desktop_pacing_fallback">Harici ekran: kareler gelir gelmez gösterilir.</string>
     <string name="desktop_display_unavailable">Yayını gösterebilecek harici ekran yok, bu nedenle yayın bu cihazda kalıyor.</string>
-    <string name="controller_axes_title">Çubuklar, tetikler ve D-pad</string>
-    <string name="controller_axes_configured">Özel eksen veya D-pad eşlemesi; sonraki yayında geçerli olur</string>
+    <string name="controller_axes_title">Çubuklar, tetikler ve yön tuşları</string>
+    <string name="controller_axes_configured">Özel eksen veya yön tuşu eşlemesi; sonraki yayında geçerli olur</string>
     <string name="controller_axes_source">%1$s için giriş</string>
     <string name="controller_axes_inverted">%1$s (ters)</string>
     <string-array name="controller_axes">
@@ -45,17 +45,17 @@
         <item>Sağ çubuk dikey</item>
         <item>Sol tetik</item>
         <item>Sağ tetik</item>
-        <item>D-pad yukarı</item>
-        <item>D-pad aşağı</item>
-        <item>D-pad sol</item>
-        <item>D-pad sağ</item>
+        <item>Yön tuşu yukarı</item>
+        <item>Yön tuşu aşağı</item>
+        <item>Yön tuşu sol</item>
+        <item>Yön tuşu sağ</item>
     </string-array>
     <string-array name="controller_dpad_targets">
         <item>Hiçbiri</item>
-        <item>D-pad yukarı</item>
-        <item>D-pad aşağı</item>
-        <item>D-pad sol</item>
-        <item>D-pad sağ</item>
+        <item>Yön tuşu yukarı</item>
+        <item>Yön tuşu aşağı</item>
+        <item>Yön tuşu sol</item>
+        <item>Yön tuşu sağ</item>
         <item>A</item>
         <item>B</item>
         <item>X</item>

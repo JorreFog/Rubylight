@@ -2,7 +2,7 @@
 <resources>
     <!-- 設定 › 控制 › 陀螺儀對應 (GyroProfileEditor) -->
     <string name="title_gyro_mapping">陀螺儀對應</string>
-    <string name="summary_gyro_mapping">依控制器個別調整體感瞄準的軸向與靈敏度。除非瞄準方向相反或過快過慢，否則保持標準。</string>
+    <string name="summary_gyro_mapping">依控制器個別調整體感瞄準的軸向與靈敏度。除非瞄準方向相反，或過快、過慢，否則請保持「標準」。</string>
     <string name="gyro_mapping_device_row">%1$s：%2$s</string>
     <string name="gyro_mapping_choice_title">%1$s 的陀螺儀</string>
     <string name="gyro_choice_standard">標準</string>
@@ -14,14 +14,14 @@
     <string name="gyro_profile_edit">編輯</string>
     <string name="gyro_profile_duplicate">複製</string>
     <string name="gyro_profile_delete">刪除</string>
-    <string name="gyro_profile_copy_name">%1$s 的副本</string>
+    <string name="gyro_profile_copy_name">%1$s 副本</string>
     <string name="gyro_profile_delete_title">刪除此設定檔？</string>
     <string name="gyro_profile_delete_message">使用 %1$s 的控制器會回到「標準」。</string>
     <string name="gyro_profile_create_title">新增陀螺儀設定檔</string>
     <string name="gyro_profile_edit_title">編輯陀螺儀設定檔</string>
-    <string name="gyro_profile_help">對遊戲讀取的每個方向，選擇驅動它的控制器軸，如果方向相反就將其反轉。每個軸只能使用一次。靈敏度可加快或減慢體感瞄準。</string>
+    <string name="gyro_profile_help">為遊戲讀取的每個方向選擇對應的控制器軸，若方向相反就將它反轉。每個軸只能使用一次。靈敏度可加快或減慢瞄準。</string>
     <string name="gyro_profile_name">設定檔名稱</string>
-    <string name="gyro_profile_name_required">輸入名稱</string>
+    <string name="gyro_profile_name_required">請輸入名稱</string>
     <string name="gyro_profile_axes_unique">X、Y、Z 各使用一次。</string>
     <string name="gyro_profile_axis_x">上下（X）</string>
     <string name="gyro_profile_axis_y">左右（Y）</string>
@@ -33,9 +33,9 @@
 
     <!-- 設定 › 進階 › 診斷 › 顯示體感讀數 (GyroDiagnosticOverlay) -->
     <string name="title_show_gyro_diagnostics">顯示體感讀數</string>
-    <string name="summary_show_gyro_diagnostics">在左上角疊加即時控制器陀螺儀讀數並支援 CSV 錄製。僅在疑難排解體感瞄準時啟用。</string>
+    <string name="summary_show_gyro_diagnostics">在左上角疊加顯示控制器陀螺儀的即時讀數，並可錄製成 CSV。僅在排解體感瞄準問題時啟用。</string>
     <string name="gyro_diag_title">體感讀數</string>
-    <string name="gyro_diag_waiting">正在等待控制器體感…</string>
+    <string name="gyro_diag_waiting">正在等待控制器移動…</string>
     <string name="gyro_diag_record">錄製</string>
     <string name="gyro_diag_stop">停止</string>
     <string name="gyro_diag_recording">錄製中</string>
@@ -47,5 +47,5 @@
     <string name="gyro_diag_share_title">分享體感讀數</string>
     <string name="gyro_diag_hide">隱藏</string>
     <string name="gyro_diag_show">顯示</string>
-    <string name="gyro_diag_cap_reached">已在 %1$d 列處停止記錄。</string>
+    <string name="gyro_diag_cap_reached">錄製已在第 %1$d 列停止。</string>
 </resources>

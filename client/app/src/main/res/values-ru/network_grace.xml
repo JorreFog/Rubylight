@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_network_grace">Тайм-аут обрыва сети</string>
-    <string name="summary_network_grace">Сколько ждать при потере сети перед завершением потока. Увеличьте, если короткие обрывы отключают вас; тайм-аут на ПК должен совпадать.</string>
+    <string name="summary_network_grace">Сколько ждать при потере сети, прежде чем завершить трансляцию. Увеличьте, если вас отключают короткие обрывы; тайм-аут на ПК должен совпадать.</string>
     <string name="network_grace_off">Выкл. (10 секунд)</string>
     <string name="network_grace_15">15 секунд</string>
     <string name="network_grace_20">20 секунд</string>

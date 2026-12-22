@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stats_decode_submission">Invio CPU: %1$s ms · Attesa visualizzazione: %2$s ms</string>
+    <string name="stats_decode_submission">Invio CPU: %1$s ms · Attesa display: %2$s ms</string>
     <string name="perf_overlay_pyrowave_submit">Tempo di invio CPU: %1$s ms</string>
-    <string name="latency_pyrowave_completed_decode">Decodifica completa</string>
+    <string name="latency_pyrowave_completed_decode">Decodifica completata</string>
     <string name="stats_waiting">In attesa delle statistiche dello stream…</string>
     <string name="stats_frame_rates">Renderizzati: %1$s FPS · Ricevuti: %2$s FPS</string>
     <string name="stats_throughput">Dati video: %1$s Mbps · Perdita: %2$s%%</string>
@@ -25,8 +25,8 @@
     <string name="hardware_gpu_memory">VRAM: %1$s MB (%2$s%%)</string>
     <string name="hardware_gpu_encoder_summary">Encoder %1$s%%</string>
     <string name="hardware_gpu_encoder">Encoder video: %1$s%%</string>
-    <string name="stats_capture_to_display">Latenza: %1$s ms (±%2$s ms) da cattura a schermo</string>
-    <string name="stats_capture_to_submit">Latenza: %1$s ms (±%2$s ms) da cattura a invio</string>
-    <string name="stats_capture_to_display_short">%1$.1f ms a schermo</string>
-    <string name="stats_capture_to_submit_short">%1$.1f ms a invio</string>
+    <string name="stats_capture_to_display">Latenza: %1$s ms (±%2$s ms) dall’acquisizione allo schermo</string>
+    <string name="stats_capture_to_submit">Latenza: %1$s ms (±%2$s ms) dall’acquisizione all’invio</string>
+    <string name="stats_capture_to_display_short">%1$.1f ms fino allo schermo</string>
+    <string name="stats_capture_to_submit_short">%1$.1f ms fino all’invio</string>
 </resources>

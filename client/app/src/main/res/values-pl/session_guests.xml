@@ -3,7 +3,7 @@
     <string name="guests_join">Dołącz</string>
     <string name="guests_wants_to_join">%1$s chce dołączyć do twojej gry</string>
     <string name="guests_let_in">Wpuść</string>
-    <string name="guests_deny">Odrzuć</string>
+    <string name="guests_deny">Odmów</string>
     <string name="guests_title">Goście</string>
     <string name="guests_none">Nikt nie dołączył do twojej gry</string>
     <string name="guests_view">Tylko oglądanie</string>
@@ -15,7 +15,7 @@
     <string name="guests_away">nieobecny</string>
     <string name="guests_kick">Wyrzuć</string>
     <string name="guests_block">Zablokuj</string>
-    <string name="guests_failed">Nie udało się zmienić gości</string>
+    <string name="guests_failed">Nie udało się zmienić uprawnień gości</string>
     <string name="guest_denied">Osoba, która gra, nie wpuściła cię. Zapytaj ją, a potem spróbuj ponownie.</string>
     <string name="guest_unanswered">Nikt nie odpowiedział na twoją prośbę. Poproś osobę, która gra, żeby wybrała „Wpuść” na swoim urządzeniu, a potem spróbuj ponownie.</string>
     <string name="guest_full">W tej grze nie ma miejsca dla kolejnego gościa. Spróbuj ponownie, gdy ktoś wyjdzie.</string>

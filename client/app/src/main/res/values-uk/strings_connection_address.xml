@@ -2,5 +2,5 @@
 <resources>
     <string name="host_menu_connection_address">Адреса підключення</string>
     <string name="host_address_automatic">Автоматично</string>
-    <string name="host_address_unavailable">Не вдалося використати цю адресу для ПК. Виберіть іншу адресу або варіант «Автоматично».</string>
+    <string name="host_address_unavailable">Не вдалося використати цю адресу для цього ПК. Виберіть іншу адресу або «Автоматично».</string>
 </resources>

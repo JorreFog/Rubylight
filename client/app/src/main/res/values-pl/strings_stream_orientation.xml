@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_stream_orientation">Orientacja</string>
-    <string name="summary_stream_orientation">Steruje obrotem ekranu podczas strumienia. Automatycznie blokuje telefony w poziomie i pozwala na obrót na tabletach.</string>
+    <string name="summary_stream_orientation">Steruje obrotem ekranu podczas strumienia. „Automatyczna” blokuje telefony w poziomie, a tabletom pozwala się obracać.</string>
     <string-array name="stream_orientation_names">
-        <item>Automatyczna</item>
+        <item>Automatycznie</item>
         <item>Poziomo</item>
         <item>Pionowo</item>
         <item>Obracaj z urządzeniem</item>
         <item>Poziomo (odwrócone)</item>
         <item>Poziomo (obie strony)</item>
     </string-array>
-    <string name="stream_orientation_scaled">Ten komputer zachowuje kształt streamu w trakcie jego trwania, więc obraz jest dopasowywany do obróconego ekranu.</string>
-    <string name="stream_orientation_decoder_limit">Dekoder tego urządzenia nie obsługuje obróconego rozmiaru, więc stream zachowuje swój kształt i jest dopasowywany.</string>
+    <string name="stream_orientation_scaled">Ten komputer nie zmienia kształtu strumienia w trakcie jego trwania, więc obraz jest dopasowywany do obróconego ekranu.</string>
+    <string name="stream_orientation_decoder_limit">Dekoder tego urządzenia nie obsługuje obróconego rozmiaru, więc strumień zachowuje swój kształt i jest dopasowywany.</string>
     <string name="stream_flip_screen">Obróć ekran o 180°</string>
     <string name="stream_flip_unavailable">Obracanie ekranu nie działa w oknie ani na zewnętrznym ekranie.</string>
 </resources>

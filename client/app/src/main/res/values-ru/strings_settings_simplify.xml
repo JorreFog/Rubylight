@@ -2,7 +2,7 @@
 <resources>
     <string name="fps_show_supported">Показывать только поддерживаемые частоты кадров</string>
     <string name="title_adaptive_quality_setting">Адаптивное качество</string>
-    <string name="summary_adaptive_quality_setting">Автоматически снижает разрешение или FPS при нехватке сети или мощности устройства и восстанавливает после стабилизации. Требует поддержки ПК.</string>
+    <string name="summary_adaptive_quality_setting">Автоматически снижает разрешение или FPS, когда не хватает сети или мощности устройства, а затем возвращает их. Требует поддержки ПК.</string>
     <string name="settings_category_compatibility">Совместимость</string>
     <string name="theme_high_contrast_note">При высокой контрастности приложение остаётся чёрным</string>
     <string name="title_performance_overlay">Оверлей производительности</string>

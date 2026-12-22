@@ -24,17 +24,17 @@
         <item quantity="other">%d 分钟</item>
     </plurals>
     <string name="pin_grace_hour">1 小时</string>
-    <string name="pin_remove_title">移除 PIN？</string>
+    <string name="pin_remove_title">要移除 PIN 吗？</string>
     <string name="pin_remove_message">Nightjar 将不再要求输入 PIN。</string>
-    <string name="pin_footer">如果忘记 PIN，唯一的重置方法是在 Android 设置中清除 Nightjar 的应用数据。这也会移除已配对的电脑，您需要重新配对。</string>
+    <string name="pin_footer">如果忘记 PIN，唯一的重置方法是在 Android 设置中清除 Nightjar 的应用数据。这也会移除已配对的电脑，你需要重新配对。</string>
     <string name="pin_title_app">Nightjar 已锁定</string>
     <string name="pin_title_enter">输入 PIN</string>
     <string name="pin_title_choose">选择 PIN</string>
     <string name="pin_title_confirm">确认 PIN</string>
     <string name="pin_subtitle_app">输入 PIN 以继续</string>
-    <string name="pin_subtitle_stream">开始串流需要输入</string>
-    <string name="pin_subtitle_stream_pc">在 %1$s 上开始串流需要输入</string>
-    <string name="pin_subtitle_verify">更改 PIN 锁需要输入</string>
+    <string name="pin_subtitle_stream">开始串流需要输入 PIN</string>
+    <string name="pin_subtitle_stream_pc">在 %1$s 上开始串流需要输入 PIN</string>
+    <string name="pin_subtitle_verify">更改 PIN 锁需要输入 PIN</string>
     <string name="pin_subtitle_choose">请使用 4 到 8 位数字</string>
     <string name="pin_subtitle_confirm">请再次输入相同的 PIN</string>
     <string name="pin_wrong">PIN 错误，请重试。</string>
@@ -51,8 +51,8 @@
     <string name="pin_pcs_none_off">未选择任何电脑；已关闭锁定。</string>
     <string name="pin_save_failed">无法保存 PIN。请重试。</string>
     <string name="pin_hint">上、下选择一行；左、确定、右按下该行的按键。</string>
-    <string name="pin_row_1">第 1 行：1, 2, 3</string>
-    <string name="pin_row_2">第 2 行：4, 5, 6</string>
-    <string name="pin_row_3">第 3 行：7, 8, 9</string>
-    <string name="pin_row_4">第 4 行：删除, 0, 确认</string>
+    <string name="pin_row_1">第 1 行：1、2、3</string>
+    <string name="pin_row_2">第 2 行：4、5、6</string>
+    <string name="pin_row_3">第 3 行：7、8、9</string>
+    <string name="pin_row_4">第 4 行：删除、0、确认</string>
 </resources>

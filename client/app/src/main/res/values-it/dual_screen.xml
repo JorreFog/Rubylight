@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_dual_screen">Modalità doppio schermo</string>
-    <string name="summary_checkbox_dual_screen">Duplica lo stream su un secondo schermo collegato (audio e controller restano sullo schermo principale). Richiede supporto sul PC.</string>
+    <string name="summary_checkbox_dual_screen">Duplica lo stream su un secondo schermo collegato (audio e controller restano sullo schermo principale). Richiede il supporto del PC.</string>
     <string name="title_resolution_screen2">Risoluzione del secondo schermo</string>
     <string name="summary_resolution_screen2">Risoluzione video inviata al secondo schermo.</string>
     <string name="resolution_screen2_native">Dimensione propria del secondo schermo</string>

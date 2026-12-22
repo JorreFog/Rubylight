@@ -21,15 +21,15 @@
     <string name="color_lut_import_failed">无法导入 LUT：%1$s</string>
     <string name="color_lut_removed">已移除色彩 LUT</string>
     <string name="color_lut_no_picker">此设备上没有可用的文件选择器</string>
-    <string name="color_lut_bypass_dolby_vision">Dolby Vision 下已旁路 3D LUT</string>
-    <string name="color_lut_bypass_hlg">HLG HDR 下已旁路 3D LUT</string>
+    <string name="color_lut_bypass_dolby_vision">Dolby Vision 串流不使用 3D LUT</string>
+    <string name="color_lut_bypass_hlg">HLG HDR 串流不使用 3D LUT</string>
     <string name="color_lut_unavailable_hdr">HDR10 3D LUT 需要 Vulkan 渲染器</string>
     <string name="color_lut_missing_file_notice">已保存的 3D LUT 文件缺失；请在设置中重新导入</string>
     <string name="color_lut_corrupt_notice">无法加载已保存的 3D LUT 文件；请在设置中重新导入</string>
     <string name="color_lut_reconnect_required">重新连接串流以应用此显示器的 3D LUT</string>
     <string name="stream_color_lut">色彩 LUT</string>
-    <string name="color_lut_gpu_failed_notice">无法在此 GPU 上应用 3D LUT 校色</string>
-    <string name="color_lut_direct_fallback_notice">切换为直出模式后，3D LUT 校色已暂停</string>
-    <string name="color_lut_unknown_display">无法识别外接显示器；此屏幕已禁用色彩 LUT 校色。</string>
+    <string name="color_lut_gpu_failed_notice">无法在此 GPU 上应用 3D LUT 校准</string>
+    <string name="color_lut_direct_fallback_notice">切换为直接输出后，3D LUT 校准已暂停</string>
+    <string name="color_lut_unknown_display">无法识别外接显示器；此屏幕已停用色彩 LUT 校准。</string>
     <string name="color_lut_save_failed">无法保存色彩 LUT 设置</string>
 </resources>

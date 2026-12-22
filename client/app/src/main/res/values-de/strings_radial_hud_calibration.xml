@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_gamepad_radial_wheel">Start-Halten-Radialmenü</string>
-    <string name="summary_gamepad_radial_wheel">Halte Start etwa 0,4 Sekunden gedrückt, um ein 8-Sektoren-Radialmenü für Kontrollzentrum, Mausmodus, Tastatur, HUD-Wechsel, Bildschirmfoto, Clip speichern, Mikrofon stummschalten und abbrechbares Trennen zu öffnen. Kurzes Tippen geht weiter ans Spiel, ausgeschaltet ohne Verzögerung.</string>
+    <string name="title_gamepad_radial_wheel">Radialmenü bei gehaltener Start-Taste</string>
+    <string name="summary_gamepad_radial_wheel">Halte Start etwa 0,4 Sekunden gedrückt, um das Radialmenü zu öffnen. Damit öffnest du das Kontrollzentrum oder die PC-Tastatur, wechselst den Mausmodus, stellst das Leistungs-Overlay um, machst ein Bildschirmfoto, speicherst einen Clip, schaltest das Mikrofon stumm oder trennst die Verbindung (mit Zeit zum Abbrechen). Kurzes Drücken geht weiter ans Spiel; ist das Menü aus, ohne zusätzliche Verzögerung.</string>
     <string name="radial_wheel_control_center">Kontroll-\nzentrum</string>
     <string name="radial_wheel_mouse">Maus</string>
     <string name="radial_wheel_keyboard">Tastatur</string>
-    <string name="radial_wheel_hud">HUD</string>
+    <string name="radial_wheel_hud">Overlay</string>
     <string name="radial_wheel_win_key">Win</string>
     <string name="radial_wheel_game_bar">Game Bar</string>
     <string name="radial_wheel_mic_mute">Mikro aus</string>
@@ -16,9 +16,9 @@
     <string name="radial_wheel_release_to_run">Start loslassen</string>
     <string name="radial_wheel_flick_hint">Stick oder Steuerkreuz</string>
     <string name="radial_wheel_disconnect_cancel_hint">B drücken oder tippen zum Abbrechen</string>
-    <string name="hud_customize_title">Leistungs-HUD anpassen</string>
-    <string name="hud_customize_summary">Mini, Standard, Detailliert oder Klassisch wählen, Messwerte umschalten, HDR-Kontrast erhöhen oder Position zurücksetzen</string>
-    <string name="hud_style_heading">HUD-Stil</string>
+    <string name="hud_customize_title">Leistungs-Overlay anpassen</string>
+    <string name="hud_customize_summary">„Mini“, „Standard“, „Detailliert“ oder „Klassisch“ wählen, Messwerte ein- und ausschalten, HDR-Kontrast erhöhen oder die Position zurücksetzen</string>
+    <string name="hud_style_heading">Overlay-Stil</string>
     <string name="hud_style_mini">Mini</string>
     <string name="hud_style_standard">Standard</string>
     <string name="hud_style_detailed">Detailliert</string>
@@ -31,15 +31,15 @@
     <string name="hud_metric_rtt_loss">RTT &amp; Bildverlust</string>
     <string name="hud_metric_host_hw">Host-CPU &amp; GPU</string>
     <string name="hud_hdr_contrast">HDR-Kontrastverstärkung</string>
-    <string name="hud_drag_hint">Ziehe das HUD während eines Streams über den Bildschirm, um es mit Rand- und Mittel-Hilfslinien frei zu platzieren.</string>
+    <string name="hud_drag_hint">Ziehe das Overlay während eines Streams über den Bildschirm, um es zu verschieben; an Rändern und Mitte rastet es ein.</string>
     <string name="hud_reset_position">Gezogene Position zurücksetzen</string>
     <string name="stick_calibration_title">Analogsticks kalibrieren</string>
     <string name="stick_calibration_summary">Ruhemitte und vollen Außenbereich pro Controller erfassen, um Stick-Drift zu beseitigen</string>
     <string name="stick_calibration_waiting">Bewege einen Stick eines verbundenen Controllers, um zu starten</string>
     <string name="stick_calibration_step_center_badge">Schritt 1 von 2 · Ruhemitte</string>
-    <string name="stick_calibration_step_center_help">Lass beide Analogsticks in Ruhestellung unberührt und wähle dann Mitte erfassen.</string>
+    <string name="stick_calibration_step_center_help">Lass beide Analogsticks in Ruhestellung unberührt und wähle dann „Mitte erfassen“.</string>
     <string name="stick_calibration_step_range_badge">Schritt 2 von 2 · Außenbereich</string>
-    <string name="stick_calibration_step_range_help">Drehe beide Sticks langsam im Vollkreis entlang des äußeren Rands und wähle dann Kalibrierung speichern.</string>
+    <string name="stick_calibration_step_range_help">Drehe beide Sticks langsam im Vollkreis entlang des äußeren Rands und wähle dann „Kalibrierung speichern“.</string>
     <string name="stick_calibration_capture_center">Mitte erfassen</string>
     <string name="stick_calibration_save">Kalibrierung speichern</string>
     <string name="stick_calibration_reset">Kalibrierung zurücksetzen</string>

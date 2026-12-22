@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_list_gamepad_quit_combo">Комбінація виходу з потоку</string>
-    <string name="summary_list_gamepad_quit_combo">Утримуйте цю комбінацію, щоб вийти з потоку без відкриття Центру керування. Виберіть комбінацію, якої не використовують ваші ігри.</string>
-    <string name="gamepad_quit_combo_off">Вимк.</string>
+    <string name="title_list_gamepad_quit_combo">Комбінація для виходу з трансляції</string>
+    <string name="summary_list_gamepad_quit_combo">Утримуйте цю комбінацію, щоб вийти з трансляції, не відкриваючи Центр керування. Виберіть комбінацію, якої не використовують ваші ігри.</string>
+    <string name="gamepad_quit_combo_off">Вимкнено</string>
     <string name="stream_controller_mouse">Миша з контролера</string>
     <string name="title_list_guide_menu_hold">Утримання Guide для Центру керування</string>
-    <string name="summary_list_guide_menu_hold">Скільки утримувати кнопку Guide для відкриття Центру керування (коротке натискання йде на ПК). Вимкніть, якщо ігри використовують довге натискання Guide.</string>
+    <string name="summary_list_guide_menu_hold">Скільки утримувати кнопку Guide, щоб відкрити Центр керування (короткі натискання передаються на ПК). Виберіть «Вимкнено», якщо ігри використовують довге натискання Guide.</string>
 </resources>

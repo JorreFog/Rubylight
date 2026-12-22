@@ -2,22 +2,22 @@
 <resources>
     <string name="gpu_driver_title">Власний драйвер GPU</string>
     <string name="gpu_driver_system">Системний драйвер GPU</string>
-    <string name="gpu_driver_explanation">Завантажує власний ZIP-архів драйвера Vulkan для Adreno або Mali (MediaTek) (із meta.json та бібліотеками arm64) для PyroWave і рендерингу Vulkan. Використовуйте лише надійні пакети, що відповідають вашому GPU й версії Android. Застосовується з наступної трансляції лише для Nightjar і повертається до системного драйвера після помилки завантаження або збою.</string>
+    <string name="gpu_driver_explanation">Завантажує власний драйвер Vulkan для Adreno або Mali (MediaTek) у ZIP-архіві (з meta.json і бібліотеками arm64) для PyroWave і рендерингу через Vulkan. Використовуйте лише пакети, яким довіряєте і які підходять до вашого GPU та версії Android. Діє з наступної трансляції й лише в Nightjar; після помилки завантаження або збою повертається системний драйвер.</string>
     <string name="gpu_driver_unsupported">Для власних драйверів потрібні Android 10 або новіший, 64-бітний застосунок arm64 і GPU Adreno або Mali (MediaTek). Цей пристрій використовує системний драйвер GPU.</string>
     <string name="gpu_driver_system_fallback">Використовується системний драйвер GPU після збою власного драйвера.</string>
     <string name="gpu_driver_import">Імпортувати ZIP драйвера</string>
-    <string name="gpu_driver_no_picker">Установіть засіб вибору файлів, щоб імпортувати ZIP драйвера.</string>
+    <string name="gpu_driver_no_picker">Щоб імпортувати ZIP драйвера, встановіть застосунок для вибору файлів.</string>
     <string name="gpu_driver_remove">Видалити драйвер</string>
     <string name="gpu_driver_removed">Драйвер видалено.</string>
     <string name="gpu_driver_imported">Імпортовано й вибрано: %1$s</string>
     <string name="gpu_driver_working">Перевірка драйвера…</string>
-    <string name="gpu_driver_error">Помилка операції з драйвером: %1$s</string>
+    <string name="gpu_driver_error">Помилка драйвера: %1$s</string>
     <string name="gpu_driver_failed_open">Власний драйвер не спрацював: Android не дозволив Nightjar його завантажити. Використовується системний драйвер GPU.</string>
-    <string name="gpu_driver_failed_load">Власний драйвер не спрацював: його бібліотека не завантажилася на цьому телефоні, часто тому, що їй потрібна бібліотека, якої немає в цій версії Android. Використовується системний драйвер GPU.</string>
+    <string name="gpu_driver_failed_load">Власний драйвер не спрацював: його бібліотека не завантажилася на цьому телефоні, найчастіше тому, що в цій версії Android бракує потрібної їй бібліотеки. Використовується системний драйвер GPU.</string>
     <string name="gpu_driver_failed_start">Власний драйвер не спрацював: він завантажився, але не запустив Vulkan на цьому телефоні. Використовується системний драйвер GPU.</string>
     <string name="gpu_driver_failed_no_gpu">Власний драйвер не спрацював: він завантажився, але не знайшов на цьому телефоні підтримуваного GPU. Використовується системний драйвер GPU.</string>
     <string name="gpu_driver_failed_not_vulkan">Власний драйвер не спрацював: його бібліотека не є драйвером Vulkan для Android і, можливо, зібрана для іншої системи. Використовується системний драйвер GPU.</string>
     <string name="gpu_driver_failed_features">Власний драйвер не спрацював: він працює на цьому GPU, але в ньому немає функцій, потрібних PyroWave. Використовується системний драйвер GPU.</string>
-    <string name="gpu_driver_failed_hdr">Власний драйвер не спрацював: у нього немає виводу HDR для PyroWave. Використовується системний драйвер GPU; трансляція в SDR і далі може використовувати власний драйвер.</string>
+    <string name="gpu_driver_failed_hdr">Власний драйвер не спрацював: він не підтримує вивід HDR для PyroWave. Використовується системний драйвер GPU; трансляція в SDR і далі може використовувати власний драйвер.</string>
     <string name="gpu_driver_failed_stream">Власний драйвер не спрацював: він пройшов перевірку, але не запустив трансляцію. Використовується системний драйвер GPU.</string>
 </resources>

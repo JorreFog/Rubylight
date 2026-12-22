@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_rumble_feel">진동</string>
-    <string name="summary_list_rumble_feel">진동 강도를 조절합니다. 표준은 게임 원래 진동을 사용하고, 강하게는 약한 모터의 진동을 키우며, 부드럽게는 강한 진동을 완화합니다.</string>
+    <string name="summary_list_rumble_feel">진동 강도를 조절합니다. ‘표준’은 게임 원래의 진동을 사용하고, ‘강하게’는 작은 모터에서도 느껴지도록 약한 진동을 키우며, ‘부드럽게’는 거친 진동을 완화합니다.</string>
     <string name="rumble_feel_standard">표준</string>
     <string name="rumble_feel_strong">강하게</string>
     <string name="rumble_feel_subtle">부드럽게</string>

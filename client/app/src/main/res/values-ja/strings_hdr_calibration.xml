@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hdr_calibration_title">HDRディスプレイのキャリブレーション</string>
+    <string name="hdr_calibration_title">HDR ディスプレイのキャリブレーション</string>
     <string name="hdr_calibration_summary">Rubylight HDR 用にこの画面の黒レベル、ピーク輝度、全画面輝度を測定します</string>
     <string name="hdr_calibration_not_calibrated">未キャリブレーション</string>
     <string name="hdr_calibration_step_badge">ステップ %1$d / 3</string>
     <string name="hdr_calibration_step_min_title">最小輝度（黒レベル）</string>
-    <string name="hdr_calibration_step_min_hint">内側の四角が黒い領域にほとんど溶け込むまで下げてください。</string>
+    <string name="hdr_calibration_step_min_hint">内側の四角が黒い部分に溶け込み、ちょうど見えなくなるまで下げてください。</string>
     <string name="hdr_calibration_step_peak_title">ピーク輝度（10% ウィンドウ）</string>
-    <string name="hdr_calibration_step_peak_hint">内側の四角が明るい領域にほとんど溶け込むまで上げてください。</string>
+    <string name="hdr_calibration_step_peak_hint">内側の四角が明るい部分に溶け込み、ちょうど見えなくなるまで上げてください。</string>
     <string name="hdr_calibration_step_fall_title">全画面持続輝度</string>
-    <string name="hdr_calibration_step_fall_hint">内側の四角が全画面の白い領域にほとんど溶け込むまで上げてください。</string>
-    <string name="hdr_calibration_sdr_preview">SDR プレビューモード — 正確に調整するにはこのディスプレイで HDR を有効にしてください。</string>
+    <string name="hdr_calibration_step_fall_hint">内側の四角が画面全体の明るい部分に溶け込み、ちょうど見えなくなるまで上げてください。</string>
+    <string name="hdr_calibration_sdr_preview">SDR プレビューモードです。正確にキャリブレーションするには、このディスプレイで HDR を有効にしてください。</string>
     <string name="hdr_calibration_nits_fine">%1$.3f ニト</string>
     <string name="hdr_calibration_nits_int">%1$d ニト</string>
     <string name="hdr_calibration_pq_code">PQ %1$d / 1023</string>
@@ -27,9 +27,9 @@
     <string name="hdr_calibration_coarse_up_cd">大きく上げる</string>
     <string name="hdr_calibration_enter_values">数値を入力</string>
     <string name="hdr_calibration_enter_values_title">輝度値を入力</string>
-    <string name="hdr_calibration_enter_min_label">最小輝度 / 黒レベル (0.000–0.500 nits)</string>
-    <string name="hdr_calibration_enter_peak_label">ピーク輝度 (200–4000 nits)</string>
-    <string name="hdr_calibration_enter_fall_label">全画面持続輝度 (100–2000 nits)</string>
+    <string name="hdr_calibration_enter_min_label">黒レベル（0.000～0.500 ニト）</string>
+    <string name="hdr_calibration_enter_peak_label">ピーク輝度（200～4000 ニト）</string>
+    <string name="hdr_calibration_enter_fall_label">全画面持続輝度（100～2000 ニト）</string>
     <string name="hdr_calibration_enter_apply">適用</string>
-    <string name="hdr_calibration_enter_invalid">有効な輝度値（nits）を入力してください。</string>
+    <string name="hdr_calibration_enter_invalid">有効な輝度の値をニト単位で入力してください。</string>
 </resources>

@@ -22,9 +22,9 @@
     <string name="usb_forwarding_reason_driver">trình điều khiển USB của PC bị thiếu hoặc bị lỗi</string>
     <string name="usb_forwarding_reason_timeout">kết nối cho thiết bị đã hết thời gian chờ</string>
     <string name="usb_forwarding_reason_device">thiết bị đã ngừng phản hồi</string>
-    <string name="usb_forwarding_reason_session">luồng đã kết thúc</string>
+    <string name="usb_forwarding_reason_session">stream đã kết thúc</string>
     <string name="usb_forwarding_reason_unknown">lý do không xác định</string>
-    <string name="usb_forwarding_code_no_stream">luồng không chạy</string>
+    <string name="usb_forwarding_code_no_stream">stream không chạy</string>
     <string name="usb_forwarding_code_busy">thiết bị đã được kết nối</string>
     <string name="usb_forwarding_code_unsupported">PC không hỗ trợ chuyển tiếp USB</string>
     <string name="usb_forwarding_code_device">máy này không mở được thiết bị</string>

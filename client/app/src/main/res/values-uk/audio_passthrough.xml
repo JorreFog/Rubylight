@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_passthrough">Наскрізний вивід звуку</string>
-    <string name="summary_checkbox_audio_passthrough">Надсилати нативний Dolby або багатоканальний PCM напряму на сумісні ТВ, саундбари чи ресивери. Dolby додає до ~30 мс затримки; потрібна підтримка ПК.</string>
-    <string name="title_list_audio_passthrough_format">Формат наскрізної передачі</string>
-    <string name="summary_list_audio_passthrough_format">Автоматичний режим надає перевагу PCM. Виберіть Dolby для стерео або 5.1 у наступному сеансі. Якщо формат недоступний, буде використано Opus.</string>
+    <string name="summary_checkbox_audio_passthrough">Надсилає нативний Dolby або багатоканальний PCM напряму на сумісні телевізори, саундбари чи ресивери. Dolby додає до ~30 мс затримки; потрібна підтримка ПК.</string>
+    <string name="title_list_audio_passthrough_format">Формат наскрізного виводу</string>
+    <string name="summary_list_audio_passthrough_format">«Автоматично» надає перевагу PCM. Dolby для стерео або 5.1 можна вибрати для наступної трансляції; якщо він недоступний, використовуватиметься Opus.</string>
     <string name="audio_passthrough_auto">Автоматично</string>
     <string name="audio_passthrough_ac3">Лише Dolby Digital (AC3)</string>
     <string name="audio_passthrough_eac3">Лише Dolby Digital Plus (E-AC3)</string>

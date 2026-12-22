@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="summary_display_arrangement">Bilgisayarın fiziksel monitörünü mü yoksa sanal ekranı mı kullanacağını ve akış sırasında monitörlerin nasıl davranacağını seçer. Bilgisayar desteği gerekir.</string>
+    <string name="summary_display_arrangement">Bilgisayarın fiziksel monitörünü mü yoksa sanal ekranı mı kullanacağını ve yayın sırasında monitörlerin nasıl davranacağını seçer. Bilgisayar desteği gerekir.</string>
 </resources>

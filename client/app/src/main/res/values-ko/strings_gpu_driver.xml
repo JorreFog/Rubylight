@@ -2,7 +2,7 @@
 <resources>
     <string name="gpu_driver_title">사용자 지정 GPU 드라이버</string>
     <string name="gpu_driver_system">시스템 GPU 드라이버</string>
-    <string name="gpu_driver_explanation">PyroWave 및 Vulkan 렌더링을 위해 사용자 지정 Adreno 또는 Mali (MediaTek) Vulkan 드라이버 ZIP(meta.json 및 arm64 라이브러리 포함)을 불러옵니다. 사용 중인 GPU와 Android 버전에 맞는 신뢰할 수 있는 패키지만 사용하세요. 다음 스트림부터 Nightjar에만 적용되며, 로드 오류나 충돌 시 시스템 드라이버로 되돌아갑니다.</string>
+    <string name="gpu_driver_explanation">PyroWave 및 Vulkan 렌더링을 위해 사용자 지정 Adreno 또는 Mali(MediaTek) Vulkan 드라이버 ZIP(meta.json 및 arm64 라이브러리 포함)을 불러옵니다. 사용 중인 GPU와 Android 버전에 맞는 신뢰할 수 있는 패키지만 사용하세요. 다음 스트림부터 Nightjar에만 적용되며, 불러오기 오류나 비정상 종료가 발생하면 시스템 드라이버로 되돌아갑니다.</string>
     <string name="gpu_driver_unsupported">사용자 지정 드라이버는 Android 10 이상, 64비트 arm64 앱, 그리고 Adreno 또는 Mali(MediaTek) GPU가 필요합니다. 이 기기에서는 시스템 GPU 드라이버를 사용합니다.</string>
     <string name="gpu_driver_system_fallback">사용자 지정 드라이버 오류로 시스템 GPU 드라이버를 사용합니다.</string>
     <string name="gpu_driver_import">드라이버 ZIP 가져오기</string>
@@ -13,9 +13,9 @@
     <string name="gpu_driver_working">드라이버 확인 중…</string>
     <string name="gpu_driver_error">드라이버 작업 실패: %1$s</string>
     <string name="gpu_driver_failed_open">사용자 지정 드라이버 실패: Android에서 Nightjar가 드라이버를 불러오도록 허용하지 않았습니다. 시스템 GPU 드라이버를 사용합니다.</string>
-    <string name="gpu_driver_failed_load">사용자 지정 드라이버 실패: 이 휴대폰에서 라이브러리를 불러오지 못했습니다. 이 Android 버전에 없는 라이브러리가 필요한 경우가 많습니다. 시스템 GPU 드라이버를 사용합니다.</string>
-    <string name="gpu_driver_failed_start">사용자 지정 드라이버 실패: 불러오기는 되었지만 이 휴대폰에서 Vulkan을 시작하지 못했습니다. 시스템 GPU 드라이버를 사용합니다.</string>
-    <string name="gpu_driver_failed_no_gpu">사용자 지정 드라이버 실패: 불러오기는 되었지만 이 휴대폰에서 지원하는 GPU를 찾지 못했습니다. 시스템 GPU 드라이버를 사용합니다.</string>
+    <string name="gpu_driver_failed_load">사용자 지정 드라이버 실패: 이 휴대전화에서 라이브러리를 불러오지 못했습니다. 이 Android 버전에 없는 라이브러리가 필요한 경우가 많습니다. 시스템 GPU 드라이버를 사용합니다.</string>
+    <string name="gpu_driver_failed_start">사용자 지정 드라이버 실패: 불러왔지만 이 휴대전화에서 Vulkan을 시작하지 못했습니다. 시스템 GPU 드라이버를 사용합니다.</string>
+    <string name="gpu_driver_failed_no_gpu">사용자 지정 드라이버 실패: 불러왔지만 이 휴대전화에서 지원하는 GPU를 찾지 못했습니다. 시스템 GPU 드라이버를 사용합니다.</string>
     <string name="gpu_driver_failed_not_vulkan">사용자 지정 드라이버 실패: 라이브러리가 Android용 Vulkan 드라이버가 아니며 다른 시스템용으로 빌드되었을 수 있습니다. 시스템 GPU 드라이버를 사용합니다.</string>
     <string name="gpu_driver_failed_features">사용자 지정 드라이버 실패: 이 GPU에서 실행되지만 PyroWave에 필요한 기능이 없습니다. 시스템 GPU 드라이버를 사용합니다.</string>
     <string name="gpu_driver_failed_hdr">사용자 지정 드라이버 실패: PyroWave용 HDR 출력이 없습니다. 시스템 GPU 드라이버를 사용합니다. SDR 스트림에서는 사용자 지정 드라이버를 계속 쓸 수 있습니다.</string>

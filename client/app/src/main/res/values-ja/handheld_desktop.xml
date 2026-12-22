@@ -6,7 +6,7 @@
     <string name="touch_layout_add">コントロールを追加</string>
     <string name="touch_layout_move">ゲームボタンを移動</string>
     <string name="touch_layout_save">レイアウトを保存してプレイ</string>
-    <string name="touch_layout_move_help">ボタンをドラッグして配置します。移動中はタッチ入力が一時停止します。完了したらここに戻り、[レイアウトを保存してプレイ] を選んでください。</string>
+    <string name="touch_layout_move_help">ボタンをドラッグして配置します。移動中はタッチ入力が一時停止します。完了したらここに戻り、「レイアウトを保存してプレイ」を選んでください。</string>
     <string name="touch_layout_import">レイアウトをインポート</string>
     <string name="touch_layout_export">レイアウトをエクスポートまたは共有</string>
     <string name="touch_layout_import_help">共有された Nightjar レイアウト、または Artemis のキーボードレイアウトかカスタムキーファイルを貼り付けます。置き換えはこの PC のこのゲームにのみ適用されます。無効なレイアウトの場合、コントロールは変更されません。</string>
@@ -21,10 +21,10 @@
     <string name="touch_layout_width">幅（操作領域に対する %、4～80）</string>
     <string name="touch_layout_height">高さ（操作領域に対する %、4～80）</string>
     <string name="touch_layout_toggle">タップで押したままにし、もう一度タップで離す</string>
-    <string name="touch_layout_hold">押している間だけ押下</string>
+    <string name="touch_layout_hold">押している間だけ入力</string>
     <string name="touch_layout_pressed">押下中</string>
     <string name="touch_layout_released">解放</string>
-    <string name="touch_layout_invalid">名前、キーまたはボタン、数値が範囲内かを確認してください。</string>
+    <string name="touch_layout_invalid">名前、キーまたはボタンを確認し、数値が範囲内かどうかも確かめてください。</string>
     <string name="desktop_zoom_enable">ピンチズームとパンを有効にする</string>
     <string name="desktop_zoom_disable">ピンチズームとパンを無効にする</string>
     <string name="desktop_zoom_reset">ズームをリセット</string>

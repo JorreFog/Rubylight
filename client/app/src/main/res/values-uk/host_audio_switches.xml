@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_night_mode">Нічний режим</string>
-    <string name="stream_headphone_surround">Обʼємний звук у навушниках</string>
-    <string name="stream_audio_next_stream">Діє з наступного стриму</string>
+    <string name="stream_headphone_surround">Об’ємний звук у навушниках</string>
+    <string name="stream_audio_next_stream">Діє з наступної трансляції</string>
     <string name="stream_audio_failed">Не вдалося змінити звук ПК: %1$s</string>
     <string name="stream_audio_unread">Не вдалося прочитати налаштування звуку ПК</string>
 </resources>

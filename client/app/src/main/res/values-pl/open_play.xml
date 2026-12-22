@@ -5,7 +5,7 @@
     <string name="open_play_menu">Otwieraj przy uruchomieniu Nightjar</string>
     <string name="open_play_menu_stop">Nie otwieraj przy uruchomieniu Nightjar</string>
     <string name="open_play_countdown">Start na %1$s za %2$d</string>
-    <string name="open_play_skipped">%1$s nie uruchomił się ostatnim razem, więc Nightjar otworzył się normalnie.</string>
+    <string name="open_play_skipped">Ostatnim razem nie udało się uruchomić %1$s, więc Nightjar otworzył się normalnie.</string>
     <string name="open_play_continue">Kontynuuj %1$s</string>
     <string name="open_play_not_listed">%1$s nie ma już tej gry</string>
     <string name="open_play_no_list">%1$s nie wysłał listy gier</string>

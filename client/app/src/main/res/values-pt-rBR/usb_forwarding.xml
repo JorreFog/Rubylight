@@ -22,14 +22,14 @@
     <string name="usb_forwarding_reason_driver">o driver USB do PC está ausente ou falhou</string>
     <string name="usb_forwarding_reason_timeout">a conexão do dispositivo expirou</string>
     <string name="usb_forwarding_reason_device">o dispositivo parou de responder</string>
-    <string name="usb_forwarding_reason_session">o stream terminou</string>
+    <string name="usb_forwarding_reason_session">a transmissão terminou</string>
     <string name="usb_forwarding_reason_unknown">motivo desconhecido</string>
-    <string name="usb_forwarding_code_no_stream">o stream não está em execução</string>
+    <string name="usb_forwarding_code_no_stream">a transmissão não está em execução</string>
     <string name="usb_forwarding_code_busy">ele já está conectado</string>
     <string name="usb_forwarding_code_unsupported">o PC não suporta encaminhamento USB</string>
     <string name="usb_forwarding_code_device">este dispositivo não conseguiu abri-lo</string>
     <string name="usb_forwarding_code_invalid">o nome ou endereço dele não pode ser enviado</string>
-    <string name="usb_forwarding_code_host">não foi possível alcançar o PC</string>
+    <string name="usb_forwarding_code_host">não foi possível acessar o PC</string>
     <string name="usb_forwarding_hidden_button">Dispositivos ocultos</string>
     <string name="usb_forwarding_hidden_title">Ocultar do encaminhamento USB</string>
     <string name="usb_forwarding_all_hidden">Todos os dispositivos USB conectados estão ocultos. Abra Dispositivos ocultos para exibi-los novamente.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_fec_choice">錯誤更正（FEC）</string>
-    <string name="summary_fec_choice">傳送額外復原資料以修復遺失封包（與視訊位元速率共用頻寬）。若畫面經常破損，請嘗試自動。</string>
+    <string name="summary_fec_choice">傳送額外的復原資料以修復遺失的封包（會占用視訊位元速率）。若畫面經常破碎，請嘗試「自動」。</string>
     <string name="fec_choice_host">電腦的設定</string>
     <string name="fec_choice_auto">自動</string>
 </resources>

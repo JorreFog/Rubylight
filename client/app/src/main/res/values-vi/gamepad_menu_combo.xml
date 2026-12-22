@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_list_gamepad_menu_combo">Nút để hiện/ẩn Trung tâm điều khiển</string>
-    <string name="summary_list_gamepad_menu_combo">Giữ các nút này cùng lúc để mở Trung tâm điều khiển từ tay cầm, và giữ lại để đóng. Hãy chọn tổ hợp mà trò chơi của bạn không dùng; không thể chọn tổ hợp dùng để rời luồng.</string>
+    <string name="title_list_gamepad_menu_combo">Tổ hợp nút mở/đóng Trung tâm điều khiển</string>
+    <string name="summary_list_gamepad_menu_combo">Giữ tổ hợp nút này để mở Trung tâm điều khiển, giữ lần nữa để đóng. Hãy chọn tổ hợp mà trò chơi của bạn không dùng; không thể chọn tổ hợp của “Phím tắt thoát stream”.</string>
     <string name="gamepad_menu_combo_unset">Chưa đặt</string>
     <string name="gamepad_menu_combo_reset">Đặt lại</string>
 </resources>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_hotkeys_title">Raccourcis du stream</string>
-    <string name="stream_hotkeys_summary">Raccourcis locaux de Nightjar pendant le flux (comme ouvrir le Centre de contrôle). Modifiez ceux qui entrent en conflit avec un jeu.</string>
+    <string name="stream_hotkeys_summary">Raccourcis locaux de Nightjar pendant le stream (comme ouvrir le Centre de contrôle). Modifiez ceux qui entrent en conflit avec un jeu.</string>
     <string name="stream_hotkey_change">Modifier</string>
-    <string name="stream_hotkey_off">Désactivée</string>
+    <string name="stream_hotkey_off">Désactivé</string>
     <string name="stream_hotkey_reset">Réinitialiser</string>
     <string name="stream_hotkey_record">Appuyez sur les nouvelles touches</string>
     <string name="stream_hotkey_taken">Déjà utilisé par %1$s</string>
@@ -17,8 +17,8 @@
     <string name="key_cap_shift">Shift</string>
     <string name="key_cap_enter">Entrée</string>
     <string name="key_cap_del">Suppr</string>
-    <string name="stream_hotkey_unsupported">Touche non prise en charge : %1$s</string>
-    <string name="stream_hotkey_repeated">Touche répétée : %1$s</string>
+    <string name="stream_hotkey_unsupported">Touche non prise en charge : %1$s</string>
+    <string name="stream_hotkey_repeated">Touche répétée : %1$s</string>
     <string name="stream_hotkey_action_quit">Se déconnecter</string>
     <string name="stream_hotkey_action_capture">Libérer ou capturer les entrées</string>
     <string name="stream_hotkey_action_overlay">Superposition des performances</string>
@@ -27,5 +27,5 @@
     <string name="stream_hotkey_action_mouse_mode">Changer le mode de la souris</string>
     <string name="stream_hotkey_action_mouse_mode_lock">Verrouiller ou déverrouiller le mode de la souris</string>
     <string name="stream_hotkey_moved">%1$s devient %2$s</string>
-    <string name="stream_hotkeys_unavailable">Raccourcis du stream indisponibles : %1$s</string>
+    <string name="stream_hotkeys_unavailable">Raccourcis du stream indisponibles : %1$s</string>
 </resources>

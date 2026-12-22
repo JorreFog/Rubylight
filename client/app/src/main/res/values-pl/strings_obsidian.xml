@@ -8,6 +8,6 @@
     <string name="game_info_critics">Krytycy</string>
     <string name="game_info_released">Premiera</string>
     <string name="game_info_publisher">Wydawca</string>
-    <string name="game_info_ratings_count">%1$s ocen</string>
+    <string name="game_info_ratings_count">Oceny: %1$s</string>
     <string name="search_title">Szukaj</string>
 </resources>

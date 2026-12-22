@@ -15,6 +15,6 @@
     <string name="settings_reset_overrides">重設個別設定</string>
     <string name="settings_categories">依類別瀏覽</string>
     <string name="game_uses_defaults">使用預設設定</string>
-    <string name="game_uses_overrides">此遊戲的專屬設定</string>
+    <string name="game_uses_overrides">這款遊戲的個別設定</string>
     <string name="game_uses_pc">使用這部電腦的設定</string>
 </resources>

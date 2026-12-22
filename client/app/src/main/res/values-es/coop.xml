@@ -32,8 +32,8 @@
     <string name="coop_refresh">Comprobar de nuevo</string>
     <string name="coop_joining">Uniéndose a %1$s…</string>
     <string name="coop_unavailable_no_reason">El PC no puede ejecutar sesiones cooperativas ahora.</string>
-    <string name="coop_problem_permission">«Can join co-op games» está desactivado para este dispositivo</string>
-    <string name="coop_problem_refused">%1$s rechazó la unión</string>
+    <string name="coop_problem_permission">«Puede unirse a juegos cooperativos» está desactivado para este dispositivo</string>
+    <string name="coop_problem_refused">%1$s no te dejó unirte</string>
     <string name="coop_problem_gone">La sesión cooperativa ya no existe</string>
     <string name="coop_problem_busy">El cooperativo está ocupado en %1$s</string>
     <string name="coop_problem_unavailable">El cooperativo no está disponible en %1$s</string>

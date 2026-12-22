@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="host_display_menu">Tryb wyświetlania komputera</string>
+    <string name="host_display_menu">Tryb ekranu komputera</string>
     <string name="host_display_controls_virtual">Zależy od trybu ekranu komputera: %1$s</string>
     <string name="host_display_title">Ekran na %1$s</string>
     <string name="host_display_default">Użyj ustawienia komputera</string>
@@ -11,7 +11,7 @@
     <string name="host_display_extended_primary_isolated">Rozszerzony i odseparowany — ekran wirtualny główny</string>
     <string name="host_display_physical">Ekran fizyczny (bez ekranu wirtualnego)</string>
     <string name="host_display_save">Zapisz tryb ekranu</string>
-    <string name="host_display_explanation">Wybierz tryb i stuknij Zapisz tryb ekranu; zmiany zaczną obowiązywać od następnego strumienia.\n\nUżyj ustawienia komputera stosuje konfigurację komputera. Wyłączny wyłącza fizyczne monitory na czas strumienia. Rozszerz pozostawia monitory włączone; wybierz, czy głównym ekranem (na którym otwierają się gry) ma być ekran wirtualny, czy monitor komputera. Tryby odseparowane umieszczają ekran wirtualny poza zasięgiem kursora. Ekran fizyczny strumieniuje monitor bezpośrednio.\n\nWymaga obsługi przez komputer; na innych komputerach zachowaniem steruje Ekran wirtualny.</string>
+    <string name="host_display_explanation">Wybierz tryb i dotknij „Zapisz tryb ekranu”; zmiany zaczną obowiązywać od następnego strumienia.\n\n„Użyj ustawienia komputera” stosuje konfigurację komputera. „Wyłączny” wyłącza fizyczne monitory na czas strumienia. „Rozszerz” pozostawia monitory włączone; wybierz, czy głównym ekranem (na którym otwierają się gry) ma być ekran wirtualny, czy monitor komputera. Tryby odseparowane umieszczają ekran wirtualny poza zasięgiem kursora. „Ekran fizyczny” strumieniuje monitor bezpośrednio.\n\nWymaga obsługi przez komputer; na innych komputerach zachowaniem steruje opcja „Ekran wirtualny”.</string>
     <string name="host_administration_menu">Otwórz interfejs WWW komputera</string>
     <string name="host_administration_help">Zarządzaj aplikacjami komputera, sparowanymi urządzeniami i ustawieniami strumieniowania w jego interfejsie WWW. Zaloguj się na własne konto interfejsu WWW; parowanie nie loguje automatycznie. Dostęp zdalny wymaga osiągalnego portu interfejsu WWW.\n\n%1$s</string>
     <string name="host_administration_open">Otwórz w przeglądarce</string>

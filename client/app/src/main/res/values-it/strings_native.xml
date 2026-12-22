@@ -26,8 +26,8 @@
     <string name="native_notice_unavailable">Le impostazioni non sono disponibili al momento. Nuovo tentativo in corso.</string>
     <string name="native_notice_adlx">Il PC non è riuscito a caricare l’interfaccia del driver grafico.</string>
     <string name="native_notice_external">Alcune impostazioni richiedono una configurazione una tantum nel pannello di controllo del driver grafico sul PC.</string>
-    <string name="native_notice_host_control">Attiva il controllo dell’host per questo dispositivo nell’interfaccia web del PC per modificare queste impostazioni.</string>
-    <string name="native_notice_session">Puoi modificare queste impostazioni finché questo dispositivo possiede la sessione.</string>
+    <string name="native_notice_host_control">Attiva «Controllo dell’host» per questo dispositivo nell’interfaccia web del PC per modificare queste impostazioni.</string>
+    <string name="native_notice_session">Puoi modificare queste impostazioni finché la sessione appartiene a questo dispositivo.</string>
     <string name="native_row_unsupported">Non supportato da questa GPU o da questo driver</string>
     <string name="native_row_unavailable">Non disponibile al momento</string>
     <string name="native_row_external">Richiede una configurazione una tantum nel pannello di controllo del driver</string>
@@ -38,7 +38,7 @@
     <string name="native_error_invalid_value">Il PC non accetta questo valore.</string>
     <string name="native_error_not_writable">Questa impostazione non può essere modificata.</string>
     <string name="native_error_driver_rejected">Il driver grafico ha rifiutato questa modifica.</string>
-    <string name="native_error_host_control">Attiva il controllo dell’host per questo dispositivo nell’interfaccia web del PC.</string>
+    <string name="native_error_host_control">Attiva «Controllo dell’host» per questo dispositivo nell’interfaccia web del PC.</string>
     <string name="native_error_no_session">Avvia o riprendi una sessione per modificare le impostazioni.</string>
     <string name="native_error_busy">Il PC è occupato. Riprova tra un momento.</string>
     <string name="native_error_unreachable">Impossibile raggiungere il PC.</string>

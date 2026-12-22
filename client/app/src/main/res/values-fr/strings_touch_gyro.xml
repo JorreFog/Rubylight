@@ -1,9 +1,9 @@
 <resources>
     <string name="touch_gyro">Visée gyroscopique</string>
-    <string name="touch_gyro_off">Désactivée</string>
+    <string name="touch_gyro_off">Désactivé</string>
     <string name="touch_gyro_always">Toujours en jeu</string>
     <string name="touch_gyro_hold">En maintenant un des boutons choisis</string>
-    <string name="touch_gyro_move">Déplacer la visée gyroscopique vers cette zone ?</string>
+    <string name="touch_gyro_move">Déplacer la visée gyroscopique vers cette zone ?</string>
     <string name="touch_gyro_add">Ajoutez d’abord un bouton personnalisé.</string>
     <string name="touch_gyro_sensitivity">Sensibilité du gyroscope</string>
     <string name="touch_gyro_accel">Accélération du gyroscope</string>

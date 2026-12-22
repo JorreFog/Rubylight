@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_mouse_mode_desktop_locked">Миша: вказівник робочого столу, закріплено</string>
-    <string name="stream_mouse_mode_captured_locked">Миша: захоплення, закріплено</string>
+    <string name="stream_mouse_mode_desktop_locked">Миша: вказівник робочого столу, режим закріплено</string>
+    <string name="stream_mouse_mode_captured_locked">Миша: захоплення, режим закріплено</string>
     <string name="stream_mouse_mode_automatic">Миша: автоматично</string>
     <string name="stream_mouse_status_automatic_desktop">Миша: автоматично, вказівник робочого столу</string>
     <string name="stream_mouse_status_automatic_captured">Миша: автоматично, захоплення</string>
-    <string name="stream_mouse_status_desktop_locked">Миша: вказівник робочого столу (закріплено)</string>
-    <string name="stream_mouse_status_captured_locked">Миша: захоплення (закріплено)</string>
+    <string name="stream_mouse_status_desktop_locked">Миша: вказівник робочого столу (режим закріплено)</string>
+    <string name="stream_mouse_status_captured_locked">Миша: захоплення (режим закріплено)</string>
     <string name="stream_mouse_status_unsupported">Миша: захоплення (цей ПК не може перемикати режим)</string>
     <string name="stream_mouse_status_waiting">Миша: захоплення (очікування ПК)</string>
 </resources>

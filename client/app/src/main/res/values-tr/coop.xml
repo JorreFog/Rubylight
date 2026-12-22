@@ -31,7 +31,7 @@
     <string name="coop_refresh">Yeniden denetle</string>
     <string name="coop_joining">%1$s oturumuna katılınıyor…</string>
     <string name="coop_unavailable_no_reason">Bilgisayar şu anda co-op oturumu çalıştıramaz.</string>
-    <string name="coop_problem_permission">“Can join co-op games” bu cihaz için kapalı</string>
+    <string name="coop_problem_permission">“Co-op oyunlarına katılma” bu cihaz için kapalı</string>
     <string name="coop_problem_refused">%1$s katılmayı reddetti</string>
     <string name="coop_problem_gone">Co-op oturumu artık yok</string>
     <string name="coop_problem_busy">%1$s üzerinde co-op meşgul</string>

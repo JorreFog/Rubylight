@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="simple_reset_title">Zresetować ustawienia transmisji?</string>
-    <string name="simple_reset_message">Zastąpi to własne ustawienia rozdzielczości, liczby klatek na sekundę, przepływności, kodeka, HDR, płynności i jakości obrazu. Usunie też ustawienia automatycznej przepływności dla poszczególnych komputerów. Tryb konsoli nie zmieni się.</string>
+    <string name="simple_reset_title">Zresetować ustawienia strumienia?</string>
+    <string name="simple_reset_message">Zastąpi to własne ustawienia rozdzielczości, liczby klatek na sekundę, szybkości transmisji, kodeka, HDR, płynności i jakości obrazu. Usunie też wybór automatycznej szybkości transmisji dla poszczególnych komputerów. Tryb konsoli nie zmieni się.</string>
 </resources>

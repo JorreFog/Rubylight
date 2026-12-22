@@ -11,10 +11,10 @@
     <string name="controller_mapping_default">%1$s (Standard)</string>
     <string name="controller_mapping_disabled">Keine Aktion</string>
     <string name="controller_mapping_reset">Controller zurücksetzen</string>
-    <string name="controller_button_left_stick">Linker Stick-Klick</string>
-    <string name="controller_button_right_stick">Rechter Stick-Klick</string>
+    <string name="controller_button_left_stick">Linker Stick (Klick)</string>
+    <string name="controller_button_right_stick">Rechter Stick (Klick)</string>
     <string name="controller_button_start">Start</string>
-    <string name="controller_button_select">Zurück</string>
+    <string name="controller_button_select">Back</string>
     <string name="controller_button_guide">Guide</string>
     <string name="controller_button_number">Taste %1$d</string>
     <string name="controller_button_touchpad">Touchpad-Klick</string>

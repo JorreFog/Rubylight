@@ -8,6 +8,6 @@
     <string name="pc_keyboard_layout_title">Bố cục bàn phím</string>
     <string name="pc_keyboard_layout_summary">Nhãn phím hiển thị trên bàn phím PC ảo. Hãy chọn khớp với bố cục bàn phím Windows trên PC để gõ đúng ký tự.</string>
     <string name="pc_keyboard_size_title">Kích thước bàn phím</string>
-    <string name="pc_keyboard_opacity_title">Độ mờ của bàn phím</string>
+    <string name="pc_keyboard_opacity_title">Độ mờ đục của bàn phím</string>
     <string name="pc_keyboard_layout_fr">Tiếng Pháp (AZERTY)</string>
 </resources>

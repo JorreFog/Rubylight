@@ -4,7 +4,7 @@
     <string name="lower_bitrate_pc">电脑默认</string>
     <string name="lower_bitrate_lost">激进</string>
     <string name="lower_bitrate_keep">关闭（固定码率）</string>
-    <string name="summary_lower_bitrate">关闭（固定码率）在弱网下可能卡死。电脑默认在丢包时降低码率；激进会更早降码率以防止卡顿。</string>
+    <string name="summary_lower_bitrate">“关闭（固定码率）”在弱网下可能卡住画面。“电脑默认”在丢包时降低码率；“激进”会更早降低码率以防止卡顿。</string>
     <string name="title_back_button">返回键</string>
     <string name="back_button_back">返回</string>
     <string name="back_button_menu">控制中心</string>
@@ -13,8 +13,8 @@
     <string name="settings_choice_off">关闭</string>
     <string name="system_keys_always">始终</string>
     <string name="system_keys_full_screen">全屏时</string>
-    <string name="summary_system_keys">在 Android 允许的范围内将 Alt+Tab 和 Windows 键等系统快捷键发送到电脑。仅全屏模式时只在全屏下捕获。</string>
+    <string name="summary_system_keys">在 Android 允许的范围内将 Alt+Tab 和 Windows 键等系统快捷键发送到电脑。“全屏时”仅在全屏状态下捕获这些按键。</string>
     <string name="roaming_not_metered">移动数据除外</string>
     <string name="roaming_any_network">任何网络</string>
-    <string name="summary_roaming">切换网络时保持串流不断开。任意网络还支持切换至移动数据；需要电脑支持。</string>
+    <string name="summary_roaming">切换网络时保持串流不断开。“任何网络”还支持切换至移动数据；需要电脑支持。</string>
 </resources>

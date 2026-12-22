@@ -6,7 +6,7 @@
     <string name="pc_keyboard_layout_us">Inglês (EUA)</string>
     <string name="pc_keyboard_layout_de">Alemão (QWERTZ)</string>
     <string name="pc_keyboard_layout_title">Layout do teclado</string>
-    <string name="pc_keyboard_layout_summary">Rótulos das teclas do teclado PC na tela. Combine com o layout do Windows no PC para que os caracteres digitados batam.</string>
+    <string name="pc_keyboard_layout_summary">Rótulos das teclas do teclado de PC na tela. Escolha o mesmo layout do Windows no PC para que os caracteres digitados correspondam.</string>
     <string name="pc_keyboard_size_title">Tamanho do teclado</string>
     <string name="pc_keyboard_opacity_title">Opacidade do teclado</string>
     <string name="pc_keyboard_layout_fr">Francês (AZERTY)</string>

@@ -6,7 +6,7 @@
     <string name="touch_layout_add">Dodaj element sterujący</string>
     <string name="touch_layout_move">Przesuń przyciski gry</string>
     <string name="touch_layout_save">Zapisz układ i graj</string>
-    <string name="touch_layout_move_help">Przeciągnij przyciski, aby je rozmieścić. Podczas przesuwania sterowanie dotykiem jest wstrzymane. Po zakończeniu wróć tutaj i wybierz Zapisz układ i graj.</string>
+    <string name="touch_layout_move_help">Przeciągnij przyciski, aby je rozmieścić. Podczas przesuwania sterowanie dotykiem jest wstrzymane. Po zakończeniu wróć tutaj i wybierz „Zapisz układ i graj”.</string>
     <string name="touch_layout_import">Importuj układ</string>
     <string name="touch_layout_export">Eksportuj lub udostępnij układ</string>
     <string name="touch_layout_import_help">Wklej udostępniony układ Nightjar albo układ klawiatury lub plik własnych klawiszy z Artemis. Zastąpienie zmienia tylko tę grę na tym komputerze. Nieprawidłowy układ nie zmienia elementów sterujących.</string>
@@ -34,36 +34,36 @@
     <string name="desktop_touchpad_help">Wideo jest na ekranie zewnętrznym. Używaj tego ekranu jako touchpada. Klawiatura, przyciski gry i Centrum sterowania są nadal dostępne tutaj.</string>
     <string name="desktop_pacing_fallback">Ekran zewnętrzny: klatki są wyświetlane od razu po odebraniu.</string>
     <string name="desktop_display_unavailable">Żaden ekran zewnętrzny nie może wyświetlić strumienia, więc pozostaje on na tym urządzeniu.</string>
-    <string name="controller_axes_title">Gałki, spusty i D-pad</string>
-    <string name="controller_axes_configured">Własne przypisanie osi lub D-pada; obowiązuje od następnego strumienia</string>
+    <string name="controller_axes_title">Drążki, spusty i krzyżak</string>
+    <string name="controller_axes_configured">Własne przypisanie osi lub krzyżaka; obowiązuje od następnego strumienia</string>
     <string name="controller_axes_source">Wejście dla: %1$s</string>
     <string name="controller_axes_inverted">%1$s (odwrócone)</string>
     <string-array name="controller_axes">
-        <item>Lewa gałka w poziomie</item>
-        <item>Lewa gałka w pionie</item>
-        <item>Prawa gałka w poziomie</item>
-        <item>Prawa gałka w pionie</item>
+        <item>Lewy drążek w poziomie</item>
+        <item>Lewy drążek w pionie</item>
+        <item>Prawy drążek w poziomie</item>
+        <item>Prawy drążek w pionie</item>
         <item>Lewy spust</item>
         <item>Prawy spust</item>
-        <item>D-pad w górę</item>
-        <item>D-pad w dół</item>
-        <item>D-pad w lewo</item>
-        <item>D-pad w prawo</item>
+        <item>Krzyżak w górę</item>
+        <item>Krzyżak w dół</item>
+        <item>Krzyżak w lewo</item>
+        <item>Krzyżak w prawo</item>
     </string-array>
     <string-array name="controller_dpad_targets">
         <item>Nic</item>
-        <item>D-pad w górę</item>
-        <item>D-pad w dół</item>
-        <item>D-pad w lewo</item>
-        <item>D-pad w prawo</item>
+        <item>Krzyżak w górę</item>
+        <item>Krzyżak w dół</item>
+        <item>Krzyżak w lewo</item>
+        <item>Krzyżak w prawo</item>
         <item>A</item>
         <item>B</item>
         <item>X</item>
         <item>Y</item>
         <item>LB</item>
         <item>RB</item>
-        <item>Wciśnięcie lewej gałki</item>
-        <item>Wciśnięcie prawej gałki</item>
+        <item>Wciśnięcie lewego drążka</item>
+        <item>Wciśnięcie prawego drążka</item>
         <item>Start</item>
         <item>Select</item>
         <item>Guide</item>

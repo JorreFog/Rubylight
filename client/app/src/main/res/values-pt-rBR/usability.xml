@@ -17,13 +17,13 @@
     <string name="startup_app_minimized">O app está minimizado. Restaure-o no PC ou encerre a sessão e inicie-a novamente.</string>
     <string name="startup_quit_failed">Não foi possível encerrar a sessão anterior. Encerre-a no PC e tente novamente.</string>
     <string name="startup_launch_failed">Não foi possível iniciar o app. Confira se ele abre no PC e tente novamente.</string>
-    <string name="applist_permission_required">No app de streaming do PC, permita que este dispositivo liste os apps e depois atualize a lista aqui.</string>
-    <string name="applist_load_failed">Não foi possível carregar a biblioteca. Verifique o app de streaming e a conexão do PC e tente novamente.</string>
+    <string name="applist_permission_required">No app de transmissão do PC, permita que este dispositivo liste os apps e depois atualize a lista aqui.</string>
+    <string name="applist_load_failed">Não foi possível carregar a biblioteca. Verifique o app de transmissão e a conexão do PC e tente novamente.</string>
     <string name="host_profile_unsaved_title">Salvar configurações de transmissão?</string>
     <string name="host_profile_unsaved_message">Suas alterações nas configurações de transmissão deste PC não foram salvas. Um modo de tela confirmado na própria caixa de diálogo é salvo separadamente.</string>
     <string name="host_profile_discard">Descartar alterações</string>
     <string name="preset_replace_settings">Isto substitui resolução, taxa de quadros, taxa de bits, ritmo de quadros, upscaling, VRR e configurações de desempenho pelos valores desta predefinição. As escolhas de codec e HDR permanecem como estão.</string>
-    <string name="pair_otp_incorrect_pin">PIN recusado. Obtenha um novo PIN de uso único neste PC e digite-o com a frase secreta correspondente.</string>
+    <string name="pair_otp_incorrect_pin">PIN recusado. Obtenha um novo PIN de uso único neste PC e digite-o com a senha correspondente.</string>
     <string name="pc_accessibility_actions">Ações do PC</string>
     <string name="app_details">Nome: %1$s\nHDR compatível: %2$s\nID do app: %3$d</string>
     <string name="app_hdr_unknown">Desconhecido</string>

@@ -11,8 +11,8 @@
     <string name="title_list_mic_echo_cancel">Cancelamento de eco</string>
     <string name="summary_list_mic_echo_cancel">Evita que o áudio da transmissão volte com eco pelo microfone. Automático desativa com fones; escolha Ativado se o eco continuar.</string>
     <string name="mic_echo_auto">Automático</string>
-    <string name="mic_echo_on">Ligado</string>
-    <string name="mic_echo_off">Desligado</string>
+    <string name="mic_echo_on">Ativado</string>
+    <string name="mic_echo_off">Desativado</string>
     <string name="title_checkbox_mic_noise_suppression">Supressão de ruído</string>
     <string name="summary_checkbox_mic_noise_suppression">Reduz ruídos contínuos de fundo, como ventoinhas, no microfone.</string>
     <string name="title_checkbox_mic_auto_gain">Ganho automático</string>
@@ -42,6 +42,6 @@
     <string name="mic_input_sheet_not_connected">Não conectado</string>
     <string name="mic_input_sheet_a2dp_protected">Fones Bluetooth clássicos continuam em estéreo (usando o microfone integrado).</string>
     <string name="mic_input_sheet_bt_sco_active">O microfone Bluetooth clássico está ativo (o áudio do jogo usa perfil mono viva-voz).</string>
-    <string name="mic_input_sheet_bt_blocked">Ative \"Permitir microfone de headset Bluetooth\" abaixo para capturar de um headset Bluetooth clássico.</string>
+    <string name="mic_input_sheet_bt_blocked">Ative “Permitir microfone de headset Bluetooth” abaixo para capturar de um headset Bluetooth clássico.</string>
     <string name="mic_input_sheet_bt_tradeoff">Permite captura em headsets Bluetooth clássicos, reduzindo o áudio Bluetooth clássico de estéreo (A2DP) para mono (HFP) enquanto ativo. LE Audio continua em estéreo.</string>
 </resources>

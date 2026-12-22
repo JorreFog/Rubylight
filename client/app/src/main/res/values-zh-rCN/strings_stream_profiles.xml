@@ -27,7 +27,7 @@
     <string name="profiles_delete">删除</string>
     <string name="profiles_copy_name">%1$s 副本</string>
     <string name="profiles_delete_title">要删除 %1$s 吗？</string>
-    <string name="profiles_delete_message">使用此配置的串流将改用主设置。此操作无法撤消。</string>
+    <string name="profiles_delete_message">使用此配置的串流将改用主设置。此操作无法撤销。</string>
     <string name="profiles_in_use">正在使用的配置</string>
     <string name="profiles_none">无（主设置）</string>
     <string name="profiles_main_settings">主设置</string>
@@ -65,7 +65,7 @@
 
     <!-- Bitrate on mobile data (Settings → Video) -->
     <string name="title_mobile_bitrate">移动数据码率上限</string>
-    <string name="summary_mobile_bitrate">在移动数据或按流量计费的热点上限制最高码率以节省流量。关闭则在所有网络下使用常规码率。</string>
+    <string name="summary_mobile_bitrate">限制移动数据或按流量计费热点的最高码率以节省流量。“关闭”则在所有网络下使用常规码率。</string>
     <string name="mobile_bitrate_off">关闭</string>
 
     <!-- Stream values of a profile or a game (the PC settings screen in another mode) -->
@@ -83,7 +83,7 @@
     <string name="layers_unsaved_context">未保存的更改</string>
     <string name="layers_unsaved_message">你对这些串流设置的更改尚未保存。</string>
     <string name="layers_reset_message">所有值都将恢复为“未设置”。保存后生效。</string>
-    <string name="layers_status_empty">此处未设置任何值：所有值都取自下层设置。</string>
+    <string name="layers_status_empty">此处未设置任何值：所有值都取自更低层级的设置。</string>
     <string name="layers_status_custom">将所有值恢复为“未设置”。</string>
     <string name="layers_footer">离开前请保存。更改将应用于下一次串流，不会应用于正在进行的串流。</string>
     <string name="layers_value_from">%1$s · %2$s</string>
@@ -110,11 +110,11 @@
     <!-- Presets for one game's stream settings -->
     <string name="game_preset_title">预设</string>
     <string name="game_preset_competitive">竞技</string>
-    <string name="game_preset_competitive_summary">将帧调度设为最低延迟，其他设置不变。</string>
+    <string name="game_preset_competitive_summary">将帧速调节设为“最低延迟”，其他设置不变。</string>
     <string name="game_preset_smoothness">流畅</string>
-    <string name="game_preset_smoothness_summary">将帧调度设为最流畅（会暂存帧并增加延迟），并为这个游戏关闭自适应刷新率。码率不变。</string>
+    <string name="game_preset_smoothness_summary">将帧速调节设为“最流畅”（会暂存帧并增加延迟），并为这个游戏关闭自适应刷新率。码率不变。</string>
     <string name="game_preset_quality">画质</string>
-    <string name="game_preset_quality_summary" formatted="false">将码率设为电脑码率的 150%（电脑未设置时取主设置的码率），上限为电脑的限制。帧调度和自适应刷新率不变；连接较弱时，更大的帧可能增加延迟。</string>
+    <string name="game_preset_quality_summary" formatted="false">将码率设为电脑码率的 150%（电脑未设置时取主设置的码率），上限为电脑的限制。帧速调节和自适应刷新率不变；连接较弱时，更大的帧可能增加延迟。</string>
     <string name="game_preset_custom">自定义</string>
     <string name="game_preset_custom_summary">你在下方设置的自定义值。</string>
     <string name="profiles_screen">此屏幕的配置</string>

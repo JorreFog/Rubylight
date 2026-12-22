@@ -2,7 +2,7 @@
 <resources>
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">Показывать настройки отладки</string>
-    <string name="summary_show_debug_settings">Показать раздел Отладка для диагностики и тестов. Изменённые параметры Отладки остаются видны, даже если раздел скрыт.</string>
+    <string name="summary_show_debug_settings">Показывает раздел «Отладка» для диагностики и тестов. Изменённые параметры этого раздела остаются видны, даже если он скрыт.</string>
     <string name="tag_unused_no_touchpad">Не используется: тачпад не подключён</string>
     <string name="tag_unused_no_mouse">Не используется: мышь не подключена</string>
     <string name="tag_unused_no_mouse_or_touchpad">Не используется: мышь и тачпад не подключены</string>

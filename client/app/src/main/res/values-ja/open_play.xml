@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_open_on_start">起動時の画面</string>
-    <string name="summary_open_on_start">起動時に開く画面を選びます。ホーム、PC 一覧、または前回・お気に入りのゲームを起動するキャンセル可能な3秒カウントダウン。</string>
-    <string name="open_play_menu">Nightjarの起動時に開く</string>
-    <string name="open_play_menu_stop">Nightjarの起動時に開かない</string>
-    <string name="open_play_countdown">%1$sで%2$d秒後に開始</string>
-    <string name="open_play_skipped">%1$sは前回開始できなかったため、Nightjarを通常どおり開きました。</string>
-    <string name="open_play_continue">%1$sを続ける</string>
+    <string name="summary_open_on_start">起動時に開く画面を選びます。ホーム、PC 一覧、または前回かお気に入りのゲームを 3 秒のカウントダウン後に起動（キャンセル可能）から選べます。</string>
+    <string name="open_play_menu">Nightjar の起動時に開く</string>
+    <string name="open_play_menu_stop">Nightjar の起動時に開かない</string>
+    <string name="open_play_countdown">%1$s で %2$d 秒後に開始</string>
+    <string name="open_play_skipped">%1$s は前回開始できなかったため、Nightjar を通常どおり開きました。</string>
+    <string name="open_play_continue">%1$s を続ける</string>
     <string name="open_play_not_listed">%1$s にこのゲームはもうありません</string>
     <string name="open_play_no_list">%1$s からゲーム一覧を受け取れませんでした</string>
     <string name="open_play_other_device">%1$s のゲームが別のデバイスでプレイ中のため、Nightjar は通常どおり開きました。</string>
     <string name="open_play_game_running">%1$s ではすでにゲームが実行中のため、Nightjar は通常どおり開きました。</string>
     <string name="open_play_no_network">ネットワークがないため、Nightjar は通常どおり開きました。</string>
     <string name="open_play_waiting_network">ネットワークを待っています…</string>
-    <string name="open_play_no_answer">%1$sから時間内に応答がありませんでした。</string>
+    <string name="open_play_no_answer">%1$s から時間内に応答がありませんでした。</string>
 </resources>

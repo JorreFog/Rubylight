@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_haptics">Rung theo âm thanh</string>
-    <string name="summary_checkbox_audio_haptics">Chuyển âm thanh stream thành rung thời gian thực trên thiết bị này hoặc tay cầm đã kết nối. Hoạt động với mọi máy chủ; rung gốc từ game luôn được ưu tiên.</string>
+    <string name="summary_checkbox_audio_haptics">Chuyển âm thanh stream thành rung theo thời gian thực trên thiết bị này hoặc tay cầm đã kết nối. Chạy ngay trên thiết bị này, tách biệt với tính năng rung theo âm thanh của PC; rung gốc của trò chơi luôn được ưu tiên.</string>
     <string name="title_list_audio_haptics_scene">Chế độ rung theo âm thanh</string>
-    <string name="summary_list_audio_haptics_scene">Trò chơi nhấn mạnh âm trầm kéo dài và va chạm, Âm nhạc nổi bật nhịp điệu, còn Tự nhận diện thích ứng mượt giữa cả hai.</string>
+    <string name="summary_list_audio_haptics_scene">“Trò chơi” nhấn mạnh âm trầm kéo dài và va chạm, “Âm nhạc” làm nổi bật nhịp điệu, còn “Tự nhận diện” chuyển mượt giữa hai kiểu.</string>
     <string name="audio_haptics_scene_auto">Tự nhận diện</string>
     <string name="audio_haptics_scene_game">Trò chơi</string>
     <string name="audio_haptics_scene_music">Âm nhạc</string>
     <string name="title_list_audio_haptics_target">Đầu ra rung theo âm thanh</string>
-    <string name="summary_list_audio_haptics_target">Chọn rung trên thiết bị này, tay cầm đã kết nối hoặc cả hai cùng lúc.</string>
+    <string name="summary_list_audio_haptics_target">Chọn rung trên thiết bị này, tay cầm đã kết nối hoặc cả hai cùng lúc. Trên tay cầm, rung của trò chơi và rung dạng sóng từ PC được ưu tiên hơn.</string>
     <string name="audio_haptics_target_device">Mô-tơ thiết bị</string>
     <string name="audio_haptics_target_controller">Tay cầm</string>
     <string name="audio_haptics_target_both">Cả hai</string>
@@ -18,15 +18,15 @@
     <string name="summary_seekbar_audio_haptics_noise_gate">Bỏ qua âm nền nhỏ dưới ngưỡng này để hội thoại và âm thanh môi trường không gây rung.</string>
     <string name="stream_audio_haptics_menu">Rung theo âm thanh</string>
     <string name="audio_haptics_sheet_toggle">Bật rung theo âm thanh</string>
-    <string name="audio_haptics_sheet_scene">Chế độ cảnh</string>
+    <string name="audio_haptics_sheet_scene">Kiểu rung</string>
     <string name="audio_haptics_sheet_detected">Tự nhận diện hiện đang tối ưu cho %1$s</string>
     <string name="audio_haptics_sheet_target">Thiết bị rung</string>
     <string name="audio_haptics_sheet_tuning">Cường độ và ngưỡng</string>
     <string name="audio_haptics_sheet_intensity">Cường độ</string>
     <string name="audio_haptics_sheet_noise_gate">Ngưỡng lọc nhiễu</string>
-    <string name="audio_haptics_sheet_priority_note">Rung gốc từ game và rung dạng sóng phần cứng luôn được ưu tiên hơn rung theo âm thanh.</string>
+    <string name="audio_haptics_sheet_priority_note">Rung gốc của trò chơi và rung dạng sóng phần cứng luôn được ưu tiên hơn rung theo âm thanh.</string>
     <string name="title_waveform_rumble_fallback">Chuyển rung dạng sóng sang rung thường</string>
-    <string name="summary_waveform_rumble_fallback">Chuyển dữ liệu rung dạng sóng DualSense thành rung tiêu chuẩn mượt mà trên tay cầm không hỗ trợ phần cứng.</string>
+    <string name="summary_waveform_rumble_fallback">Chuyển rung dạng sóng DualSense thành rung thường mượt mà trên tay cầm không hỗ trợ rung dạng sóng. Cũng phát rung theo âm thanh của PC và được ưu tiên hơn rung theo âm thanh của thiết bị này trên tay cầm.</string>
     <string name="stream_waveform_haptics_menu">Rung dạng sóng</string>
     <string name="waveform_haptics_sheet_routes">Tay cầm USB rung dạng sóng</string>
     <string name="waveform_haptics_sheet_none">Không phát hiện tay cầm USB DualSense hoặc Razer Kishi Sensa HD. Kết nối qua USB để dùng rung dạng sóng phần cứng.</string>
@@ -34,14 +34,14 @@
     <string name="waveform_haptics_status_active">Đang phát dạng sóng</string>
     <string name="waveform_haptics_status_initializing">Đang khởi tạo</string>
     <string name="waveform_haptics_status_permission">Cần quyền truy cập USB</string>
-    <string name="waveform_haptics_status_association">Đang chờ vị trí tay cầm</string>
+    <string name="waveform_haptics_status_association">Đang chờ chỗ cho tay cầm</string>
     <string name="waveform_haptics_status_busy">Đang dùng cho chuyển tiếp USB</string>
     <string name="waveform_haptics_status_unsupported">Cấu trúc USB hoặc phiên bản Android chưa hỗ trợ</string>
     <string name="waveform_haptics_status_failed">Không thể mở giao diện rung USB</string>
     <string name="waveform_haptics_player_slot">Người chơi %1$d</string>
     <string name="waveform_haptics_grant_permission">Cấp quyền USB</string>
-    <string name="waveform_haptics_test_pulse">Xung thử (Trái → Phải)</string>
-    <string name="waveform_haptics_stop_test">Dừng xung thử</string>
-    <string name="waveform_haptics_fallback_section">Dự phòng rung tiêu chuẩn</string>
-    <string name="waveform_haptics_fallback_note">Chuyển gói dữ liệu dạng sóng DualSense thành rung hai mô-tơ mượt mà trên tay cầm không hỗ trợ phần cứng. Kết nối lại nếu rung dạng sóng chưa được thương lượng khi bắt đầu stream.</string>
+    <string name="waveform_haptics_test_pulse">Rung thử (Trái → Phải)</string>
+    <string name="waveform_haptics_stop_test">Dừng rung thử</string>
+    <string name="waveform_haptics_fallback_section">Thay bằng rung thường</string>
+    <string name="waveform_haptics_fallback_note">Chuyển rung dạng sóng DualSense của trò chơi thành rung hai mô-tơ mượt mà trên tay cầm không hỗ trợ rung dạng sóng. Cũng phát rung theo âm thanh của PC và được ưu tiên hơn rung theo âm thanh của thiết bị này trên tay cầm. Hãy kết nối lại nếu rung dạng sóng chưa được bật khi bắt đầu stream.</string>
 </resources>

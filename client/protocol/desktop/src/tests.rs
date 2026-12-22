@@ -1462,7 +1462,7 @@ fn controllers_off_with_one_connected_says_where_it_was_turned_off() {
         assert_eq!(
             controllers_notice(&off, &ControllersFrom::Profile("Reise".into()), 1).as_deref(),
             Some(
-                "„Controller“ ist im Profil Reise auf Aus gestellt, daher erreicht kein Controller den PC."
+                "„Controller“ ist im Profil Reise auf „Aus“ gestellt, daher erreicht kein Controller den PC."
             )
         );
     });

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_adaptive_quality">Qualité adaptative</string>
-    <string name="summary_adaptive_quality">Réduit automatiquement la résolution ou les FPS en cas de congestion, décodage lent ou chauffe, puis rétablit. Nécessite la prise en charge de l’hôte ; indisponible avec PyroWave.</string>
+    <string name="summary_adaptive_quality">Baisse automatiquement la résolution ou les FPS quand le réseau sature, que le décodage ralentit ou que l’appareil chauffe, puis les rétablit. Nécessite un hôte compatible ; indisponible avec PyroWave.</string>
     <string name="title_adaptive_quality_min_resolution">Résolution minimale</string>
     <string name="summary_adaptive_quality_min_resolution">Résolution minimale à laquelle Qualité adaptative peut descendre.</string>
     <string name="title_adaptive_quality_min_fps">Fréquence d’images minimale</string>
@@ -10,10 +10,10 @@
     <string name="quality_motion">Préserver la fluidité</string>
     <string name="quality_detail">Préserver les détails</string>
     <string name="quality_battery">Prolonger l’autonomie</string>
-    <string name="quality_use_settings">Utiliser les paramètres de l’appli</string>
+    <string name="quality_use_settings">Utiliser les paramètres de l’application</string>
     <string name="quality_about">Fonctionnement</string>
-    <string name="quality_stream_help">Enregistré pour ce PC. Fluidité baisse d’abord la résolution ; Détails baisse d’abord les FPS. Batterie limite progressivement la charge à 60 FPS maximum et à un côté court de 1080 pixels, dans le respect de vos limites minimales. Le codec, le HDR et le choix d’affichage restent ceux négociés.</string>
-    <string name="quality_unavailable">Qualité adaptative désactivée : ce PC ou cet appareil ne peut pas modifier la résolution et la fréquence d’images en cours de flux.</string>
-    <string name="quality_request_failed">Qualité adaptative arrêtée : le PC n’a pas pu appliquer la nouvelle résolution. Choisissez un autre mode dans le Centre de contrôle.</string>
-    <string name="quality_status">Qualité adaptative : %1$s · %2$d × %3$d · cible %4$d FPS</string>
+    <string name="quality_stream_help">Enregistré pour ce PC. Fluidité baisse d’abord la résolution ; Détails baisse d’abord les FPS. Autonomie limite progressivement la charge à 60 FPS maximum et à un petit côté de 1080 pixels, dans le respect de vos limites minimales. Le codec, le HDR et le choix d’affichage restent ceux négociés.</string>
+    <string name="quality_unavailable">Qualité adaptative désactivée : ce PC ou cet appareil ne peut pas modifier la résolution et la fréquence d’images en cours de stream.</string>
+    <string name="quality_request_failed">Qualité adaptative arrêtée : le PC n’a pas pu appliquer la nouvelle résolution. Choisissez un autre mode dans le Centre de contrôle.</string>
+    <string name="quality_status">Qualité adaptative : %1$s · %2$d × %3$d · cible %4$d FPS</string>
 </resources>

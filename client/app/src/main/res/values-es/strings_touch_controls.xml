@@ -2,15 +2,15 @@
 <resources>
     <string name="touch_layout_kind_button">Botón de teclado o ratón</string>
     <string name="touch_layout_kind_gamepad">Botón del mando</string>
-    <string name="touch_layout_kind_stick">Joystick analógico</string>
+    <string name="touch_layout_kind_stick">Stick analógico</string>
     <string name="touch_layout_kind_trigger">Gatillo analógico</string>
     <string name="touch_layout_kind_dpad">Cruceta</string>
-    <string name="touch_layout_kind_wasd">Joystick WASD (envía teclas)</string>
+    <string name="touch_layout_kind_wasd">Stick WASD (envía teclas)</string>
     <string name="touch_layout_side">Lado</string>
     <string name="touch_layout_side_left">Izquierdo</string>
     <string name="touch_layout_side_right">Derecho</string>
     <string name="touch_layout_floating">Flotante: se centra donde se apoya el pulgar</string>
-    <string name="touch_layout_deadzone">Zona muerta (% del recorrido del joystick, 0–50)</string>
+    <string name="touch_layout_deadzone">Zona muerta (% del recorrido del stick, 0–50)</string>
     <string name="touch_layout_wasd_keys">Teclas para arriba, izquierda, abajo y derecha</string>
     <string name="touch_layout_wasd_help">Cuatro teclas distintas en ese orden, por ejemplo W + A + S + D o UP + LEFT + DOWN + RIGHT.</string>
     <string name="touch_layout_diagonal">Diagonales (grados, 0–90): 0 nunca mantiene dos teclas, 45 da ocho direcciones iguales</string>
@@ -38,12 +38,12 @@
     <string name="touch_layout_skip_no_equivalent">%1$s: Nightjar no tiene un control equivalente (como un área de panel táctil de Artemis)</string>
     <string name="touch_layout_skip_key">%1$s: una tecla, o teclas mezcladas con botones del ratón, que Nightjar no puede enviar</string>
     <string name="touch_layout_skip_custom">%1$s: tecla personalizada; elige su archivo de teclas personalizadas junto con el archivo de diseño</string>
-    <string name="touch_layout_skip_center">%1$s: la tecla central de doble toque del joystick (el joystick se importó como joystick WASD)</string>
+    <string name="touch_layout_skip_center">%1$s: la tecla central de doble toque del stick (el stick se importó como stick WASD)</string>
     <string name="touch_layout_skip_too_many">%1$s: supera el límite de 32 controles</string>
     <string name="touch_layout_skip_size">%1$s: tamaño no válido</string>
     <string name="library_import_controls">Importar controles del juego</string>
     <string name="library_import_controls_note">Diseño de Nightjar, o diseño de teclado y archivo de teclas personalizadas de Artemis</string>
     <string name="library_import_controls_title">Controles para %1$s</string>
     <string name="library_import_controls_replace">¿Sustituir los controles en pantalla de este juego en este PC?</string>
-    <string name="library_import_controls_error">No se ha podido leer el archivo.</string>
+    <string name="library_import_controls_error">No se pudo leer el archivo.</string>
 </resources>

@@ -8,16 +8,16 @@
         <item>Tắt</item>
         <item>Bật</item>
     </string-array>
-    <string name="title_controllers">Tay cầm điều khiển</string>
-    <string name="summary_controllers">Người chơi riêng biệt gán mỗi tay cầm một vị trí riêng. Một người chơi gộp mọi tay cầm vào Người chơi 1; Tắt sẽ vô hiệu hóa đầu vào tay cầm.</string>
+    <string name="title_controllers">Tay cầm</string>
+    <string name="summary_controllers">“Mỗi tay cầm một người chơi” gán cho mỗi tay cầm một chỗ riêng. “Một người chơi” gộp mọi tay cầm vào Người chơi 1; “Tắt” ngừng gửi đầu vào từ tay cầm.</string>
     <string-array name="controllers_names">
         <item>Tắt</item>
         <item>Một người chơi</item>
-        <item>Người chơi riêng biệt</item>
+        <item>Mỗi tay cầm một người chơi</item>
     </string-array>
     <string-array name="mouse_mode_names">
-        <item>Bắt giữ</item>
-        <item>Con trỏ desktop</item>
+        <item>Đã chiếm</item>
+        <item>Con trỏ máy tính</item>
         <item>Tự động</item>
     </string-array>
     <string-array name="start_screen_names">
@@ -26,26 +26,26 @@
         <item>Tiếp tục trò chơi gần nhất</item>
         <item>Một trò chơi đã chọn</item>
     </string-array>
-    <string name="summary_pace_calibration_row">Đo và lưu tốc độ gửi gói PyroWave nhanh nhất mà vẫn an toàn cho mạng của bạn (hữu ích cho bộ chuyển USB Ethernet). Mất 1-3 phút.</string>
-    <string name="summary_network_tests">Kiểm tra độ trễ mạng, dao động, mất gói và tốc độ tải xuống tới PC của bạn.</string>
+    <string name="summary_pace_calibration_row">Đo và lưu tốc độ gửi gói PyroWave cao nhất mà vẫn an toàn cho mạng của bạn (hữu ích cho bộ chuyển USB Ethernet). Mất 1-3 phút.</string>
+    <string name="summary_network_tests">Kiểm tra độ trễ mạng, độ dao động, mất gói và tốc độ tải xuống từ PC của bạn.</string>
     <string name="settings_category_touch_mouse">Cảm ứng &amp; chuột</string>
     <string name="settings_category_connection">Kết nối</string>
     <string name="sharp_color_unavailable_pc">PC này không hỗ trợ màu đầy đủ 4:4:4.</string>
     <string name="sharp_color_unavailable_device">Thiết bị này không hỗ trợ màu đầy đủ 4:4:4.</string>
     <string name="sharp_color_stopped">Màu đầy đủ 4:4:4 đã dừng. Đang kết nối lại ở chế độ màu chuẩn.</string>
-    <string name="sharp_color_hdr_dropped">Đang phát SDR vì PC này không hỗ trợ HDR cùng màu đầy đủ 4:4:4.</string>
-    <string name="hint_show_onscreen_controls">Hiển thị tay cầm cảm ứng để chơi không cần tay cầm thật. Giảm Độ mờ đục để thấy trò chơi rõ hơn.</string>
-    <string name="hint_mouse_speed">Tốc độ con trỏ cho chuột thật. Các chế độ cảm ứng có cài đặt tốc độ riêng.</string>
-    <string name="hint_trackpad_speed">Tốc độ con trỏ và camera trong chế độ cảm ứng Bàn di chuột và bàn di chuột trên màn hình. Cao hơn di chuyển nhanh hơn nhưng kém chi tiết hơn.</string>
+    <string name="sharp_color_hdr_dropped">Đang stream ở SDR vì PC này không hỗ trợ HDR cùng màu đầy đủ 4:4:4.</string>
+    <string name="hint_show_onscreen_controls">Hiển thị tay cầm cảm ứng để chơi mà không cần tay cầm vật lý. Giảm Độ mờ đục để thấy trò chơi rõ hơn.</string>
+    <string name="hint_mouse_speed">Tốc độ con trỏ của chuột vật lý. Các chế độ cảm ứng có cài đặt tốc độ riêng.</string>
+    <string name="hint_trackpad_speed">Tốc độ con trỏ và camera trong các chế độ cảm ứng Bàn di chuột và trên bàn di chuột ảo. Cao hơn thì di chuyển nhanh hơn nhưng kém chính xác hơn.</string>
     <string name="hint_local_cursor_speed">Tốc độ con trỏ trong chế độ cảm ứng Con trỏ cục bộ. Mặc định khớp chuyển động ngón tay theo tỷ lệ 1:1.</string>
     <string name="hint_pc_keyboard_size">Chiều cao bàn phím PC ảo. Lớn hơn cho phím to hơn; nhỏ hơn chừa nhiều không gian hơn cho trò chơi.</string>
-    <string name="hint_pc_keyboard_opacity">Độ trong suốt của bàn phím PC ảo. Giá trị thấp giúp nhìn xuyên thấy trò chơi rõ hơn.</string>
-    <string name="hint_vibrate_osc">Rung khi bấm nút cảm ứng (nếu bật phản hồi chạm của hệ thống) và rung theo trò chơi khi không kết nối tay cầm thật.</string>
+    <string name="hint_pc_keyboard_opacity">Độ mờ đục của bàn phím PC ảo. Giá trị càng thấp càng nhìn rõ trò chơi phía sau.</string>
+    <string name="hint_vibrate_osc">Rung khi nhấn nút cảm ứng (nếu bật phản hồi chạm của hệ thống) và rung theo trò chơi khi không kết nối tay cầm vật lý.</string>
     <string name="hint_show_guide_button">Thêm nút Guide (Home/PS) vào tay cầm trên màn hình.</string>
     <string name="hint_host_audio">Vẫn phát âm thanh trò chơi trên loa của PC song song với thiết bị này.</string>
     <string name="hint_overlay_position">Góc màn hình đặt lớp phủ hiệu năng.</string>
     <string name="summary_reset_all">Đặt lại tất cả cài đặt về mặc định. PC đã ghép đôi, trò chơi, hồ sơ và ngôn ngữ vẫn được giữ nguyên.</string>
-    <string name="stream_controllers_off">Tay cầm điều khiển đang Tắt trong Cài đặt, nên không tay cầm nào đến được PC.</string>
+    <string name="stream_controllers_off">“Tay cầm” đang Tắt trong Cài đặt nên không có tay cầm nào điều khiển được PC.</string>
     <string name="title_compact_overlay_device_info">Pin và đồng hồ trong lớp phủ thu gọn</string>
     <string name="summary_compact_overlay_device_info">Hiển thị phần trăm pin và giờ địa phương trong lớp phủ hiệu năng thu gọn.</string>
 </resources>

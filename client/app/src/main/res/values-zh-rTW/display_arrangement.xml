@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="summary_display_arrangement">選擇串流期間電腦使用實體螢幕或虛擬顯示器，以及螢幕的運作方式。需要電腦支援。</string>
+    <string name="summary_display_arrangement">選擇串流期間電腦使用實體顯示器或虛擬顯示器，以及各顯示器的運作方式。需要電腦支援。</string>
 </resources>

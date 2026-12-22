@@ -7,6 +7,6 @@
     <string name="decoder_setup_rejected">O decodificador de vídeo deste dispositivo (%1$s) não conseguiu iniciar %2$s em %3$dx%4$d a %5$d FPS: %6$s. O PC não é a causa. Em Configurações, tente H.264, uma resolução menor ou uma taxa de quadros menor. Se continuar, use “Informar um problema”.</string>
     <string name="decoder_setup_none">Este dispositivo não tem um decodificador de vídeo para %1$s. Escolha outro codec de vídeo em Configurações.</string>
     <string name="pyrowave_link_notice">PyroWave em %1$dx%2$d a %3$d fps pede %4$d Mbps; isso pode ser mais do que esta conexão transporta (%5$d Mbps). Reduza a resolução ou a taxa de quadros, ou use HEVC ou AV1.</string>
-    <string name="startup_not_started">Não foi possível iniciar a transmissão (erro %1$s). Tente novamente. Se continuar acontecendo, atualize o Nightjar e o app de streaming do PC.</string>
+    <string name="startup_not_started">Não foi possível iniciar a transmissão (erro %1$s). Tente novamente. Se continuar acontecendo, atualize o Nightjar e o app de transmissão do PC.</string>
     <string name="startup_audio_failed">Não foi possível iniciar o áudio neste dispositivo. Verifique a saída de som e tente novamente.</string>
 </resources>

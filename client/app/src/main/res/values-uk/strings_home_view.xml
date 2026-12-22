@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_view">Вигляд</string>
-    <string name="home_view_layout">Розкладка</string>
+    <string name="home_view_layout">Розташування</string>
     <string name="home_view_layout_grid">Сітка</string>
     <string name="home_view_layout_rows">Ряди</string>
     <string name="home_view_layout_list">Список</string>
@@ -29,7 +29,7 @@
     <string name="home_view_group_installation">Встановлення</string>
     <string name="home_view_sort">Сортувати за</string>
     <string name="home_view_sort_title">Назва</string>
-    <string name="home_view_sort_last_played">Остання гра</string>
+    <string name="home_view_sort_last_played">Останній запуск</string>
     <string name="home_view_sort_playtime">Час у грі</string>
     <string name="home_view_order_ascending">За зростанням</string>
     <string name="home_view_order_descending">За спаданням</string>

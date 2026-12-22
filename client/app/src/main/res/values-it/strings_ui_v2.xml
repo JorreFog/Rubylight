@@ -9,9 +9,9 @@
     <string name="stream_presets_help_title">Informazioni sui preset</string>
     <string name="settings_version">Versione %1$s</string>
     <string name="settings_source">Codice sorgente e licenze</string>
-    <string name="settings_support_development">Supporta lo sviluppo</string>
+    <string name="settings_support_development">Sostieni lo sviluppo</string>
     <string name="settings_csv_summary">Esporta gli ultimi risultati del benchmark di latenza in un file CSV.</string>
-    <string name="host_profile_footer">Salva le impostazioni dello stream prima di uscire. La modalità display si salva a parte con Salva modalità display nella relativa finestra. Le modifiche si applicano al prossimo stream.</string>
+    <string name="host_profile_footer">Salva le impostazioni dello stream prima di uscire. La modalità schermo si salva a parte con «Salva modalità schermo» nella relativa finestra. Le modifiche si applicano al prossimo stream.</string>
     <string name="stream_overlay_menu">Overlay</string>
     <string name="stream_bitrate_manual">Imposta bitrate</string>
     <string-array name="stream_preset_names">

@@ -30,8 +30,8 @@
     <string name="wifi_lock_held">ativo</string>
     <string name="wifi_lock_not_held">inativo</string>
     <string name="wifi_lock_unsupported">requer Android 10</string>
-    <string name="wifi_warn_24">Aviso: 2,4 GHz é mais lento e mais congestionado que 5 ou 6 GHz e costuma causar travamentos. Conecte-se à rede de 5 ou 6 GHz do roteador, se houver.</string>
-    <string name="wifi_warn_weak">Sinal fraco: fique mais perto do roteador ou remova o que estiver entre vocês.</string>
+    <string name="wifi_warn_24">Aviso: 2,4 GHz é mais lento e mais congestionado que 5 ou 6 GHz e costuma causar engasgos. Conecte-se à rede de 5 ou 6 GHz do roteador, se houver.</string>
+    <string name="wifi_warn_weak">Sinal fraco: fique mais perto do roteador ou remova o que estiver no caminho.</string>
     <string name="wifi_line_rhythm">Ritmo dos travamentos: a cada %1$s, aproximadamente</string>
     <string name="wifi_period_seconds">%1$d s</string>
     <string name="wifi_period_minutes">%1$s min</string>

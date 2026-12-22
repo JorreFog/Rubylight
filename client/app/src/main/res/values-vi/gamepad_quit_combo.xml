@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_list_gamepad_quit_combo">Phím tắt thoát luồng</string>
-    <string name="summary_list_gamepad_quit_combo">Giữ tổ hợp nút này để thoát luồng mà không cần mở Trung tâm điều khiển. Hãy chọn tổ hợp mà trò chơi của bạn không dùng.</string>
+    <string name="title_list_gamepad_quit_combo">Phím tắt thoát stream</string>
+    <string name="summary_list_gamepad_quit_combo">Giữ tổ hợp nút này để thoát stream mà không cần mở Trung tâm điều khiển. Hãy chọn tổ hợp mà trò chơi của bạn không dùng.</string>
     <string name="gamepad_quit_combo_off">Tắt</string>
     <string name="stream_controller_mouse">Chuột bằng tay cầm</string>
     <string name="title_list_guide_menu_hold">Giữ Guide để mở Trung tâm điều khiển</string>
-    <string name="summary_list_guide_menu_hold">Thời gian giữ nút Guide để mở Trung tâm điều khiển (bấm nhanh sẽ gửi tới PC). Đặt thành Tắt nếu trò chơi dùng thao tác giữ Guide.</string>
+    <string name="summary_list_guide_menu_hold">Thời gian giữ nút Guide để mở Trung tâm điều khiển (nhấn nhanh sẽ gửi tới PC). Đặt thành Tắt nếu trò chơi dùng thao tác giữ Guide.</string>
 </resources>

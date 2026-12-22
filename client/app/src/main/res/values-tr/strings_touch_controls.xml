@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="touch_layout_kind_button">Klavye veya fare düğmesi</string>
-    <string name="touch_layout_kind_gamepad">Oyun kumandası düğmesi</string>
+    <string name="touch_layout_kind_gamepad">Kumanda düğmesi</string>
     <string name="touch_layout_kind_stick">Analog çubuk</string>
     <string name="touch_layout_kind_trigger">Analog tetik</string>
-    <string name="touch_layout_kind_dpad">D-pad</string>
+    <string name="touch_layout_kind_dpad">Yön tuşları</string>
     <string name="touch_layout_kind_wasd">WASD çubuğu (tuş gönderir)</string>
     <string name="touch_layout_side">Taraf</string>
     <string name="touch_layout_side_left">Sol</string>
     <string name="touch_layout_side_right">Sağ</string>
-    <string name="touch_layout_floating">Kayan: başparmağın değdiği yeri merkez alır</string>
+    <string name="touch_layout_floating">Serbest: merkez, başparmağın dokunduğu yer olur</string>
     <string name="touch_layout_deadzone">Ölü bölge (çubuk hareketinin %’si, 0–50)</string>
     <string name="touch_layout_wasd_keys">Yukarı, sol, aşağı ve sağ tuşları</string>
     <string name="touch_layout_wasd_help">Bu sırayla dört farklı tuş, örneğin W + A + S + D veya UP + LEFT + DOWN + RIGHT.</string>

@@ -12,8 +12,8 @@
     <string name="stream_restore_help">Трансляция прервана.\nОткройте список приложений ПК, чтобы продолжить.</string>
     <string name="stream_presets">Пресеты</string>
     <string name="stream_presets_help">Нативный: разрешение и частота обновления экрана с минимальной задержкой.\nПлавный ТВ: разрешение и частота обновления экрана с максимально плавным темпом кадров.\nWi-Fi / В дороге: 2/3 разрешения при 60 FPS для слабой сети.\nЭкономия заряда: 2/3 разрешения при 30 FPS.\nИндивидуальные настройки ПК по-прежнему имеют приоритет.</string>
-    <string name="summary_frame_pacing">Минимальная задержка показывает кадры сразу. Сбалансированно и Максимально плавно ждут обновления экрана ради стабильного движения при чуть большей задержке.</string>
-    <string name="summary_language">Язык интерфейса меню Nightjar.</string>
+    <string name="summary_frame_pacing">«Минимальная задержка» показывает кадры сразу. «Сбалансированно» и «Максимальная плавность» ждут обновления экрана ради более ровного движения при чуть большей задержке.</string>
+    <string name="summary_language">Язык меню Nightjar.</string>
     <string name="overlay_mode_help">«Выкл.» скрывает оверлей. «Компактный» показывает одну строку: отрисованный FPS, время отклика сети (RTT) и потери кадров, за точкой, которая становится жёлтой или красной при проблемах с трансляцией. «Микро» показывает те же три значения без подписей и мелким шрифтом — для оверлея, который всегда включён. «Статистика» показывает измерения трансляции в реальном времени. «Отладка» добавляет перцентили таймингов и диагностику декодера; прокрутите, чтобы увидеть все данные. Это можно изменить и в Центре управления.</string>
     <string name="overlay_statistics">Статистика</string>
     <string name="overlay_debug">Отладка</string>
@@ -29,8 +29,8 @@
     <string name="perf_overlay_presentdrops">Оценка пропусков вывода: %1$s (окно 2 с, до 5 с назад)</string>
     <string name="perf_overlay_frame_pacing">Темп кадров: %1$s мс · джиттер %2$s мс · рывки %3$s%%</string>
     <string name="perf_overlay_frame_pacing_release">Темп кадров (время выдачи): %1$s мс · джиттер %2$s мс · рывки %3$s%%</string>
-    <string name="perf_overlay_frame_pacing_fast">Темп кадров: %1$s мс · джиттер %2$s мс · рывки не измеряются: поток быстрее экрана</string>
-    <string name="perf_overlay_frame_pacing_release_fast">Темп кадров (время выдачи): %1$s мс · джиттер %2$s мс · рывки не измеряются: поток быстрее экрана</string>
+    <string name="perf_overlay_frame_pacing_fast">Темп кадров: %1$s мс · джиттер %2$s мс · рывки не измеряются: трансляция быстрее экрана</string>
+    <string name="perf_overlay_frame_pacing_release_fast">Темп кадров (время выдачи): %1$s мс · джиттер %2$s мс · рывки не измеряются: трансляция быстрее экрана</string>
     <string name="perf_overlay_vsyncs_per_frame">VSync на кадр: %1$s</string>
     <string name="perf_overlay_low_latency">Режим низкой задержки: %1$s</string>
     <string name="perf_overlay_low_latency_android_vendor">Android + производитель чипа</string>
@@ -63,9 +63,9 @@
     <string name="connection_test_stutters">Трансляция будет дёргаться</string>
     <string name="connection_test_step_loss">Сеть теряет данные. Подключите это устройство или ПК кабелем или подойдите ближе к роутеру.</string>
     <string name="connection_test_step_jitter">Задержка постоянно меняется. Подключитесь кабелем или приостановите другие загрузки в этой сети.</string>
-    <string name="connection_test_step_speed">Соединение медленнее, чем нужно для трансляции. Снизьте битрейт в «Настройках».</string>
+    <string name="connection_test_step_speed">Соединение медленнее, чем нужно для трансляции. Снизьте битрейт в настройках.</string>
     <string name="connection_test_good">Подходит для трансляции</string>
-    <string name="stream_device_hot">Это устройство нагрелось и замедляет себя. Более низкая частота кадров или разрешение дадут ему остыть.</string>
+    <string name="stream_device_hot">Это устройство нагрелось и снижает производительность. Уменьшите частоту кадров или разрешение, чтобы оно остыло.</string>
     <string name="perf_overlay_battery">Батарея: %1$s Вт</string>
     <string name="perf_overlay_battery_left">Батарея: %1$s Вт, осталось %2$s</string>
 </resources>

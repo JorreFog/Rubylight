@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="host_permission_names">
-        <item>コントローラ入力</item>
+        <item>コントローラー入力</item>
         <item>タッチ入力</item>
         <item>ペン入力</item>
         <item>マウス入力</item>

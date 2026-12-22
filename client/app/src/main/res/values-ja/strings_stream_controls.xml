@@ -3,7 +3,7 @@
     <string name="stream_touch_mode">タッチモード</string>
     <string name="stream_controls_show">オンスクリーンコントロールを表示</string>
     <string name="stream_controls_hide">オンスクリーンコントロールを非表示</string>
-    <string name="stream_controls_layout">コントローラのレイアウトを編集</string>
+    <string name="stream_controls_layout">コントローラーのレイアウトを編集</string>
     <string name="stream_reconnect">ストリームに再接続</string>
     <string name="stream_reconnecting">実行中のアプリに再接続しています…</string>
     <string name="stream_native_touch_help">タッチで PC を直接操作します。\nキーボードはコントロールセンターから開けます。</string>

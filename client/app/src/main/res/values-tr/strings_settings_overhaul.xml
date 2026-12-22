@@ -11,8 +11,8 @@
     <string name="settings_defaults_scope">Aksi belirtilmedikçe tüm bilgisayarlar ve oyunlar için geçerlidir</string>
     <string name="settings_customize">Tek bir bilgisayar veya oyun için özelleştir</string>
     <string name="settings_only_changes">Yalnızca burada değiştirdiğiniz ayarlar varsayılanların yerini alır.</string>
-    <string name="settings_overrides">İstisnalar ve profiller</string>
-    <string name="settings_reset_overrides">İstisnaları sıfırla</string>
+    <string name="settings_overrides">Özel ayarlar ve profiller</string>
+    <string name="settings_reset_overrides">Özel ayarları sıfırla</string>
     <string name="settings_categories">Kategoriye göre göz at</string>
     <string name="game_uses_defaults">Varsayılan ayarları kullanır</string>
     <string name="game_uses_overrides">Bu oyuna özel ayarlar</string>

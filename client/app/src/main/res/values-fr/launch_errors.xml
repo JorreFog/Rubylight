@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="startup_host_message">Le PC n’a pas pu démarrer ce stream : %1$s (erreur %2$d)</string>
+    <string name="startup_host_message">Le PC n’a pas pu démarrer ce stream : %1$s (erreur %2$d)</string>
     <string name="startup_launch_cancelled">Lancement annulé.</string>
     <string name="startup_confirmation_timed_out">Vous n’avez pas confirmé à temps. Relancez-le.</string>
     <string name="startup_confirmation_rejected">La session du PC a changé avant votre confirmation. Relancez-le.</string>
-    <string name="decoder_setup_rejected">Le décodeur vidéo de cet appareil (%1$s) n’a pas pu démarrer %2$s en %3$dx%4$d à %5$d IPS : %6$s. Le PC n’est pas en cause. Dans les réglages, essayez H.264, une résolution plus basse ou une fréquence d’images plus basse. Si le problème persiste, utilisez « Signaler un problème ».</string>
-    <string name="decoder_setup_none">Cet appareil n’a pas de décodeur vidéo pour %1$s. Choisissez un autre codec vidéo dans les réglages.</string>
-    <string name="pyrowave_link_notice">PyroWave en %1$dx%2$d à %3$d i/s demande %4$d Mbps ; cela peut être plus que ce lien ne porte (%5$d Mbps). Réduisez la résolution ou la fréquence d’images, ou utilisez HEVC ou AV1.</string>
+    <string name="decoder_setup_rejected">Le décodeur vidéo de cet appareil (%1$s) n’a pas pu démarrer %2$s en %3$dx%4$d à %5$d FPS : %6$s. Le PC n’est pas en cause. Dans les paramètres, essayez H.264, une résolution plus basse ou une fréquence d’images plus basse. Si le problème persiste, utilisez « Signaler un problème ».</string>
+    <string name="decoder_setup_none">Cet appareil n’a pas de décodeur vidéo pour %1$s. Choisissez un autre codec vidéo dans les paramètres.</string>
+    <string name="pyrowave_link_notice">PyroWave en %1$dx%2$d à %3$d FPS demande %4$d Mbit/s ; c’est peut-être plus que cette liaison ne peut transporter (%5$d Mbit/s). Réduisez la résolution ou la fréquence d’images, ou utilisez HEVC ou AV1.</string>
     <string name="startup_not_started">Le stream n’a pas pu démarrer (erreur %1$s). Réessayez. Si cela se reproduit, mettez à jour Nightjar et l’application de streaming du PC.</string>
     <string name="startup_audio_failed">Le son n’a pas pu démarrer sur cet appareil. Vérifiez sa sortie audio, puis réessayez.</string>
 </resources>

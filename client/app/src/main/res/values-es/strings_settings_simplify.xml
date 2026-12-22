@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="fps_show_supported">Mostrar solo las velocidades de fotogramas compatibles</string>
+    <string name="fps_show_supported">Mostrar solo las tasas de fotogramas compatibles</string>
     <string name="title_adaptive_quality_setting">Calidad adaptable</string>
     <string name="summary_adaptive_quality_setting">Reduce automáticamente resolución o FPS si la red o el dispositivo van justos, y los restaura al estabilizarse. Requiere soporte en el PC.</string>
     <string name="settings_category_compatibility">Compatibilidad</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_adaptive_quality">Uyarlanabilir kalite</string>
-    <string name="summary_adaptive_quality">Ağ tıkanıklığı, yavaş kod çözme veya ısınma sırasında çözünürlüğü ya da FPS’yi otomatik düşürür, sonra geri yükseltir. Ana cihaz desteği gerekir; PyroWave ile kullanılamaz.</string>
+    <string name="summary_adaptive_quality">Ağ tıkanıklığı, yavaş kod çözme veya ısınma sırasında çözünürlüğü ya da FPS’yi otomatik düşürür, sonra geri yükseltir. Bilgisayar desteği gerekir; PyroWave ile kullanılamaz.</string>
     <string name="title_adaptive_quality_min_resolution">En düşük çözünürlük</string>
     <string name="summary_adaptive_quality_min_resolution">Uyarlanabilir kalitenin düşebileceği en düşük çözünürlük.</string>
     <string name="title_adaptive_quality_min_fps">En düşük kare hızı</string>
@@ -12,7 +12,7 @@
     <string name="quality_battery">Pil ömrünü uzat</string>
     <string name="quality_use_settings">Uygulama ayarlarını kullan</string>
     <string name="quality_about">Nasıl çalışır</string>
-    <string name="quality_stream_help">Bu bilgisayar için kaydedilir. Hareket önce çözünürlüğü, Ayrıntı önce FPS’yi düşürür. Pil, minimum sınırlarınız dahilinde iş yükünü kademeli olarak en fazla 60 FPS ve 1080 piksel kısa kenarla sınırlar. Codec, HDR ve ekran seçimi anlaşıldığı gibi kalır.</string>
+    <string name="quality_stream_help">Bu bilgisayar için kaydedilir. “Hareketi koru” önce çözünürlüğü, “Ayrıntıyı koru” önce FPS’yi düşürür. “Pil ömrünü uzat”, en düşük sınırlarınızın altına inmeden iş yükünü kademeli olarak en fazla 60 FPS ve 1080 piksel kısa kenarla sınırlar. Kodek, HDR ve ekran seçimi yayın başında belirlendiği gibi kalır.</string>
     <string name="quality_unavailable">Uyarlanabilir kalite kapalı: bu bilgisayar veya cihaz yayın sırasında çözünürlüğü ve kare hızını değiştiremiyor.</string>
     <string name="quality_request_failed">Uyarlanabilir kalite durduruldu: bilgisayar yeni çözünürlüğü uygulayamadı. Kontrol Merkezinden başka bir mod seçin.</string>
     <string name="quality_status">Uyarlanabilir kalite: %1$s · %2$d × %3$d · hedef %4$d FPS</string>

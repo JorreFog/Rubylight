@@ -2,13 +2,13 @@
 <resources>
     <string name="frontend_export_menu">Додати ігри до лаунчера</string>
     <string name="frontend_export_roms_title">Виберіть папку ROM</string>
-    <string name="frontend_export_roms_message">Додати ярлики ігор у цю папку для ES-DE або іншого фронтенду.</string>
+    <string name="frontend_export_roms_message">Додати ярлики ігор у цю папку для ES-DE чи іншого лаунчера?</string>
     <string name="frontend_export_esde_title">Виберіть папку ES-DE</string>
-    <string name="frontend_export_esde_message">Додати %1$s і обкладинки ігор в ES-DE?\nПропустіть для інших фронтендів.</string>
+    <string name="frontend_export_esde_message">Додати %1$s і обкладинки ігор в ES-DE?\nПропустіть для інших лаунчерів.</string>
     <string name="frontend_export_pick">Вибрати папку</string>
     <string name="frontend_export_skip">Пропустити</string>
     <string name="frontend_export_no_apps">Спершу відкрийте ігри цього ПК, потім спробуйте ще раз.</string>
-    <string name="frontend_export_no_picker">На цьому пристрої немає засобу вибору папок.</string>
+    <string name="frontend_export_no_picker">На цьому пристрої немає застосунку для вибору папок.</string>
     <string name="frontend_export_working">Додавання ігор…</string>
     <plurals name="frontend_export_done">
         <item quantity="one">Експортовано ігор: %1$d.</item>
@@ -17,20 +17,20 @@
         <item quantity="other">Експортовано ігор: %1$d.</item>
     </plurals>
     <string name="frontend_export_failed">Не вдалося додати ігри.\nВиберіть папку в пам’яті пристрою або на SD-карті.</string>
-    <string name="scut_invalid_entry">Файл гри недоступний.\nЗнову додайте ігри в %1$s.</string>
+    <string name="scut_invalid_entry">Файл гри недоступний.\nДодайте ігри ще раз у %1$s.</string>
     <string name="frontend_export_update">Оновити ігри</string>
-    <string name="frontend_setup_title">Інструкції з налаштування</string>
+    <string name="frontend_setup_title">Як налаштувати</string>
     <string name="frontend_setup_copy">Копіювати команду запуску</string>
-    <string name="frontend_setup_beacon">У Beacon додайте платформу Custom. Виберіть %1$s у Player app та експортовану папку butterpollo у ROMs folder. Додайте .art до розширень. У Advanced виберіть Default для файлів, увімкніть Use custom launch і вставте команду нижче. Збережіть і проскануйте платформу.</string>
+    <string name="frontend_setup_beacon">У Beacon додайте платформу Custom. Виберіть %1$s як Player app, а експортовану папку butterpollo як ROMs folder. Додайте .art до розширень файлів. У розділі Advanced виберіть Default для File handling, увімкніть Use custom launch і вставте команду нижче. Збережіть і проскануйте платформу.</string>
     <string name="frontend_setup_esde">Перезапустіть ES-DE, щоб завантажити систему Nightjar. Якщо ви пропустили папку налаштувань, виберіть її під час наступного експорту, щоб додати систему та кешовані обкладинки.</string>
     <string name="frontend_setup_daijisho">Створіть платформу для файлів .art в експортованій папці butterpollo. Додайте програвач Android з аргументами intent нижче та проскануйте папку.</string>
     <string name="frontend_setup_pegasus">Використовуйте експортовану папку butterpollo і файли .art. Укажіть команду запуску нижче в метаданих колекції.</string>
-    <string name="frontend_sync_title">%1$s · Синхронізується</string>
-    <string name="frontend_sync_stop">Зупинити синхронізацію</string>
-    <string name="frontend_sync_summary">Синхронізується: %1$s</string>
+    <string name="frontend_sync_title">%1$s · Оновлюється автоматично</string>
+    <string name="frontend_sync_stop">Припинити синхронізацію</string>
+    <string name="frontend_sync_summary">Оновлюється автоматично: %1$s</string>
     <string name="frontend_sync_note">%1$s оновлює цю папку, коли змінюються ігри на ПК.</string>
     <string name="frontend_sync_failed">Ігри %1$s для %2$s більше не синхронізуються: папка недоступна. Виберіть її знову в налаштуваннях ПК.</string>
-    <string name="frontend_sync_failed_message">Папка недоступна, тому ці ігри більше не синхронізуються. Виберіть її знову або зупиніть синхронізацію.</string>
+    <string name="frontend_sync_failed_message">Папка недоступна, тому ці ігри більше не синхронізуються. Виберіть її знову або припиніть синхронізацію.</string>
     <string name="frontend_sync_failed_summary">Синхронізацію зупинено, папка недоступна: %1$s</string>
-    <string name="frontend_sync_unavailable">%1$s не може синхронізувати цю папку: доступ до неї дозволено лише цього разу. Виберіть папку на пристрої або SD-картці, щоб вона залишалася актуальною.</string>
+    <string name="frontend_sync_unavailable">%1$s не може синхронізувати цю папку, бо доступ до неї надано лише на один раз. Виберіть папку в пам’яті пристрою або на SD-карті, щоб вона оновлювалася.</string>
 </resources>

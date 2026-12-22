@@ -2,7 +2,7 @@
 <resources>
     <string name="title_network_grace">네트워크 단절 제한 시간</string>
     <string name="summary_network_grace">네트워크가 끊겼을 때 스트림을 종료하기까지 기다리는 시간입니다. 짧은 끊김으로 종료된다면 높이세요. PC 제한 시간도 같아야 합니다.</string>
-    <string name="network_grace_off">끄기(10초)</string>
+    <string name="network_grace_off">사용 안함(10초)</string>
     <string name="network_grace_15">15초</string>
     <string name="network_grace_20">20초</string>
     <string name="network_grace_30">30초</string>

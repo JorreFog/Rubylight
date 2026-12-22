@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_fec_choice">Коррекция ошибок (FEC)</string>
-    <string name="summary_fec_choice">Дополнительные данные для восстановления потерянных пакетов (делят битрейт видео). Попробуйте Автоматически, если картинка часто рассыпается.</string>
+    <string name="summary_fec_choice">Дополнительные данные для восстановления потерянных пакетов (расходуют битрейт видео). Попробуйте «Автоматически», если картинка часто рассыпается.</string>
     <string name="fec_choice_host">Настройка ПК</string>
     <string name="fec_choice_auto">Автоматически</string>
 </resources>

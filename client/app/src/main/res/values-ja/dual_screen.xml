@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_dual_screen">デュアルスクリーンモード</string>
-    <string name="summary_checkbox_dual_screen">接続した2台目の画面にストリームをミラーリングします（音声とコントローラーはメイン画面に残ります）。PC の対応が必要です。</string>
+    <string name="summary_checkbox_dual_screen">接続した 2 つ目の画面にもストリームを映します（音声とコントローラーはメイン画面に残ります）。PC の対応が必要です。</string>
     <string name="title_resolution_screen2">2 つ目の画面の解像度</string>
-    <string name="summary_resolution_screen2">2台目の画面に送信する映像の解像度です。</string>
+    <string name="summary_resolution_screen2">2 つ目の画面に送信する映像の解像度です。</string>
     <string name="resolution_screen2_native">2 つ目の画面の本来のサイズ</string>
     <string name="dual_screen_unavailable">2 つ目の画面を開けませんでした。</string>
 </resources>

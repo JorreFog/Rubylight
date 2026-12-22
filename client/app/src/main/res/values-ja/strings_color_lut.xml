@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="color_lut_title">カラーキャリブレーション (3D LUT)</string>
+    <string name="color_lut_title">カラーキャリブレーション（3D LUT）</string>
     <string name="color_lut_summary">ディスプレイごとに SDR・HDR10 用の Adobe .cube 3D LUT を読み込む</string>
     <string name="color_lut_off">オフ</string>
     <string name="color_lut_disabled">無効</string>
@@ -29,7 +29,7 @@
     <string name="color_lut_reconnect_required">このディスプレイの 3D LUT を適用するにはストリームに再接続してください</string>
     <string name="stream_color_lut">カラー LUT</string>
     <string name="color_lut_gpu_failed_notice">この GPU では 3D LUT キャリブレーションを適用できませんでした</string>
-    <string name="color_lut_direct_fallback_notice">ダイレクト出力への切り替えにより 3D LUT キャリブレーションを一時停止しました</string>
+    <string name="color_lut_direct_fallback_notice">直接出力への切り替えにより 3D LUT キャリブレーションを一時停止しました</string>
     <string name="color_lut_unknown_display">外部ディスプレイを識別できないため、この画面ではカラー LUT キャリブレーションが無効です。</string>
     <string name="color_lut_save_failed">カラー LUT 設定を保存できませんでした</string>
 </resources>

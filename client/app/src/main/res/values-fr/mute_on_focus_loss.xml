@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_on_focus_loss">Couper le son en arrière-plan</string>
-    <string name="summary_checkbox_mute_on_focus_loss">Coupe le son du flux tant qu’une autre app ou fenêtre est au premier plan ; le son revient dès que vous revenez. Activez-le si vous laissez un flux tourner pendant que vous faites autre chose.</string>
+    <string name="summary_checkbox_mute_on_focus_loss">Coupe le son du stream tant qu’une autre application ou fenêtre est au premier plan ; le son revient dès que vous revenez. Activez-le si vous laissez un stream tourner pendant que vous faites autre chose.</string>
 </resources>

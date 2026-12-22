@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pc_problem_picture_stopped">畫面在電腦上停住了，電腦正在重新啟動畫面。如果半分鐘後仍不動，請重新連線。</string>
-    <string name="pc_problem_display_lost">此串流顯示的螢幕在電腦上消失了。電腦正在等它恢復。如果沒有恢復，請重新連線。</string>
+    <string name="pc_problem_picture_stopped">電腦端的畫面停住了，電腦正在讓它重新開始。如果半分鐘後仍不動，請重新連線。</string>
+    <string name="pc_problem_display_lost">電腦上供此串流使用的顯示器消失了。電腦正在等它恢復。如果沒有恢復，請重新連線。</string>
     <string name="pc_problem_sound_stopped">電腦停止傳送聲音。重新連線即可恢復。</string>
     <string name="pc_problem_sound_unavailable">電腦目前無法擷取自己的聲音，因此串流沒有聲音。它會繼續嘗試。如果聲音仍未恢復，請檢查電腦的音訊輸出，然後重新連線。</string>
     <string name="pc_problem_sound_not_connected">此裝置的聲音連線沒有到達電腦。請重新連線。如果仍然沒有聲音，可能是防火牆或 VPN 封鎖了它。</string>
     <string name="pc_problem_controller_driver">電腦的虛擬控制器驅動程式沒有運作，因此遊戲看不到你的控制器。請重新連線。如果沒有用，請在電腦上再次執行串流應用程式的安裝程式，並選取控制器驅動程式。</string>
     <string name="pc_problem_input_not_ready">電腦還沒有準備好接收你的所有操作。如果幾秒後仍是這樣，請重新連線。</string>
-    <string name="pc_problem_input_blocked">電腦上的 Windows 拒絕了你的部分輸入。電腦鎖定或正在要求權限時會出現這種情況。請在電腦上登入或回答提示。</string>
-    <string name="pc_problem_input_not_allowed">電腦忽略了此裝置的部分輸入，因為它的權限不允許。請在電腦上開啟串流應用程式的主控台，在「Devices」中選取此裝置，並允許鍵盤、滑鼠或控制器。然後重新連線。</string>
-    <string name="pc_problem_games_on_monitor">遊戲在電腦自己的螢幕上開啟，而不是在此串流中。請在電腦上開啟串流應用程式的主控台，在「Devices」中選取此裝置，並將「Monitor layout while streaming」設為「Exclusive」。然後重新連線。</string>
+    <string name="pc_problem_input_blocked">電腦上的 Windows 拒絕了你的部分輸入。電腦鎖定或正在要求權限時會出現這種情況。請在電腦上登入或回應提示。</string>
+    <string name="pc_problem_input_not_allowed">電腦忽略了此裝置的部分輸入，因為此裝置的權限不允許。請在電腦上開啟串流應用程式的網頁 UI，在「裝置」中選取此裝置，並允許鍵盤、滑鼠或控制器。然後重新連線。</string>
+    <string name="pc_problem_games_on_monitor">遊戲在電腦自己的顯示器上開啟，而不是在此串流中。請在電腦上開啟串流應用程式的網頁 UI，在「裝置」中選取此裝置，並將「串流時的顯示器配置」設為「獨佔」。然後重新連線。</string>
     <string name="stream_problem_sound_off">此裝置上的串流聲音已關閉。請在「音訊」中重新開啟。</string>
     <string name="stream_problem_device_volume">此裝置的音量為零。調高音量即可聽到串流聲音。</string>
 </resources>

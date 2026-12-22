@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_stream_orientation">螢幕方向</string>
-    <string name="summary_stream_orientation">控制串流期間的螢幕旋轉。自動會將手機鎖定為橫向，並允許平板旋轉。</string>
+    <string name="summary_stream_orientation">控制串流期間的螢幕旋轉。「自動」會將手機鎖定為橫向，並允許平板電腦旋轉。</string>
     <string-array name="stream_orientation_names">
         <item>自動</item>
         <item>橫向</item>
@@ -10,8 +10,8 @@
         <item>反向橫向</item>
         <item>橫向（雙向）</item>
     </string-array>
-    <string name="stream_orientation_scaled">這部電腦在串流期間保持串流形狀，因此畫面會縮放以符合旋轉後的螢幕。</string>
-    <string name="stream_orientation_decoder_limit">此裝置的解碼器不支援旋轉後的尺寸，因此串流保持原有形狀並符合螢幕。</string>
+    <string name="stream_orientation_scaled">這部電腦在串流期間會維持畫面比例，因此畫面會縮放以符合旋轉後的螢幕。</string>
+    <string name="stream_orientation_decoder_limit">此裝置的解碼器不支援旋轉後的尺寸，因此串流維持原本的比例並縮放以符合螢幕。</string>
     <string name="stream_flip_screen">螢幕翻轉 180°</string>
-    <string name="stream_flip_unavailable">視窗模式或外接顯示器上無法翻轉螢幕。</string>
+    <string name="stream_flip_unavailable">視窗模式或外接顯示器模式下無法翻轉螢幕。</string>
 </resources>

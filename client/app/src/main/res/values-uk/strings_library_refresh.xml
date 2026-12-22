@@ -2,7 +2,7 @@
 <resources>
     <string name="library_search">Пошук ігор</string>
     <string name="library_options">Параметри бібліотеки</string>
-    <string name="library_more_for">Інші параметри для %1$s</string>
+    <string name="library_more_for">Більше дій: %1$s</string>
     <string name="library_play">Грати</string>
     <string name="library_open">Відкрити бібліотеку</string>
     <string name="library_loading">Завантаження бібліотеки…</string>
@@ -10,11 +10,11 @@
     <string name="library_retry">Повторити</string>
     <string name="library_show_hidden">Показати приховані ігри</string>
     <string name="library_hide_hidden">Сховати приховані ігри</string>
-    <string name="library_no_matches">Немає ігор, що відповідають запиту.</string>
+    <string name="library_no_matches">За вашим запитом ігор не знайдено.</string>
     <string name="library_clear_search">Очистити пошук</string>
     <string name="library_all_hidden">Усі ігри приховано</string>
-    <string name="library_no_apps">Ще немає спільних програм</string>
-    <string name="library_offline">Цей ПК не в мережі. Збережена бібліотека нікуди не зникла. Підключіться знову, щоб грати.</string>
+    <string name="library_no_apps">ПК ще не показує застосунків</string>
+    <string name="library_offline">Цей ПК не в мережі. Збережена бібліотека досі тут. Щоб грати, підключіться знову.</string>
     <string name="library_hidden_notice">Гру приховано з бібліотеки</string>
     <string name="library_undo">Скасувати</string>
     <plurals name="library_results">
@@ -24,10 +24,10 @@
         <item quantity="other">Ігор: %1$d з %2$d</item>
     </plurals>
     <plurals name="library_showing_hidden">
-        <item quantity="one">%1$d гра · разом із прихованими</item>
-        <item quantity="few">%1$d гри · разом із прихованими</item>
-        <item quantity="many">%1$d ігор · разом із прихованими</item>
-        <item quantity="other">%1$d гри · разом із прихованими</item>
+        <item quantity="one">Ігор: %1$d · разом із прихованими</item>
+        <item quantity="few">Ігор: %1$d · разом із прихованими</item>
+        <item quantity="many">Ігор: %1$d · разом із прихованими</item>
+        <item quantity="other">Ігор: %1$d · разом із прихованими</item>
     </plurals>
-    <string name="library_empty_hint">У програмі для трансляції на ПК додайте гру чи програму, а потім оновіть список тут.</string>
+    <string name="library_empty_hint">Додайте гру чи застосунок у застосунку для трансляції на ПК, а потім оновіть список тут.</string>
 </resources>

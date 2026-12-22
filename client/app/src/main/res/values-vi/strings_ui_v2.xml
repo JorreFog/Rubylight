@@ -5,18 +5,18 @@
     <string name="settings_section_debug">Gỡ lỗi</string>
     <string name="settings_debug_summary">Khắc phục sự cố và chẩn đoán</string>
     <string name="settings_custom">Tùy chỉnh</string>
-    <string name="setting_help">Giới thiệu về %1$s</string>
-    <string name="stream_presets_help_title">Giới thiệu về cấu hình sẵn</string>
+    <string name="setting_help">Về %1$s</string>
+    <string name="stream_presets_help_title">Về các cấu hình sẵn</string>
     <string name="settings_version">Phiên bản %1$s</string>
     <string name="settings_source">Mã nguồn và giấy phép</string>
     <string name="settings_support_development">Hỗ trợ phát triển</string>
     <string name="settings_csv_summary">Xuất kết quả đo độ trễ gần nhất thành tệp CSV.</string>
-    <string name="host_profile_footer">Hãy lưu cài đặt stream trước khi rời đi. Chế độ hiển thị được lưu riêng bằng nút Lưu chế độ hiển thị trong hộp thoại của nó. Thay đổi áp dụng cho stream tiếp theo.</string>
+    <string name="host_profile_footer">Hãy lưu cài đặt stream trước khi rời đi. Chế độ hiển thị được lưu riêng bằng nút Lưu chế độ hiển thị trong hộp thoại Chế độ hiển thị. Thay đổi áp dụng từ stream tiếp theo.</string>
     <string name="stream_overlay_menu">Lớp phủ</string>
     <string name="stream_bitrate_manual">Đặt tốc độ bit</string>
     <string-array name="stream_preset_names">
-        <item>Gốc (khuyên dùng)</item>
-        <item>Hiệu năng tối đa</item>
+        <item>Gốc (đề xuất)</item>
+        <item>Người chơi chuyên sâu</item>
         <item>TV mượt</item>
         <item>Wi-Fi / Đi xa</item>
         <item>Tiết kiệm pin</item>

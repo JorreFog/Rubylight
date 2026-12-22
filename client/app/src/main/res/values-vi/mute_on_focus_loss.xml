@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_on_focus_loss">Tắt tiếng khi ở nền</string>
-    <string name="summary_checkbox_mute_on_focus_loss">Tắt tiếng luồng phát khi một ứng dụng hoặc cửa sổ khác ở phía trước; âm thanh trở lại khi bạn quay lại. Bật nếu bạn để luồng chạy trong khi làm việc khác.</string>
+    <string name="summary_checkbox_mute_on_focus_loss">Tắt tiếng stream khi một ứng dụng hoặc cửa sổ khác ở phía trước; âm thanh có lại khi bạn quay lại. Bật nếu bạn để stream chạy trong lúc làm việc khác.</string>
 </resources>

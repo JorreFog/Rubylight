@@ -26,10 +26,10 @@
     <string name="files_cancelled">Отменено</string>
     <string name="files_upload_name">%1$s → %2$s</string>
     <string name="files_checking">Запрос к ПК…</string>
-    <string name="files_check_failed">Не удалось опросить ПК: %1$s</string>
-    <string name="files_no_upload_permission">Этому устройству нельзя отправлять файлы на этот ПК. На ПК откройте страницу «Devices» в веб-интерфейсе и разрешите ему «Upload files».</string>
-    <string name="files_no_download_permission">Этому устройству нельзя скачивать файлы этого ПК. На ПК откройте страницу «Devices» в веб-интерфейсе и разрешите ему «Download files».</string>
-    <string name="files_off">Передача файлов на этом ПК отключена. Включите её в веб-интерфейсе ПК, в разделе «File transfer».</string>
+    <string name="files_check_failed">Запрос к ПК не удался: %1$s</string>
+    <string name="files_no_upload_permission">Этому устройству нельзя отправлять файлы на этот ПК. На ПК откройте страницу «Устройства» в веб-интерфейсе и разрешите ему «Отправка файлов».</string>
+    <string name="files_no_download_permission">Этому устройству нельзя скачивать файлы этого ПК. На ПК откройте страницу «Устройства» в веб-интерфейсе и разрешите ему «Скачивание файлов».</string>
+    <string name="files_off">Передача файлов на этом ПК отключена. Включите «Передача файлов» в веб-интерфейсе ПК.</string>
     <string name="files_unavailable">Приложение для трансляции на этом ПК не поддерживает передачу файлов.</string>
     <string name="files_no_library">Эта сборка Nightjar не может передавать файлы.</string>
     <string name="files_offline">ПК не в сети.</string>
@@ -37,13 +37,13 @@
     <string name="files_no_pc">Нет сопряжённых ПК в сети. Сначала разбудите один из них или выполните сопряжение в списке ПК.</string>
     <string name="files_waiting_to_send">Файлы ожидают отправки: %1$d. Они уйдут, как только этому устройству разрешат отправлять файлы.</string>
     <plurals name="files_share_refused">
-        <item quantity="one">%1$d общий элемент не отправлен: отправлять можно только файлы другого приложения.</item>
-        <item quantity="few">%1$d общих элемента не отправлены: отправлять можно только файлы другого приложения.</item>
-        <item quantity="many">%1$d общих элементов не отправлено: отправлять можно только файлы другого приложения.</item>
-        <item quantity="other">%1$d общего элемента не отправлено: отправлять можно только файлы другого приложения.</item>
+        <item quantity="one">Не отправлено элементов: %1$d. Отправлять можно только файлы других приложений.</item>
+        <item quantity="few">Не отправлено элементов: %1$d. Отправлять можно только файлы других приложений.</item>
+        <item quantity="many">Не отправлено элементов: %1$d. Отправлять можно только файлы других приложений.</item>
+        <item quantity="other">Не отправлено элементов: %1$d. Отправлять можно только файлы других приложений.</item>
     </plurals>
     <string name="files_size_unknown">%1$s не отправлен: его размер неизвестен.</string>
-    <string name="files_problem_no_permission">У этого устройства нет разрешения; выдайте его в веб-интерфейсе ПК, в разделе «Devices».</string>
+    <string name="files_problem_no_permission">У этого устройства нет разрешения; выдайте его в веб-интерфейсе ПК, в разделе «Устройства».</string>
     <string name="files_problem_transfer_off">Передача файлов на ПК отключена; включите её в его веб-интерфейсе.</string>
     <string name="files_problem_invalid_name">ПК отклонил имя файла.</string>
     <string name="files_problem_interrupted">Отправка прервалась до конца.</string>
@@ -54,8 +54,8 @@
     <string name="files_problem_not_found">Файла больше нет на ПК.</string>
     <string name="files_problem_network">Не удалось подключиться к ПК.</string>
     <string name="files_problem_local">Не удалось прочитать или записать файл на этом устройстве.</string>
-    <string name="files_problem_host">ПК ответил ошибкой.</string>
-    <string name="files_save_lost">Скачивание потерялось, пока было открыто окно сохранения, поэтому ничего не сохранено. Нажмите «Скачать» ещё раз.</string>
+    <string name="files_problem_host">ПК вернул ошибку.</string>
+    <string name="files_save_lost">Скачанный файл потерялся, пока было открыто окно сохранения, поэтому ничего не сохранено. Нажмите «Скачать» ещё раз.</string>
     <string name="files_partial_left">Не удалось удалить незавершённое скачивание: %1$s всё ещё там, куда вы его сохранили, и это не полный файл. Удалите его там.</string>
     <string name="files_running">Идёт передача файлов: %1$d</string>
     <string name="files_busy_other_pc">Файлы ещё передаются с другим ПК. Дождитесь окончания или отмените передачу на странице «Файлы» того ПК, затем повторите попытку.</string>

@@ -15,7 +15,7 @@
     <string name="stream_overlay_menu">Оверлей</string>
     <string name="stream_bitrate_manual">Задать битрейт</string>
     <string-array name="stream_preset_names">
-        <item>Нативный (советуем)</item>
+        <item>Нативный (рекомендуется)</item>
         <item>Энтузиаст</item>
         <item>Плавный ТВ</item>
         <item>Wi-Fi / В дороге</item>

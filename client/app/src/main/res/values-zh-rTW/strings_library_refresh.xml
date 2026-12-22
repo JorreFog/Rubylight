@@ -9,7 +9,7 @@
     <string name="library_refresh">重新整理遊戲庫</string>
     <string name="library_retry">再試一次</string>
     <string name="library_show_hidden">顯示隱藏的遊戲</string>
-    <string name="library_hide_hidden">隱藏已隱藏的遊戲</string>
+    <string name="library_hide_hidden">不顯示隱藏的遊戲</string>
     <string name="library_no_matches">沒有符合搜尋條件的遊戲。</string>
     <string name="library_clear_search">清除搜尋</string>
     <string name="library_all_hidden">所有遊戲都已隱藏</string>

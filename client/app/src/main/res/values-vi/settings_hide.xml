@@ -2,7 +2,7 @@
 <resources>
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">Hiện cài đặt gỡ lỗi</string>
-    <string name="summary_show_debug_settings">Hiện mục Gỡ lỗi để khắc phục sự cố và đo hiệu năng. Mọi cài đặt Gỡ lỗi đã thay đổi vẫn hiện ngay cả khi tắt.</string>
+    <string name="summary_show_debug_settings">Hiện mục Gỡ lỗi để khắc phục sự cố và đo hiệu năng. Những cài đặt Gỡ lỗi bạn đã thay đổi vẫn hiện ngay cả khi tắt tùy chọn này.</string>
     <string name="tag_unused_no_touchpad">Không dùng: chưa kết nối bàn di chuột</string>
     <string name="tag_unused_no_mouse">Không dùng: chưa kết nối chuột</string>
     <string name="tag_unused_no_mouse_or_touchpad">Không dùng: chưa kết nối chuột hoặc bàn di chuột</string>

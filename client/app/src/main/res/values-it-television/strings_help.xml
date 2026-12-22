@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A TV is driven with a remote or a gamepad: select, never tap. -->
 <resources>
-    <string name="help_connect_body">Nightjar trasmette in streaming da qualsiasi app di streaming compatibile con Moonlight in esecuzione sul PC. Avviala e tieni entrambi i dispositivi sulla stessa rete: il PC comparirà nell’elenco. Se non compare, seleziona Aggiungi PC e inserisci l’indirizzo IP del PC. Se ancora non riesce a connettersi, consenti l’app di streaming nel firewall del PC.</string>
-    <string name="help_pairing_body">Seleziona il PC e lascia il PIN sullo schermo. Inserisci quel PIN nelle impostazioni o nell’interfaccia web del PC. Se il PC ha autorizzazioni per dispositivo, consenti a questo dispositivo di elencare e avviare le app.</string>
+    <string name="help_connect_body">Nightjar riceve lo stream da qualsiasi app di streaming compatibile con Moonlight in esecuzione sul PC. Avviala e tieni entrambi i dispositivi sulla stessa rete: il PC comparirà nell’elenco. Se non compare, seleziona Aggiungi PC e inserisci l’indirizzo IP del PC. Se ancora non riesce a connettersi, consenti l’app di streaming nel firewall del PC.</string>
+    <string name="help_pairing_body">Seleziona il PC e lascia il PIN sullo schermo. Inserisci quel PIN nelle impostazioni o nell’interfaccia web del PC. Se il PC ha autorizzazioni per i singoli dispositivi, consenti a questo dispositivo di elencare e avviare le app.</string>
 </resources>

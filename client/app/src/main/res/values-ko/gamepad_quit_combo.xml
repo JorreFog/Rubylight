@@ -2,8 +2,8 @@
 <resources>
     <string name="title_list_gamepad_quit_combo">스트림 종료 단축키</string>
     <string name="summary_list_gamepad_quit_combo">제어 센터를 열지 않고 스트림을 종료할 때 길게 누르는 버튼 조합입니다. 게임에서 쓰지 않는 조합을 선택하세요.</string>
-    <string name="gamepad_quit_combo_off">끔</string>
+    <string name="gamepad_quit_combo_off">사용 안함</string>
     <string name="stream_controller_mouse">컨트롤러 마우스</string>
-    <string name="title_list_guide_menu_hold">제어 센터 열기 Guide 길게 누르기</string>
-    <string name="summary_list_guide_menu_hold">제어 센터를 열기 위해 Guide 버튼을 길게 누르는 시간입니다(짧게 누르면 PC로 전달). 게임에서 Guide 길게 누르기를 쓴다면 끄세요.</string>
+    <string name="title_list_guide_menu_hold">제어 센터를 여는 Guide 길게 누르기</string>
+    <string name="summary_list_guide_menu_hold">제어 센터를 열기 위해 Guide 버튼을 누르고 있어야 하는 시간입니다(짧게 누르면 PC로 전달). 게임에서 Guide 길게 누르기를 쓴다면 ‘사용 안함’으로 설정하세요.</string>
 </resources>

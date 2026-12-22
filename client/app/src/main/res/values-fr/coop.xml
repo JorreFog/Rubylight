@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="host_menu_coop">Rejoindre le co-op</string>
+    <string name="host_menu_coop">Rejoindre la coop</string>
     <string name="host_menu_coop_note">Prendre une place de joueur libre</string>
-    <string name="coop_title">Co-op sur %1$s</string>
-    <string name="coop_loading">Demande de ses sessions co-op à %1$s…</string>
-    <string name="coop_none">Aucune session co-op n’est en cours. Lancez « &lt;jeu&gt; (Co-op) » depuis la bibliothèque, et d’autres appareils pourront la rejoindre ici.</string>
+    <string name="coop_title">Coop sur %1$s</string>
+    <string name="coop_loading">Recherche des sessions coop sur %1$s…</string>
+    <string name="coop_none">Aucune session coop n’est en cours. Lancez « &lt;jeu&gt; (Co-op) » depuis la bibliothèque : d’autres appareils pourront la rejoindre ici.</string>
     <string name="coop_status">État</string>
     <string name="coop_phase_starting">Démarrage</string>
     <string name="coop_phase_running">En cours</string>
@@ -31,13 +31,13 @@
     <string name="coop_return_note">Joueur %1$d</string>
     <string name="coop_refresh">Vérifier à nouveau</string>
     <string name="coop_joining">Connexion à %1$s…</string>
-    <string name="coop_unavailable_no_reason">Le PC ne peut pas lancer de sessions co-op pour le moment.</string>
-    <string name="coop_problem_permission">« Can join co-op games » est désactivé pour cet appareil</string>
-    <string name="coop_problem_refused">%1$s a refusé la connexion</string>
-    <string name="coop_problem_gone">La session co-op n’existe plus</string>
-    <string name="coop_problem_busy">Le co-op est occupé sur %1$s</string>
-    <string name="coop_problem_unavailable">Le co-op n’est pas disponible sur %1$s</string>
+    <string name="coop_unavailable_no_reason">Le PC ne peut pas lancer de sessions coop pour le moment.</string>
+    <string name="coop_problem_permission">« Peut rejoindre des parties coop » est désactivé pour cet appareil</string>
+    <string name="coop_problem_refused">%1$s ne vous a pas laissé rejoindre la session</string>
+    <string name="coop_problem_gone">La session coop n’existe plus</string>
+    <string name="coop_problem_busy">La coop est occupée sur %1$s</string>
+    <string name="coop_problem_unavailable">La coop n’est pas disponible sur %1$s</string>
     <string name="coop_problem_unreachable">Impossible de joindre %1$s</string>
-    <string name="coop_problem_other">Échec du co-op</string>
+    <string name="coop_problem_other">Échec de la coop</string>
     <string name="coop_problem_no_message">Le PC n’a donné aucune raison (HTTP %1$d).</string>
 </resources>

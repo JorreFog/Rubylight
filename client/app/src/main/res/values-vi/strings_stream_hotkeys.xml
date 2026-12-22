@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_hotkeys_title">Phím tắt luồng</string>
-    <string name="stream_hotkeys_summary">Phím tắt cục bộ của Nightjar khi đang truyền phát (như mở Trung tâm điều khiển). Đổi phím tắt nào trùng với trò chơi.</string>
+    <string name="stream_hotkeys_title">Phím tắt stream</string>
+    <string name="stream_hotkeys_summary">Phím tắt của Nightjar trên thiết bị này trong khi stream (như mở Trung tâm điều khiển). Hãy đổi phím tắt nào trùng với trò chơi.</string>
     <string name="stream_hotkey_change">Đổi</string>
     <string name="stream_hotkey_off">Tắt</string>
     <string name="stream_hotkey_reset">Đặt lại</string>
@@ -9,8 +9,8 @@
     <string name="stream_hotkey_taken">Đã dùng cho %1$s</string>
     <string name="stream_hotkey_length">Dùng từ 2 đến 4 phím.</string>
     <string name="stream_hotkey_modifier">Dùng Ctrl, Alt hoặc Shift, không dùng phím Windows.</string>
-    <string name="stream_hotkey_one_key">Dùng một phím ngoài Ctrl, Alt và Shift.</string>
-    <string name="stream_hotkey_reserved">Windows giữ tổ hợp này.</string>
+    <string name="stream_hotkey_one_key">Dùng thêm đúng một phím ngoài Ctrl, Alt và Shift.</string>
+    <string name="stream_hotkey_reserved">Windows dùng riêng tổ hợp phím này.</string>
     <string name="stream_hotkey_typing">Tổ hợp này dùng để gõ chữ.</string>
     <!-- Key names in a chord, as desktop Nightjar's tables say them (a desktop test compares them). -->
     <string name="key_cap_ctrl">Ctrl</string>
@@ -20,12 +20,12 @@
     <string name="stream_hotkey_unsupported">Phím không được hỗ trợ: %1$s</string>
     <string name="stream_hotkey_repeated">Phím bị lặp: %1$s</string>
     <string name="stream_hotkey_action_quit">Ngắt kết nối</string>
-    <string name="stream_hotkey_action_capture">Nhả hoặc chiếm đầu vào</string>
+    <string name="stream_hotkey_action_capture">Nhả hoặc chiếm chuột và bàn phím</string>
     <string name="stream_hotkey_action_overlay">Lớp phủ hiệu năng</string>
     <string name="stream_hotkey_action_stream_menu">Trung tâm điều khiển</string>
     <string name="stream_hotkey_action_cursor">Hiện hoặc ẩn con trỏ</string>
     <string name="stream_hotkey_action_mouse_mode">Chuyển chế độ chuột</string>
     <string name="stream_hotkey_action_mouse_mode_lock">Khóa hoặc mở khóa chế độ chuột</string>
     <string name="stream_hotkey_moved">%1$s giờ là %2$s</string>
-    <string name="stream_hotkeys_unavailable">Không dùng được phím tắt luồng: %1$s</string>
+    <string name="stream_hotkeys_unavailable">Không dùng được phím tắt stream: %1$s</string>
 </resources>

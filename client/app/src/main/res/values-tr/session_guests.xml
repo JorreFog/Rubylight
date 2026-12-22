@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guests_join">Katıl</string>
-    <string name="guests_wants_to_join">%1$s oyununa katılmak istiyor</string>
+    <string name="guests_wants_to_join">%1$s oyununuza katılmak istiyor</string>
     <string name="guests_let_in">İçeri al</string>
     <string name="guests_deny">Reddet</string>
     <string name="guests_title">Konuklar</string>
-    <string name="guests_none">Oyununa henüz kimse katılmadı</string>
+    <string name="guests_none">Oyununuza henüz kimse katılmadı</string>
     <string name="guests_view">Yalnızca izle</string>
     <string name="guests_controller">Kumanda</string>
     <string name="guests_keyboard_mouse">Kumanda, klavye ve fare</string>
@@ -16,15 +16,15 @@
     <string name="guests_kick">Çıkar</string>
     <string name="guests_block">Engelle</string>
     <string name="guests_failed">Konuklar değiştirilemedi</string>
-    <string name="guest_denied">Oynayan kişi seni içeri almadı. Ona sor, sonra tekrar dene.</string>
-    <string name="guest_unanswered">Katılma isteğine kimse yanıt vermedi. Oynayan kişiden kendi cihazında “İçeri al” seçeneğini seçmesini iste, sonra tekrar dene.</string>
-    <string name="guest_full">Bu oyunda başka bir konuk için yer yok. Biri ayrıldığında tekrar dene.</string>
-    <string name="guest_game_ended">Oyun sona erdi. Bu bilgisayarda biri oynadığında yeniden katılabilirsin.</string>
-    <string name="guest_blocked">Oynayan kişi bu cihazı bu oyun için engelledi. Başka bir oyun başlattığında yeniden sorabilirsin.</string>
-    <string name="guest_removed">Oynayan kişi seni oyundan çıkardı. Yeniden katılmadan önce ona sor.</string>
-    <string name="guest_time_ended">Konuk olarak süren doldu. Oynayan kişiden seni yeniden içeri almasını iste.</string>
-    <string name="guest_nothing_to_join">Yalnızca birinin bu bilgisayarda oynadığı bir oyuna katılabilirsin. Bir oyun başlatılmasını iste, sonra onu buradan seç.</string>
-    <string name="guest_waiting">Oynayan kişinin seni içeri alması bekleniyor…</string>
+    <string name="guest_denied">Oynayan kişi sizi içeri almadı. Kendisine sorun, sonra tekrar deneyin.</string>
+    <string name="guest_unanswered">Katılma isteğinize kimse yanıt vermedi. Oynayan kişiden kendi cihazında “İçeri al” seçeneğini seçmesini isteyin, sonra tekrar deneyin.</string>
+    <string name="guest_full">Bu oyunda başka bir konuk için yer yok. Biri ayrıldığında tekrar deneyin.</string>
+    <string name="guest_game_ended">Oyun sona erdi. Bu bilgisayarda biri oynadığında yeniden katılabilirsiniz.</string>
+    <string name="guest_blocked">Oynayan kişi bu cihazı bu oyun için engelledi. Başka bir oyun başlattığında yeniden sorabilirsiniz.</string>
+    <string name="guest_removed">Oynayan kişi sizi oyundan çıkardı. Yeniden katılmadan önce kendisine sorun.</string>
+    <string name="guest_time_ended">Konukluk süreniz doldu. Oynayan kişiden sizi yeniden içeri almasını isteyin.</string>
+    <string name="guest_nothing_to_join">Yalnızca birinin bu bilgisayarda oynadığı bir oyuna katılabilirsiniz. Birinden oyun başlatmasını isteyin, sonra oyunu buradan seçin.</string>
+    <string name="guest_waiting">Oynayan kişinin sizi içeri alması bekleniyor…</string>
     <string name="session_error_permission">Bu cihazın buna izni yok. İzinleri, bilgisayarın web arayüzündeki Cihazlar sayfasındadır.</string>
     <string name="session_error_no_session">Bilgisayarda artık çalışan bir oyun yok.</string>
     <string name="session_error_not_owner">Bunu yalnızca oynayan cihaz ya da ana makine denetimi olan bir cihaz yapabilir.</string>

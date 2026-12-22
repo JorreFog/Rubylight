@@ -3,14 +3,14 @@
     <string name="stream_touch_off_help">Dokunma kapalı. Kontrol Merkezi için geri kaydırın veya Geri’ye basın.</string>
     <string name="title_local_cursor_speed">Yerel imleç hızı</string>
     <string name="title_trackpad_acceleration">Trackpad ivmesi</string>
-    <string name="summary_trackpad_acceleration">Yavaş kaydırmalar hassas nişan alır, hızlı kaydırmalar daha uzağa gider. 1:1 hareket için kapatın; sonraki akışta uygulanır.</string>
+    <string name="summary_trackpad_acceleration">Yavaş kaydırmalar hassas nişan alır, hızlı kaydırmalar daha uzağa gider. 1:1 hareket için kapatın; sonraki yayında uygulanır.</string>
     <string-array name="trackpad_acceleration_curve_names">
         <item>@string/settings_choice_off</item>
         <item>Hafif</item>
         <item>Orta</item>
         <item>Güçlü</item>
     </string-array>
-    <string name="title_trackpad_momentum">Trackpad hızlı kaydırma ivmesi</string>
+    <string name="title_trackpad_momentum">Trackpad’de imleç süzülmesi</string>
     <string name="summary_trackpad_momentum">Hızlı bir kaydırmadan sonra imlecin kısaca süzülmesini sağlar; anında durdurmak için yeniden dokunun. Trackpad ve Yerel imleç modlarında geçerlidir.</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
@@ -19,7 +19,7 @@
         <item>Uzun</item>
     </string-array>
     <string name="title_trackpad_area">Trackpad alanı</string>
-    <string name="summary_trackpad_area">Trackpad ve Yerel imleç hareketlerine yanıt veren ekran bölgesi. Diğer başparmağınızı rahatça dinlendirmek için tek bir yarıyı seçin.</string>
+    <string name="summary_trackpad_area">Trackpad ve Yerel imleç hareketlerine yanıt veren ekran bölgesi. Diğer başparmağınızı rahatça dinlendirmek için ekranın bir yarısını seçin.</string>
     <string-array name="trackpad_area_names">
         <item>Tam ekran</item>
         <item>Sağ yarı</item>
@@ -28,7 +28,7 @@
         <item>Üst yarı</item>
     </string-array>
     <string name="title_three_finger_tap">Üç parmakla dokunma</string>
-    <string name="summary_three_finger_tap">Hızlı üç parmak dokunuşu eylemi: Android klavyesi, PC klavyesi (F tuşları/Ctrl/Win ile), Klavye ve fare paneli, Orta tıklama veya Kapalı.</string>
+    <string name="summary_three_finger_tap">Hızlı üç parmak dokunuşu eylemi: Android klavyesi, bilgisayar klavyesi (F tuşları/Ctrl/Win ile), Klavye ve fare paneli, Orta tıklama veya Kapalı.</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
         <item>Orta tıklama</item>
@@ -38,7 +38,7 @@
     </string-array>
     <string name="stream_cursor_shape_rejected">Nightjar bilgisayarın imleç şeklini çizemiyor, bu yüzden varsayılan oku gösteriyor.</string>
     <string name="title_four_finger_tap">Dört parmakla dokunma</string>
-    <string name="summary_four_finger_tap">Hızlı dört parmak dokunuşu eylemi: Android klavyesi, PC klavyesi (F tuşları/Ctrl/Win ile), Klavye ve fare paneli, Orta tıklama veya Kapalı.</string>
+    <string name="summary_four_finger_tap">Hızlı dört parmak dokunuşu eylemi: Android klavyesi, bilgisayar klavyesi (F tuşları/Ctrl/Win ile), Klavye ve fare paneli, Orta tıklama veya Kapalı.</string>
     <string name="title_multi_touch_finger_taps">Çoklu dokunma modunda parmak dokunuşları</string>
     <string name="title_finger_tap_on_cancel">İptal edilen çok parmaklı dokunuşları kurtar</string>
     <string name="summary_finger_tap_on_cancel">Android hareketi erken iptal etse bile üç ve dört parmak dokunuş eylemlerini tetikler. Yalnızca çok parmaklı dokunuşlar algılanmıyorsa açın.</string>

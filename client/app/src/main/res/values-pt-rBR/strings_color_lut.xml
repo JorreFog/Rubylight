@@ -3,7 +3,7 @@
     <string name="color_lut_title">Calibração de cores (LUT 3D)</string>
     <string name="color_lut_summary">Importar LUTs 3D Adobe .cube por tela para calibração de cores SDR e HDR10</string>
     <string name="color_lut_off">Desativado</string>
-    <string name="color_lut_disabled">Desabilitado</string>
+    <string name="color_lut_disabled">Desativado</string>
     <string name="color_lut_display_header">Tela: %1$s</string>
     <string name="color_lut_explanation">Importe arquivos LUT 3D Adobe .cube separados (até 65×65×65) para SDR e HDR10 nesta tela. Aplicado após o mapeamento de tons, redimensionamento e Frame Warp; as sobreposições permanecem intactas.</string>
     <string name="color_lut_inherited_note">Usando a calibração genérica da tela integrada até que você importe uma LUT para esta tela específica.</string>
@@ -30,6 +30,6 @@
     <string name="stream_color_lut">LUT de cores</string>
     <string name="color_lut_gpu_failed_notice">Não foi possível aplicar a calibração LUT 3D nesta GPU</string>
     <string name="color_lut_direct_fallback_notice">Calibração LUT 3D pausada após alternar para saída direta</string>
-    <string name="color_lut_unknown_display">A identidade da tela externa está indisponível; a calibração LUT de cor está desativada nesta tela.</string>
-    <string name="color_lut_save_failed">Não foi possível salvar as configurações da LUT de cor</string>
+    <string name="color_lut_unknown_display">A identidade da tela externa está indisponível; a calibração com LUT de cores está desativada nesta tela.</string>
+    <string name="color_lut_save_failed">Não foi possível salvar as configurações da LUT de cores</string>
 </resources>

@@ -4,7 +4,7 @@
     <string name="host_profile_status_custom">Đưa mọi giá trị về cài đặt cho tất cả PC.</string>
     <string name="host_profile_width">Chiều rộng</string>
     <string name="host_profile_height">Chiều cao</string>
-    <string name="host_profile_native">Kích thước màn hình (theo màn hình này)</string>
+    <string name="host_profile_native">Kích thước màn hình (theo thiết bị này)</string>
     <string name="host_profile_refresh">Tốc độ khung hình (FPS)</string>
     <string name="host_profile_bitrate">Tốc độ bit (Mbps)</string>
     <string name="host_profile_scale">Độ phân giải kết xuất trên PC (%)</string>

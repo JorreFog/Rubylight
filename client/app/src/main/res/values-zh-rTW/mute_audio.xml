@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_audio">靜音</string>
-    <string name="summary_checkbox_mute_audio">將此裝置的串流播放靜音，同時維持麥克風轉送與電腦音訊運作。</string>
+    <string name="summary_checkbox_mute_audio">將此裝置上的串流播放靜音，但麥克風轉送與電腦音訊仍照常運作。</string>
 </resources>

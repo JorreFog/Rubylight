@@ -3,7 +3,7 @@
     <string name="host_feature_permissions">Permisos del dispositivo</string>
     <string name="host_feature_otp_pairing">Vinculación con PIN de un solo uso</string>
     <string name="host_feature_clipboard">Portapapeles</string>
-    <string name="host_feature_server_commands">Comandos del servidor</string>
+    <string name="host_feature_server_commands">Comandos del PC</string>
     <string name="host_feature_virtual_display">Pantalla virtual</string>
     <string name="host_feature_virtual_display_hdr">Pantalla virtual HDR</string>
     <string name="host_feature_display_modes">Modos de pantalla del PC</string>
@@ -27,13 +27,13 @@
     <string name="host_feature_reason_no_commands">Añade comandos en la interfaz web del PC</string>
     <string name="host_feature_reason_virtual_display_off">Activa la pantalla virtual en la interfaz web del PC</string>
     <string name="host_feature_reason_virtual_display_driver">El controlador de pantalla virtual del PC no está listo</string>
-    <string name="host_feature_reason_hardware_metrics_off">Activa las métricas de hardware en la interfaz web del PC</string>
+    <string name="host_feature_reason_hardware_metrics_off">Activa las métricas del hardware en la interfaz web del PC</string>
     <string name="host_feature_reason_sleep_permission">Este dispositivo no tiene permiso para suspender el PC</string>
     <string name="host_feature_reason_restart_shutdown_permission">Este dispositivo no puede reiniciar ni apagar el PC</string>
-    <string name="host_feature_reason_pairing_approve_permission">Requiere «Approve new devices» en Devices del PC</string>
+    <string name="host_feature_reason_pairing_approve_permission">Requiere «Aprobar dispositivos nuevos» en «Dispositivos» en el PC</string>
     <string name="host_feature_reason_file_permission">Sin acceso a archivos: actívalo en la interfaz web del PC</string>
-    <string name="host_feature_reason_usb_permission">Sin dispositivos USB: actívalos en la interfaz web del PC</string>
-    <string name="host_feature_reason_folder_permission">Sin carpetas compartidas: actívalas en la web del servidor</string>
+    <string name="host_feature_reason_usb_permission">Sin acceso USB: actívalo en la interfaz web del PC</string>
+    <string name="host_feature_reason_folder_permission">Sin acceso a carpetas: actívalo en la interfaz web</string>
     <string name="host_feature_unknown">Se aplica si el PC lo admite</string>
     <string name="host_details_software_apollo">Aplicación de transmisión compatible con Apollo</string>
     <string name="host_details_software_vibepollo">Aplicación de transmisión compatible con Vibepollo</string>

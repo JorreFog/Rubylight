@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tag_unused_without_any">Nie używane bez: %1$s lub %2$s</string>
-    <string name="tag_unused_without">Nie używane bez: %1$s</string>
+    <string name="tag_unused_without_any">Nieużywane bez: %1$s lub %2$s</string>
+    <string name="tag_unused_without">Nieużywane bez: %1$s</string>
 </resources>

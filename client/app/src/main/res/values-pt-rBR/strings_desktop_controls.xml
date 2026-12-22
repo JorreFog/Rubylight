@@ -4,7 +4,7 @@
     <string name="desktop_controls_open">Teclado e mouse</string>
     <string name="desktop_controls_close">Ocultar teclado e mouse</string>
     <string name="desktop_controls_keyboard">Teclado</string>
-    <string name="desktop_controls_trackpad">Touchpad</string>
+    <string name="desktop_controls_trackpad">Trackpad</string>
     <string name="desktop_controls_combined">Combinado</string>
     <string name="desktop_controls_customize">Personalizar controles da área de trabalho</string>
     <string name="desktop_controls_hide">Ocultar controles da área de trabalho</string>
@@ -16,7 +16,7 @@
     <string name="desktop_controls_system_keyboard">Teclado do sistema</string>
     <string name="desktop_controls_pad_hint">Mover · Toque para clicar\nDois dedos para rolar ou clicar com o botão direito</string>
     <string name="desktop_controls_pad_no_tap">Mover · Dois dedos para rolar\nUse os botões do mouse para clicar</string>
-    <string name="desktop_controls_pad_accessibility">Touchpad. Mova um dedo para mover o ponteiro. Mova dois dedos para rolar. Toque com dois dedos para clicar com o botão direito.</string>
+    <string name="desktop_controls_pad_accessibility">Trackpad. Mova um dedo para mover o ponteiro. Mova dois dedos para rolar. Toque com dois dedos para clicar com o botão direito.</string>
     <string name="desktop_controls_left_button">Clique esquerdo</string>
     <string name="desktop_controls_right_button">Clique direito</string>
     <string name="desktop_controls_middle_button">Clique do meio</string>
@@ -26,7 +26,7 @@
     <string name="desktop_controls_panel_height">Altura do painel: %1$d dp</string>
     <string name="desktop_controls_opacity">Opacidade do fundo: %1$d%%</string>
     <string name="desktop_controls_speed">Velocidade do ponteiro: %1$d%%</string>
-    <string name="desktop_controls_left_handed">Touchpad à esquerda em layouts largos</string>
+    <string name="desktop_controls_left_handed">Trackpad à esquerda em layouts largos</string>
     <string name="desktop_controls_natural_scroll">Rolagem natural</string>
     <string name="desktop_controls_tap_to_click">Toque para clicar</string>
     <string name="desktop_controls_mouse_buttons">Mostrar botões do mouse</string>

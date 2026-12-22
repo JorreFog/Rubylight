@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_auto_bitrate_help">Bitrate automatisch anpassen.\nGilt für diesen PC; manuelle Werte schalten sie aus.</string>
+    <string name="stream_auto_bitrate_help">Passt die Bitrate an deine Verbindung an.\nGilt für diesen PC; manuelle Werte schalten das aus.</string>
     <string name="stream_pyrowave_bitrate_help">PyroWave-Automatik für diesen PC.\nManuelle Bitrate schaltet sie aus.</string>
     <string name="stream_auto_bitrate_failed">Bitrate vorübergehend nicht aktualisierbar. Ein neuer Versuch erfolgt automatisch.</string>
     <string name="stream_auto_bitrate_unavailable">Dieser PC meldet seine Stream-Bitrate nicht. Adaptive Bitrate ist für diesen Stream aus.</string>
@@ -9,7 +9,7 @@
     <string name="stream_host_abr_failed">Der PC hat seine automatische Bitrate nicht gestartet: %1$s</string>
     <string name="title_auto_bitrate">Adaptive Bitrate</string>
     <string name="title_thermal_protection">Überhitzungsschutz</string>
-    <string name="dialog_thermal_protection">Senkt Bitrate und Auflösung, wenn dieses Gerät heiß wird (erfordert Adaptive Bitrate Aggressiv oder Adaptive Qualität). Aktivieren, wenn dein Gerät überhitzt.</string>
+    <string name="dialog_thermal_protection">Senkt Bitrate und Auflösung, wenn dieses Gerät heiß wird (erfordert Adaptive Bitrate auf „Aggressiv“ oder Adaptive Qualität). Aktivieren, wenn dein Gerät überhitzt.</string>
     <string name="title_automatic_bitrate">Automatische Bitrate</string>
     <string name="dialog_automatic_bitrate">Wählt automatisch eine passende Bitrate für Auflösung, Bildrate und Codec. Ausschalten für eine eigene Bitrate.</string>
 </resources>

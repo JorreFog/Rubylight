@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="startup_host_message">El PC no ha podido iniciar esta transmisión: %1$s (error %2$d)</string>
+    <string name="startup_host_message">El PC no pudo iniciar esta transmisión: %1$s (error %2$d)</string>
     <string name="startup_launch_cancelled">Inicio cancelado.</string>
     <string name="startup_confirmation_timed_out">No has confirmado a tiempo. Vuelve a iniciarlo.</string>
     <string name="startup_confirmation_rejected">La sesión del PC cambió antes de que confirmaras. Vuelve a iniciarlo.</string>
     <string name="decoder_setup_rejected">El decodificador de vídeo de este dispositivo (%1$s) no pudo iniciar %2$s a %3$dx%4$d y %5$d FPS: %6$s. La causa no es el PC. En Ajustes, prueba H.264, una resolución más baja o menos fotogramas por segundo. Si sigue ocurriendo, usa «Informar de un problema».</string>
     <string name="decoder_setup_none">Este dispositivo no tiene un decodificador de vídeo para %1$s. Elige otro códec de vídeo en Ajustes.</string>
-    <string name="pyrowave_link_notice">PyroWave a %1$dx%2$d y %3$d fps pide %4$d Mbps; puede ser más de lo que este enlace soporta (%5$d Mbps). Baja la resolución o la frecuencia de imágenes, o usa HEVC o AV1.</string>
+    <string name="pyrowave_link_notice">PyroWave a %1$dx%2$d y %3$d fps pide %4$d Mbps; puede ser más de lo que este enlace soporta (%5$d Mbps). Baja la resolución o la tasa de fotogramas, o usa HEVC o AV1.</string>
     <string name="startup_not_started">No se pudo iniciar la transmisión (error %1$s). Inténtalo de nuevo. Si sigue ocurriendo, actualiza Nightjar y la aplicación de transmisión del PC.</string>
     <string name="startup_audio_failed">No se pudo iniciar el audio en este dispositivo. Comprueba su salida de sonido y vuelve a intentarlo.</string>
 </resources>

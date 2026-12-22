@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_fec_choice">오류 정정 (FEC)</string>
+    <string name="title_fec_choice">오류 정정(FEC)</string>
     <string name="summary_fec_choice">손실된 패킷을 복구하기 위해 추가 복구 데이터를 전송합니다(영상 비트레이트 일부 사용). 화면이 자주 깨지면 자동을 사용해 보세요.</string>
     <string name="fec_choice_host">PC 설정</string>
     <string name="fec_choice_auto">자동</string>

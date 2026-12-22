@@ -7,7 +7,7 @@
     <string name="host_details_state">Połączenie</string>
     <string name="host_details_pairing">Parowanie</string>
     <string name="host_details_paired">Sparowany</string>
-    <string name="host_details_not_paired">Nie sparowano</string>
+    <string name="host_details_not_paired">Niesparowany</string>
     <string name="host_details_running">Uruchomiona aplikacja</string>
     <string name="host_details_running_none">Brak</string>
     <string name="host_details_running_app">Aplikacja %1$d</string>

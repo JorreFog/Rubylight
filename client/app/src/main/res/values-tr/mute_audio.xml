@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_audio">Sesi kapat</string>
-    <string name="summary_checkbox_mute_audio">Mikrofon yönlendirmeyi ve bilgisayar sesini etkin tutarken bu cihazdaki akış sesini kapatır.</string>
+    <string name="summary_checkbox_mute_audio">Mikrofon yönlendirmeyi ve bilgisayar sesini etkin tutarken bu cihazdaki yayın sesini kapatır.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_rumble_feel">振動</string>
-    <string name="summary_list_rumble_feel">振動の強さを調整します。標準はゲーム本来の振動、強めは小型モーター向けに弱い振動を補強、控えめは強い振動を和らげます。</string>
+    <string name="summary_list_rumble_feel">振動の強さを調整します。「標準」はゲーム本来の振動、「強め」は小型モーター向けに弱い振動を強くし、「控えめ」は激しい振動を和らげます。</string>
     <string name="rumble_feel_standard">標準</string>
     <string name="rumble_feel_strong">強め</string>
     <string name="rumble_feel_subtle">控えめ</string>

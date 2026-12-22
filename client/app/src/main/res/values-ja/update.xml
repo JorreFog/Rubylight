@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="host_update_available">Rubylight %1$s に更新できます</string>
-    <string name="host_update_stream_notice">Rubylight %1$s が利用可能です。PC の Web UI の「Settings」から更新してください。</string>
+    <string name="host_update_stream_notice">Rubylight %1$s が利用可能です。PC のウェブ UI の「設定」から更新してください。</string>
     <string name="update_stream_notice">Nightjar %1$s が利用可能です。Nightjar の設定を開いて更新してください。</string>
     <string name="title_check_updates">アップデートを自動で確認</string>
-    <string name="summary_check_updates">起動時に更新を自動確認します（自動でインストールは行いません）。</string>
+    <string name="summary_check_updates">起動時にアップデートを自動で確認します。自動でインストールされることはありません。</string>
     <string name="title_check_updates_now">今すぐアップデートを確認</string>
     <string name="summary_check_updates_now">新しい Nightjar のリリースがないか今すぐ確認します。</string>
     <string name="update_up_to_date">最新バージョンです</string>
@@ -15,24 +15,24 @@
     <string name="update_action_later">後で</string>
     <string name="update_action_skip">このバージョンをスキップ</string>
     <string name="update_allow_title">インストールを許可</string>
-    <string name="update_allow_message">このアプリがアップデートをインストールするには、Androidでの許可が必要です。許可をオンにして戻り、もう一度「アップデート」をタップしてください。</string>
+    <string name="update_allow_message">このアプリがアップデートをインストールするには、Android での許可が必要です。許可をオンにして戻り、もう一度「アップデート」をタップしてください。</string>
     <string name="update_allow_open">設定を開く</string>
     <string name="update_downloading_title">バージョン %1$s をダウンロード中</string>
     <string name="update_downloading">ダウンロードを開始しています…</string>
     <string name="update_progress">%1$s / %2$s</string>
     <string name="update_error_title">アップデートに失敗しました</string>
-    <string name="update_error_no_apk">このリリースには、この端末向けのダウンロードがありません。</string>
+    <string name="update_error_no_apk">このリリースには、このデバイス向けのダウンロードがありません。</string>
     <string name="update_error_no_checksums">このリリースにはチェックサムファイルがないため、ダウンロードを検証できません。何もインストールされていません。</string>
     <string name="update_error_checksum_missing">チェックサムファイルにこのダウンロードが記載されていません。何もインストールされていません。</string>
     <string name="update_error_checksum_mismatch">ダウンロードがチェックサムと一致しないため削除しました。何もインストールされていません。</string>
     <string name="update_error_download">ダウンロードに失敗しました。接続を確認して、もう一度お試しください。</string>
     <string name="update_error_install_start">アップデートを開始できませんでした。</string>
     <string name="update_error_install">アップデートをインストールできませんでした: %1$s</string>
-    <string name="update_error_install_blocked">Androidがインストール画面を開きませんでした。もう一度アップデートをお試しください。</string>
+    <string name="update_error_install_blocked">Android がインストール画面を開きませんでした。もう一度アップデートをお試しください。</string>
     <string name="host_update_pill">%1$s に更新</string>
     <string name="host_update_pill_a11y">%1$s のストリーミングアプリを %2$s に更新</string>
-    <string name="host_update_stream_notice_in_app">Rubylight %1$s が利用可能です。コントロールセンターまたはPCカードから更新できます。</string>
+    <string name="host_update_stream_notice_in_app">Rubylight %1$s が利用可能です。コントロールセンターまたは PC のカードから更新できます。</string>
     <string name="host_update_stream_action">ホストを %1$s に更新</string>
-    <string name="host_update_stream_detail">ストリームを終了してPCのストリーミングアプリを再起動します</string>
-    <string name="host_update_stream_confirm">ストリームを終了し、PCのストリーミングアプリを再起動してバージョン %1$s をインストールします。</string>
+    <string name="host_update_stream_detail">ストリームを終了して PC のストリーミングアプリを再起動します</string>
+    <string name="host_update_stream_confirm">ストリームを終了し、PC のストリーミングアプリを再起動してバージョン %1$s をインストールします。</string>
 </resources>

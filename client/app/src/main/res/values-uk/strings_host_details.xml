@@ -7,7 +7,7 @@
     <string name="host_details_state">З’єднання</string>
     <string name="host_details_pairing">Сполучення</string>
     <string name="host_details_paired">Сполучено</string>
-    <string name="host_details_not_paired">Не спарено</string>
+    <string name="host_details_not_paired">Не сполучено</string>
     <string name="host_details_running">Запущений застосунок</string>
     <string name="host_details_running_none">Немає</string>
     <string name="host_details_running_app">Застосунок %1$d</string>

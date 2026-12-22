@@ -2,14 +2,14 @@
 <resources>
     <string name="addpc_scan_qr">QR-Code scannen</string>
     <string name="addpc_scan_code">Kopplungscode scannen</string>
-    <string name="addpc_qr_hint">Zeige den Kopplungs-QR-Code auf der Geräteseite des PCs an und scanne ihn, um den PC gleich hinzuzufügen und zu koppeln.</string>
+    <string name="addpc_qr_hint">Zeige am PC auf der Seite „Geräte“ den Kopplungs-QR-Code an und scanne ihn, um den PC in einem Schritt hinzuzufügen und zu koppeln.</string>
     <string name="addpc_qr_invalid">Das ist kein gültiger Kopplungscode. Zeige am PC einen neuen QR-Code an und scanne ihn erneut.</string>
     <string name="addpc_link_ended">Android hat diesen Bildschirm neu gestartet, bevor er fertig war. Wenn der PC nicht in deiner Liste steht, öffne den Link erneut oder scanne einen neuen QR-Code.</string>
     <string name="pair_link_address">Adresse: %1$s</string>
     <string name="addpc_qr_camera_denied">Zum Scannen braucht die App die Kamera. Erlaube sie in den Android-Einstellungen dieser App oder gib die Adresse des PCs ein.</string>
     <string name="addpc_qr_paired">PC hinzugefügt und gekoppelt</string>
     <string name="qr_scan_title">QR-Code des PCs scannen</string>
-    <string name="qr_scan_help">Richte die Kamera auf den QR-Code auf der Geräteseite des PCs.</string>
+    <string name="qr_scan_help">Richte die Kamera auf den QR-Code auf der Seite „Geräte“ des PCs.</string>
     <string name="qr_scan_not_pairing">Dieser QR-Code ist kein Kopplungscode eines PCs.</string>
     <string name="qr_scan_camera_failed">Die Kamera konnte nicht starten. Gib stattdessen die Adresse des PCs ein.</string>
     <string name="pair_qr_cert_mismatch">Das Zertifikat dieses PCs passt nicht zum QR-Code, daher hat Nightjar nicht gekoppelt. Scanne nur Codes, die dein eigener PC anzeigt.</string>

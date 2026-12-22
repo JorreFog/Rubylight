@@ -64,11 +64,11 @@
     <!-- tv-redesign-5 -->
     <string name="console_detail_installed">Zainstalowana</string>
     <string name="console_wake_and_play">Wybudź komputer i graj</string>
-    <string name="console_wake_waiting">Czekam, aż %1$s się wybudzi…</string>
-    <string name="console_wake_timeout">%1$s nie wybudził się na czas. Sprawdź, czy Wake-on-LAN jest skonfigurowany, i spróbuj ponownie.</string>
+    <string name="console_wake_waiting">Oczekiwanie na wybudzenie: %1$s…</string>
+    <string name="console_wake_timeout">%1$s nie wybudził się na czas. Sprawdź, czy funkcja Wake-on-LAN jest skonfigurowana, i spróbuj ponownie.</string>
     <string name="console_choose_pc">Na którym komputerze grać?</string>
     <string name="pc_status_online">Online</string>
-    <string name="pc_status_not_paired">Nie sparowano</string>
+    <string name="pc_status_not_paired">Niesparowany</string>
     <string name="pc_action_wake">Wybudź</string>
     <string name="console_filter_only_pc">Pokaż tylko ten komputer na ekranie Start</string>
     <string name="console_filter_all_pcs">Pokaż wszystkie komputery na ekranie Start</string>

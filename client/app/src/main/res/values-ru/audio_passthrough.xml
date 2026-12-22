@@ -2,8 +2,8 @@
 <resources>
     <string name="title_checkbox_audio_passthrough">Сквозной вывод звука</string>
     <string name="summary_checkbox_audio_passthrough">Отправлять нативный Dolby или многоканальный PCM напрямую на совместимые ТВ, саундбары или ресиверы. Dolby добавляет до ~30 мс задержки; требует поддержки ПК.</string>
-    <string name="title_list_audio_passthrough_format">Формат сквозной передачи</string>
-    <string name="summary_list_audio_passthrough_format">В автоматическом режиме предпочтение отдаётся PCM. Выберите Dolby для стерео или 5.1 в следующем сеансе. Если формат недоступен, будет использован Opus.</string>
+    <string name="title_list_audio_passthrough_format">Формат сквозного вывода</string>
+    <string name="summary_list_audio_passthrough_format">«Автоматически» предпочитает PCM. Выберите Dolby для стерео или 5.1 в следующей трансляции; если формат недоступен, используется Opus.</string>
     <string name="audio_passthrough_auto">Автоматически</string>
     <string name="audio_passthrough_ac3">Только Dolby Digital (AC3)</string>
     <string name="audio_passthrough_eac3">Только Dolby Digital Plus (E-AC3)</string>

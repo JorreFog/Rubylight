@@ -11,7 +11,7 @@
     <string name="overlay_opacity_section">불투명도</string>
     <string name="overlay_compact_waiting">영상 대기 중</string>
     <string name="link_notice_lowered">PC가 비트레이트를 %1$s Mbps로 낮췄습니다: 네트워크</string>
-    <string name="link_notice_keep">PC가 비트레이트를 %1$s Mbps로 낮췄습니다. 비트레이트를 유지하려면 제어 센터를 열고 “내 비트레이트 유지”를 켜세요.</string>
+    <string name="link_notice_keep">PC가 비트레이트를 %1$s Mbps로 낮췄습니다. 비트레이트를 유지하려면 제어 센터를 열고 ‘내 비트레이트 유지’를 켜세요.</string>
     <string name="link_notice_lowered_only">PC가 네트워크 때문에 비트레이트를 %1$s Mbps로 낮췄습니다.</string>
     <string name="stream_keep_bitrate">내 비트레이트 유지</string>
     <string name="stream_keep_bitrate_off">다음 스트림부터 PC가 결정합니다. 이 스트림은 비트레이트를 유지합니다.</string>
@@ -46,7 +46,7 @@
     <string name="stream_menu_hint_or">%1$s 또는 %2$s</string>
     <string name="stream_menu_hint_list">%1$s, %2$s</string>
     <string name="stream_menu_hint_close">탭하여 닫기</string>
-    <string name="stream_h264_decoder_missing">이 기기는 스트리밍에 필요한 H.264 동영상 하드웨어 디코딩을 지원하지 않습니다.</string>
+    <string name="stream_h264_decoder_missing">이 기기는 스트리밍에 필요한 H.264 영상 하드웨어 디코딩을 지원하지 않습니다.</string>
     <string name="perf_overlay_vrr">패널: %1$.2f Hz · 렌더링: %2$.2f Hz · VRR: %3$s</string>
     <string name="perf_overlay_vrr_max_hz">최대 Hz</string>
     <string name="sheet_back">뒤로</string>
@@ -92,7 +92,7 @@
     <string name="stream_diagnostics">스트림 및 기기 진단</string>
     <string name="diagnostics_copy">진단 복사</string>
     <string name="diagnostics_copied">진단을 복사했습니다</string>
-    <string name="stream_leave_and_quit">연결 해제 및 종료</string>
+    <string name="stream_leave_and_quit">연결 끊고 종료</string>
     <string name="stream_leave_and_quit_confirm">연결을 끊으면 게임이 종료되도록 설정되어 있습니다. 저장하지 않은 진행 상황은 사라집니다.</string>
     <string name="stream_privacy_curtain">프라이버시 커튼</string>
     <string name="stream_privacy_curtain_off">사용 안함</string>
@@ -102,14 +102,14 @@
     <string name="stream_privacy_curtain_changed">프라이버시 커튼: %1$s</string>
     <string name="stream_privacy_curtain_unavailable">지금은 프라이버시 커튼을 변경할 수 없습니다.</string>
     <string name="stream_privacy_curtain_failed">프라이버시 커튼을 업데이트할 수 없습니다: %1$s</string>
-    <string name="stream_audio_volume">스트림 볼륨</string>
+    <string name="stream_audio_volume">스트림 음량</string>
     <string name="stream_audio_mute">오디오 음소거</string>
     <string name="stream_audio_muted">음소거됨</string>
     <string name="stream_audio_volume_percent">%1$d%%</string>
     <string name="stream_switch_display">디스플레이 전환</string>
     <string name="stream_switch_display_item">디스플레이 %1$d</string>
     <string name="stream_switch_display_item_res">디스플레이 %1$d · %2$d × %3$d</string>
-    <string name="stream_switch_display_primary">기본</string>
+    <string name="stream_switch_display_primary">주 디스플레이</string>
     <string name="stream_switch_display_active">활성</string>
     <string name="stream_switch_display_done">%1$s(으)로 전환했습니다</string>
     <string name="stream_switch_display_failed">디스플레이를 전환할 수 없습니다: %1$s</string>
@@ -127,10 +127,10 @@
     <string name="dvr_clips_saved">Movies/Nightjar에 저장됨: %1$s</string>
     <string name="dvr_clips_share_title">클립 공유</string>
     <string name="dvr_clips_delete">클립 삭제</string>
-    <string name="dvr_clips_delete_confirm">%2$s에서 %1$s을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="dvr_clips_delete_confirm">%2$s에서 %1$s을(를) 삭제할까요? 이 작업은 되돌릴 수 없습니다.</string>
     <string name="dvr_clips_deleted">클립 삭제됨</string>
-    <string name="dvr_clips_delete_permission">클립을 삭제하려면 PC에서 이 기기의 호스트 제어를 켜세요.</string>
-    <string name="dvr_clips_load_more">더 로드</string>
+    <string name="dvr_clips_delete_permission">클립을 삭제하려면 PC에서 이 기기의 ‘호스트 제어’를 켜세요.</string>
+    <string name="dvr_clips_load_more">더 불러오기</string>
     <string name="dvr_clips_kind_replay">리플레이</string>
     <string name="dvr_clips_kind_manual">녹화</string>
     <string name="dvr_clips_recovered">복구됨</string>
@@ -138,7 +138,7 @@
     <string name="dvr_clips_download_failed">클립을 저장할 수 없습니다: %1$s</string>
     <string name="dvr_clips_delete_failed">클립을 삭제할 수 없습니다: %1$s</string>
     <string name="dvr_clips_no_share_app">이 동영상을 공유할 수 있는 앱을 찾지 못했습니다.</string>
-    <string name="stream_privacy_curtain_unread">읽기 실패 · 재시도</string>
+    <string name="stream_privacy_curtain_unread">읽기 실패 · 다시 시도</string>
     <string name="stream_audio_passthrough_volume">패스스루</string>
     <string name="dvr_clips_downloading_progress">%1$s 다운로드 중… %2$d%% (%3$s / %4$s)</string>
     <string name="dvr_clips_cancelling">취소 중…</string>

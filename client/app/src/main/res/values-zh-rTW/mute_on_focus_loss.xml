@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_checkbox_mute_on_focus_loss">背景時靜音</string>
-    <string name="summary_checkbox_mute_on_focus_loss">其他應用程式或視窗位於前景時將串流靜音；切回後聲音立即恢復。如果你在串流執行時去做別的事，請開啟。</string>
+    <string name="title_checkbox_mute_on_focus_loss">在背景時靜音</string>
+    <string name="summary_checkbox_mute_on_focus_loss">其他應用程式或視窗位於前景時將串流靜音；切回後聲音便會恢復。如果你會讓串流繼續執行並同時做其他事，請開啟。</string>
 </resources>

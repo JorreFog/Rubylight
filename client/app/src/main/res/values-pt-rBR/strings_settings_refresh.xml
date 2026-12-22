@@ -7,11 +7,11 @@
     <string name="settings_search_breadcrumb">%1$s · %2$s</string>
     <plurals name="settings_search_count">
         <item quantity="one">%d configuração encontrada</item>
-        <item quantity="many">%d de configurações encontradas</item>
+        <item quantity="many">%d configurações encontradas</item>
         <item quantity="other">%d configurações encontradas</item>
     </plurals>
     <string name="settings_profile_saved_context">As alterações valem para este PC depois que você salvar.</string>
     <string name="settings_profile_unsaved_context">Alterações não salvas para este PC</string>
     <string name="settings_profile_reset_message">Usar os padrões de todos os PCs. Salve para aplicar esta alteração a este PC.</string>
-    <string name="settings_profile_display_immediate">O modo de exibição é salvo separadamente na caixa de diálogo dele.</string>
+    <string name="settings_profile_display_immediate">O modo de tela é salvo separadamente na caixa de diálogo dele.</string>
 </resources>

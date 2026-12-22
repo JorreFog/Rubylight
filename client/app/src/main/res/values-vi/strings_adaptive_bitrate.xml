@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_auto_bitrate_help">Điều chỉnh tốc độ bit theo kết nối của bạn.\nĐược lưu cho PC này; thay đổi thủ công sẽ tắt tính năng này.</string>
+    <string name="stream_auto_bitrate_help">Điều chỉnh tốc độ bit theo kết nối của bạn.\nĐược lưu cho PC này; nếu bạn đổi thủ công, tính năng này sẽ tắt.</string>
     <string name="stream_pyrowave_bitrate_help">Tự động điều chỉnh PyroWave cho PC này.\nĐặt tốc độ bit thủ công sẽ tắt tính năng này.</string>
     <string name="stream_auto_bitrate_failed">Tạm thời không cập nhật được tốc độ bit. Đang tự động thử lại.</string>
-    <string name="stream_auto_bitrate_unavailable">PC này không báo cáo tốc độ bit của luồng. Tốc độ bit thích ứng đã tắt cho luồng này.</string>
+    <string name="stream_auto_bitrate_unavailable">PC này không báo cáo tốc độ bit của stream. Tốc độ bit thích ứng đã tắt cho stream này.</string>
     <string name="stream_auto_bitrate_status">Tốc độ bit hiện tại: %1$.1f Mbps</string>
     <string name="stream_bitrate_busy">PC đang bận. Hãy thử lại sau giây lát.</string>
     <string name="stream_host_abr_failed">PC không bật tốc độ bit tự động: %1$s</string>
     <string name="title_auto_bitrate">Tốc độ bit thích ứng</string>
-    <string name="title_thermal_protection">Bảo vệ nhiệt</string>
-    <string name="dialog_thermal_protection">Giảm tốc độ bit và độ phân giải khi thiết bị nóng (cần Tốc độ bit thích ứng Tích cực hoặc Chất lượng thích ứng). Bật nếu thiết bị quá nhiệt.</string>
+    <string name="title_thermal_protection">Chống quá nhiệt</string>
+    <string name="dialog_thermal_protection">Giảm tốc độ bit và độ phân giải khi thiết bị nóng (cần “Tốc độ bit thích ứng” ở mức “Tích cực” hoặc “Chất lượng thích ứng”). Bật nếu thiết bị hay quá nóng.</string>
     <string name="title_automatic_bitrate">Tốc độ bit tự động</string>
-    <string name="dialog_automatic_bitrate">Tự động chọn tốc độ bit phù hợp với độ phân giải, tốc độ khung hình và bộ mã hóa. Tắt để tự đặt tốc độ bit.</string>
+    <string name="dialog_automatic_bitrate">Tự động chọn tốc độ bit phù hợp với độ phân giải, tốc độ khung hình và codec. Tắt để tự đặt tốc độ bit.</string>
 </resources>

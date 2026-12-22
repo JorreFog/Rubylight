@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_input_only_any_host">Solo entrada en cualquier PC</string>
-    <string name="summary_checkbox_input_only_any_host">Permite sesiones solo de entrada en PC sin entrada remota nativa usando una transmisión en segundo plano mínima (&lt;1 Mbps).</string>
+    <string name="summary_checkbox_input_only_any_host">Permite sesiones solo de entrada en los PC sin entrada remota nativa usando una transmisión en segundo plano mínima (&lt;1 Mbps).</string>
     <string name="input_only_start">Solo entrada</string>
     <string name="input_only_small_stream_note">El vídeo se sigue transmitiendo al tamaño mínimo, unos %1$.1f Mbit/s (%2$d MB por hora), pero no se muestra</string>
     <string name="input_only_reason_input_permission">Permite la entrada de este dispositivo en el PC</string>

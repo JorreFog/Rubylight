@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="host_display_menu">PC-Anzeigemodus</string>
+    <string name="host_display_menu">PC-Displaymodus</string>
     <string name="host_display_controls_virtual">Durch den PC-Displaymodus festgelegt: %1$s</string>
     <string name="host_display_title">Display an %1$s</string>
     <string name="host_display_default">PC-Einstellung nutzen</string>
-    <string name="host_display_exclusive">Exklusiv — nur virtuelles Display (PC-Monitore aus)</string>
-    <string name="host_display_extended_primary">Erweitern — virtuelles Display zum Hauptdisplay machen</string>
-    <string name="host_display_extended">Erweitern — PC-Display als Hauptdisplay behalten</string>
-    <string name="host_display_extended_isolated">Erweitert und getrennt — PC bleibt Hauptdisplay</string>
-    <string name="host_display_extended_primary_isolated">Erweitert und getrennt — virtuelles Hauptdisplay</string>
+    <string name="host_display_exclusive">Exklusiv – nur virtuelles Display (PC-Monitore aus)</string>
+    <string name="host_display_extended_primary">Erweitern – virtuelles Display zum Hauptdisplay machen</string>
+    <string name="host_display_extended">Erweitern – PC-Display als Hauptdisplay behalten</string>
+    <string name="host_display_extended_isolated">Erweitert und getrennt – PC bleibt Hauptdisplay</string>
+    <string name="host_display_extended_primary_isolated">Erweitert und getrennt – virtuelles Hauptdisplay</string>
     <string name="host_display_physical">Physisches Display (kein virtuelles Display)</string>
     <string name="host_display_save">Displaymodus speichern</string>
-    <string name="host_display_explanation">Wähle einen Modus und tippe auf Displaymodus speichern; Änderungen gelten ab dem nächsten Stream.\n\nPC-Einstellung nutzen folgt der Host-Konfiguration. Exklusiv schaltet physische Monitore während des Streams aus. Erweitern lässt physische Monitore an; wähle, ob das virtuelle Display oder dein PC-Monitor das Hauptdisplay ist (wo Spiele öffnen). Getrennte Modi platzieren das virtuelle Display außerhalb der Cursor-Reichweite. Physisches Display streamt deinen Monitor direkt.\n\nErfordert Host-Unterstützung; bei anderen PCs steuert Virtuelles Display dieses Verhalten.</string>
+    <string name="host_display_explanation">Wähle einen Modus und tippe auf „Displaymodus speichern“; Änderungen gelten ab dem nächsten Stream.\n\n„PC-Einstellung nutzen“ folgt der Konfiguration des Hosts. „Exklusiv“ schaltet die physischen Monitore während des Streams aus. „Erweitern“ lässt sie an; wähle, ob das virtuelle Display oder dein PC-Monitor das Hauptdisplay ist (dort öffnen sich Spiele). Bei den getrennten Modi liegt das virtuelle Display außerhalb der Reichweite des Mauszeigers. „Physisches Display“ streamt deinen Monitor direkt.\n\nErfordert Host-Unterstützung; bei anderen PCs regelt „Virtuelles Display“ dieses Verhalten.</string>
     <string name="host_administration_menu">Web-UI des PCs öffnen</string>
     <string name="host_administration_help">Verwalte Apps, gekoppelte Geräte und Streaming-Einstellungen des PCs in seiner Web-UI. Melde dich mit dem eigenen Konto der Web-UI an; die Kopplung meldet dich dort nicht an. Für Fernzugriff muss der Port der Web-UI erreichbar sein.\n\n%1$s</string>
     <string name="host_administration_open">Im Browser öffnen</string>

@@ -9,7 +9,7 @@
         <item>开启</item>
     </string-array>
     <string name="title_controllers">手柄</string>
-    <string name="summary_controllers">独立玩家会为每个手柄分配独立槽位。单人玩家将所有手柄合并为玩家 1；关闭则禁用手柄输入。</string>
+    <string name="summary_controllers">“独立玩家”会为每个手柄分配独立的玩家位。“单人玩家”将所有手柄合并为玩家 1；“关闭”会停用手柄输入。</string>
     <string-array name="controllers_names">
         <item>关闭</item>
         <item>单人玩家</item>
@@ -26,7 +26,7 @@
         <item>继续上次的游戏</item>
         <item>选定的游戏</item>
     </string-array>
-    <string name="summary_pace_calibration_row">测量并保存适合你网络的最快安全 PyroWave 发包速率（适合 USB 网卡扩展坞）。耗时 1-3 分钟。</string>
+    <string name="summary_pace_calibration_row">测量并保存适合你网络的最快安全 PyroWave 发包速率（对 USB 以太网扩展坞很有用）。耗时 1-3 分钟。</string>
     <string name="summary_network_tests">测试与电脑之间的网络延迟、抖动、丢包率和下载速度。</string>
     <string name="settings_category_touch_mouse">触控和鼠标</string>
     <string name="settings_category_connection">连接</string>
@@ -34,18 +34,18 @@
     <string name="sharp_color_unavailable_device">此设备不支持 4:4:4 全色彩。</string>
     <string name="sharp_color_stopped">4:4:4 全色彩已停止，正在以标准色彩重新连接。</string>
     <string name="sharp_color_hdr_dropped">由于此电脑不支持在 4:4:4 全色彩下使用 HDR，已改用 SDR 串流。</string>
-    <string name="hint_show_onscreen_controls">显示虚拟触控手柄浮层，无需实体手柄即可游玩。调低不透明度可看清更多游戏画面。</string>
+    <string name="hint_show_onscreen_controls">显示虚拟手柄，没有实体手柄也能玩。调低不透明度可看清更多游戏画面。</string>
     <string name="hint_mouse_speed">实体鼠标的光标速度。触控模式有独立的速度设置。</string>
-    <string name="hint_trackpad_speed">触控板模式和屏幕触控板下的指针与视角速度。越高移动越快，但精细度降低。</string>
+    <string name="hint_trackpad_speed">触控板模式和虚拟手柄触控板的指针与视角速度。越高移动越快，但精细度降低。</string>
     <string name="hint_local_cursor_speed">本地光标触控模式下的指针速度。默认与手指移动 1:1 对应。</string>
-    <string name="hint_pc_keyboard_size">屏幕电脑键盘的高度。越大按键越宽大，越小可留出更多游戏画面。</string>
-    <string name="hint_pc_keyboard_opacity">屏幕电脑键盘的透明度。数值越低，背后的游戏画面越清晰。</string>
-    <string name="hint_vibrate_osc">按下触控按键时震动（需开启系统触控反馈），并在未连接实体手柄时用设备震动模拟游戏震动。</string>
+    <string name="hint_pc_keyboard_size">电脑键盘的高度。越高按键越大；越低可留出更多游戏画面。</string>
+    <string name="hint_pc_keyboard_opacity">电脑键盘的不透明度。数值越低，背后的游戏画面越清晰。</string>
+    <string name="hint_vibrate_osc">按下虚拟手柄按键时振动（需开启系统触控反馈），并在未连接实体手柄时用此设备的振动代替游戏振动。</string>
     <string name="hint_show_guide_button">在虚拟手柄上添加 Guide（Home/PS）按键。</string>
-    <string name="hint_host_audio">在本设备播放的同时，继续通过电脑扬声器播放游戏音频。</string>
-    <string name="hint_overlay_position">性能浮层在屏幕上的显示角落。</string>
+    <string name="hint_host_audio">在此设备播放的同时，继续通过电脑扬声器播放游戏音频。</string>
+    <string name="hint_overlay_position">性能叠加层在屏幕上的位置。</string>
     <string name="summary_reset_all">将所有设置恢复为默认。已配对的电脑、游戏、配置和语言会保留。</string>
-    <string name="stream_controllers_off">“手柄”在设置中已关闭，因此没有手柄能连到 PC。</string>
-    <string name="title_compact_overlay_device_info">精简浮层显示电量与时间</string>
-    <string name="summary_compact_overlay_device_info">在精简性能浮层中显示电池电量和本地时间。</string>
+    <string name="stream_controllers_off">“手柄”在设置中已关闭，因此没有手柄能连到电脑。</string>
+    <string name="title_compact_overlay_device_info">精简叠加层显示电量与时间</string>
+    <string name="summary_compact_overlay_device_info">在精简性能叠加层中显示电池电量和本地时间。</string>
 </resources>

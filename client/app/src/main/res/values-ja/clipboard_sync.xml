@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_clipboard_sync">クリップボードの同期</string>
-    <string name="summary_clipboard_sync">配信中にこのデバイスと PC 間でコピーしたテキストを同期します。PC 側でクリップボード同期を有効にする必要があります。</string>
-    <string name="clipboard_sync_not_offered">クリップボードの同期はオフです: PC が提供しませんでした。PC がこのデバイスにクリップボードの読み書きを許可している必要があります。</string>
+    <string name="summary_clipboard_sync">ストリーミング中に、このデバイスと PC の間でコピーしたテキストを同期します。PC 側でクリップボードの同期を有効にする必要があります。</string>
+    <string name="clipboard_sync_not_offered">PC 側で利用できないため、クリップボードの同期はオフです。PC でこのデバイスにクリップボードの読み取りと書き込みを許可してください。</string>
     <string name="clipboard_sync_failed">クリップボードの同期を開始できませんでした。</string>
-    <string name="clipboard_sync_read_refused">Android がクリップボードの読み取りを許可しなかったため、このコピーはこのデバイスに残ります。</string>
-    <string name="clipboard_sync_too_large">このコピーは同期するには大きすぎます。%1$s で送ってください。</string>
-    <string name="clipboard_sync_send_failed">このコピーを PC に送れませんでした。</string>
-    <string name="clipboard_sync_write_failed">PC のコピーをこのデバイスのクリップボードに入れられませんでした。</string>
-    <string name="clipboard_sync_image">PC が画像をコピーしました。同期で送れるのはテキストです。%1$s を使ってください。</string>
-    <string name="clipboard_sync_refused">PC からのコピーを使えませんでした。</string>
+    <string name="clipboard_sync_read_refused">Android がクリップボードの読み取りを許可しなかったため、今回コピーした内容は PC に送られません。</string>
+    <string name="clipboard_sync_too_large">コピーした内容が大きすぎて同期できません。%1$s で送信してください。</string>
+    <string name="clipboard_sync_send_failed">コピーした内容を PC に送信できませんでした。</string>
+    <string name="clipboard_sync_write_failed">PC でコピーした内容を、このデバイスのクリップボードに入れられませんでした。</string>
+    <string name="clipboard_sync_image">PC で画像がコピーされました。クリップボードの同期で送れるのはテキストだけです。%1$s を使ってください。</string>
+    <string name="clipboard_sync_refused">PC でコピーした内容を使用できませんでした。</string>
 </resources>

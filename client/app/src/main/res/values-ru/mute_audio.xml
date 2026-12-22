@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_audio">Отключить звук</string>
-    <string name="summary_checkbox_mute_audio">Отключает звук потока на этом устройстве, сохраняя передачу микрофона и звук на ПК.</string>
+    <string name="summary_checkbox_mute_audio">Отключает звук трансляции на этом устройстве, сохраняя передачу микрофона и звук на ПК.</string>
 </resources>

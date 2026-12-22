@@ -13,7 +13,7 @@
     <string name="touch_layout_paste">Pegar JSON del diseño</string>
     <string name="touch_layout_copy">Copiar JSON</string>
     <string name="touch_layout_share">Compartir archivo JSON</string>
-    <string name="touch_layout_share_error">No se ha podido compartir el diseño. Copia su JSON en su lugar.</string>
+    <string name="touch_layout_share_error">No se pudo compartir el diseño. Copia su JSON en su lugar.</string>
     <string name="touch_layout_limit">Un diseño puede contener hasta 32 controles.</string>
     <string name="touch_layout_name">Nombre del botón</string>
     <string name="touch_layout_binding">Teclas o botón del ratón</string>
@@ -31,18 +31,18 @@
     <string name="desktop_zoom_help">Pellizca con dos dedos para ampliar de 0,5× a 4×; arrastra dos dedos para mover la imagen libremente, incluso por los bordes negros. Un dedo mantiene el modo táctil seleccionado. El desplazamiento con dos dedos se sustituye mientras los controles de zoom están activados.</string>
     <string name="desktop_output">Salida de vídeo (reconecta la transmisión)</string>
     <string name="desktop_output_device">Este dispositivo</string>
-    <string name="desktop_touchpad_help">El vídeo se muestra en tu pantalla externa. Usa esta pantalla como touchpad. El teclado, los botones del juego y el Centro de control siguen disponibles aquí.</string>
+    <string name="desktop_touchpad_help">El vídeo se muestra en tu pantalla externa. Usa esta pantalla como panel táctil. El teclado, los botones del juego y el Centro de control siguen disponibles aquí.</string>
     <string name="desktop_pacing_fallback">Pantalla externa: los fotogramas se muestran en cuanto llegan.</string>
     <string name="desktop_display_unavailable">Ninguna pantalla externa puede mostrar la transmisión, así que se queda en este dispositivo.</string>
-    <string name="controller_axes_title">Joysticks, gatillos y cruceta</string>
+    <string name="controller_axes_title">Sticks, gatillos y cruceta</string>
     <string name="controller_axes_configured">Asignación personalizada de ejes o cruceta; se aplica a la próxima transmisión</string>
     <string name="controller_axes_source">Entrada para %1$s</string>
     <string name="controller_axes_inverted">%1$s (invertido)</string>
     <string-array name="controller_axes">
-        <item>Joystick izquierdo horizontal</item>
-        <item>Joystick izquierdo vertical</item>
-        <item>Joystick derecho horizontal</item>
-        <item>Joystick derecho vertical</item>
+        <item>Stick izquierdo horizontal</item>
+        <item>Stick izquierdo vertical</item>
+        <item>Stick derecho horizontal</item>
+        <item>Stick derecho vertical</item>
         <item>Gatillo izquierdo</item>
         <item>Gatillo derecho</item>
         <item>Cruceta arriba</item>
@@ -62,8 +62,8 @@
         <item>Y</item>
         <item>LB</item>
         <item>RB</item>
-        <item>Pulsar joystick izquierdo</item>
-        <item>Pulsar joystick derecho</item>
+        <item>Pulsar stick izquierdo</item>
+        <item>Pulsar stick derecho</item>
         <item>Start</item>
         <item>Select</item>
         <item>Guide</item>

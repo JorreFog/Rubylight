@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_adaptive_quality">Адаптивное качество</string>
-    <string name="summary_adaptive_quality">Автоматически снижает разрешение или FPS при перегрузке сети, медленном декодировании или нагреве, затем восстанавливает. Требуется поддержка хоста; недоступно с PyroWave.</string>
+    <string name="summary_adaptive_quality">Автоматически снижает разрешение или FPS при перегрузке сети, медленном декодировании или нагреве, а затем возвращает их. Требует поддержки хоста; недоступно с PyroWave.</string>
     <string name="title_adaptive_quality_min_resolution">Минимальное разрешение</string>
-    <string name="summary_adaptive_quality_min_resolution">Минимальное разрешение, до которого снижается Адаптивное качество.</string>
+    <string name="summary_adaptive_quality_min_resolution">Ниже этого разрешения «Адаптивное качество» не опустится.</string>
     <string name="title_adaptive_quality_min_fps">Минимальная частота кадров</string>
-    <string name="summary_adaptive_quality_min_fps">Минимальная частота кадров, до которой снижается Адаптивное качество.</string>
+    <string name="summary_adaptive_quality_min_fps">Ниже этой частоты кадров «Адаптивное качество» не опустится.</string>
     <string name="quality_off">Выкл.</string>
     <string name="quality_motion">Сохранять плавность</string>
     <string name="quality_detail">Сохранять детализацию</string>
     <string name="quality_battery">Экономить заряд</string>
     <string name="quality_use_settings">Как в настройках приложения</string>
     <string name="quality_about">Как это работает</string>
-    <string name="quality_stream_help">Сохраняется для этого ПК. «Плавность» сначала снижает разрешение, «Детализация» — сначала FPS. «Экономия заряда» постепенно ограничивает нагрузку до 60 FPS и короткой стороны 1080 пикселей с учётом ваших минимальных пределов. Кодек, HDR и выбор дисплея остаются согласованными.</string>
+    <string name="quality_stream_help">Сохраняется для этого ПК. «Сохранять плавность» сначала снижает разрешение, «Сохранять детализацию» — сначала FPS. «Экономить заряд» постепенно ограничивает нагрузку до 60 FPS и 1080 пикселей по короткой стороне с учётом ваших минимальных пределов. Кодек, HDR и выбранный дисплей остаются такими, как согласовано при запуске.</string>
     <string name="quality_unavailable">Адаптивное качество выключено: этот ПК или устройство не может менять разрешение и частоту кадров во время трансляции.</string>
     <string name="quality_request_failed">Адаптивное качество остановлено: ПК не удалось применить новое разрешение. Выберите другой режим в Центре управления.</string>
     <string name="quality_status">Адаптивное качество: %1$s · %2$d × %3$d · цель %4$d FPS</string>

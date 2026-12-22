@@ -13,7 +13,7 @@
     <string name="settings_choice_off">Desativado</string>
     <string name="system_keys_always">Sempre</string>
     <string name="system_keys_full_screen">Em tela cheia</string>
-    <string name="summary_system_keys">Envia atalhos do sistema como Alt+Tab e tecla Windows ao PC quando o Android permitir. Apenas em tela cheia captura somente nesse modo.</string>
+    <string name="summary_system_keys">Envia atalhos do sistema como Alt+Tab e tecla Windows ao PC quando o Android permitir. “Em tela cheia” captura os atalhos somente nesse modo.</string>
     <string name="roaming_not_metered">Exceto dados móveis</string>
     <string name="roaming_any_network">Qualquer rede</string>
     <string name="summary_roaming">Mantém a transmissão ativa ao trocar de rede em vez de desconectar. Qualquer rede também muda para dados móveis; requer suporte do PC.</string>

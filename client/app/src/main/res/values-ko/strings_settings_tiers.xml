@@ -3,7 +3,7 @@
      and the short line under Device controls bitrate while it is off. -->
 <resources>
     <string name="settings_more">추가 설정</string>
-    <string name="settings_more_count">%1$s 추가 설정 (%2$d)</string>
+    <string name="settings_more_count">%1$s 추가 설정(%2$d)</string>
     <string name="settings_fewer">%1$s 설정 접기</string>
     <string name="settings_category_experimental">추가 옵션</string>
 </resources>

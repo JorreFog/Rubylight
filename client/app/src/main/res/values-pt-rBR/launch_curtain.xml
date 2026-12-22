@@ -5,9 +5,9 @@
     <string name="launch_curtain_opening">Abrindo a janela</string>
     <string name="launch_curtain_focusing">Trazendo o jogo para a frente</string>
     <string name="launch_curtain_updating">%1$s está atualizando</string>
-    <string name="launch_curtain_updating_any">Um inicializador está atualizando</string>
+    <string name="launch_curtain_updating_any">Um launcher está atualizando</string>
     <string name="launch_curtain_sign_in">%1$s quer que você entre na sua conta</string>
-    <string name="launch_curtain_sign_in_any">Um inicializador quer que você entre na sua conta</string>
+    <string name="launch_curtain_sign_in_any">Um launcher quer que você entre na sua conta</string>
     <string name="launch_curtain_waiting">%1$s está esperando por você</string>
     <string name="launch_curtain_waiting_any">Uma janela no PC está esperando por você</string>
     <string name="launch_curtain_uac">O Windows precisa da aprovação de um administrador neste PC</string>

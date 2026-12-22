@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pin_lock_title">PIN kilidi</string>
-    <string name="pin_lock_summary">Nightjar\'ı açmak veya akış başlatmak için PIN isteyin.</string>
+    <string name="pin_lock_summary">Nightjar\'ı açmak veya yayın başlatmak için PIN ister.</string>
     <string name="pin_set">PIN belirle</string>
     <string name="pin_change">PIN\'i değiştir</string>
     <string name="pin_remove">PIN\'i kaldır</string>
-    <string name="pin_set_summary">4 ile 8 arasında rakam seçin.</string>
+    <string name="pin_set_summary">4 ila 8 haneli bir PIN seçin.</string>
     <string name="pin_is_set_summary">Bir PIN belirlendi. Değiştirmek veya kaldırmak için mevcut PIN gerekir.</string>
     <string name="pin_mode_title">Kilit</string>
     <string name="pin_mode_off">Kapalı</string>
@@ -37,7 +37,7 @@
     <string name="pin_subtitle_stream">Yayın başlatmak için gerekli</string>
     <string name="pin_subtitle_stream_pc">%1$s üzerinde yayın başlatmak için gerekli</string>
     <string name="pin_subtitle_verify">PIN kilidini değiştirmek için gerekli</string>
-    <string name="pin_subtitle_choose">4 ile 8 arasında rakam kullanın</string>
+    <string name="pin_subtitle_choose">4 ila 8 rakam kullanın</string>
     <string name="pin_subtitle_confirm">Aynı PIN\'i tekrar girin</string>
     <string name="pin_wrong">Yanlış PIN. Tekrar deneyin.</string>
     <string name="pin_locked_out">Çok fazla hatalı deneme. %1$s sonra tekrar deneyin.</string>
@@ -49,8 +49,8 @@
     <string name="pin_close_app">Nightjar\'ı kapat</string>
     <string name="pin_key_delete">Sil</string>
     <string name="pin_key_confirm">Onayla</string>
-    <string name="pin_dots_description">%2$d rakamdan %1$d tanesi girildi</string>
-    <string name="pin_pcs_none_off">Seçili PC yok; kilit kapatıldı.</string>
+    <string name="pin_dots_description">%2$d haneden %1$d tanesi girildi</string>
+    <string name="pin_pcs_none_off">Seçili bilgisayar yok; kilit kapatıldı.</string>
     <string name="pin_save_failed">PIN kaydedilemedi. Tekrar deneyin.</string>
     <string name="pin_hint">Yukarı ve Aşağı bir sıra seçer. Sol, Tamam ve Sağ o sıranın tuşlarına basar.</string>
     <string name="pin_row_1">1. sıra: 1, 2, 3</string>

@@ -26,6 +26,6 @@
     <string name="stream_hotkey_action_cursor">커서 표시/숨기기</string>
     <string name="stream_hotkey_action_mouse_mode">마우스 모드 전환</string>
     <string name="stream_hotkey_action_mouse_mode_lock">마우스 모드 고정/해제</string>
-    <string name="stream_hotkey_moved">%1$s 키는 이제 %2$s입니다</string>
+    <string name="stream_hotkey_moved">%1$s 단축키가 %2$s(으)로 바뀌었습니다</string>
     <string name="stream_hotkeys_unavailable">스트림 단축키를 사용할 수 없음: %1$s</string>
 </resources>

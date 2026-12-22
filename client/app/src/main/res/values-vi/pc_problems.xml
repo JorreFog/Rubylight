@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pc_problem_picture_stopped">Hình ảnh đã dừng trên PC và PC đang khởi động lại hình. Nếu hình vẫn đứng yên sau nửa phút, hãy kết nối lại.</string>
-    <string name="pc_problem_display_lost">Màn hình mà luồng này hiển thị đã biến mất trên PC. PC đang chờ màn hình trở lại. Nếu không thấy, hãy kết nối lại.</string>
+    <string name="pc_problem_display_lost">Màn hình mà stream này hiển thị đã biến mất trên PC. PC đang chờ màn hình trở lại. Nếu không thấy, hãy kết nối lại.</string>
     <string name="pc_problem_sound_stopped">PC đã ngừng gửi âm thanh. Hãy kết nối lại để có lại âm thanh.</string>
-    <string name="pc_problem_sound_unavailable">Hiện PC không thu được âm thanh của mình nên luồng không có tiếng. PC vẫn đang thử lại. Nếu vẫn không có tiếng, hãy kiểm tra đầu ra âm thanh của PC rồi kết nối lại.</string>
+    <string name="pc_problem_sound_unavailable">Hiện PC không thu được âm thanh của mình nên stream không có tiếng. PC vẫn đang thử lại. Nếu vẫn không có tiếng, hãy kiểm tra đầu ra âm thanh của PC rồi kết nối lại.</string>
     <string name="pc_problem_sound_not_connected">Kết nối âm thanh của thiết bị này không tới được PC. Hãy kết nối lại. Nếu vẫn không có tiếng, có thể tường lửa hoặc VPN đang chặn.</string>
     <string name="pc_problem_controller_driver">Trình điều khiển tay cầm ảo của PC không hoạt động nên trò chơi không thấy tay cầm của bạn. Hãy kết nối lại. Nếu không được, hãy chạy lại trình cài đặt ứng dụng stream trên PC và chọn trình điều khiển tay cầm.</string>
     <string name="pc_problem_input_not_ready">PC chưa sẵn sàng nhận mọi điều khiển của bạn. Nếu sau vài giây vẫn vậy, hãy kết nối lại.</string>
     <string name="pc_problem_input_blocked">Windows trên PC đã từ chối một số thao tác của bạn. Điều này xảy ra khi PC đang khóa hoặc đang hỏi quyền. Hãy đăng nhập hoặc trả lời câu hỏi trên PC.</string>
-    <string name="pc_problem_input_not_allowed">PC bỏ qua một số thao tác của thiết bị này vì quyền của thiết bị không cho phép. Trên PC, mở bảng điều khiển của ứng dụng stream, chọn thiết bị này trong “Devices” rồi cho phép bàn phím, chuột hoặc tay cầm. Sau đó kết nối lại.</string>
-    <string name="pc_problem_games_on_monitor">Trò chơi mở trên màn hình của PC thay vì trong luồng này. Trên PC, mở bảng điều khiển của ứng dụng stream, chọn thiết bị này trong “Devices” rồi đặt “Monitor layout while streaming” thành “Exclusive”. Sau đó kết nối lại.</string>
-    <string name="stream_problem_sound_off">Âm thanh của luồng đang tắt trên thiết bị này. Hãy bật lại trong “Âm thanh”.</string>
-    <string name="stream_problem_device_volume">Âm lượng của thiết bị này đang ở mức 0. Hãy tăng lên để nghe luồng.</string>
+    <string name="pc_problem_input_not_allowed">PC bỏ qua một số thao tác của thiết bị này vì quyền của thiết bị không cho phép. Trên PC, mở giao diện web của ứng dụng stream, chọn thiết bị này trong “Devices” rồi cho phép bàn phím, chuột hoặc tay cầm. Sau đó kết nối lại.</string>
+    <string name="pc_problem_games_on_monitor">Trò chơi mở trên màn hình của PC thay vì trong stream này. Trên PC, mở giao diện web của ứng dụng stream, chọn thiết bị này trong “Devices” rồi đặt “Monitor layout while streaming” thành “Exclusive”. Sau đó kết nối lại.</string>
+    <string name="stream_problem_sound_off">Âm thanh của stream đang tắt trên thiết bị này. Hãy bật lại trong “Âm thanh”.</string>
+    <string name="stream_problem_device_volume">Âm lượng của thiết bị này đang ở mức 0. Hãy tăng lên để nghe được stream.</string>
 </resources>

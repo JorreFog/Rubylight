@@ -24,9 +24,9 @@
     <string name="touch_layout_hold">Удерживать, пока нажато</string>
     <string name="touch_layout_pressed">Удерживается</string>
     <string name="touch_layout_released">Отпущено</string>
-    <string name="touch_layout_invalid">Проверьте название, клавиши или кнопку и что числа в допустимых пределах.</string>
-    <string name="desktop_zoom_enable">Включить масштаб и прокрутку щипком</string>
-    <string name="desktop_zoom_disable">Отключить масштаб и прокрутку щипком</string>
+    <string name="touch_layout_invalid">Проверьте название, клавиши или кнопку и чтобы числа были в допустимых пределах.</string>
+    <string name="desktop_zoom_enable">Включить масштабирование и сдвиг щипком</string>
+    <string name="desktop_zoom_disable">Отключить масштабирование и сдвиг щипком</string>
     <string name="desktop_zoom_reset">Сбросить масштаб</string>
     <string name="desktop_zoom_help">Сведите или разведите два пальца, чтобы масштабировать от 0,5× до 4×; перемещайте два пальца, чтобы свободно двигать изображение, в том числе на чёрные поля. Один палец работает в выбранном сенсорном режиме. Пока масштабирование включено, прокрутка двумя пальцами заменена.</string>
     <string name="desktop_output">Вывод видео (переподключает трансляцию)</string>

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_auto_bitrate_help">Підлаштовує бітрейт під ваше з’єднання.\nЗберігається для цього ПК; зміна вручну вимикає його.</string>
-    <string name="stream_pyrowave_bitrate_help">Автоналаштування PyroWave для цього ПК.\nРучний бітрейт вимикає його.</string>
-    <string name="stream_auto_bitrate_failed">Тимчасова помилка оновлення бітрейту. Автоматична повторна спроба.</string>
-    <string name="stream_auto_bitrate_unavailable">Цей ПК не повідомляє бітрейт трансляції. Адаптивний бітрейт вимкнено для цієї трансляції.</string>
+    <string name="stream_auto_bitrate_help">Підлаштовує бітрейт під ваше з’єднання.\nЗберігається для цього ПК; якщо змінити бітрейт вручну, вимикається.</string>
+    <string name="stream_pyrowave_bitrate_help">Автоматично підлаштовує PyroWave для цього ПК.\nЯкщо змінити бітрейт вручну, вимикається.</string>
+    <string name="stream_auto_bitrate_failed">Тимчасово не вдалося змінити бітрейт. Спроба автоматично повториться.</string>
+    <string name="stream_auto_bitrate_unavailable">Цей ПК не повідомляє про бітрейт трансляції. «Адаптивний бітрейт» для неї вимкнено.</string>
     <string name="stream_auto_bitrate_status">Поточний бітрейт: %1$.1f Мбіт/с</string>
-    <string name="stream_bitrate_busy">ПК зайнятий. Спробуйте ще раз за мить.</string>
+    <string name="stream_bitrate_busy">ПК зайнятий. Спробуйте ще раз трохи згодом.</string>
     <string name="stream_host_abr_failed">ПК не ввімкнув автоматичний бітрейт: %1$s</string>
     <string name="title_auto_bitrate">Адаптивний бітрейт</string>
-    <string name="title_thermal_protection">Тепловий захист</string>
-    <string name="dialog_thermal_protection">Знижує бітрейт і роздільність під час нагрівання пристрою (потрібен Агресивний адаптивний бітрейт або Адаптивна якість). Увімкніть, якщо пристрій перегрівається.</string>
+    <string name="title_thermal_protection">Захист від перегрівання</string>
+    <string name="dialog_thermal_protection">Знижує бітрейт і роздільність, коли пристрій нагрівається (потрібен «Агресивний» адаптивний бітрейт або «Адаптивна якість»). Увімкніть, якщо пристрій перегрівається.</string>
     <string name="title_automatic_bitrate">Автоматичний бітрейт</string>
     <string name="dialog_automatic_bitrate">Автоматично підбирає бітрейт під роздільність, частоту кадрів і кодек. Вимкніть, щоб задати бітрейт вручну.</string>
 </resources>

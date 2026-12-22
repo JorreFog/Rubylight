@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_enable_sdr10">Colore SDR a 10 bit</string>
-    <string name="summary_enable_sdr10">Trasmette video SDR a 10 bit per ridurre le bande di colore in cieli e sfumature. Richiede HEVC o AV1 e supporto sul PC.</string>
+    <string name="summary_enable_sdr10">Trasmette video SDR a 10 bit per ridurre le bande di colore in cieli e sfumature. Richiede HEVC o AV1 e il supporto del PC.</string>
     <string name="startup_sdr10_not_accepted">Questo PC non ha accettato i 10 bit, quindi lo stream è a 8 bit.</string>
     <string name="stream_sdr10_host_hdr">Il PC sta inviando HDR. Imposta il suo display su SDR per l’SDR a 10 bit.</string>
     <string name="stream_sdr10_unavailable">L’SDR a 10 bit non viene usato, quindi lo stream è a 8 bit: %1$s</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_section_advanced">Erweitert</string>
-    <string name="settings_advanced_summary">Decodierung, Kompatibilität und Cover</string>
+    <string name="settings_advanced_summary">Dekodierung, Kompatibilität und Cover</string>
     <string name="settings_section_debug">Debug</string>
     <string name="settings_debug_summary">Fehlersuche und Diagnose</string>
     <string name="settings_custom">Eigene Einstellung</string>
@@ -11,14 +11,14 @@
     <string name="settings_source">Quellcode und Lizenzen</string>
     <string name="settings_support_development">Entwicklung unterstützen</string>
     <string name="settings_csv_summary">Exportiert die letzten Latenz-Benchmark-Ergebnisse als CSV-Datei.</string>
-    <string name="host_profile_footer">Speichere die Stream-Einstellungen vor dem Verlassen. Den Displaymodus speicherst du separat mit Displaymodus speichern in seinem Dialog. Änderungen gelten ab dem nächsten Stream.</string>
-    <string name="stream_overlay_menu">Leistungsanzeige</string>
+    <string name="host_profile_footer">Speichere die Stream-Einstellungen vor dem Verlassen. Den Displaymodus speicherst du separat mit „Displaymodus speichern“ in seinem Dialog. Änderungen gelten ab dem nächsten Stream.</string>
+    <string name="stream_overlay_menu">Overlay</string>
     <string name="stream_bitrate_manual">Bitrate festlegen</string>
     <string-array name="stream_preset_names">
         <item>Nativ (empfohlen)</item>
-        <item>Enthusiast</item>
+        <item>Für Enthusiasten</item>
         <item>Flüssig am TV</item>
-        <item>Wi-Fi / Unterwegs</item>
+        <item>WLAN / Unterwegs</item>
         <item>Akku sparen</item>
     </string-array>
     <string name="applist_menu_show_app">Spiel einblenden</string>

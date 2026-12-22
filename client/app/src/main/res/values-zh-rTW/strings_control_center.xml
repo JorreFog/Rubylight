@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="control_center_quick">快捷</string>
+    <string name="control_center_quick">快速</string>
     <string name="control_center_picture">畫面</string>
     <string name="control_center_audio">音訊</string>
     <string name="control_center_clips">片段</string>

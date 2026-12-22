@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="color_lut_title">Étalonnage des couleurs (LUT 3D)</string>
-    <string name="color_lut_summary">Importer des LUT 3D Adobe .cube par écran pour l\'étalonnage SDR et HDR10</string>
+    <string name="color_lut_summary">Importer des LUT 3D Adobe .cube par écran pour l’étalonnage SDR et HDR10</string>
     <string name="color_lut_off">Désactivé</string>
     <string name="color_lut_disabled">Désactivé</string>
-    <string name="color_lut_display_header">Écran : %1$s</string>
-    <string name="color_lut_explanation">Importez des fichiers LUT 3D Adobe .cube séparés (jusqu\'à 65×65×65) pour SDR et HDR10 sur cet écran. Appliqué après le mappage tonal, la mise à l\'échelle et Frame Warp ; les superpositions restent intactes.</string>
-    <string name="color_lut_inherited_note">Utilise l\'étalonnage générique de l\'écran intégré jusqu\'à ce que vous importiez une LUT pour cet écran précis.</string>
+    <string name="color_lut_display_header">Écran : %1$s</string>
+    <string name="color_lut_explanation">Importez des fichiers LUT 3D Adobe .cube distincts (jusqu’à 65×65×65) pour les streams SDR et HDR10 sur cet écran. Appliquées après le mappage tonal, la mise à l’échelle et Frame Warp ; les superpositions restent intactes.</string>
+    <string name="color_lut_inherited_note">Utilise l’étalonnage générique de l’écran intégré jusqu’à ce que vous importiez une LUT pour cet écran précis.</string>
     <string name="color_lut_sdr_title">LUT de couleur SDR</string>
     <string name="color_lut_hdr_title">LUT de couleur HDR10</string>
     <string name="color_lut_not_assigned">Non attribué</string>
@@ -18,18 +18,18 @@
     <string name="color_lut_remove">Supprimer</string>
     <string name="color_lut_working">Validation de la LUT…</string>
     <string name="color_lut_imported">%1$s (%2$s) importée</string>
-    <string name="color_lut_import_failed">Impossible d\'importer la LUT : %1$s</string>
+    <string name="color_lut_import_failed">Impossible d’importer la LUT : %1$s</string>
     <string name="color_lut_removed">LUT de couleur supprimée</string>
     <string name="color_lut_no_picker">Aucun sélecteur de fichiers disponible sur cet appareil</string>
-    <string name="color_lut_bypass_dolby_vision">LUT 3D contournée pour Dolby Vision</string>
-    <string name="color_lut_bypass_hlg">LUT 3D contournée pour HDR HLG</string>
+    <string name="color_lut_bypass_dolby_vision">LUT 3D non appliquée avec Dolby Vision</string>
+    <string name="color_lut_bypass_hlg">LUT 3D non appliquée avec le HDR HLG</string>
     <string name="color_lut_unavailable_hdr">La LUT 3D HDR10 nécessite le moteur de rendu Vulkan</string>
-    <string name="color_lut_missing_file_notice">Fichier LUT 3D enregistré manquant ; réimportez-le dans les Paramètres</string>
-    <string name="color_lut_corrupt_notice">Impossible de charger le fichier LUT 3D enregistré ; réimportez-le dans les Paramètres</string>
-    <string name="color_lut_reconnect_required">Reconnectez le flux pour appliquer la LUT 3D de cet écran</string>
-    <string name="stream_color_lut">LUT couleur</string>
-    <string name="color_lut_gpu_failed_notice">Impossible d\'appliquer l\'étalonnage LUT 3D sur ce GPU</string>
+    <string name="color_lut_missing_file_notice">Fichier LUT 3D enregistré manquant ; réimportez-le dans les paramètres</string>
+    <string name="color_lut_corrupt_notice">Impossible de charger le fichier LUT 3D enregistré ; réimportez-le dans les paramètres</string>
+    <string name="color_lut_reconnect_required">Reconnectez le stream pour appliquer la LUT 3D de cet écran</string>
+    <string name="stream_color_lut">LUT de couleur</string>
+    <string name="color_lut_gpu_failed_notice">Impossible d’appliquer l’étalonnage LUT 3D sur ce GPU</string>
     <string name="color_lut_direct_fallback_notice">Étalonnage LUT 3D mis en pause après passage en sortie directe</string>
-    <string name="color_lut_unknown_display">Identité de l\'écran externe indisponible ; l\'étalonnage LUT est désactivé sur cet écran.</string>
-    <string name="color_lut_save_failed">Impossible d\'enregistrer les paramètres de LUT couleur</string>
+    <string name="color_lut_unknown_display">Identité de l’écran externe indisponible ; l’étalonnage LUT est désactivé sur cet écran.</string>
+    <string name="color_lut_save_failed">Impossible d’enregistrer les paramètres de LUT de couleur</string>
 </resources>

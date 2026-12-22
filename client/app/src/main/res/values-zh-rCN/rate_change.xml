@@ -2,16 +2,16 @@
 <resources>
     <string name="stream_rate_change">更改码率 / 帧率</string>
     <string name="stream_rate_change_help">码率和帧率仅对本次会话有效。未改动的值保持不变。</string>
-    <string name="stream_rate_change_fps">帧率 (fps)</string>
+    <string name="stream_rate_change_fps">帧率（fps）</string>
     <string name="stream_rate_change_fps_invalid">请输入 10 到 500 fps 之间的帧率</string>
     <string name="stream_rate_change_nothing">请先更改码率或帧率</string>
     <string name="stream_rate_change_not_sent">无法将更改发送到电脑。</string>
     <string name="stream_rate_change_stream_ended">串流在发送更改之前就已结束。未做任何更改。</string>
     <string name="stream_rate_change_bitrate_applied">码率：%1$.1f Mbps</string>
-    <string name="stream_rate_change_bitrate_clamped">码率：%1$.1f Mbps，低于要求值。%2$s</string>
+    <string name="stream_rate_change_bitrate_clamped">码率：%1$.1f Mbps，低于请求值。%2$s</string>
     <string name="stream_rate_change_bitrate_refused">码率未更改，仍为 %1$.1f Mbps。%2$s</string>
     <string name="stream_rate_change_fps_applied">帧率：%1$s fps</string>
-    <string name="stream_rate_change_fps_clamped">帧率：%1$s fps，低于要求值。%2$s</string>
+    <string name="stream_rate_change_fps_clamped">帧率：%1$s fps，低于请求值。%2$s</string>
     <string name="stream_rate_change_fps_refused">帧率未更改，仍为 %1$s fps。%2$s</string>
     <string name="stream_rate_change_reason_invalid">电脑不接受该值。</string>
     <string name="stream_rate_change_reason_disabled">电脑已关闭这些更改。</string>

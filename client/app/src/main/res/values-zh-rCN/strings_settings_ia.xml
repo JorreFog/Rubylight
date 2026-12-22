@@ -5,7 +5,7 @@
     <string name="settings_display_no_upscaling">不放大</string>
     <string name="settings_section_audio">音频</string>
     <string name="settings_section_streaming">串流</string>
-    <string name="settings_section_streaming_summary">性能浮层、画中画与网络恢复</string>
+    <string name="settings_section_streaming_summary">性能叠加层、画中画与网络恢复</string>
     <string name="settings_category_refresh">刷新率</string>
     <string name="settings_category_image">画面</string>
     <string name="settings_category_pc_display">电脑显示</string>
@@ -17,7 +17,7 @@
     <string name="settings_latency_benchmark_summary">无需连接电脑，直接测试本设备的本地视频解码与显示延迟。</string>
     <string name="upscaling_hdr_short">HDR 下不使用</string>
     <string name="upscaling_pyrowave_short">PyroWave 使用 SGSR</string>
-    <string name="settings_touch_mode_help">触控板：拖动移动光标，轻触点击。\n触控板（实体触控板手势）：增加轻触拖动、双指滚动和惯性滑动。\n直接鼠标：点哪即点击哪。\n多点触控：发送原生触控输入（不支持时回退到直接鼠标）。\n本地光标：显示跟随手指的本地指针，轻触点击。\n关闭触控：使用手柄游玩时忽略触控输入。</string>
+    <string name="settings_touch_mode_help">触控板：拖动可移动光标，轻点可点击。\n触控板（触摸板手势）：增加轻点拖动、双指滚动和惯性滑动。\n直接鼠标：点哪里就点击哪里。\n多点触控：发送原生触控输入（不支持时回退到直接鼠标）。\n本地光标：显示跟随手指的本地指针，轻点可点击。\n关闭触控：使用手柄游玩时忽略触控输入。</string>
     <string name="resolution_screen">屏幕尺寸（%1$s）</string>
     <string name="resolution_screen_cutout">屏幕尺寸，避开摄像头挖孔（%1$s）</string>
     <string name="resolution_screen_portrait">屏幕尺寸，竖屏（%1$s）</string>

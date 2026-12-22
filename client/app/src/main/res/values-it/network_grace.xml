@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_network_grace">Timeout per assenza di rete</string>
-    <string name="summary_network_grace">Quanto attendere durante un’interruzione di rete prima di chiudere lo stream. Aumenta se brevi cali ti disconnettono; il timeout del PC deve coincidere.</string>
+    <string name="summary_network_grace">Quanto attendere durante un’interruzione di rete prima di chiudere lo stream. Aumenta se brevi interruzioni ti disconnettono; il timeout del PC deve coincidere.</string>
     <string name="network_grace_off">Disattivato (10 secondi)</string>
     <string name="network_grace_15">15 secondi</string>
     <string name="network_grace_20">20 secondi</string>
     <string name="network_grace_30">30 secondi</string>
     <string name="network_grace_60">60 secondi</string>
-    <string name="network_grace_gave_up">La connessione è rimasta silenziosa più a lungo della tolleranza di %1$d secondi, oppure il PC ha terminato la sessione. Se il PC ha rinunciato prima, aumenta anche il suo timeout dei client.</string>
+    <string name="network_grace_gave_up">Dalla connessione non è arrivato nulla per più dei %1$d secondi tollerati, oppure il PC ha terminato la sessione. Se è stato il PC a rinunciare per primo, aumenta anche il suo timeout dei client.</string>
 </resources>

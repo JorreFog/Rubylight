@@ -792,7 +792,7 @@ fn a_toast_shows_over_the_launcher_and_goes_away() {
     assert!(
         f.drawn
             .iter()
-            .any(|t| t == "Hades wird auf dem PC beendet …"),
+            .any(|t| t == "Hades wird auf dem PC beendet…"),
         "{:?}",
         f.drawn
     );

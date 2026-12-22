@@ -9,8 +9,8 @@
     <string name="stream_recovery_paused">Yayından ayrıldığınız için otomatik kurtarma durduruldu. Devam etmek için Yeniden bağlan’ı seçin.</string>
     <string name="stream_stop_timeout">Önceki bağlantı henüz kapanmadı. Birazdan tekrar deneyin.</string>
     <plurals name="startup_launch_timeout">
-        <item quantity="one">PC başlatmaya %1$d saniye içinde yanıt vermedi. Tekrar deneyin veya PC\'nin ne yaptığını kontrol edin.</item>
-        <item quantity="other">PC başlatmaya %1$d saniye içinde yanıt vermedi. Tekrar deneyin veya PC\'nin ne yaptığını kontrol edin.</item>
+        <item quantity="one">Bilgisayar başlatmaya %1$d saniye içinde yanıt vermedi. Tekrar deneyin veya bilgisayarın ne yaptığını kontrol edin.</item>
+        <item quantity="other">Bilgisayar başlatmaya %1$d saniye içinde yanıt vermedi. Tekrar deneyin veya bilgisayarın ne yaptığını kontrol edin.</item>
     </plurals>
     <string name="stream_recovery_stopped">Otomatik yeniden bağlanma durdu. Oyununuz kapatılmadı; bağlantıyı kontrol edip tekrar deneyin.</string>
     <string name="stream_recovery_unreachable">Bilgisayara ulaşılamadı.</string>

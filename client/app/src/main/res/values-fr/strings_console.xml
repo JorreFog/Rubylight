@@ -17,26 +17,26 @@
     <string name="console_badge_suspended">Suspendu</string>
     <string name="console_card_on_host">Sur %1$s</string>
     <string name="console_card_on_hosts">Sur %1$d PC</string>
-    <string name="console_host_games">Jeux : %1$d</string>
-    <string name="console_host_saved_games">Hors ligne. Jeux enregistrés : %1$d</string>
+    <string name="console_host_games">Jeux : %1$d</string>
+    <string name="console_host_saved_games">Hors ligne. Jeux enregistrés : %1$d</string>
     <string name="console_host_offline">Hors ligne</string>
     <string name="console_host_no_library">Jeux pas encore chargés</string>
     <string name="console_empty_title">Aucun PC pour l’instant</string>
     <string name="console_empty_body">Associez Nightjar à un PC pour voir ici ses jeux.</string>
     <string name="console_empty_open_hosts">Aller aux PC</string>
-    <string name="console_detail_profile">Paramètres du flux</string>
+    <string name="console_detail_profile">Paramètres du stream</string>
     <string name="console_detail_replaces">%1$s est en cours. Lancer ce jeu le fermera.</string>
-    <string name="console_profile_values">%1$d × %2$d, %3$d FPS, %4$s Mbps</string>
+    <string name="console_profile_values">%1$d × %2$d, %3$d FPS, %4$s Mbit/s</string>
     <string name="console_profile_main">Paramètres principaux</string>
     <!-- tv-redesign-4 -->
     <string name="console_row_recent">Joués récemment</string>
-    <string name="console_row_other">Autres applis</string>
+    <string name="console_row_other">Autres applications</string>
     <string name="console_row_unadded">Sur vos PC, non ajoutés</string>
     <string name="console_chip_not_installed">Non installé</string>
     <string name="console_chip_not_added">Non ajouté</string>
-    <string name="console_add_on_pc">À ajouter sur le PC</string>
+    <string name="console_add_on_pc">Ajoutez-le sur le PC</string>
     <string name="console_adding">Ajout de %1$s…</string>
-    <string name="console_add_failed">Impossible d\'ajouter %1$s</string>
+    <string name="console_add_failed">Impossible d’ajouter %1$s</string>
     <string name="console_detail_not_installed">Non installé sur %1$s</string>
     <string name="console_detail_not_launchable">%1$s ne peut pas lancer ce jeu</string>
     <string name="console_filter_all">Tous</string>
@@ -49,9 +49,9 @@
         <item quantity="other">Les %1$d jeux</item>
     </plurals>
     <plurals name="console_all_tile_description">
-        <item quantity="one">%1$s : %2$d jeu</item>
-        <item quantity="many">%1$s : les %2$d jeux</item>
-        <item quantity="other">%1$s : les %2$d jeux</item>
+        <item quantity="one">%1$s : %2$d jeu</item>
+        <item quantity="many">%1$s : les %2$d jeux</item>
+        <item quantity="other">%1$s : les %2$d jeux</item>
     </plurals>
     <plurals name="console_filter_description">
         <item quantity="one">%1$s, %2$d jeu</item>
@@ -63,14 +63,14 @@
     <string name="console_wake_and_play">Réveiller le PC et jouer</string>
     <string name="console_wake_waiting">En attente du réveil de %1$s…</string>
     <string name="console_wake_timeout">%1$s ne s’est pas réveillé à temps. Vérifiez que Wake-on-LAN est configuré, puis réessayez.</string>
-    <string name="console_choose_pc">Jouer sur quel PC ?</string>
+    <string name="console_choose_pc">Jouer sur quel PC ?</string>
     <string name="pc_status_online">En ligne</string>
     <string name="pc_status_not_paired">Non associé</string>
     <string name="pc_action_wake">Réveiller</string>
     <string name="console_filter_only_pc">Afficher uniquement ce PC dans Accueil</string>
     <string name="console_filter_all_pcs">Afficher tous les PC dans Accueil</string>
     <string name="console_empty_wake_pc">Réveiller</string>
-    <string name="console_pc_off_body">Vérifiez que le PC est éveillé et connecté et que l’application de streaming est ouverte.</string>
+    <string name="console_pc_off_body">Vérifiez que le PC est allumé et connecté, et que son application de streaming est lancée.</string>
     <string name="console_pc_off_title">PC inaccessible</string>
-    <string name="console_host_cached_games">Jeux enregistrés : %1$d</string>
+    <string name="console_host_cached_games">Jeux enregistrés : %1$d</string>
 </resources>

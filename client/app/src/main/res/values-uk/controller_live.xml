@@ -2,9 +2,9 @@
 <resources>
     <string name="controller_live_try">Натискайте кнопки або рухайте стіки</string>
     <string name="controller_live_edit">Торкніться елемента, щоб перепризначити його</string>
-    <string name="controller_live_start">Перевірити ввід</string>
+    <string name="controller_live_start">Перевірити введення</string>
     <string name="controller_live_end">Завершити тест</string>
-    <string name="controller_live_capture">Навігацію призупинено. Утримуйте B одну секунду або натисніть «Назад», щоб завершити тест.</string>
+    <string name="controller_live_capture">Навігацію призупинено. Щоб завершити тест, утримуйте B одну секунду або натисніть «Назад».</string>
     <string name="controller_live_tune">Налаштувати мертві зони</string>
     <string name="controller_live_tune_hint">Випробуйте зміни тут. Після збереження вони діятимуть для всіх контролерів.</string>
     <string name="controller_live_save">Зберегти</string>

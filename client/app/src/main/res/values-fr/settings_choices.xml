@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_lower_bitrate">Débit adaptatif</string>
-    <string name="lower_bitrate_pc">Défaut du PC</string>
+    <string name="lower_bitrate_pc">Par défaut (PC)</string>
     <string name="lower_bitrate_lost">Agressif</string>
     <string name="lower_bitrate_keep">Désactivé (débit fixe)</string>
-    <string name="summary_lower_bitrate">Désactivé (débit fixe) peut figer l’image sur un réseau faible. Défaut du PC baisse le débit en cas de perte de paquets ; Agressif le baisse plus tôt pour éviter les saccades.</string>
+    <string name="summary_lower_bitrate">« Désactivé (débit fixe) » peut figer l’image sur un réseau faible. « Par défaut (PC) » baisse le débit en cas de perte de paquets ; « Agressif » le baisse plus tôt pour éviter les saccades.</string>
     <string name="title_back_button">Bouton Retour</string>
     <string name="back_button_back">Retour</string>
     <string name="back_button_menu">Centre de contrôle</string>
     <string name="back_button_guide">Guide</string>
-    <string name="summary_back_button">Définit l’action du bouton Back/Select : envoyer Back au PC, ouvrir le Centre de contrôle ou envoyer Guide (Home/PS).</string>
-    <string name="settings_choice_off">Désactivée</string>
+    <string name="summary_back_button">Définit l’action du bouton Back/Select : envoyer Back au PC, ouvrir le Centre de contrôle ou envoyer Guide (Home/PS).</string>
+    <string name="settings_choice_off">Désactivé</string>
     <string name="system_keys_always">Toujours</string>
     <string name="system_keys_full_screen">En plein écran</string>
-    <string name="summary_system_keys">Envoie les raccourcis système comme Alt+Tab et la touche Windows au PC lorsque Android l’autorise. Plein écran uniquement ne les capture qu’en plein écran.</string>
+    <string name="summary_system_keys">Envoie au PC les raccourcis système comme Alt+Tab et la touche Windows lorsque Android l’autorise. « En plein écran » ne les capture qu’en plein écran.</string>
     <string name="roaming_not_metered">Sauf données mobiles</string>
     <string name="roaming_any_network">Tout réseau</string>
-    <string name="summary_roaming">Maintient le flux actif lors d’un changement de réseau au lieu de couper. Tout réseau bascule aussi sur les données mobiles ; nécessite la prise en charge du PC.</string>
+    <string name="summary_roaming">Maintient le stream actif lors d’un changement de réseau au lieu de couper. Tout réseau bascule aussi sur les données mobiles ; nécessite un PC compatible.</string>
 </resources>

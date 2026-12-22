@@ -13,7 +13,7 @@
     <string name="settings_choice_off">Desactivada</string>
     <string name="system_keys_always">Siempre</string>
     <string name="system_keys_full_screen">En pantalla completa</string>
-    <string name="summary_system_keys">Envía atajos del sistema como Alt+Tab y tecla Windows al PC cuando Android lo permite. Solo en pantalla completa los captura únicamente en ese modo.</string>
+    <string name="summary_system_keys">Envía atajos del sistema como Alt+Tab y tecla Windows al PC cuando Android lo permite. «En pantalla completa» solo los captura en ese modo.</string>
     <string name="roaming_not_metered">Excepto datos móviles</string>
     <string name="roaming_any_network">Cualquier red</string>
     <string name="summary_roaming">Mantiene activa la transmisión al cambiar de red en lugar de cortarla. Cualquier red también cambia a datos móviles; requiere soporte en el PC.</string>

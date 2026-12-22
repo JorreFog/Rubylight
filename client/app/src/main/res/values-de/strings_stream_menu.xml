@@ -4,7 +4,7 @@
     <string name="overlay_compact_fps">%1$s FPS</string>
     <string name="overlay_compact_screen_hz">%1$s-Hz-Bildschirm</string>
     <string name="overlay_compact_rtt">%1$s ms RTT</string>
-    <string name="overlay_compact_loss">%1$s%% Verlust</string>
+    <string name="overlay_compact_loss">%1$s %% Verlust</string>
     <string name="overlay_micro">Mikro</string>
     <string name="overlay_micro_rtt">%1$sms</string>
     <string name="overlay_micro_loss">%1$s%%</string>
@@ -28,7 +28,7 @@
     <string name="stream_cursor_show">Mauszeiger einblenden</string>
     <string name="stream_cursor_hide">Mauszeiger ausblenden</string>
     <string name="stream_overlay_page">Overlay und Diagnose</string>
-    <string name="stream_picture_in_picture">Bild-im-Bild</string>
+    <string name="stream_picture_in_picture">Bild im Bild</string>
     <string name="stream_quit_game">Spiel beenden</string>
     <string name="stream_quit_game_confirm">Spiel auf dem PC beenden?\nNicht gespeicherter Fortschritt geht verloren.</string>
     <string name="stream_end_session">Sitzung beenden</string>
@@ -37,10 +37,10 @@
     <string name="stream_close_game_confirm">Spiel auf dem PC beenden?\nNicht gespeicherter Fortschritt geht verloren.</string>
     <string name="stream_choice_selected">Ausgewählt</string>
     <string name="stream_choice_not_selected">Nicht ausgewählt</string>
-    <string name="stream_web_ui_leaves">Der Browser verlässt den Stream; das Spiel läuft auf dem PC weiter.</string>
+    <string name="stream_web_ui_leaves">Wenn du den Browser öffnest, verlässt du den Stream; das Spiel läuft auf dem PC weiter.</string>
 
     <string name="stream_menu_hint">Zum Öffnen des Kontrollzentrums %1$s.</string>
-    <string name="stream_menu_hint_swipe">wische vom Bildschirmrand zurück</string>
+    <string name="stream_menu_hint_swipe">wische vom Bildschirmrand nach innen</string>
     <string name="stream_menu_hint_buttons">wische vom unteren Rand nach oben und tippe auf Zurück</string>
     <string name="stream_menu_hint_back">drücke Zurück</string>
     <string name="stream_menu_hint_controller">drücke am Controller %1$s</string>
@@ -63,7 +63,7 @@
     <string name="stream_menu_button_hide">Menütaste ausblenden</string>
     <string name="stream_menu_settings">Kontrollzentrum</string>
     <string name="title_floating_menu_button">Schwebende Menütaste</string>
-    <string name="summary_floating_menu_button">Zeigt eine verschiebbare Bildschirmtaste, die das Kontrollzentrum mit einem Tipp öffnet.</string>
+    <string name="summary_floating_menu_button">Zeigt eine verschiebbare Schaltfläche, die das Kontrollzentrum per Fingertipp öffnet.</string>
     <string name="stream_tile_keyboard">Tastatur</string>
     <string name="stream_tile_pc_keyboard">PC-Tastatur</string>
     <string name="stream_tile_mouse">Maus</string>
@@ -95,7 +95,7 @@
     <string name="stream_diagnostics">Stream- &amp; Gerätediagnose</string>
     <string name="diagnostics_copy">Diagnose kopieren</string>
     <string name="diagnostics_copied">Diagnose kopiert</string>
-    <string name="stream_leave_and_quit">Spiel beenden</string>
+    <string name="stream_leave_and_quit">Verlassen und beenden</string>
     <string name="stream_leave_and_quit_confirm">Dieses Spiel wird beim Trennen beendet. Ungespeicherter Fortschritt geht verloren.</string>
     <string name="stream_privacy_curtain">Sichtschutz</string>
     <string name="stream_privacy_curtain_off">Aus</string>
@@ -108,7 +108,7 @@
     <string name="stream_audio_volume">Stream-Lautstärke</string>
     <string name="stream_audio_mute">Ton stummschalten</string>
     <string name="stream_audio_muted">Stummgeschaltet</string>
-    <string name="stream_audio_volume_percent">%1$d%%</string>
+    <string name="stream_audio_volume_percent">%1$d %%</string>
     <string name="stream_switch_display">Bildschirm wechseln</string>
     <string name="stream_switch_display_item">Bildschirm %1$d</string>
     <string name="stream_switch_display_item_res">Bildschirm %1$d · %2$d × %3$d</string>
@@ -132,7 +132,7 @@
     <string name="dvr_clips_delete">Clip löschen</string>
     <string name="dvr_clips_delete_confirm">%1$s von %2$s löschen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="dvr_clips_deleted">Clip gelöscht</string>
-    <string name="dvr_clips_delete_permission">Aktiviere auf dem PC die Host-Steuerung für dieses Gerät, um Clips zu löschen.</string>
+    <string name="dvr_clips_delete_permission">Aktiviere auf dem PC „Host-Steuerung“ für dieses Gerät, um Clips zu löschen.</string>
     <string name="dvr_clips_load_more">Mehr laden</string>
     <string name="dvr_clips_kind_replay">Wiederholung</string>
     <string name="dvr_clips_kind_manual">Aufnahme</string>
@@ -143,7 +143,7 @@
     <string name="dvr_clips_no_share_app">Keine App zum Teilen dieses Videos gefunden.</string>
     <string name="stream_privacy_curtain_unread">Nicht lesbar · Erneut</string>
     <string name="stream_audio_passthrough_volume">Passthrough</string>
-    <string name="dvr_clips_downloading_progress">%1$s wird heruntergeladen… %2$d%% (%3$s / %4$s)</string>
+    <string name="dvr_clips_downloading_progress">%1$s wird heruntergeladen… %2$d %% (%3$s / %4$s)</string>
     <string name="dvr_clips_cancelling">Wird abgebrochen…</string>
     <string name="dvr_clips_download_cancelled">Download abgebrochen</string>
     <string name="stream_menu_hint_connecting">Im Spiel: %1$s</string>

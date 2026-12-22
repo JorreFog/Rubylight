@@ -29,5 +29,5 @@
         <item quantity="many">%1$d игр · включая скрытые</item>
         <item quantity="other">%1$d игры · включая скрытые</item>
     </plurals>
-    <string name="library_empty_hint">Добавьте игру или приложение в программе для трансляции на ПК, затем обновите список здесь.</string>
+    <string name="library_empty_hint">На ПК добавьте игру или программу в приложении для трансляции, затем обновите список здесь.</string>
 </resources>

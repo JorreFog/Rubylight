@@ -2,9 +2,9 @@
 <resources>
     <string name="gpu_driver_title">自訂 GPU 驅動程式</string>
     <string name="gpu_driver_system">系統 GPU 驅動程式</string>
-    <string name="gpu_driver_explanation">為 PyroWave 與 Vulkan 算繪載入自訂 Adreno 或 Mali (MediaTek) Vulkan 驅動程式 ZIP（含 meta.json 與 arm64 程式庫）。請僅使用可信且符合你的 GPU 與 Android 版本的套件。變更會在下次串流時僅套用於 Nightjar，載入錯誤或當機後會自動改回系統驅動程式。</string>
-    <string name="gpu_driver_unsupported">自訂驅動程式需要 Android 10 以上版本、64 位元 arm64 應用程式和 Adreno 或 Mali (MediaTek) GPU。這部裝置使用系統 GPU 驅動程式。</string>
-    <string name="gpu_driver_system_fallback">自訂驅動程式失敗，正在使用系統 GPU 驅動程式。</string>
+    <string name="gpu_driver_explanation">為 PyroWave 與 Vulkan 算繪載入自訂的 Adreno 或 Mali（MediaTek）Vulkan 驅動程式 ZIP（含 meta.json 與 arm64 程式庫）。請只使用可信任，且符合你的 GPU 與 Android 版本的套件。變更會在下次串流時生效，且僅適用於 Nightjar；載入錯誤或當機後會自動改回系統驅動程式。</string>
+    <string name="gpu_driver_unsupported">自訂驅動程式需要 Android 10 以上版本、64 位元 arm64 應用程式和 Adreno 或 Mali（MediaTek）GPU。這部裝置使用系統 GPU 驅動程式。</string>
+    <string name="gpu_driver_system_fallback">自訂驅動程式失敗，已改用系統 GPU 驅動程式。</string>
     <string name="gpu_driver_import">匯入驅動程式 ZIP</string>
     <string name="gpu_driver_no_picker">請安裝檔案選擇器，以匯入驅動程式 ZIP。</string>
     <string name="gpu_driver_remove">移除驅動程式</string>
@@ -13,10 +13,10 @@
     <string name="gpu_driver_working">正在檢查驅動程式…</string>
     <string name="gpu_driver_error">驅動程式操作失敗：%1$s</string>
     <string name="gpu_driver_failed_open">自訂驅動程式失敗：Android 不允許 Nightjar 載入它。正在使用系統 GPU 驅動程式。</string>
-    <string name="gpu_driver_failed_load">自訂驅動程式失敗：其函式庫無法在此手機上載入，通常是因為它需要此 Android 版本缺少的函式庫。正在使用系統 GPU 驅動程式。</string>
+    <string name="gpu_driver_failed_load">自訂驅動程式失敗：其程式庫無法在此手機上載入，通常是因為它需要此 Android 版本缺少的程式庫。正在使用系統 GPU 驅動程式。</string>
     <string name="gpu_driver_failed_start">自訂驅動程式失敗：已載入，但未能在此手機上啟動 Vulkan。正在使用系統 GPU 驅動程式。</string>
     <string name="gpu_driver_failed_no_gpu">自訂驅動程式失敗：已載入，但在此手機上找不到它支援的 GPU。正在使用系統 GPU 驅動程式。</string>
-    <string name="gpu_driver_failed_not_vulkan">自訂驅動程式失敗：其函式庫不是 Android Vulkan 驅動程式，可能是為其他系統建置的。正在使用系統 GPU 驅動程式。</string>
+    <string name="gpu_driver_failed_not_vulkan">自訂驅動程式失敗：其程式庫不是 Android Vulkan 驅動程式，可能是為其他系統建置的。正在使用系統 GPU 驅動程式。</string>
     <string name="gpu_driver_failed_features">自訂驅動程式失敗：可在此 GPU 上執行，但缺少 PyroWave 所需的功能。正在使用系統 GPU 驅動程式。</string>
     <string name="gpu_driver_failed_hdr">自訂驅動程式失敗：它沒有供 PyroWave 使用的 HDR 輸出。正在使用系統 GPU 驅動程式；SDR 串流仍可使用自訂驅動程式。</string>
     <string name="gpu_driver_failed_stream">自訂驅動程式失敗：已通過檢查，但未能啟動串流。正在使用系統 GPU 驅動程式。</string>

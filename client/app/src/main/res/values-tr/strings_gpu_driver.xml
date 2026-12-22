@@ -12,8 +12,8 @@
     <string name="gpu_driver_imported">İçe aktarıldı ve seçildi: %1$s</string>
     <string name="gpu_driver_working">Sürücü kontrol ediliyor…</string>
     <string name="gpu_driver_error">Sürücü işlemi başarısız oldu: %1$s</string>
-    <string name="gpu_driver_failed_open">Özel sürücü başarısız: Android, Nightjar uygulamasının onu yüklemesine izin vermedi. Sistem GPU sürücüsü kullanılıyor.</string>
-    <string name="gpu_driver_failed_load">Özel sürücü başarısız: kitaplığı bu telefonda yüklenmedi; genellikle bu Android sürümünde olmayan bir kitaplığa ihtiyaç duyduğu içindir. Sistem GPU sürücüsü kullanılıyor.</string>
+    <string name="gpu_driver_failed_open">Özel sürücü başarısız: Android, Nightjar’ın onu yüklemesine izin vermedi. Sistem GPU sürücüsü kullanılıyor.</string>
+    <string name="gpu_driver_failed_load">Özel sürücü başarısız: kitaplığı bu telefonda yüklenmedi; bunun nedeni çoğunlukla bu Android sürümünde bulunmayan bir kitaplığa ihtiyaç duymasıdır. Sistem GPU sürücüsü kullanılıyor.</string>
     <string name="gpu_driver_failed_start">Özel sürücü başarısız: yüklendi ama bu telefonda Vulkan başlatamadı. Sistem GPU sürücüsü kullanılıyor.</string>
     <string name="gpu_driver_failed_no_gpu">Özel sürücü başarısız: yüklendi ama bu telefonda desteklediği bir GPU bulamadı. Sistem GPU sürücüsü kullanılıyor.</string>
     <string name="gpu_driver_failed_not_vulkan">Özel sürücü başarısız: kitaplığı bir Android Vulkan sürücüsü değil, başka bir sistem için derlenmiş olabilir. Sistem GPU sürücüsü kullanılıyor.</string>

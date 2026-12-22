@@ -10,7 +10,7 @@
         <item>보통</item>
         <item>강하게</item>
     </string-array>
-    <string name="title_trackpad_momentum">트랙패드 관성 스크롤</string>
+    <string name="title_trackpad_momentum">트랙패드 커서 관성</string>
     <string name="summary_trackpad_momentum">빠르게 튕긴 뒤 커서가 잠시 미끄러지듯 이동하며, 다시 터치하면 즉시 멈춥니다. 트랙패드 및 로컬 커서 모드에 적용됩니다.</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
@@ -28,7 +28,7 @@
         <item>위쪽 절반</item>
     </string-array>
     <string name="title_three_finger_tap">세 손가락 탭</string>
-    <string name="summary_three_finger_tap">세 손가락 빠른 탭 동작: Android 키보드, PC 키보드(F키/Ctrl/Win 포함), 키보드 및 마우스 패널, 가운데 클릭, 또는 끄기.</string>
+    <string name="summary_three_finger_tap">세 손가락으로 빠르게 탭할 때의 동작입니다: Android 키보드, PC 키보드(F키/Ctrl/Win 포함), 키보드 및 마우스 패널, 가운데 클릭 또는 사용 안함.</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
         <item>가운데 클릭</item>
@@ -38,11 +38,11 @@
     </string-array>
     <string name="stream_cursor_shape_rejected">Nightjar가 PC의 커서 모양을 그릴 수 없어 기본 화살표를 표시합니다.</string>
     <string name="title_four_finger_tap">네 손가락 탭</string>
-    <string name="summary_four_finger_tap">네 손가락 빠른 탭 동작: Android 키보드, PC 키보드(F키/Ctrl/Win 포함), 키보드 및 마우스 패널, 가운데 클릭, 또는 끄기.</string>
-    <string name="title_multi_touch_finger_taps">멀티터치 모드에서 손가락 탭 사용</string>
+    <string name="summary_four_finger_tap">네 손가락으로 빠르게 탭할 때의 동작입니다: Android 키보드, PC 키보드(F키/Ctrl/Win 포함), 키보드 및 마우스 패널, 가운데 클릭 또는 사용 안함.</string>
+    <string name="title_multi_touch_finger_taps">멀티 터치 모드에서 손가락 탭 사용</string>
     <string name="title_finger_tap_on_cancel">취소된 멀티핑거 탭 복구</string>
     <string name="summary_finger_tap_on_cancel">Android가 제스처를 일찍 취소해도 세 손가락·네 손가락 탭 동작을 실행합니다. 멀티핑거 탭이 인식되지 않을 때만 켜세요.</string>
-    <string name="summary_multi_touch_finger_taps">멀티터치 모드 중 세 손가락·네 손가락 탭을 PC로 보내지 않고 단축 동작으로 실행합니다.</string>
+    <string name="summary_multi_touch_finger_taps">멀티 터치 모드에서 세 손가락·네 손가락 탭을 PC로 보내지 않고 단축 동작으로 실행합니다.</string>
     <string name="title_pinch_to_zoom">핀치로 확대/축소</string>
     <string name="summary_pinch_to_zoom">터치 모드에서 언제든 두 손가락으로 핀치해 스트림을 확대·축소하고 이동합니다. 두 손가락 제스처를 스크롤용으로 쓰려면 꺼 두세요.</string>
 </resources>

@@ -5,12 +5,12 @@
     <string name="pair_otp_pin">一次性 PIN 碼</string>
     <string name="pair_otp_passphrase">通關密語</string>
     <string name="pair_otp_invalid_pin">請輸入電腦上的四位數 PIN 碼。</string>
-    <string name="pair_otp_invalid_passphrase">請輸入電腦的通關密語 (至少四個字元)。</string>
-    <string name="guide_title">連線至你的電腦</string>
+    <string name="pair_otp_invalid_passphrase">請輸入電腦的通關密語（至少四個字元）。</string>
+    <string name="guide_title">連線到你的電腦</string>
     <string name="guide_text">在電腦上安裝並啟動與 Moonlight 相容的串流應用程式。在 Nightjar 選擇這台電腦，然後在電腦的應用程式輸入 PIN 碼。</string>
     <string name="guide_done">我知道了</string>
     <string name="guide_troubleshooting">說明</string>
-    <string name="pair_guide_devices">在電腦上開啟串流應用程式的主控台，選取「Devices」。</string>
+    <string name="pair_guide_devices">在電腦上開啟串流應用程式的網頁 UI，選取「裝置」。</string>
     <string name="pair_guide_generic">在電腦上開啟串流應用程式，找出配對要求。</string>
     <string name="pair_guide_enter">選取這部裝置，輸入上方的 PIN 碼。</string>
     <string name="pair_success_named">已與 %1$s 配對</string>

@@ -7,12 +7,12 @@
     <string name="invite_internet_off">Schalte „Über das Internet spielen“ in den Einstellungen von Nightjar ein und öffne die Einladung dann erneut.</string>
     <string name="invite_failed_title">Beitritt über das Internet nicht möglich</string>
     <string name="invite_confirm_title">%1$s über das Internet beitreten?</string>
-    <string name="invite_confirm_body">Dieses Gerät wird mit dem PC als Gast gekoppelt: Du kannst einem Spiel beitreten, das dort jemand spielt, sobald er dich hereinlässt. Die Einladung funktioniert einmal.</string>
+    <string name="invite_confirm_body">Dieses Gerät wird mit dem PC als Gast gekoppelt: Du kannst einem Spiel beitreten, das dort jemand spielt, sobald du hereingelassen wirst. Die Einladung funktioniert einmal.</string>
     <string name="invite_permission">Was du darfst: %1$s</string>
     <string name="invite_connecting">Verbindung mit %1$s über das Internet…</string>
     <string name="invite_connecting_hint">Das kann bis zu einer Minute dauern.</string>
     <string name="invite_accepted_title">Einladung angenommen</string>
-    <string name="invite_accepted">%1$s steht jetzt in deiner Liste. Tritt einem Spiel bei, das dort jemand spielt; er lässt dich herein.</string>
+    <string name="invite_accepted">Du bist jetzt mit %1$s gekoppelt, und der PC steht in deiner Liste. Tritt einem Spiel bei, das dort jemand spielt; du wirst dann hereingelassen.</string>
     <string name="invite_title">Freund über das Internet einladen</string>
     <string name="invite_made">Sende diese Einladung an eine Person. Sie koppelt deren Nightjar einmal als Gast und gilt einen Tag.</string>
     <string name="invite_copy">Einladung kopieren</string>
@@ -22,5 +22,5 @@
     <string name="invite_this_pc">dem PC</string>
     <string name="invite_make_failed_generic">Die Einladung konnte nicht erstellt werden. Prüfe, ob der PC eingeschaltet und online ist, und versuche es dann erneut.</string>
     <string name="invite_pc_silent">Der PC, zu dem diese Einladung gehört, hat nicht geantwortet. Bitte deinen Freund zu prüfen, ob er eingeschaltet, wach und online ist, und öffne die Einladung dann erneut. Sie ist noch nicht verbraucht.</string>
-    <string name="invite_network_blocks">Von diesem Netzwerk aus ist keine direkte Verbindung zum PC deines Freundes möglich. Versuche es mit einem anderen Netzwerk oder dem Hotspot eines Handys und öffne die Einladung dann erneut. Sie ist noch nicht verbraucht.</string>
+    <string name="invite_network_blocks">Von diesem Netzwerk aus ist keine direkte Verbindung zum PC deines Freundes möglich. Versuche es mit einem anderen Netzwerk oder einem Smartphone-Hotspot und öffne die Einladung dann erneut. Sie ist noch nicht verbraucht.</string>
 </resources>

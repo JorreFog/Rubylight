@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_gamepad_menu_combo">Przyciski pokazywania/ukrywania Centrum sterowania</string>
-    <string name="summary_list_gamepad_menu_combo">Przytrzymaj te przyciski razem, aby otworzyć Centrum sterowania z kontrolera, i ponownie, aby je zamknąć. Wybierz kombinację, której nie używają twoje gry; tej, która opuszcza transmisję, nie można wybrać.</string>
+    <string name="summary_list_gamepad_menu_combo">Przytrzymaj tę kombinację przycisków, aby otworzyć Centrum sterowania, i ponownie, aby je zamknąć. Wybierz kombinację, której nie używają twoje gry; skrótu wyjścia ze strumienia nie można wybrać.</string>
     <string name="gamepad_menu_combo_unset">Nie ustawiono</string>
     <string name="gamepad_menu_combo_reset">Resetuj</string>
 </resources>

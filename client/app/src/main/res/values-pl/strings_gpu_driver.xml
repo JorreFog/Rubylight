@@ -2,9 +2,9 @@
 <resources>
     <string name="gpu_driver_title">Własny sterownik GPU</string>
     <string name="gpu_driver_system">Systemowy sterownik GPU</string>
-    <string name="gpu_driver_explanation">Ładuje własny pakiet ZIP sterownika Vulkan dla Adreno lub Mali (MediaTek) (z meta.json i bibliotekami arm64) dla PyroWave i renderowania Vulkan. Używaj wyłącznie zaufanych pakietów zgodnych z Twoim GPU i wersją Androida. Obowiązuje od następnego strumienia tylko w Nightjar i wraca do sterownika systemowego po błędzie ładowania lub awarii.</string>
+    <string name="gpu_driver_explanation">Wczytuje własny pakiet ZIP sterownika Vulkan dla Adreno lub Mali (MediaTek) (z meta.json i bibliotekami arm64) dla PyroWave i renderowania Vulkan. Używaj wyłącznie zaufanych pakietów zgodnych z twoim GPU i wersją Androida. Obowiązuje od następnego strumienia tylko w Nightjar; po błędzie wczytywania lub awarii wraca sterownik systemowy.</string>
     <string name="gpu_driver_unsupported">Własne sterowniki wymagają systemu Android 10 lub nowszego, 64-bitowej aplikacji arm64 oraz GPU Adreno lub Mali (MediaTek). To urządzenie używa systemowego sterownika GPU.</string>
-    <string name="gpu_driver_system_fallback">Używany jest systemowy sterownik GPU po awarii niestandardowego sterownika.</string>
+    <string name="gpu_driver_system_fallback">Używany jest systemowy sterownik GPU po awarii własnego sterownika.</string>
     <string name="gpu_driver_import">Importuj sterownik ZIP</string>
     <string name="gpu_driver_no_picker">Zainstaluj selektor plików, aby zaimportować sterownik ZIP.</string>
     <string name="gpu_driver_remove">Usuń sterownik</string>
@@ -18,6 +18,6 @@
     <string name="gpu_driver_failed_no_gpu">Własny sterownik zawiódł: wczytał się, ale nie znalazł na tym telefonie obsługiwanego GPU. Używany jest systemowy sterownik GPU.</string>
     <string name="gpu_driver_failed_not_vulkan">Własny sterownik zawiódł: jego biblioteka nie jest sterownikiem Vulkan dla Androida i może być zbudowana dla innego systemu. Używany jest systemowy sterownik GPU.</string>
     <string name="gpu_driver_failed_features">Własny sterownik zawiódł: działa na tym GPU, ale brakuje mu funkcji potrzebnych PyroWave. Używany jest systemowy sterownik GPU.</string>
-    <string name="gpu_driver_failed_hdr">Własny sterownik zawiódł: nie ma wyjścia HDR dla PyroWave. Używany jest systemowy sterownik GPU; stream SDR nadal może używać własnego sterownika.</string>
-    <string name="gpu_driver_failed_stream">Własny sterownik zawiódł: przeszedł sprawdzenie, ale nie uruchomił streamu. Używany jest systemowy sterownik GPU.</string>
+    <string name="gpu_driver_failed_hdr">Własny sterownik zawiódł: nie ma wyjścia HDR dla PyroWave. Używany jest systemowy sterownik GPU; strumień SDR nadal może używać własnego sterownika.</string>
+    <string name="gpu_driver_failed_stream">Własny sterownik zawiódł: przeszedł sprawdzenie, ale nie uruchomił strumienia. Używany jest systemowy sterownik GPU.</string>
 </resources>

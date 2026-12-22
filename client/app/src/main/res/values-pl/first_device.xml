@@ -10,11 +10,11 @@
     <string name="crash_report_share">Udostępnij raport</string>
     <string name="crash_report_not_now">Nie teraz</string>
     <string name="stream_restore_help">Strumień przerwany.\nOtwórz listę aplikacji komputera, aby wznowić.</string>
-    <string name="stream_presets">Profile</string>
-    <string name="stream_presets_help">Natywny: rozdzielczość i odświeżanie ekranu z ustawieniami niskiego opóźnienia.\nPłynny TV: rozdzielczość i odświeżanie ekranu z najpłynniejszym tempem ruchu.\nWi-Fi / Poza domem: 2/3 rozdzielczości przy 60 FPS dla słabszych sieci.\nOszczędzanie baterii: 2/3 rozdzielczości przy 30 FPS.\nNadpisania dla konkretnego komputera nadal mają pierwszeństwo.</string>
-    <string name="summary_frame_pacing">Najniższe opóźnienie wyświetla klatki natychmiast. Zrównoważone i Najpłynniej czekają na odświeżenie ekranu, zapewniając równomierniejszy ruch przy nieco wyższym opóźnieniu.</string>
+    <string name="stream_presets">Szablony</string>
+    <string name="stream_presets_help">Natywny: rozdzielczość i odświeżanie ekranu z ustawieniami niskiego opóźnienia.\nPłynny TV: rozdzielczość i odświeżanie ekranu z najpłynniejszym tempem klatek.\nWi-Fi / Poza domem: 2/3 rozdzielczości przy 60 FPS dla słabszych sieci.\nOszczędzanie baterii: 2/3 rozdzielczości przy 30 FPS.\nUstawienia dla konkretnego komputera nadal mają pierwszeństwo.</string>
+    <string name="summary_frame_pacing">„Najniższe opóźnienie” wyświetla klatki natychmiast. „Zrównoważone” i „Najpłynniejsze wideo” czekają na odświeżenie ekranu, zapewniając równomierniejszy ruch przy nieco wyższym opóźnieniu.</string>
     <string name="summary_language">Język wyświetlania menu Nightjar.</string>
-    <string name="overlay_mode_help">Wyłączone ukrywa nakładkę. Kompaktowa pokazuje jedną linię: renderowane FPS, czas odpowiedzi sieci (RTT) i utratę klatek, za kropką, która zmienia kolor na bursztynowy lub czerwony, gdy strumień ma problemy. Mikro pokazuje te same trzy wartości bez etykiet, mniejszym tekstem, dla nakładki włączonej na stałe. Statystyki pokazują bieżące pomiary strumienia. Debugowanie dodaje percentyle czasów i diagnostykę dekodera; przewiń, aby zobaczyć wszystkie szczegóły. Możesz ją też zmienić w Centrum sterowania.</string>
+    <string name="overlay_mode_help">„Wyłączona” ukrywa nakładkę. „Kompaktowa” pokazuje jedną linię: renderowane FPS, czas odpowiedzi sieci (RTT) i utratę klatek, poprzedzone kropką, która zmienia kolor na bursztynowy lub czerwony, gdy strumień ma problemy. „Mikro” pokazuje te same trzy wartości bez etykiet, mniejszym tekstem, dla nakładki włączonej na stałe. „Statystyki” pokazują bieżące pomiary strumienia. „Debugowanie” dodaje percentyle czasów i diagnostykę dekodera; przewiń, aby zobaczyć wszystkie szczegóły. Możesz ją też zmienić w Centrum sterowania.</string>
     <string name="overlay_statistics">Statystyki</string>
     <string name="overlay_debug">Debugowanie</string>
     <string name="overlay_copy">Kopiuj statystyki</string>
@@ -23,10 +23,10 @@
     <string name="overlay_video">Wideo</string>
     <string name="overlay_network">Sieć</string>
     <string name="overlay_decode">Dekodowanie</string>
-    <string name="overlay_host">Host</string>
+    <string name="overlay_host">Komputer</string>
     <string name="perf_overlay_onscreenfps">Przekazane do wyświetlenia: %1$s</string>
     <string name="perf_overlay_shownfps">Renderowane: %1$s</string>
-    <string name="perf_overlay_presentdrops">Szacowane pominięte klatki: %1$s (okno 2 s do 5 s temu)</string>
+    <string name="perf_overlay_presentdrops">Szacowane pominięte klatki: %1$s (okno 2 s zakończone 5 s temu)</string>
     <string name="perf_overlay_frame_pacing">Tempo klatek: %1$s ms · jitter %2$s ms · szarpanie %3$s%%</string>
     <string name="perf_overlay_frame_pacing_release">Tempo klatek (czas zwolnienia): %1$s ms · jitter %2$s ms · szarpanie %3$s%%</string>
     <string name="perf_overlay_frame_pacing_fast">Tempo klatek: %1$s ms · jitter %2$s ms · szarpanie niemierzone: strumień szybszy niż ekran</string>
@@ -45,11 +45,11 @@
     <string name="perf_overlay_thermal_normal">normalna</string>
     <string name="perf_overlay_thermal_warm">podwyższona</string>
     <string name="perf_overlay_thermal_hot">wysoka</string>
-    <string name="perf_overlay_thermal_warm_holding">podwyższona, szybkość transmisji wstrzymana</string>
+    <string name="perf_overlay_thermal_warm_holding">podwyższona, bez zwiększania szybkości transmisji</string>
     <string name="perf_overlay_thermal_hot_easing">wysoka, zmniejszanie obciążenia</string>
     <string name="connection_test_title">Test połączenia</string>
-    <string name="connection_test_intro">Przetestuj szybkość i opóźnienie do komputera.\nZużywa do 32 MiB, także z danych mobilnych.</string>
-    <string name="connection_test_running">Testowanie… Kliknij Anuluj, aby zatrzymać.</string>
+    <string name="connection_test_intro">Przetestuj szybkość i opóźnienie do komputera.\nZużywa do 32 MiB, także danych komórkowych.</string>
+    <string name="connection_test_running">Testowanie… Dotknij „Anuluj”, aby zatrzymać.</string>
     <string name="connection_test_stats">Ping %1$s · Jitter %2$s · Utrata %3$s</string>
     <string name="connection_test_unavailable">–</string>
     <string name="connection_test_failed">Szybkość niezmierzona: test się nie powiódł</string>
@@ -65,7 +65,7 @@
     <string name="connection_test_step_jitter">Opóźnienie ciągle się zmienia. Połącz się kablem albo wstrzymaj inne pobierania w tej sieci.</string>
     <string name="connection_test_step_speed">Połączenie jest wolniejsze, niż wymaga strumień. Zmniejsz szybkość transmisji w Ustawieniach.</string>
     <string name="connection_test_good">Nadaje się do strumieniowania</string>
-    <string name="stream_device_hot">To urządzenie jest gorące i samo zwalnia. Niższa liczba klatek na sekundę lub rozdzielczość pozwoli mu ostygnąć.</string>
+    <string name="stream_device_hot">To urządzenie jest gorące i samo zwalnia. Ostygnie przy niższej liczbie klatek na sekundę lub rozdzielczości.</string>
     <string name="perf_overlay_battery">Bateria: %1$s W</string>
     <string name="perf_overlay_battery_left">Bateria: %1$s W, zostało %2$s</string>
 </resources>

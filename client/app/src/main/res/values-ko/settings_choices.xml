@@ -3,8 +3,8 @@
     <string name="title_lower_bitrate">적응형 비트레이트</string>
     <string name="lower_bitrate_pc">PC 기본값</string>
     <string name="lower_bitrate_lost">적극적</string>
-    <string name="lower_bitrate_keep">끄기 (고정 비트레이트)</string>
-    <string name="summary_lower_bitrate">끄기 (고정 비트레이트)는 네트워크가 약할 때 화면이 멈출 수 있습니다. PC 기본값은 패킷 손실 시 비트레이트를 낮추며, 적극적은 끊김을 막기 위해 더 일찍 낮춥니다.</string>
+    <string name="lower_bitrate_keep">사용 안함(고정 비트레이트)</string>
+    <string name="summary_lower_bitrate">‘사용 안함(고정 비트레이트)’은 네트워크가 약할 때 화면이 멈출 수 있습니다. ‘PC 기본값’은 패킷이 손실되면 비트레이트를 낮추고, ‘적극적’은 끊김을 막기 위해 더 일찍 낮춥니다.</string>
     <string name="title_back_button">뒤로 버튼</string>
     <string name="back_button_back">뒤로</string>
     <string name="back_button_menu">제어 센터</string>
@@ -13,8 +13,8 @@
     <string name="settings_choice_off">사용 안함</string>
     <string name="system_keys_always">항상</string>
     <string name="system_keys_full_screen">전체 화면에서</string>
-    <string name="summary_system_keys">Android가 허용하는 범위에서 Alt+Tab, Windows 키 같은 시스템 단축키를 PC로 보냅니다. 전체 화면에서만은 전체 화면일 때만 가로챕니다.</string>
+    <string name="summary_system_keys">Android가 허용하는 범위에서 Alt+Tab, Windows 키 같은 시스템 단축키를 PC로 보냅니다. ‘전체 화면에서’를 선택하면 전체 화면일 때만 보냅니다.</string>
     <string name="roaming_not_metered">모바일 데이터 제외</string>
     <string name="roaming_any_network">모든 네트워크</string>
-    <string name="summary_roaming">네트워크가 바뀔 때 연결을 끊지 않고 스트림을 유지합니다. 모든 네트워크는 모바일 데이터로도 전환됩니다. PC 지원이 필요합니다.</string>
+    <string name="summary_roaming">네트워크가 바뀔 때 연결을 끊지 않고 스트림을 유지합니다. ‘모든 네트워크’를 선택하면 모바일 데이터로도 전환됩니다. PC 지원이 필요합니다.</string>
 </resources>

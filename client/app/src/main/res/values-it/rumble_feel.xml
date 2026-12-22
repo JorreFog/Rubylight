@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_list_rumble_feel">Vibrazione</string>
-    <string name="summary_list_rumble_feel">Regola l’intensità della vibrazione. Standard usa la vibrazione originale del gioco; Forte potenzia motori deboli, Morbida attenua vibrazioni troppo forti.</string>
+    <string name="summary_list_rumble_feel">Regola l’intensità della vibrazione. Standard usa la vibrazione originale del gioco; Forte potenzia le vibrazioni deboli per i motori piccoli, Morbida attenua quelle troppo forti.</string>
     <string name="rumble_feel_standard">Standard</string>
     <string name="rumble_feel_strong">Forte</string>
     <string name="rumble_feel_subtle">Morbida</string>

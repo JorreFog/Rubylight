@@ -12,7 +12,7 @@
     <string name="color_lut_not_assigned">Nicht zugewiesen</string>
     <string name="color_lut_status_enabled">Aktiviert</string>
     <string name="color_lut_status_disabled">Deaktiviert</string>
-    <string name="color_lut_status_missing">Datei fehlt — .cube erneut importieren</string>
+    <string name="color_lut_status_missing">Datei fehlt – .cube erneut importieren</string>
     <string name="color_lut_enable_toggle">Für dieses Display aktivieren</string>
     <string name="color_lut_import">.cube importieren</string>
     <string name="color_lut_remove">Entfernen</string>
@@ -21,8 +21,8 @@
     <string name="color_lut_import_failed">LUT konnte nicht importiert werden: %1$s</string>
     <string name="color_lut_removed">Farb-LUT entfernt</string>
     <string name="color_lut_no_picker">Auf diesem Gerät ist keine Dateiauswahl verfügbar</string>
-    <string name="color_lut_bypass_dolby_vision">3D-LUT für Dolby Vision umgangen</string>
-    <string name="color_lut_bypass_hlg">3D-LUT für HLG-HDR umgangen</string>
+    <string name="color_lut_bypass_dolby_vision">3D-LUT gilt nicht für Dolby Vision</string>
+    <string name="color_lut_bypass_hlg">3D-LUT gilt nicht für HLG-HDR</string>
     <string name="color_lut_unavailable_hdr">HDR10-3D-LUT erfordert den Vulkan-Renderer</string>
     <string name="color_lut_missing_file_notice">Gespeicherte 3D-LUT-Datei fehlt; in den Einstellungen erneut importieren</string>
     <string name="color_lut_corrupt_notice">Gespeicherte 3D-LUT-Datei konnte nicht geladen werden; in den Einstellungen erneut importieren</string>

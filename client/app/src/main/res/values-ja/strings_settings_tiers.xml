@@ -3,7 +3,7 @@
      and the short line under Device controls bitrate while it is off. -->
 <resources>
     <string name="settings_more">その他の設定</string>
-    <string name="settings_more_count">%1$sのその他の設定（%2$d）</string>
-    <string name="settings_fewer">%1$sの設定を折りたたむ</string>
+    <string name="settings_more_count">%1$s のその他の設定（%2$d）</string>
+    <string name="settings_fewer">%1$s の設定を折りたたむ</string>
     <string name="settings_category_experimental">その他のオプション</string>
 </resources>

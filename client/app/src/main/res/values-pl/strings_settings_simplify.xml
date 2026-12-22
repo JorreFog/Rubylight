@@ -2,7 +2,7 @@
 <resources>
     <string name="fps_show_supported">Pokaż tylko obsługiwane liczby klatek</string>
     <string name="title_adaptive_quality_setting">Adaptacyjna jakość</string>
-    <string name="summary_adaptive_quality_setting">Automatycznie obniża rozdzielczość lub FPS, gdy sieć albo urządzenie nie nadąża, i przywraca je po stabilizacji. Wymaga wsparcia komputera.</string>
+    <string name="summary_adaptive_quality_setting">Automatycznie obniża rozdzielczość lub FPS, gdy sieć albo urządzenie nie nadąża, i przywraca je po stabilizacji. Wymaga obsługi przez komputer.</string>
     <string name="settings_category_compatibility">Zgodność</string>
     <string name="theme_high_contrast_note">Wysoki kontrast utrzymuje czarny kolor aplikacji</string>
     <string name="title_performance_overlay">Nakładka wydajności</string>

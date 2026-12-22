@@ -11,13 +11,13 @@
     <string name="settings_source">Código-fonte e licenças</string>
     <string name="settings_support_development">Apoiar o desenvolvimento</string>
     <string name="settings_csv_summary">Exporta os resultados mais recentes do teste de latência como arquivo CSV.</string>
-    <string name="host_profile_footer">Salve as configurações de transmissão antes de sair. O modo de exibição é salvo separadamente com Salvar modo de exibição na caixa de diálogo dele. As alterações valem para a próxima transmissão.</string>
+    <string name="host_profile_footer">Salve as configurações de transmissão antes de sair. O modo de tela é salvo separadamente com “Salvar modo de tela” na caixa de diálogo dele. As alterações valem para a próxima transmissão.</string>
     <string name="stream_overlay_menu">Sobreposição</string>
     <string name="stream_bitrate_manual">Definir taxa de bits</string>
     <string-array name="stream_preset_names">
         <item>Nativo (recomendado)</item>
         <item>Entusiasta</item>
-        <item>TV suave</item>
+        <item>TV fluida</item>
         <item>Wi-Fi / Fora de casa</item>
         <item>Economia de bateria</item>
     </string-array>

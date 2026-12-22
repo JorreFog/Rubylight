@@ -32,9 +32,9 @@
     <string name="ws_confirm_autosave">Salvare le prossime modifiche alla disposizione in questa area di lavoro per questo dispositivo fino alla disconnessione?</string>
     <string name="ws_no_active_session">Nessuna sessione di lavoro attiva</string>
     <string name="ws_session_connected">Sessione di lavoro connessa</string>
-    <string name="ws_check_device">Su %1$s, apri «Workstations → Device access» e verifica le autorizzazioni di questo dispositivo.</string>
+    <string name="ws_check_device">Su %1$s, apri «Postazioni → Accesso dei dispositivi» e verifica le autorizzazioni di questo dispositivo.</string>
     <string name="ws_cannot_start">Questa versione di Nightjar non può avviare una sessione di lavoro.</string>
-    <string name="title_work_shortcut_mode">Instradamento scorciatoie lavoro</string>
+    <string name="title_work_shortcut_mode">Instradamento delle scorciatoie di lavoro</string>
     <string name="summary_work_shortcut_mode">Intelligente invia scorciatoie come Ctrl+C e Alt+Tab al PC lasciando locali quelle della finestra e di Nightjar. Scegli Remoto per inviare quasi tutto al PC o Locale per tenerle su questo dispositivo.</string>
     <string name="work_shortcut_mode_smart">Intelligente</string>
     <string name="work_shortcut_mode_local">Locale</string>
@@ -42,8 +42,8 @@
     <string name="ws_toolbar_agent_active">AGENTE IA ATTIVO</string>
     <string name="ws_toolbar_agent_active_hotkey">AGENTE IA ATTIVO · %1$s</string>
     <string name="ws_toolbar_agent_paused">AGENTE IA IN PAUSA</string>
-    <string name="ws_toolbar_agent_take_over">Prendi controllo</string>
-    <string name="ws_toolbar_agent_take_over_desc">Rilascia l’input locale della workstation</string>
+    <string name="ws_toolbar_agent_take_over">Prendi il controllo</string>
+    <string name="ws_toolbar_agent_take_over_desc">Rilascia l’input locale della postazione</string>
     <string name="ws_toolbar_agent_actions">Azioni</string>
     <string name="ws_toolbar_agent_actions_desc">Mostra o nascondi le azioni recenti dell’agente IA</string>
     <string name="ws_toolbar_agent_feed_empty">Nessuna azione recente dell’agente</string>

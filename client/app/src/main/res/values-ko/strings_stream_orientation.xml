@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_stream_orientation">화면 방향</string>
-    <string name="summary_stream_orientation">스트리밍 중 화면 회전을 제어합니다. 자동은 휴대폰을 가로로 고정하고 태블릿은 회전을 허용합니다.</string>
+    <string name="summary_stream_orientation">스트리밍 중 화면 회전을 제어합니다. ‘자동’은 휴대전화를 가로로 고정하고 태블릿은 회전을 허용합니다.</string>
     <string-array name="stream_orientation_names">
         <item>자동</item>
         <item>가로</item>
         <item>세로</item>
         <item>기기에 따라 회전</item>
-        <item>반대 가로</item>
-        <item>가로 (양방향)</item>
+        <item>역방향 가로</item>
+        <item>가로(양방향)</item>
     </string-array>
-    <string name="stream_orientation_scaled">이 PC는 스트리밍 중 스트림 모양을 유지하므로 회전된 화면에 맞춰 영상을 표시합니다.</string>
-    <string name="stream_orientation_decoder_limit">이 기기의 디코더가 회전된 크기를 지원하지 않아 스트림 모양을 유지하고 화면에 맞춰 표시합니다.</string>
+    <string name="stream_orientation_scaled">이 PC는 스트리밍 중 스트림의 화면 비율을 유지하므로, 회전된 화면에 맞춰 영상 크기를 조절합니다.</string>
+    <string name="stream_orientation_decoder_limit">이 기기의 디코더가 회전된 크기를 지원하지 않아 스트림의 화면 비율을 유지하고 화면에 맞춰 크기를 조절합니다.</string>
     <string name="stream_flip_screen">화면 180° 뒤집기</string>
     <string name="stream_flip_unavailable">창 모드나 외부 디스플레이에서는 화면을 뒤집을 수 없습니다.</string>
 </resources>

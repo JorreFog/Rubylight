@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_hotkeys_title">Skróty transmisji</string>
+    <string name="stream_hotkeys_title">Skróty strumienia</string>
     <string name="stream_hotkeys_summary">Lokalne skróty Nightjar podczas strumienia (np. otwieranie Centrum sterowania). Zmień skrót, jeśli koliduje z grą.</string>
     <string name="stream_hotkey_change">Zmień</string>
     <string name="stream_hotkey_off">Wyłączone</string>
@@ -20,12 +20,12 @@
     <string name="stream_hotkey_unsupported">Nieobsługiwany klawisz: %1$s</string>
     <string name="stream_hotkey_repeated">Powtórzony klawisz: %1$s</string>
     <string name="stream_hotkey_action_quit">Rozłącz</string>
-    <string name="stream_hotkey_action_capture">Zwalnianie lub przechwytywanie wejścia</string>
+    <string name="stream_hotkey_action_capture">Zwolnij lub przechwyć sterowanie</string>
     <string name="stream_hotkey_action_overlay">Nakładka wydajności</string>
     <string name="stream_hotkey_action_stream_menu">Centrum sterowania</string>
     <string name="stream_hotkey_action_cursor">Pokaż lub ukryj kursor</string>
     <string name="stream_hotkey_action_mouse_mode">Przełącz tryb myszy</string>
     <string name="stream_hotkey_action_mouse_mode_lock">Zablokuj lub odblokuj tryb myszy</string>
     <string name="stream_hotkey_moved">%1$s to teraz %2$s</string>
-    <string name="stream_hotkeys_unavailable">Skróty transmisji są niedostępne: %1$s</string>
+    <string name="stream_hotkeys_unavailable">Skróty strumienia są niedostępne: %1$s</string>
 </resources>

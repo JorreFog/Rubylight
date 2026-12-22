@@ -18,9 +18,9 @@
     <string name="guests_failed">无法更改访客</string>
     <string name="guest_denied">正在玩的人没有让你加入。请先问问对方，然后重试。</string>
     <string name="guest_unanswered">没有人回应你的加入请求。请让正在玩的人在其设备上选择“允许加入”，然后重试。</string>
-    <string name="guest_full">此游戏已没有空位接纳新的访客。请在有人离开后重试。</string>
+    <string name="guest_full">此游戏已没有空位容纳新的访客。请在有人离开后重试。</string>
     <string name="guest_game_ended">游戏已结束。当有人在这台电脑上玩游戏时，你可以再次加入。</string>
-    <string name="guest_blocked">正在玩的人已在此游戏中屏蔽本设备。对方启动其他游戏后，你可以再次请求加入。</string>
+    <string name="guest_blocked">正在玩的人已在此游戏中屏蔽此设备。对方启动其他游戏后，你可以再次请求加入。</string>
     <string name="guest_removed">正在玩的人已将你移出游戏。再次加入前请先问问对方。</string>
     <string name="guest_time_ended">你的访客时间已结束。请让正在玩的人再次允许你加入。</string>
     <string name="guest_nothing_to_join">你只能加入有人正在这台电脑上玩的游戏。请让对方启动游戏，然后在此处选择它。</string>

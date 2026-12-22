@@ -4,8 +4,8 @@
     <string name="lower_bitrate_pc">PC-Standard</string>
     <string name="lower_bitrate_lost">Aggressiv</string>
     <string name="lower_bitrate_keep">Aus (feste Bitrate)</string>
-    <string name="summary_lower_bitrate">Aus (feste Bitrate) kann bei schwachen Netzen einfrieren. PC-Standard senkt die Bitrate bei Paketverlust; Aggressiv senkt sie früher, um Ruckler zu vermeiden.</string>
-    <string name="title_back_button">Zurücktaste</string>
+    <string name="summary_lower_bitrate">Bei „Aus“ (feste Bitrate) kann das Bild in schwachen Netzwerken einfrieren. „PC-Standard“ senkt die Bitrate bei Paketverlust; „Aggressiv“ senkt sie früher, um Ruckler zu vermeiden.</string>
+    <string name="title_back_button">Back-Taste</string>
     <string name="back_button_back">Zurück</string>
     <string name="back_button_menu">Kontrollzentrum</string>
     <string name="back_button_guide">Guide</string>
@@ -13,8 +13,8 @@
     <string name="settings_choice_off">Aus</string>
     <string name="system_keys_always">Immer</string>
     <string name="system_keys_full_screen">Im Vollbild</string>
-    <string name="summary_system_keys">Sendet Systemkürzel wie Alt+Tab und die Windows-Taste an den PC, soweit Android dies zulässt. Nur im Vollbild erfasst sie nur im Vollbildmodus.</string>
+    <string name="summary_system_keys">Sendet Systemkürzel wie Alt+Tab und die Windows-Taste an den PC, soweit Android dies zulässt. „Im Vollbild“ erfasst sie nur im Vollbildmodus.</string>
     <string name="roaming_not_metered">Außer mobilen Daten</string>
     <string name="roaming_any_network">Jedes Netzwerk</string>
-    <string name="summary_roaming">Hält Streams beim Netzwerkwechsel aktiv, statt sie zu trennen. Jedes Netzwerk wechselt auch auf mobile Daten; erfordert PC-Unterstützung.</string>
+    <string name="summary_roaming">Hält Streams beim Netzwerkwechsel aktiv, statt sie zu trennen. „Jedes Netzwerk“ wechselt auch auf mobile Daten; erfordert PC-Unterstützung.</string>
 </resources>

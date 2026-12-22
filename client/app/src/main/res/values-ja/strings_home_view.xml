@@ -18,7 +18,7 @@
     <string name="console_list_played_today">今日プレイ</string>
     <string name="console_list_played_yesterday">昨日プレイ</string>
     <plurals name="console_list_played_days">
-        <item quantity="other">%d日前にプレイ</item>
+        <item quantity="other">%d 日前にプレイ</item>
     </plurals>
     <string name="home_view_group_collection">コレクション</string>
     <string name="console_row_no_collection">コレクションなし</string>
@@ -32,6 +32,6 @@
     <string name="home_view_order_descending">降順</string>
     <string name="home_view_sort_host_order">ホスト順</string>
     <string name="home_games">ゲーム</string>
-    <string name="home_work">仕事</string>
+    <string name="home_work">ワークステーション</string>
     <string name="home_workspaces">ワークスペース</string>
 </resources>

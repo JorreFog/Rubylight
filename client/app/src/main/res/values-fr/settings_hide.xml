@@ -2,10 +2,10 @@
 <resources>
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">Afficher les réglages de débogage</string>
-    <string name="summary_show_debug_settings">Affiche la section Débogage pour le dépannage et les mesures. Tout réglage de Débogage modifié reste visible même une fois masquée.</string>
-    <string name="tag_unused_no_touchpad">Non utilisé : aucun pavé tactile n’est connecté</string>
-    <string name="tag_unused_no_mouse">Non utilisé : aucune souris n’est connectée</string>
-    <string name="tag_unused_no_mouse_or_touchpad">Non utilisé : aucune souris ni aucun pavé tactile n’est connecté</string>
-    <string name="tag_unused_no_keyboard">Non utilisé : aucun clavier n’est connecté</string>
-    <string name="tag_unused_no_touchscreen">Non utilisé : cet appareil n’a pas d’écran tactile</string>
+    <string name="summary_show_debug_settings">Affiche la section Débogage pour le dépannage et les tests de performances. Un réglage de débogage modifié reste visible même si cette option est désactivée.</string>
+    <string name="tag_unused_no_touchpad">Non utilisé : aucun pavé tactile n’est connecté</string>
+    <string name="tag_unused_no_mouse">Non utilisé : aucune souris n’est connectée</string>
+    <string name="tag_unused_no_mouse_or_touchpad">Non utilisé : aucune souris ni aucun pavé tactile n’est connecté</string>
+    <string name="tag_unused_no_keyboard">Non utilisé : aucun clavier n’est connecté</string>
+    <string name="tag_unused_no_touchscreen">Non utilisé : cet appareil n’a pas d’écran tactile</string>
 </resources>

@@ -11,8 +11,8 @@
     <string name="hdr_calibration_step_fall_title">Luminanza sostenuta a schermo intero</string>
     <string name="hdr_calibration_step_fall_hint">Aumenta finché il quadrato interno scompare appena nel campo a schermo intero.</string>
     <string name="hdr_calibration_sdr_preview">Modalità anteprima SDR — attiva HDR su questo schermo per una calibrazione precisa.</string>
-    <string name="hdr_calibration_nits_fine">%1$.3f nits</string>
-    <string name="hdr_calibration_nits_int">%1$d nits</string>
+    <string name="hdr_calibration_nits_fine">%1$.3f nit</string>
+    <string name="hdr_calibration_nits_int">%1$d nit</string>
     <string name="hdr_calibration_pq_code">PQ %1$d / 1023</string>
     <string name="hdr_calibration_previous">Indietro</string>
     <string name="hdr_calibration_cancel">Annulla</string>
@@ -20,7 +20,7 @@
     <string name="hdr_calibration_save">Salva calibrazione</string>
     <string name="hdr_calibration_reset_step">Ripristina passaggio</string>
     <string name="hdr_calibration_clear_saved">Cancella salvata</string>
-    <string name="hdr_calibration_controls_hint">Sinistra/Destra: fine · Tieni premuto, L1/R1 o −−/++: ampio · OK/A: avanti · Indietro/B: precedente</string>
+    <string name="hdr_calibration_controls_hint">Sinistra/Destra: regolazione fine · Tieni premuto, L1/R1 o −−/++: regolazione ampia · OK/A: avanti · Indietro/B: precedente</string>
     <string name="hdr_calibration_coarse_down_cd">Diminuisci molto</string>
     <string name="hdr_calibration_fine_down_cd">Diminuisci</string>
     <string name="hdr_calibration_fine_up_cd">Aumenta</string>

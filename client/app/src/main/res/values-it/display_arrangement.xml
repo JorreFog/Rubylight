@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="summary_display_arrangement">Scegli se il PC usa il monitor fisico o un display virtuale e come si comportano i monitor durante lo stream. Richiede supporto sul PC.</string>
+    <string name="summary_display_arrangement">Scegli se il PC usa il monitor fisico o un display virtuale e come si comportano i monitor durante lo stream. Richiede il supporto del PC.</string>
 </resources>

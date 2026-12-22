@@ -9,7 +9,7 @@
     <string name="library_refresh">Làm mới thư viện</string>
     <string name="library_retry">Thử lại</string>
     <string name="library_show_hidden">Hiện trò chơi đã ẩn</string>
-    <string name="library_hide_hidden">Ẩn trò chơi đã ẩn</string>
+    <string name="library_hide_hidden">Không hiện trò chơi đã ẩn</string>
     <string name="library_no_matches">Không có trò chơi nào khớp với tìm kiếm của bạn.</string>
     <string name="library_clear_search">Xóa tìm kiếm</string>
     <string name="library_all_hidden">Tất cả trò chơi đều bị ẩn</string>
@@ -23,5 +23,5 @@
     <plurals name="library_showing_hidden">
         <item quantity="other">%1$d trò chơi · gồm cả trò chơi đã ẩn</item>
     </plurals>
-    <string name="library_empty_hint">Trong ứng dụng phát trực tuyến trên PC, hãy thêm trò chơi hoặc ứng dụng rồi làm mới danh sách tại đây.</string>
+    <string name="library_empty_hint">Trong ứng dụng stream trên PC, hãy thêm trò chơi hoặc ứng dụng rồi làm mới danh sách tại đây.</string>
 </resources>

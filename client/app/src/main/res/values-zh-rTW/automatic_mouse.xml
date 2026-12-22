@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_mouse_mode_desktop_locked">滑鼠：桌面指標，已鎖定</string>
-    <string name="stream_mouse_mode_captured_locked">滑鼠：擷取，已鎖定</string>
+    <string name="stream_mouse_mode_captured_locked">滑鼠：已擷取，已鎖定</string>
     <string name="stream_mouse_mode_automatic">滑鼠：自動</string>
     <string name="stream_mouse_status_automatic_desktop">滑鼠：自動，桌面指標</string>
-    <string name="stream_mouse_status_automatic_captured">滑鼠：自動，擷取</string>
+    <string name="stream_mouse_status_automatic_captured">滑鼠：自動，已擷取</string>
     <string name="stream_mouse_status_desktop_locked">滑鼠：桌面指標（已鎖定）</string>
-    <string name="stream_mouse_status_captured_locked">滑鼠：擷取（已鎖定）</string>
-    <string name="stream_mouse_status_unsupported">滑鼠：擷取（這部電腦無法切換）</string>
-    <string name="stream_mouse_status_waiting">滑鼠：擷取（正在等待電腦）</string>
+    <string name="stream_mouse_status_captured_locked">滑鼠：已擷取（已鎖定）</string>
+    <string name="stream_mouse_status_unsupported">滑鼠：已擷取（這部電腦無法切換）</string>
+    <string name="stream_mouse_status_waiting">滑鼠：已擷取（正在等待電腦）</string>
 </resources>

@@ -10,10 +10,10 @@
     <string name="guide_text">PC に Moonlight 互換のストリーミングアプリをインストールして起動します。Nightjar で PC を選び、表示された PIN を PC のアプリに入力してください。</string>
     <string name="guide_done">OK</string>
     <string name="guide_troubleshooting">ヘルプ</string>
-    <string name="pair_guide_devices">PC で配信アプリのコンソールを開き、「Devices」を選択します。</string>
-    <string name="pair_guide_generic">PC で配信アプリを開き、ペアリング要求を探します。</string>
-    <string name="pair_guide_enter">この端末を選び、上の PIN を入力します。</string>
+    <string name="pair_guide_devices">PC でストリーミングアプリのウェブ UI を開き、「デバイス」を選択します。</string>
+    <string name="pair_guide_generic">PC でストリーミングアプリを開き、ペアリング要求を確認します。</string>
+    <string name="pair_guide_enter">このデバイスを選び、上の PIN を入力します。</string>
     <string name="pair_success_named">%1$s とペアリングしました</string>
-    <string name="discovery_start">PC で配信アプリを起動し、両方の端末を同じネットワークに接続します。</string>
+    <string name="discovery_start">PC でストリーミングアプリを起動し、両方のデバイスを同じネットワークに接続します。</string>
     <string name="pair_guide_enter_named">%1$s を選び、上の PIN を入力します。</string>
 </resources>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hdr_calibration_title">Hiệu chỉnh HDR màn hình</string>
+    <string name="hdr_calibration_title">Hiệu chỉnh màn hình HDR</string>
     <string name="hdr_calibration_summary">Đo mức đen, độ sáng đỉnh và độ sáng toàn khung hình của màn hình này cho Rubylight HDR</string>
     <string name="hdr_calibration_not_calibrated">Chưa hiệu chỉnh</string>
-    <string name="hdr_calibration_step_badge">Bước %1$d / 3</string>
+    <string name="hdr_calibration_step_badge">Bước %1$d/3</string>
     <string name="hdr_calibration_step_min_title">Độ sáng tối thiểu (mức đen)</string>
     <string name="hdr_calibration_step_min_hint">Giảm cho đến khi ô vuông bên trong vừa biến mất vào vùng đen.</string>
-    <string name="hdr_calibration_step_peak_title">Độ sáng đỉnh (cửa sổ 10%)</string>
+    <string name="hdr_calibration_step_peak_title">Độ sáng đỉnh (vùng sáng 10%)</string>
     <string name="hdr_calibration_step_peak_hint">Tăng cho đến khi ô vuông bên trong vừa biến mất vào vùng sáng.</string>
-    <string name="hdr_calibration_step_fall_title">Độ sáng duy trì toàn khung hình</string>
+    <string name="hdr_calibration_step_fall_title">Độ sáng duy trì toàn màn hình</string>
     <string name="hdr_calibration_step_fall_hint">Tăng cho đến khi ô vuông bên trong vừa biến mất vào nền toàn màn hình.</string>
     <string name="hdr_calibration_sdr_preview">Chế độ xem trước SDR — hãy bật HDR trên màn hình này để hiệu chỉnh chính xác.</string>
     <string name="hdr_calibration_nits_fine">%1$.3f nits</string>
@@ -20,16 +20,16 @@
     <string name="hdr_calibration_save">Lưu hiệu chỉnh</string>
     <string name="hdr_calibration_reset_step">Đặt lại bước</string>
     <string name="hdr_calibration_clear_saved">Xóa bản đã lưu</string>
-    <string name="hdr_calibration_controls_hint">Trái/Phải: tinh · Giữ, L1/R1 hoặc −−/++: nhanh · OK/A: tiếp · Quay lại/B: trước</string>
+    <string name="hdr_calibration_controls_hint">Trái/Phải: chỉnh nhỏ · Giữ, L1/R1 hoặc −−/++: chỉnh nhiều · OK/A: tiếp · Quay lại/B: trước</string>
     <string name="hdr_calibration_coarse_down_cd">Giảm nhiều</string>
     <string name="hdr_calibration_fine_down_cd">Giảm</string>
     <string name="hdr_calibration_fine_up_cd">Tăng</string>
     <string name="hdr_calibration_coarse_up_cd">Tăng nhiều</string>
     <string name="hdr_calibration_enter_values">Nhập giá trị</string>
     <string name="hdr_calibration_enter_values_title">Nhập giá trị độ sáng</string>
-    <string name="hdr_calibration_enter_min_label">Mức đen tối thiểu (0,000–0,500 nits)</string>
+    <string name="hdr_calibration_enter_min_label">Mức đen (0,000–0,500 nits)</string>
     <string name="hdr_calibration_enter_peak_label">Độ sáng đỉnh (200–4000 nits)</string>
     <string name="hdr_calibration_enter_fall_label">Độ sáng duy trì toàn màn hình (100–2000 nits)</string>
     <string name="hdr_calibration_enter_apply">Áp dụng</string>
-    <string name="hdr_calibration_enter_invalid">Nhập các giá trị độ sáng hợp lệ theo đơn vị nit.</string>
+    <string name="hdr_calibration_enter_invalid">Nhập các giá trị độ sáng hợp lệ, tính bằng nits.</string>
 </resources>

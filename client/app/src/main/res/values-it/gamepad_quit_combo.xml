@@ -2,7 +2,7 @@
 <resources>
     <string name="title_list_gamepad_quit_combo">Scorciatoia di uscita dallo stream</string>
     <string name="summary_list_gamepad_quit_combo">Tieni premuta questa combinazione per uscire dallo stream senza aprire il Centro di controllo. Scegli una combinazione non usata dai tuoi giochi.</string>
-    <string name="gamepad_quit_combo_off">Disattivato</string>
+    <string name="gamepad_quit_combo_off">Disattivata</string>
     <string name="stream_controller_mouse">Mouse con il controller</string>
     <string name="title_list_guide_menu_hold">Tieni premuto Guide per il Centro di controllo</string>
     <string name="summary_list_guide_menu_hold">Per quanto tenere premuto Guide per aprire il Centro di controllo (le pressioni brevi vanno al PC). Disattiva se i giochi usano la pressione prolungata di Guide.</string>

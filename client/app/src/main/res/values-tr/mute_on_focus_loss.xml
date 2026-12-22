@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_on_focus_loss">Arka planda sessize al</string>
-    <string name="summary_checkbox_mute_on_focus_loss">Başka bir uygulama veya pencere öndeyken akışın sesini kapatır; geri döndüğünüzde ses geri gelir. Akış açıkken başka bir şeyle uğraşıyorsanız açın.</string>
+    <string name="summary_checkbox_mute_on_focus_loss">Başka bir uygulama veya pencere öndeyken yayının sesini kapatır; geri döndüğünüzde ses geri gelir. Yayın açıkken başka bir şeyle uğraşıyorsanız açın.</string>
 </resources>

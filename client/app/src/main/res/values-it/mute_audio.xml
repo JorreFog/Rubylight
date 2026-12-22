@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_audio">Disattiva l’audio</string>
-    <string name="summary_checkbox_mute_audio">Silenzia l’audio dello stream su questo dispositivo lasciando attivi l’inoltro microfono e l’audio sul PC.</string>
+    <string name="summary_checkbox_mute_audio">Silenzia l’audio dello stream su questo dispositivo lasciando attivi l’inoltro del microfono e l’audio sul PC.</string>
 </resources>

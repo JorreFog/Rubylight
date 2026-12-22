@@ -3,7 +3,7 @@
      opens, group names, row hints and notices. -->
 <resources>
     <string name="title_sharp_color">Colore completo 4:4:4</string>
-    <string name="summary_sharp_color">Usa dettagli colore completi 4:4:4 per mantenere nitidi testi colorati e linee sottili dell’interfaccia. Richiede più potenza di decodifica e supporto sul PC.</string>
+    <string name="summary_sharp_color">Usa dettagli colore completi 4:4:4 per mantenere nitidi testi colorati e linee sottili dell’interfaccia. Richiede più potenza di decodifica e il supporto del PC.</string>
     <string-array name="sharp_color_names">
         <item>Disattivato</item>
         <item>Attivo</item>
@@ -26,7 +26,7 @@
         <item>Riprendi l’ultimo gioco</item>
         <item>Un gioco scelto</item>
     </string-array>
-    <string name="summary_pace_calibration_row">Misura e salva il ritmo pacchetti PyroWave più veloce e sicuro per la tua rete (utile con dock USB Ethernet). Richiede 1-3 minuti.</string>
+    <string name="summary_pace_calibration_row">Misura e salva il ritmo dei pacchetti PyroWave più veloce tra quelli sicuri per la tua rete (utile con dock USB Ethernet). Richiede 1-3 minuti.</string>
     <string name="summary_network_tests">Misura latenza di rete, jitter, perdita di pacchetti e velocità di download verso il PC.</string>
     <string name="settings_category_touch_mouse">Touch e mouse</string>
     <string name="settings_category_connection">Connessione</string>
@@ -34,9 +34,9 @@
     <string name="sharp_color_unavailable_device">Il colore completo 4:4:4 non è supportato su questo dispositivo.</string>
     <string name="sharp_color_stopped">Il colore completo 4:4:4 si è interrotto. Riconnessione in colore standard.</string>
     <string name="sharp_color_hdr_dropped">Streaming in SDR perché questo PC non supporta l’HDR con colore completo 4:4:4.</string>
-    <string name="hint_show_onscreen_controls">Mostra un gamepad touch per giocare senza controller fisico. Abbassa l’Opacità per vedere di più il gioco.</string>
+    <string name="hint_show_onscreen_controls">Mostra un gamepad touch per giocare senza controller fisico. Abbassa «Opacità» per vedere meglio il gioco.</string>
     <string name="hint_mouse_speed">Velocità del cursore per un mouse fisico. Le modalità touch hanno impostazioni di velocità separate.</string>
-    <string name="hint_trackpad_speed">Velocità del puntatore e della telecamera nelle modalità touch Trackpad e sul touchpad a schermo. Valori più alti muovono più veloce con meno precisione fine.</string>
+    <string name="hint_trackpad_speed">Velocità del puntatore e della visuale nelle modalità touch Trackpad e sul touchpad a schermo. Valori più alti sono più veloci ma meno precisi.</string>
     <string name="hint_local_cursor_speed">Velocità del puntatore nella modalità touch Cursore locale. Il valore predefinito segue il dito 1:1.</string>
     <string name="hint_pc_keyboard_size">Altezza della tastiera PC a schermo. Valori più alti offrono tasti più grandi; più bassi lasciano vedere più gioco.</string>
     <string name="hint_pc_keyboard_opacity">Trasparenza della tastiera PC a schermo. Valori più bassi lasciano intravedere meglio il gioco.</string>
@@ -44,7 +44,7 @@
     <string name="hint_show_guide_button">Aggiunge un pulsante Guide (Home/PS) al gamepad a schermo.</string>
     <string name="hint_host_audio">Continua a riprodurre l’audio del gioco dagli altoparlanti del PC oltre che su questo dispositivo.</string>
     <string name="hint_overlay_position">Angolo dello schermo per l’overlay delle prestazioni.</string>
-    <string name="summary_reset_all">Ripristina tutte le impostazioni ai valori predefiniti. PC associati, giochi, profili e lingua vengono mantenuti.</string>
+    <string name="summary_reset_all">Ripristina tutte le impostazioni ai valori predefiniti. PC accoppiati, giochi, profili e lingua vengono mantenuti.</string>
     <string name="stream_controllers_off">Controller è disattivato nelle Impostazioni, quindi nessun controller raggiunge il PC.</string>
     <string name="title_compact_overlay_device_info">Batteria e orologio nell’overlay compatto</string>
     <string name="summary_compact_overlay_device_info">Mostra percentuale della batteria e ora locale nell’overlay compatto delle prestazioni.</string>

@@ -17,13 +17,13 @@
     <string name="startup_app_minimized">Приложение свёрнуто. Разверните его на ПК или закройте сеанс и запустите его снова.</string>
     <string name="startup_quit_failed">Не удалось закрыть предыдущий сеанс. Завершите его на ПК и повторите попытку.</string>
     <string name="startup_launch_failed">Не удалось запустить приложение. Убедитесь, что оно открывается на ПК, и повторите попытку.</string>
-    <string name="applist_permission_required">В программе для трансляции на ПК разрешите этому устройству просматривать список приложений, затем обновите его здесь.</string>
-    <string name="applist_load_failed">Не удалось загрузить библиотеку. Проверьте программу для трансляции и подключение ПК, затем повторите попытку.</string>
+    <string name="applist_permission_required">В приложении для трансляции на ПК разрешите этому устройству просматривать список приложений, затем обновите его здесь.</string>
+    <string name="applist_load_failed">Не удалось загрузить библиотеку. Проверьте приложение для трансляции и подключение ПК, затем повторите попытку.</string>
     <string name="host_profile_unsaved_title">Сохранить настройки трансляции?</string>
     <string name="host_profile_unsaved_message">Изменения настроек трансляции этого ПК не сохранены. Режим дисплея, подтверждённый в своём диалоге, сохраняется отдельно.</string>
     <string name="host_profile_discard">Отменить изменения</string>
     <string name="preset_replace_settings">Разрешение, частота кадров, битрейт, синхронизация кадров, масштабирование, VRR и параметры производительности будут заменены значениями этого пресета. Выбор кодека и HDR не изменится.</string>
-    <string name="pair_otp_incorrect_pin">PIN-код отклонён. Получите на этом ПК новый одноразовый PIN-код и введите его вместе с соответствующей парольной фразой.</string>
+    <string name="pair_otp_incorrect_pin">PIN-код отклонён. Получите на этом ПК новый одноразовый PIN-код и введите его вместе с его кодовой фразой.</string>
     <string name="pc_accessibility_actions">Действия с ПК</string>
     <string name="app_details">Название: %1$s\nПоддержка HDR: %2$s\nID приложения: %3$d</string>
     <string name="app_hdr_unknown">Неизвестно</string>

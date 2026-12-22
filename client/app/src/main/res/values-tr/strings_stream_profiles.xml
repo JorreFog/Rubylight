@@ -40,7 +40,7 @@
     <string name="profiles_network_home_wifi">Ev Wi-Fi’ı</string>
     <string name="profiles_network_wifi">Diğer Wi-Fi</string>
     <string name="profiles_network_other">Ethernet veya diğer</string>
-    <string name="profiles_rule_mobile_summary">Android’in sınırlı olarak işaretlediği Wi-Fi ağları da dahildir (ör. telefonun hotspot’u).</string>
+    <string name="profiles_rule_mobile_summary">Android’in tarifeli olarak işaretlediği Wi-Fi ağları da dahildir (ör. telefonun erişim noktası).</string>
     <string name="profiles_rule_wifi_summary">Ev Wi-Fi’ı olmayan her Wi-Fi veya ev Wi-Fi’ı ayarlanmamışken tüm Wi-Fi ağları.</string>
     <string name="profiles_now">Bu ağdaki sonraki yayın</string>
     <string name="profiles_now_value">%1$s: %2$s</string>
@@ -85,7 +85,7 @@
     <string name="layers_unsaved_context">Kaydedilmemiş değişiklikler</string>
     <string name="layers_unsaved_message">Bu yayın ayarlarında yaptığınız değişiklikler kaydedilmedi.</string>
     <string name="layers_reset_message">Tüm değerler “Ayarlanmadı” durumuna döner. Uygulamak için kaydedin.</string>
-    <string name="layers_status_empty">Burada hiçbir şey ayarlanmadı: tüm değerler alt katmanlardan gelir.</string>
+    <string name="layers_status_empty">Burada hiçbir şey ayarlanmadı: tüm değerler aşağıdaki kaynaklardan gelir.</string>
     <string name="layers_status_custom">Tüm değerleri “Ayarlanmadı” durumuna döndürür.</string>
     <string name="layers_footer">Çıkmadan önce kaydedin. Değişiklikler sonraki yayına uygulanır, zaten çalışan bir yayına asla uygulanmaz.</string>
     <string name="layers_value_from">%1$s · %2$s</string>
@@ -110,13 +110,13 @@
     <string name="layers_problem_game_invalid">Bu oyunun yayın ayarları okunamıyor, bu yüzden atlandı. Düzeltmek için ayarları oyunun menüsünden açın.</string>
     <string name="layers_problem_home_wifi_unknown">Konum erişimi olmadan ev Wi-Fi’ı tanınamaz, bu yüzden bu Wi-Fi diğer Wi-Fi sayılır.</string>
     <!-- Presets for one game's stream settings -->
-    <string name="game_preset_title">Ön ayar</string>
+    <string name="game_preset_title">Hazır ayar</string>
     <string name="game_preset_competitive">Rekabetçi</string>
-    <string name="game_preset_competitive_summary">Kare hızlandırmayı en düşük gecikmeye ayarlar. Başka hiçbir şey değişmez.</string>
+    <string name="game_preset_competitive_summary">Kare zamanlamayı “En düşük gecikme”ye ayarlar. Başka hiçbir şey değişmez.</string>
     <string name="game_preset_smoothness">Akıcılık</string>
-    <string name="game_preset_smoothness_summary">Kareleri geciktirip gecikmeyi artıran en akıcı kare hızlandırmayı ayarlar ve bu oyun için uyarlanabilir yenilemeyi kapatır. Bit hızı değişmez.</string>
+    <string name="game_preset_smoothness_summary">Kareleri bekletip gecikmeyi artıran en akıcı kare zamanlamayı ayarlar ve bu oyun için uyarlanabilir yenilemeyi kapatır. Bit hızı değişmez.</string>
     <string name="game_preset_quality">Kalite</string>
-    <string name="game_preset_quality_summary" formatted="false">Bit hızını bilgisayarın değerinin (bilgisayarda yoksa ana ayarların) %150’sine ayarlar; üst sınır bilgisayarın sınırıdır. Kare hızlandırma ve uyarlanabilir yenileme değişmez; zayıf bağlantıda büyüyen kareler gecikmeyi artırabilir.</string>
+    <string name="game_preset_quality_summary" formatted="false">Bit hızını bilgisayarın değerinin (bilgisayarda yoksa ana ayarların) %150’sine ayarlar; üst sınır bilgisayarın sınırıdır. Kare zamanlama ve uyarlanabilir yenileme değişmez; zayıf bağlantıda büyüyen kareler gecikmeyi artırabilir.</string>
     <string name="game_preset_custom">Özel</string>
     <string name="game_preset_custom_summary">Aşağıda ayarladığınız kendi değerleriniz.</string>
     <string name="profiles_screen">Bu ekranın profili</string>
@@ -125,5 +125,5 @@
     <string name="profiles_screen_built_in">Bu cihazın ekranı</string>
     <string name="profiles_marker_screen">%1$s için saklandı</string>
     <string name="profiles_screen_forget">Ekranı unut</string>
-    <string name="layers_part_profile_screen">profil %1$s, bu ekran için saklandı</string>
+    <string name="layers_part_profile_screen">%1$s profili (bu ekran için saklandı)</string>
 </resources>

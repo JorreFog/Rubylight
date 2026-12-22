@@ -32,7 +32,7 @@
     <string name="wifi_lock_unsupported">cần Android 10</string>
     <string name="wifi_warn_24">Cảnh báo: 2,4 GHz chậm hơn và đông đúc hơn 5 hoặc 6 GHz, thường gây giật hình. Hãy kết nối với mạng 5 hoặc 6 GHz của router nếu có.</string>
     <string name="wifi_warn_weak">Tín hiệu yếu: hãy lại gần router hơn hoặc dọn vật cản ở giữa.</string>
-    <string name="wifi_line_rhythm">Nhịp giật: khoảng mỗi %1$s</string>
+    <string name="wifi_line_rhythm">Nhịp khựng: khoảng %1$s một lần</string>
     <string name="wifi_period_seconds">%1$d giây</string>
     <string name="wifi_period_minutes">%1$s phút</string>
 </resources>

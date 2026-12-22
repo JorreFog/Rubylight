@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_usb_forwarding">USB 転送</string>
-    <string name="summary_usb_forwarding">接続した USB 機器（ペンタブレットやセキュリティキーなど）をコントロールセンターから PC へ転送します。PC の対応が必要です。</string>
+    <string name="summary_usb_forwarding">接続した USB デバイス（ペンタブレットやセキュリティキーなど）をコントロールセンターから PC に転送します。PC の対応が必要です。</string>
     <string name="stream_usb_devices">USB デバイス</string>
     <string name="usb_forwarding_pick_title">USB デバイスを転送</string>
     <string name="usb_forwarding_auto_button">自動</string>
     <string name="usb_forwarding_auto_title">接続時に常に転送</string>
-    <string name="usb_forwarding_none">転送できる USB デバイスがありません。ハブと、このアプリが自分で制御するコントローラーは表示されません。</string>
+    <string name="usb_forwarding_none">転送できる USB デバイスがありません。ハブと、このアプリが直接制御するコントローラーは表示されません。</string>
     <string name="usb_forwarding_detach">%1$s を切断</string>
     <string name="usb_forwarding_asking">%1$s の接続を PC に要求しています…</string>
     <string name="usb_forwarding_attached">%1$s は PC に接続されています</string>
@@ -19,7 +19,7 @@
     <string name="usb_forwarding_reason_permission">PC がこのデバイスの USB 転送を許可していません</string>
     <string name="usb_forwarding_reason_disabled">PC で USB 転送がオフになっています</string>
     <string name="usb_forwarding_reason_limit">PC に接続できる USB デバイスの上限に達しています</string>
-    <string name="usb_forwarding_reason_driver">PC の USB ドライバーがないか、失敗しました</string>
+    <string name="usb_forwarding_reason_driver">PC の USB ドライバーがないか、エラーが発生しました</string>
     <string name="usb_forwarding_reason_timeout">デバイスの接続がタイムアウトしました</string>
     <string name="usb_forwarding_reason_device">デバイスが応答しなくなりました</string>
     <string name="usb_forwarding_reason_session">ストリームが終了しました</string>
@@ -31,6 +31,6 @@
     <string name="usb_forwarding_code_invalid">名前またはアドレスを送信できません</string>
     <string name="usb_forwarding_code_host">PC に接続できませんでした</string>
     <string name="usb_forwarding_hidden_button">非表示のデバイス</string>
-    <string name="usb_forwarding_hidden_title">USB転送から非表示にする</string>
-    <string name="usb_forwarding_all_hidden">接続されているUSBデバイスはすべて非表示です。「非表示のデバイス」を開くと再表示できます。</string>
+    <string name="usb_forwarding_hidden_title">USB 転送から非表示にする</string>
+    <string name="usb_forwarding_all_hidden">接続されている USB デバイスはすべて非表示です。「非表示のデバイス」を開くと再表示できます。</string>
 </resources>

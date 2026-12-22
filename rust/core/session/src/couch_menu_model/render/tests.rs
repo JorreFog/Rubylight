@@ -236,33 +236,33 @@ fn couch_menu_render_draws_cards_switches_sliders_and_markers() {
 
 #[test]
 fn couch_menu_render_single_space_localized_hints_render_keycap_pills() {
-    // Single-space localized first-open hints (de, fr, it, pt, sv) must parse
+    // Single-space localized first-open hints (fr, it, pt) must parse
     // into individual keycap pills rather than falling back to plain text.
     for raw in [
-        "Chord: beenden A: wählen B: zurück",
-        "Chord: fermer A: choisir B: retour",
-        "Chord: esci A: scegli B: indietro",
-        "Chord: sair A: escolher B: voltar",
-        "Chord: avsluta A: välj B: tillbaka",
-        "Enter/A: wählen  Esc/B: zurück",
+        "Kombi: zu  A: wählen  B: zurück",
+        "Combo: fermer A: choisir B: retour",
+        "Combo: esci A: scegli B: indietro",
+        "Combo: sair A: escolher B: voltar",
+        "Kombo: stäng  A: välj  B: tillbaka",
+        "A: wählen  B: zurück  Kombi: zu",
         "A: select  B: back  Chord: close",
     ] {
         let parsed = parse_hint_segments(raw);
         assert!(parsed.len() >= 2, "failed to parse hint segments: {raw:?}");
     }
     let layout = Layout::for_stream(1920, 1080).unwrap();
-    let mut de_strings = strings(true);
-    de_strings.hint_first = "Chord: beenden A: wählen B: zurück".into();
-    let run = Driver::new(Menu::new(de_strings), snapshot(), layout);
+    let mut localized = strings(true);
+    localized.hint_first = "Combo: fermer A: choisir B: retour".into();
+    let run = Driver::new(Menu::new(localized), snapshot(), layout);
     let frame = run.frame();
     let [pad_x, pad_y] = layout.padding();
     let lines = run.menu.lines(&run.snap);
     let hint_y = pad_y + (lines.len() as u32 - 1) * 32;
-    // Keycap pill border (`EDGE_TOP`) must be drawn around `Chord` at the left of the footer.
+    // Keycap pill border (`EDGE_TOP`) must be drawn around the first key at the left of the footer.
     assert_eq!(
         colour(&frame, pad_x + 12, hint_y + 3),
         EDGE_TOP,
-        "German single-space hint_first must draw keycap pills"
+        "a single-space hint_first must draw keycap pills"
     );
 }
 

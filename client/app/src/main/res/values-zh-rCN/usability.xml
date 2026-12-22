@@ -18,11 +18,11 @@
     <string name="startup_quit_failed">无法退出之前的会话。请在电脑上结束会话后重试。</string>
     <string name="startup_launch_failed">无法启动应用。请确认它能在电脑上打开，然后重试。</string>
     <string name="applist_permission_required">在电脑的串流应用中允许此设备查看应用列表，然后在这里刷新。</string>
-    <string name="applist_load_failed">无法加载库。请检查电脑的串流应用和网络连接，然后重试。</string>
+    <string name="applist_load_failed">无法加载游戏库。请检查电脑的串流应用和网络连接，然后重试。</string>
     <string name="host_profile_unsaved_title">要保存串流设置吗？</string>
     <string name="host_profile_unsaved_message">你对此电脑串流设置所做的更改尚未保存。在其自身对话框中确认的显示模式会单独保存。</string>
     <string name="host_profile_discard">舍弃更改</string>
-    <string name="preset_replace_settings">这会将分辨率、帧率、码率、帧速调节、放大、VRR 和性能设置替换为此预设的值。编解码器和 HDR 选择保持不变。</string>
+    <string name="preset_replace_settings">这会将分辨率、帧率、码率、帧速调节、画面放大、VRR 和性能设置替换为此预设的值。编解码器和 HDR 选择保持不变。</string>
     <string name="pair_otp_incorrect_pin">PIN 码被拒绝。请在这台电脑上获取新的一次性 PIN 码，并与对应的口令一起输入。</string>
     <string name="pc_accessibility_actions">电脑操作</string>
     <string name="app_details">名称：%1$s\n支持 HDR：%2$s\n应用 ID：%3$d</string>

@@ -24,8 +24,8 @@
     <string name="native_notice_read_only">这些设置只能查看，不能更改。</string>
     <string name="native_notice_unsupported">此 GPU 或驱动程序不支持这些设置。</string>
     <string name="native_notice_unavailable">设置暂时不可用。正在重试。</string>
-    <string name="native_notice_adlx">电脑无法加载图形驱动程序接口。</string>
-    <string name="native_notice_external">部分设置需要在电脑的图形驱动程序控制面板中进行一次性设置。</string>
+    <string name="native_notice_adlx">电脑无法加载显卡驱动程序接口。</string>
+    <string name="native_notice_external">部分设置需要在电脑的显卡驱动程序控制面板中进行一次性设置。</string>
     <string name="native_notice_host_control">要更改这些设置，请在电脑的网页界面中为此设备开启“主机控制”。</string>
     <string name="native_notice_session">此设备拥有会话时，可以更改这些设置。</string>
     <string name="native_row_unsupported">此 GPU 或驱动程序不支持</string>
@@ -37,7 +37,7 @@
     <string name="native_applying">正在应用…</string>
     <string name="native_error_invalid_value">电脑不接受该值。</string>
     <string name="native_error_not_writable">此设置无法更改。</string>
-    <string name="native_error_driver_rejected">图形驱动程序拒绝了此更改。</string>
+    <string name="native_error_driver_rejected">显卡驱动程序拒绝了此更改。</string>
     <string name="native_error_host_control">请在电脑的网页界面中为此设备开启“主机控制”。</string>
     <string name="native_error_no_session">请开始或继续一个会话以更改设置。</string>
     <string name="native_error_busy">电脑正忙。请稍后再试。</string>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_adaptive_quality">Calidad adaptable</string>
-    <string name="summary_adaptive_quality">Baja automáticamente la resolución o los FPS ante congestión, decodificación lenta o calor, y luego los recupera. Requiere soporte del host; no disponible con PyroWave.</string>
+    <string name="summary_adaptive_quality">Baja automáticamente la resolución o los FPS ante congestión, decodificación lenta o calor, y luego los recupera. Requiere soporte en el PC; no disponible con PyroWave.</string>
     <string name="title_adaptive_quality_min_resolution">Resolución mínima</string>
     <string name="summary_adaptive_quality_min_resolution">Resolución mínima a la que bajará Calidad adaptable.</string>
-    <string name="title_adaptive_quality_min_fps">Velocidad de fotogramas mínima</string>
+    <string name="title_adaptive_quality_min_fps">Tasa de fotogramas mínima</string>
     <string name="summary_adaptive_quality_min_fps">Tasa de fotogramas mínima a la que bajará Calidad adaptable.</string>
     <string name="quality_off">Desactivada</string>
     <string name="quality_motion">Priorizar fluidez</string>

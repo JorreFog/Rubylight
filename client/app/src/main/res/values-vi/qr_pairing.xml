@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="addpc_scan_qr">Quét mã QR</string>
-    <string name="addpc_scan_code">Quét mã ghép nối</string>
-    <string name="addpc_qr_hint">Hiển thị mã QR ghép nối trên trang “Devices” của PC và quét mã để thêm PC và ghép nối cùng lúc.</string>
-    <string name="addpc_qr_invalid">Đây không phải mã ghép nối hợp lệ. Hiển thị mã QR mới trên PC và quét lại.</string>
+    <string name="addpc_scan_code">Quét mã ghép đôi</string>
+    <string name="addpc_qr_hint">Mở mã QR ghép đôi trên trang “Thiết bị” của PC rồi quét để thêm và ghép đôi PC cùng lúc.</string>
+    <string name="addpc_qr_invalid">Đây không phải là mã ghép đôi hợp lệ. Hãy hiện mã QR mới trên PC rồi quét lại.</string>
     <string name="addpc_link_ended">Android đã khởi động lại màn hình này trước khi hoàn tất. Nếu PC không có trong danh sách của bạn, hãy mở lại liên kết hoặc quét mã QR mới.</string>
     <string name="pair_link_address">Địa chỉ: %1$s</string>
-    <string name="addpc_qr_camera_denied">Việc quét cần camera. Hãy cho phép trong cài đặt Android cho ứng dụng này, hoặc nhập địa chỉ của PC.</string>
-    <string name="addpc_qr_paired">Đã thêm và ghép nối PC</string>
+    <string name="addpc_qr_camera_denied">Cần có camera để quét. Hãy cho phép ứng dụng này dùng camera trong cài đặt Android, hoặc nhập địa chỉ của PC.</string>
+    <string name="addpc_qr_paired">Đã thêm và ghép đôi PC</string>
     <string name="qr_scan_title">Quét mã QR của PC</string>
-    <string name="qr_scan_help">Hướng camera vào mã QR trên trang “Devices” của PC.</string>
-    <string name="qr_scan_not_pairing">Mã QR này không phải mã ghép nối từ PC.</string>
-    <string name="qr_scan_camera_failed">Camera không khởi động được. Hãy nhập địa chỉ của PC thay vào đó.</string>
-    <string name="pair_qr_cert_mismatch">Chứng chỉ của PC này không khớp với mã QR nên Nightjar đã không ghép nối. Chỉ quét các mã do chính PC của bạn hiển thị.</string>
-    <string name="pair_qr_incorrect_pin">PC đã từ chối mã. Mã chỉ dùng được một lần và trong 3 phút: hãy hiển thị mã mới trên PC và quét lại.</string>
+    <string name="qr_scan_help">Hướng camera vào mã QR trên trang “Thiết bị” của PC.</string>
+    <string name="qr_scan_not_pairing">Mã QR này không phải mã ghép đôi từ PC.</string>
+    <string name="qr_scan_camera_failed">Không khởi động được camera. Hãy nhập địa chỉ của PC.</string>
+    <string name="pair_qr_cert_mismatch">Chứng chỉ của PC này không khớp với mã QR nên Nightjar đã không ghép đôi. Chỉ quét các mã do chính PC của bạn hiển thị.</string>
+    <string name="pair_qr_incorrect_pin">PC đã từ chối mã. Mỗi mã chỉ dùng được một lần và trong 3 phút: hãy hiện mã mới trên PC rồi quét lại.</string>
 </resources>

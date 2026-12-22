@@ -2,10 +2,10 @@
 <resources>
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">デバッグ設定を表示</string>
-    <string name="summary_show_debug_settings">トラブルシューティングやベンチマーク用のデバッグセクションを表示します。変更済みのデバッグ項目はオフにしても表示されたままになります。</string>
-    <string name="tag_unused_no_touchpad">使用されません: タッチパッドが接続されていません</string>
-    <string name="tag_unused_no_mouse">使用されません: マウスが接続されていません</string>
-    <string name="tag_unused_no_mouse_or_touchpad">使用されません: マウスもタッチパッドも接続されていません</string>
-    <string name="tag_unused_no_keyboard">使用されません: キーボードが接続されていません</string>
-    <string name="tag_unused_no_touchscreen">使用されません: このデバイスにはタッチスクリーンがありません</string>
+    <string name="summary_show_debug_settings">トラブルシューティングやベンチマーク用の「デバッグ」セクションを表示します。変更したデバッグ設定は、オフにしても表示されたままになります。</string>
+    <string name="tag_unused_no_touchpad">使用されません：タッチパッドが接続されていません</string>
+    <string name="tag_unused_no_mouse">使用されません：マウスが接続されていません</string>
+    <string name="tag_unused_no_mouse_or_touchpad">使用されません：マウスもタッチパッドも接続されていません</string>
+    <string name="tag_unused_no_keyboard">使用されません：キーボードが接続されていません</string>
+    <string name="tag_unused_no_touchscreen">使用されません：このデバイスにはタッチスクリーンがありません</string>
 </resources>

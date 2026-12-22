@@ -3,8 +3,8 @@
     <string name="refresh_diag_not_seamless">Lo schermo resta a %2$s Hz invece dei %1$s Hz richiesti: il cambio oscurerebbe l’immagine per un istante (modalità: %3$s Hz).</string>
     <string name="refresh_diag_needs_match_setting">Lo schermo resta a %2$s Hz invece dei %1$s Hz richiesti: il cambio lo oscurerebbe per un istante e Android lo fa solo se «Adatta la frequenza fotogrammi del contenuto» è consentito nelle impostazioni dello schermo (modalità: %3$s Hz).</string>
     <string name="refresh_diag_user_limit">Lo schermo resta a %2$s Hz invece dei %1$s Hz richiesti: l’impostazione della frequenza di aggiornamento di Android consente al massimo %3$s Hz.</string>
-    <string name="refresh_diag_battery_saver">Lo schermo resta a %2$s Hz invece dei %1$s Hz richiesti: il risparmio energetico la limita.</string>
-    <string name="refresh_diag_thermal">Lo schermo resta a %2$s Hz invece dei %1$s Hz richiesti: il dispositivo è caldo e la limita a 60 Hz.</string>
+    <string name="refresh_diag_battery_saver">Lo schermo resta a %2$s Hz invece dei %1$s Hz richiesti: il risparmio energetico limita la frequenza.</string>
+    <string name="refresh_diag_thermal">Lo schermo resta a %2$s Hz invece dei %1$s Hz richiesti: il dispositivo è caldo e limita la frequenza a 60 Hz.</string>
     <string name="refresh_diag_unexplained">Lo schermo resta a %2$s Hz invece dei %1$s Hz richiesti. Android non indica alcun motivo (modalità: %3$s Hz).</string>
     <string name="stream_vrr_arr_half_rate">Lo schermo mostra solo %1$d di %2$d FPS: Android lo limita a metà della frequenza dello stream.</string>
     <string name="stream_hdr_mode_unsupported">Questa modalità dello schermo non può mostrare l’HDR, quindi lo stream è in SDR.</string>

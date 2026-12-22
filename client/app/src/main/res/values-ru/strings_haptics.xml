@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_audio_haptics">Аудио-вибрация</string>
-    <string name="summary_checkbox_audio_haptics">Преобразует звук потока в вибрацию в реальном времени на этом устройстве или подключённых контроллерах. Работает с любым хостом; игровая вибрация всегда в приоритете.</string>
+    <string name="summary_checkbox_audio_haptics">Преобразует звук трансляции в вибрацию в реальном времени на этом устройстве или подключённых контроллерах. Работает здесь, независимо от аудио-вибрации на хосте; вибрация самой игры всегда в приоритете.</string>
     <string name="title_list_audio_haptics_scene">Режим аудио-вибрации</string>
-    <string name="summary_list_audio_haptics_scene">Игра усиливает глубокий бас и удары, Музыка подчёркивает ритмичные биты, а Автоопределение плавно адаптируется между ними.</string>
+    <string name="summary_list_audio_haptics_scene">«Игра» выделяет глубокий бас и удары, «Музыка» — ритмичные биты, а «Автоопределение» плавно подстраивается под то и другое.</string>
     <string name="audio_haptics_scene_auto">Автоопределение</string>
     <string name="audio_haptics_scene_game">Игра</string>
     <string name="audio_haptics_scene_music">Музыка</string>
     <string name="title_list_audio_haptics_target">Вывод аудио-вибрации</string>
-    <string name="summary_list_audio_haptics_target">Выберите, что будет вибрировать: это устройство, подключённые контроллеры или оба одновременно.</string>
+    <string name="summary_list_audio_haptics_target">Выберите, что будет вибрировать: это устройство, подключённые контроллеры или оба одновременно. На контроллере уступает вибрации игры и волновой отдаче хоста.</string>
     <string name="audio_haptics_target_device">Вибромотор устройства</string>
     <string name="audio_haptics_target_controller">Контроллер</string>
     <string name="audio_haptics_target_both">Оба</string>
@@ -24,9 +24,9 @@
     <string name="audio_haptics_sheet_tuning">Сила и порог</string>
     <string name="audio_haptics_sheet_intensity">Сила</string>
     <string name="audio_haptics_sheet_noise_gate">Порог шума</string>
-    <string name="audio_haptics_sheet_priority_note">Игровая вибрация и аппаратная волновая тактильная отдача всегда имеют приоритет над аудио-вибрацией.</string>
+    <string name="audio_haptics_sheet_priority_note">Вибрация игры и аппаратная волновая отдача всегда имеют приоритет над аудио-вибрацией.</string>
     <string name="title_waveform_rumble_fallback">Преобразование волновой отдачи в вибрацию</string>
-    <string name="summary_waveform_rumble_fallback">Преобразует входящую волновую отдачу DualSense в плавную стандартную вибрацию на контроллерах без аппаратной поддержки.</string>
+    <string name="summary_waveform_rumble_fallback">Преобразует входящую волновую отдачу DualSense в плавную обычную вибрацию на контроллерах без аппаратной поддержки. Также воспроизводит аудио-вибрацию хоста и на контроллере имеет приоритет над аудио-вибрацией этого устройства.</string>
     <string name="stream_waveform_haptics_menu">Волновая отдача</string>
     <string name="waveform_haptics_sheet_routes">USB-контроллеры с волновой отдачей</string>
     <string name="waveform_haptics_sheet_none">USB-контроллеры DualSense и Razer Kishi Sensa HD не обнаружены. Подключите по USB для аппаратной волновой отдачи.</string>
@@ -35,7 +35,7 @@
     <string name="waveform_haptics_status_initializing">Инициализация</string>
     <string name="waveform_haptics_status_permission">Требуется разрешение USB</string>
     <string name="waveform_haptics_status_association">Ожидание слота контроллера</string>
-    <string name="waveform_haptics_status_busy">Занято перенаправлением USB</string>
+    <string name="waveform_haptics_status_busy">Занято пробросом USB</string>
     <string name="waveform_haptics_status_unsupported">Неподдерживаемая конфигурация USB или версия Android</string>
     <string name="waveform_haptics_status_failed">Не удалось открыть USB-интерфейс отдачи</string>
     <string name="waveform_haptics_player_slot">Игрок %1$d</string>
@@ -43,5 +43,5 @@
     <string name="waveform_haptics_test_pulse">Тестовый импульс (Л → П)</string>
     <string name="waveform_haptics_stop_test">Остановить тест</string>
     <string name="waveform_haptics_fallback_section">Запасная стандартная вибрация</string>
-    <string name="waveform_haptics_fallback_note">Преобразует волновые пакеты DualSense в плавную вибрацию двух моторов на контроллерах без аппаратной поддержки. Переподключитесь, если волновая отдача не была согласована при запуске.</string>
+    <string name="waveform_haptics_fallback_note">Преобразует волновые пакеты DualSense в плавную вибрацию двух моторов на контроллерах без аппаратной поддержки. Также воспроизводит аудио-вибрацию хоста и на контроллере имеет приоритет над аудио-вибрацией этого устройства. Переподключитесь, если волновая отдача не была согласована при запуске трансляции.</string>
 </resources>

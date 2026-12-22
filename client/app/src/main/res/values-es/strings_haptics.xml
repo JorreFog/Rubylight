@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_checkbox_audio_haptics">Audio a háptica</string>
-    <string name="summary_checkbox_audio_haptics">Convierte el audio del stream en vibración en tiempo real en este dispositivo o en mandos conectados. Funciona con cualquier host; la vibración real del juego siempre tiene prioridad.</string>
-    <string name="title_list_audio_haptics_scene">Modo de audio a háptica</string>
+    <string name="title_checkbox_audio_haptics">Vibración según el audio</string>
+    <string name="summary_checkbox_audio_haptics">Convierte el audio de la transmisión en vibración en tiempo real en este dispositivo o en los mandos conectados. Funciona aquí, aparte de la función equivalente del PC; la vibración real del juego siempre tiene prioridad.</string>
+    <string name="title_list_audio_haptics_scene">Modo de vibración según el audio</string>
     <string name="summary_list_audio_haptics_scene">Juego prioriza graves sostenidos e impactos, Música resalta los ritmos y Detección automática se adapta suavemente entre ambos.</string>
-    <string name="audio_haptics_scene_auto">Automático</string>
+    <string name="audio_haptics_scene_auto">Detección automática</string>
     <string name="audio_haptics_scene_game">Juego</string>
     <string name="audio_haptics_scene_music">Música</string>
-    <string name="title_list_audio_haptics_target">Salida de audio a háptica</string>
-    <string name="summary_list_audio_haptics_target">Elige si audio a háptica hace vibrar este dispositivo, los mandos conectados o ambos a la vez.</string>
+    <string name="title_list_audio_haptics_target">Salida de la vibración según el audio</string>
+    <string name="summary_list_audio_haptics_target">Elige si la vibración según el audio usa este dispositivo, los mandos conectados o ambos a la vez. En un mando cede ante la vibración del juego y la háptica de onda del PC.</string>
     <string name="audio_haptics_target_device">Motor del dispositivo</string>
     <string name="audio_haptics_target_controller">Mando</string>
     <string name="audio_haptics_target_both">Ambos</string>
-    <string name="title_seekbar_audio_haptics_intensity">Intensidad de audio a háptica</string>
+    <string name="title_seekbar_audio_haptics_intensity">Intensidad de la vibración según el audio</string>
     <string name="summary_seekbar_audio_haptics_intensity" formatted="false">Ajusta la intensidad de vibración del 10 % al 200 %.</string>
-    <string name="title_seekbar_audio_haptics_noise_gate">Umbral de ruido de audio a háptica</string>
+    <string name="title_seekbar_audio_haptics_noise_gate">Umbral de ruido de la vibración</string>
     <string name="summary_seekbar_audio_haptics_noise_gate">Ignora el sonido de fondo suave por debajo de este umbral para que diálogos y ambiente no vibren.</string>
-    <string name="stream_audio_haptics_menu">Audio a háptica</string>
-    <string name="audio_haptics_sheet_toggle">Activar audio a háptica</string>
+    <string name="stream_audio_haptics_menu">Vibración según el audio</string>
+    <string name="audio_haptics_sheet_toggle">Activar vibración según el audio</string>
     <string name="audio_haptics_sheet_scene">Modo de escena</string>
     <string name="audio_haptics_sheet_detected">Detección automática ajustada ahora para %1$s</string>
     <string name="audio_haptics_sheet_target">Destino de salida</string>
     <string name="audio_haptics_sheet_tuning">Fuerza y umbral</string>
     <string name="audio_haptics_sheet_intensity">Intensidad</string>
     <string name="audio_haptics_sheet_noise_gate">Umbral de ruido</string>
-    <string name="audio_haptics_sheet_priority_note">La vibración real del juego y la háptica de onda por hardware siempre tienen prioridad sobre audio a háptica.</string>
-    <string name="title_waveform_rumble_fallback">Respaldo de onda a vibración</string>
-    <string name="summary_waveform_rumble_fallback">Convierte la háptica de onda DualSense en vibración estándar suave en mandos sin soporte de onda por hardware.</string>
+    <string name="audio_haptics_sheet_priority_note">La vibración real del juego y la háptica de onda por hardware siempre tienen prioridad sobre la vibración según el audio.</string>
+    <string name="title_waveform_rumble_fallback">Vibración estándar en lugar de háptica de onda</string>
+    <string name="summary_waveform_rumble_fallback">Convierte la háptica de onda de DualSense en vibración estándar suave en mandos sin soporte de onda por hardware. También reproduce la vibración según el audio del PC y, en el mando, tiene prioridad sobre la de este dispositivo.</string>
     <string name="stream_waveform_haptics_menu">Háptica de onda</string>
     <string name="waveform_haptics_sheet_routes">Mandos USB con háptica de onda</string>
     <string name="waveform_haptics_sheet_none">No se detectó ningún DualSense ni Razer Kishi Sensa HD por USB. Conéctalo por USB para usar háptica de onda por hardware.</string>
@@ -42,6 +42,6 @@
     <string name="waveform_haptics_grant_permission">Conceder acceso USB</string>
     <string name="waveform_haptics_test_pulse">Pulso de prueba (I → D)</string>
     <string name="waveform_haptics_stop_test">Detener pulso de prueba</string>
-    <string name="waveform_haptics_fallback_section">Respaldo de vibración estándar</string>
-    <string name="waveform_haptics_fallback_note">Convierte paquetes de onda DualSense en vibración suave de doble motor en mandos sin hardware de onda. Reconecta si la háptica de onda no se negoció al iniciar el stream.</string>
+    <string name="waveform_haptics_fallback_section">Vibración estándar como alternativa</string>
+    <string name="waveform_haptics_fallback_note">Convierte la háptica de onda de DualSense en vibración suave de dos motores en mandos sin hardware de onda. También reproduce la vibración según el audio del PC y, en el mando, tiene prioridad sobre la de este dispositivo. Vuelve a conectarte si la háptica de onda no se negoció al iniciar la transmisión.</string>
 </resources>

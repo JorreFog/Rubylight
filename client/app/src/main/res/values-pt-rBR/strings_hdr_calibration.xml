@@ -19,8 +19,8 @@
     <string name="hdr_calibration_next">Próximo</string>
     <string name="hdr_calibration_save">Salvar calibração</string>
     <string name="hdr_calibration_reset_step">Redefinir etapa</string>
-    <string name="hdr_calibration_clear_saved">Limpar salva</string>
-    <string name="hdr_calibration_controls_hint">Esq./Dir.: fino · Segurar, L1/R1 ou −−/++: grosso · OK/A: próximo · Voltar/B: anterior</string>
+    <string name="hdr_calibration_clear_saved">Apagar calibração</string>
+    <string name="hdr_calibration_controls_hint">Esq./Dir.: ajuste fino · Segurar, L1/R1 ou −−/++: ajuste grosso · OK/A: próximo · Voltar/B: anterior</string>
     <string name="hdr_calibration_coarse_down_cd">Diminuir bastante</string>
     <string name="hdr_calibration_fine_down_cd">Diminuir</string>
     <string name="hdr_calibration_fine_up_cd">Aumentar</string>

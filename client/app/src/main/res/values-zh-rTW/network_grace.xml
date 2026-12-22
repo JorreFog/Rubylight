@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_network_grace">網路中斷逾時</string>
-    <string name="summary_network_grace">網路中斷後結束串流前的等待時間。若短暫斷線造成中斷請調高；電腦端逾時必須一致。</string>
+    <string name="summary_network_grace">網路中斷時，要等待多久才結束串流。若短暫斷線就會讓你離開串流，請調高；電腦端的逾時必須一致。</string>
     <string name="network_grace_off">關閉（10 秒）</string>
     <string name="network_grace_15">15 秒</string>
     <string name="network_grace_20">20 秒</string>
     <string name="network_grace_30">30 秒</string>
     <string name="network_grace_60">60 秒</string>
-    <string name="network_grace_gave_up">連線中斷的時間超過 %1$d 秒的容忍時間，或電腦結束了工作階段。如果是電腦先放棄，請一併調高電腦本身的用戶端逾時。</string>
+    <string name="network_grace_gave_up">連線沒有回應的時間超過 %1$d 秒的容許時間，或電腦結束了工作階段。如果是電腦先放棄，請一併調高電腦本身的用戶端逾時。</string>
 </resources>

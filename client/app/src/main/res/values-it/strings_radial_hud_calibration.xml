@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_gamepad_radial_wheel">Ruota radiale tenendo Start</string>
-    <string name="summary_gamepad_radial_wheel">Tieni premuto Start per circa 0,4 secondi per aprire una ruota rapida a 8 settori per Centro di controllo, mouse, tastiera, statistiche sulle prestazioni, istantanea, salvataggio clip, disattivazione del microfono e disconnessione annullabile. Una pressione breve va comunque al gioco, senza ritardo se disattivata.</string>
+    <string name="title_gamepad_radial_wheel">Ruota rapida tenendo premuto Start</string>
+    <string name="summary_gamepad_radial_wheel">Tieni premuto Start per circa 0,4 secondi per aprire la ruota. Puoi aprire il Centro di controllo, cambiare la modalità mouse, aprire la tastiera PC, cambiare l’overlay prestazioni, fare uno screenshot, salvare una clip, silenziare il microfono o disconnetterti con la possibilità di annullare. Una pressione breve va comunque al gioco, senza ritardi aggiunti quando la ruota è disattivata.</string>
     <string name="radial_wheel_control_center">Centro di\ncontrollo</string>
     <string name="radial_wheel_mouse">Mouse</string>
     <string name="radial_wheel_keyboard">Tastiera</string>
     <string name="radial_wheel_hud">HUD</string>
     <string name="radial_wheel_win_key">Win</string>
     <string name="radial_wheel_game_bar">Game Bar</string>
-    <string name="radial_wheel_mic_mute">Muta mic</string>
-    <string name="radial_wheel_mic_unmute">Attiva\nmic</string>
+    <string name="radial_wheel_mic_mute">Silenzia mic</string>
+    <string name="radial_wheel_mic_unmute">Riattiva\nmic</string>
     <string name="radial_wheel_save_clip">Salva clip</string>
     <string name="radial_wheel_disconnect">Disconnetti</string>
     <string name="radial_wheel_cancel">Annulla</string>
     <string name="radial_wheel_release_to_run">Rilascia Start</string>
-    <string name="radial_wheel_flick_hint">Muovi stick o D-pad</string>
+    <string name="radial_wheel_flick_hint">Muovi lo stick o la croce</string>
     <string name="radial_wheel_disconnect_cancel_hint">Premi B o tocca per annullare</string>
     <string name="hud_customize_title">Personalizza HUD prestazioni</string>
-    <string name="hud_customize_summary">Scegli stile Mini, Standard, Dettagliato o Classico, attiva metriche, aumenta contrasto HDR o reimposta la posizione</string>
+    <string name="hud_customize_summary">Scegli stile Mini, Standard, Dettagliato o Classico, scegli le metriche, aumenta il contrasto HDR o reimposta la posizione</string>
     <string name="hud_style_heading">Stile HUD</string>
     <string name="hud_style_mini">Mini</string>
     <string name="hud_style_standard">Standard</string>
@@ -26,15 +26,15 @@
     <string name="hud_metrics_heading">Metriche visibili</string>
     <string name="hud_metric_fps">FPS</string>
     <string name="hud_metric_decode">Tempo di decodifica (ms)</string>
-    <string name="hud_metric_capture_latency">Latenza di cattura</string>
+    <string name="hud_metric_capture_latency">Latenza di acquisizione</string>
     <string name="hud_metric_bitrate">Bitrate</string>
     <string name="hud_metric_rtt_loss">RTT e perdita fotogrammi</string>
     <string name="hud_metric_host_hw">CPU e GPU del PC</string>
     <string name="hud_hdr_contrast">Aumento contrasto HDR</string>
-    <string name="hud_drag_hint">Trascina l\'HUD sullo schermo durante uno streaming per riposizionarlo con le guide di aggancio ai bordi e al centro.</string>
+    <string name="hud_drag_hint">Trascina l’HUD sullo schermo durante uno stream per riposizionarlo con le guide di aggancio ai bordi e al centro.</string>
     <string name="hud_reset_position">Reimposta posizione trascinata</string>
     <string name="stick_calibration_title">Calibra stick analogici</string>
-    <string name="stick_calibration_summary">Campiona il centro a riposo e l\'escursione circolare completa per controller per eliminare il drift</string>
+    <string name="stick_calibration_summary">Rileva il centro a riposo e l’escursione circolare completa di ogni controller per eliminare il drift</string>
     <string name="stick_calibration_waiting">Muovi uno stick di un controller connesso per iniziare</string>
     <string name="stick_calibration_step_center_badge">Passaggio 1 di 2 · Centro a riposo</string>
     <string name="stick_calibration_step_center_help">Lascia entrambi gli stick a riposo senza toccarli, poi seleziona Acquisisci centro.</string>
@@ -48,6 +48,6 @@
     <string name="stick_calibration_reset_done">Calibrazione stick reimpostata</string>
     <string name="stick_calibration_left_stick">Stick sinistro</string>
     <string name="stick_calibration_right_stick">Stick destro</string>
-    <string name="radial_wheel_screenshot">Istantanea</string>
+    <string name="radial_wheel_screenshot">Screenshot</string>
     <string name="radial_wheel_unavailable">Non disponibile</string>
 </resources>

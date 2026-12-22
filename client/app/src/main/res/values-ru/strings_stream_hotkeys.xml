@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_hotkeys_title">Горячие клавиши трансляции</string>
-    <string name="stream_hotkeys_summary">Локальные горячие клавиши Nightjar во время потока (например, открытие Центра управления). Измените при конфликте с игрой.</string>
+    <string name="stream_hotkeys_summary">Сочетания клавиш самого Nightjar во время трансляции (например, для открытия Центра управления). Измените те, что мешают игре.</string>
     <string name="stream_hotkey_change">Изменить</string>
     <string name="stream_hotkey_off">Выкл.</string>
     <string name="stream_hotkey_reset">Сбросить</string>

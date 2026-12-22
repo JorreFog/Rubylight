@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="controller_live_try">Premi i tasti o trascina le levette</string>
+    <string name="controller_live_try">Premi i pulsanti o trascina gli stick</string>
     <string name="controller_live_edit">Tocca un comando per riassegnarlo</string>
     <string name="controller_live_start">Prova comandi</string>
     <string name="controller_live_end">Termina prova</string>

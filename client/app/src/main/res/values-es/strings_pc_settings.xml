@@ -7,13 +7,13 @@
     <string name="pc_settings_needs_online">Disponible cuando el PC está en línea</string>
     <string name="pc_settings_test_speed">Ping, jitter, pérdida y velocidad de descarga</string>
     <string name="pc_settings_test_delay">Ping, jitter y pérdida</string>
-    <string name="pc_settings_remote_summary">Configurar la transmisión por Internet</string>
+    <string name="pc_settings_remote_summary">Configurar la transmisión por internet</string>
     <string name="pc_settings_wake">Wake-on-LAN</string>
     <string name="pc_settings_wake_ready">Este dispositivo puede activar el PC desde su menú</string>
     <string name="pc_settings_wake_unknown">Vincula el PC mientras está encendido y activa Wake-on-LAN en el PC</string>
     <string name="pc_settings_wake_macs">Otras direcciones de activación</string>
-    <string name="pc_settings_wake_macs_none">Direcciones MAC de otros adaptadores que pueden encender el PC</string>
-    <string name="pc_settings_wake_macs_help">Los paquetes Wake-on-LAN también van a estas direcciones MAC, para un adaptador de red que puede encender el PC cuando el que se usa para el streaming no puede. Una por línea, por ejemplo 00:11:22:33:44:55.</string>
+    <string name="pc_settings_wake_macs_none">Direcciones MAC de otros adaptadores que pueden activar el PC</string>
+    <string name="pc_settings_wake_macs_help">Los paquetes Wake-on-LAN también van a estas direcciones MAC, para un adaptador de red que puede activar el PC cuando el que se usa para transmitir no puede. Una por línea, por ejemplo 00:11:22:33:44:55.</string>
     <string name="pc_settings_wake_macs_invalid">Introduce hasta 8 direcciones MAC, como 00:11:22:33:44:55</string>
     <string name="pc_settings_details_summary">Aplicación de transmisión, funciones y direcciones</string>
     <string name="pc_settings_export_summary">Beacon · ES-DE · Daijisho · Pegasus</string>

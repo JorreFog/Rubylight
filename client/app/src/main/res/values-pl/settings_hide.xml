@@ -3,9 +3,9 @@
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">Pokaż ustawienia debugowania</string>
     <string name="summary_show_debug_settings">Pokaż sekcję Debugowanie do diagnostyki i testów wydajności. Zmienione opcje Debugowania pozostają widoczne nawet po jej ukryciu.</string>
-    <string name="tag_unused_no_touchpad">Nie używane: nie podłączono touchpada</string>
-    <string name="tag_unused_no_mouse">Nie używane: nie podłączono myszy</string>
-    <string name="tag_unused_no_mouse_or_touchpad">Nie używane: nie podłączono myszy ani touchpada</string>
-    <string name="tag_unused_no_keyboard">Nie używane: nie podłączono klawiatury</string>
-    <string name="tag_unused_no_touchscreen">Nie używane: to urządzenie nie ma ekranu dotykowego</string>
+    <string name="tag_unused_no_touchpad">Nieużywane: nie podłączono touchpada</string>
+    <string name="tag_unused_no_mouse">Nieużywane: nie podłączono myszy</string>
+    <string name="tag_unused_no_mouse_or_touchpad">Nieużywane: nie podłączono myszy ani touchpada</string>
+    <string name="tag_unused_no_keyboard">Nieużywane: nie podłączono klawiatury</string>
+    <string name="tag_unused_no_touchscreen">Nieużywane: to urządzenie nie ma ekranu dotykowego</string>
 </resources>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="color_lut_title">Hiệu chỉnh màu (3D LUT)</string>
-    <string name="color_lut_summary">Nhập 3D LUT Adobe .cube theo từng màn hình để hiệu chỉnh màu SDR và HDR10</string>
+    <string name="color_lut_summary">Nhập tệp 3D LUT .cube của Adobe cho từng màn hình để hiệu chỉnh màu SDR và HDR10</string>
     <string name="color_lut_off">Tắt</string>
-    <string name="color_lut_disabled">Đã vô hiệu hóa</string>
+    <string name="color_lut_disabled">Đã tắt</string>
     <string name="color_lut_display_header">Màn hình: %1$s</string>
-    <string name="color_lut_explanation">Nhập riêng các tệp 3D LUT Adobe .cube (tối đa 65×65×65) cho SDR và HDR10 trên màn hình này. Áp dụng sau khi ánh xạ tông màu, co giãn và Frame Warp; lớp phủ không bị ảnh hưởng.</string>
+    <string name="color_lut_explanation">Nhập riêng tệp 3D LUT .cube của Adobe (tối đa 65×65×65) cho SDR và HDR10 trên màn hình này. Áp dụng sau ánh xạ tông màu, thu phóng và Frame Warp; lớp phủ không bị ảnh hưởng.</string>
     <string name="color_lut_inherited_note">Đang dùng hiệu chỉnh chung của màn hình tích hợp cho đến khi bạn nhập LUT cho màn hình này.</string>
     <string name="color_lut_sdr_title">LUT màu SDR</string>
     <string name="color_lut_hdr_title">LUT màu HDR10</string>
@@ -23,10 +23,10 @@
     <string name="color_lut_no_picker">Thiết bị này không có trình chọn tệp</string>
     <string name="color_lut_bypass_dolby_vision">Đã bỏ qua 3D LUT cho Dolby Vision</string>
     <string name="color_lut_bypass_hlg">Đã bỏ qua 3D LUT cho HLG HDR</string>
-    <string name="color_lut_unavailable_hdr">3D LUT HDR10 yêu cầu trình kết xuất Vulkan</string>
+    <string name="color_lut_unavailable_hdr">3D LUT HDR10 cần trình kết xuất Vulkan</string>
     <string name="color_lut_missing_file_notice">Tệp 3D LUT đã lưu bị thiếu; hãy nhập lại trong Cài đặt</string>
     <string name="color_lut_corrupt_notice">Không thể tải tệp 3D LUT đã lưu; hãy nhập lại trong Cài đặt</string>
-    <string name="color_lut_reconnect_required">Kết nối lại luồng để áp dụng 3D LUT của màn hình này</string>
+    <string name="color_lut_reconnect_required">Kết nối lại stream để áp dụng 3D LUT của màn hình này</string>
     <string name="stream_color_lut">LUT màu</string>
     <string name="color_lut_gpu_failed_notice">Không thể áp dụng hiệu chỉnh 3D LUT trên GPU này</string>
     <string name="color_lut_direct_fallback_notice">Đã tạm dừng hiệu chỉnh 3D LUT sau khi chuyển sang xuất trực tiếp</string>

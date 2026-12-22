@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_checkbox_enable_mic">Przekierowanie mikrofonu</string>
-    <string name="summary_checkbox_enable_mic">Przesyłaj mikrofon z tego urządzenia na komputer do czatu głosowego. Wyciszanie dostępne jest w Centrum sterowania; wymaga wsparcia komputera.</string>
+    <string name="title_checkbox_enable_mic">Przekazywanie mikrofonu</string>
+    <string name="summary_checkbox_enable_mic">Przesyłaj mikrofon z tego urządzenia na komputer do czatu głosowego. Wyciszanie dostępne jest w Centrum sterowania; wymaga obsługi przez komputer.</string>
     <string name="mic_permission_denied">Nie zezwolono na dostęp do mikrofonu, więc mikrofon pozostaje wyłączony. Zezwól na to w ustawieniach Androida, aby rozmawiać przez komputer.</string>
     <string name="mic_status_sending">Mikrofon: wysyłanie</string>
     <string name="mic_status_muted">Mikrofon: wyciszony</string>
@@ -9,7 +9,7 @@
     <string name="mic_status_unavailable">Mikrofon: niedostępny</string>
     <string name="mic_status_no_permission">Mikrofon: wymagane uprawnienie</string>
     <string name="title_list_mic_echo_cancel">Usuwanie echa</string>
-    <string name="summary_list_mic_echo_cancel">Zapobiega wracaniu dźwięku strumienia do mikrofonu. Automatycznie wyłącza funkcję dla słuchawek; wybierz Wł., jeśli echo nie znika.</string>
+    <string name="summary_list_mic_echo_cancel">Zapobiega wracaniu dźwięku strumienia do mikrofonu. „Automatycznie” wyłącza funkcję dla słuchawek; wybierz „Włączone”, jeśli echo nie znika.</string>
     <string name="mic_echo_auto">Automatycznie</string>
     <string name="mic_echo_on">Włączone</string>
     <string name="mic_echo_off">Wyłączone</string>
@@ -29,7 +29,7 @@
     <string name="mic_effect_not_on_device">Brak na tym urządzeniu</string>
     <string name="mic_failed">Mikrofon przestał działać, więc został wyciszony. Wyłącz wyciszenie, aby spróbować ponownie.</string>
     <string name="title_list_mic_input_device">Wejście mikrofonu</string>
-    <string name="summary_list_mic_input_device">Wybierz wejście mikrofonu Androida do przesyłania. Tryb automatyczny zachowuje dźwięk stereo w klasycznych słuchawkach Bluetooth, używając wbudowanego mikrofonu.</string>
+    <string name="summary_list_mic_input_device">Wybierz wejście mikrofonu Androida do przesyłania. „Automatycznie” zachowuje dźwięk stereo w klasycznych słuchawkach Bluetooth, używając wbudowanego mikrofonu.</string>
     <string name="mic_input_auto">Automatycznie</string>
     <string name="mic_input_builtin">Wbudowany mikrofon</string>
     <string name="mic_input_wired">Zestaw przewodowy</string>
@@ -42,6 +42,6 @@
     <string name="mic_input_sheet_not_connected">Nie podłączono</string>
     <string name="mic_input_sheet_a2dp_protected">Klasyczne słuchawki Bluetooth zachowują stereo (używany wbudowany mikrofon).</string>
     <string name="mic_input_sheet_bt_sco_active">Mikrofon klasycznego zestawu Bluetooth jest aktywny (dźwięk gry używa profilu mono).</string>
-    <string name="mic_input_sheet_bt_blocked">Włącz poniżej opcję \"Zezwól na mikrofon zestawu Bluetooth\", aby nagrywać z klasycznego zestawu Bluetooth.</string>
-    <string name="mic_input_sheet_bt_tradeoff">Włączenie pozwala używać mikrofonu klasycznego zestawu Bluetooth, przełączając jego dźwięk ze stereo (A2DP) na mono (HFP) podczas mówienia. LE Audio pozostaje w stereo.</string>
+    <string name="mic_input_sheet_bt_blocked">Włącz poniżej opcję „Zezwól na mikrofon zestawu Bluetooth”, aby nagrywać z klasycznego zestawu Bluetooth.</string>
+    <string name="mic_input_sheet_bt_tradeoff">Włączenie pozwala używać mikrofonu klasycznego zestawu Bluetooth; gdy mikrofon jest włączony, dźwięk zestawu przełącza się ze stereo (A2DP) na mono (HFP). LE Audio pozostaje w stereo.</string>
 </resources>

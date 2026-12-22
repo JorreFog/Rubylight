@@ -14,18 +14,18 @@
     <string name="library_clear_search">Limpar pesquisa</string>
     <string name="library_all_hidden">Todos os jogos estão ocultos</string>
     <string name="library_no_apps">Nenhum app compartilhado ainda</string>
-    <string name="library_offline">Este PC está off-line. Sua biblioteca salva continua aqui. Reconecte para jogar.</string>
+    <string name="library_offline">Este PC está offline. Sua biblioteca salva continua aqui. Reconecte para jogar.</string>
     <string name="library_hidden_notice">Jogo ocultado da sua biblioteca</string>
     <string name="library_undo">Desfazer</string>
     <plurals name="library_results">
         <item quantity="one">%1$d de %2$d jogo</item>
-        <item quantity="many">%1$d de %2$d de jogos</item>
+        <item quantity="many">%1$d de %2$d jogos</item>
         <item quantity="other">%1$d de %2$d jogos</item>
     </plurals>
     <plurals name="library_showing_hidden">
         <item quantity="one">%1$d jogo · incluindo ocultos</item>
-        <item quantity="many">%1$d de jogos · incluindo ocultos</item>
+        <item quantity="many">%1$d jogos · incluindo ocultos</item>
         <item quantity="other">%1$d jogos · incluindo ocultos</item>
     </plurals>
-    <string name="library_empty_hint">No PC, adicione um jogo ou app no aplicativo de streaming e depois atualize a lista aqui.</string>
+    <string name="library_empty_hint">No PC, adicione um jogo ou app no app de transmissão e depois atualize a lista aqui.</string>
 </resources>

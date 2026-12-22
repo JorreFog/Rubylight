@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_mouse_mode_desktop_locked">Chuột: con trỏ desktop, đã khóa</string>
-    <string name="stream_mouse_mode_captured_locked">Chuột: bắt giữ, đã khóa</string>
+    <string name="stream_mouse_mode_desktop_locked">Chuột: con trỏ máy tính, đã khóa</string>
+    <string name="stream_mouse_mode_captured_locked">Chuột: đã chiếm, đã khóa</string>
     <string name="stream_mouse_mode_automatic">Chuột: tự động</string>
-    <string name="stream_mouse_status_automatic_desktop">Chuột: tự động, con trỏ desktop</string>
-    <string name="stream_mouse_status_automatic_captured">Chuột: tự động, bắt giữ</string>
-    <string name="stream_mouse_status_desktop_locked">Chuột: con trỏ desktop (đã khóa)</string>
-    <string name="stream_mouse_status_captured_locked">Chuột: bắt giữ (đã khóa)</string>
-    <string name="stream_mouse_status_unsupported">Chuột: bắt giữ (PC này không chuyển được)</string>
-    <string name="stream_mouse_status_waiting">Chuột: bắt giữ (đang chờ PC)</string>
+    <string name="stream_mouse_status_automatic_desktop">Chuột: tự động, con trỏ máy tính</string>
+    <string name="stream_mouse_status_automatic_captured">Chuột: tự động, đã chiếm</string>
+    <string name="stream_mouse_status_desktop_locked">Chuột: con trỏ máy tính (đã khóa)</string>
+    <string name="stream_mouse_status_captured_locked">Chuột: đã chiếm (đã khóa)</string>
+    <string name="stream_mouse_status_unsupported">Chuột: đã chiếm (PC này không chuyển được)</string>
+    <string name="stream_mouse_status_waiting">Chuột: đã chiếm (đang chờ PC)</string>
 </resources>

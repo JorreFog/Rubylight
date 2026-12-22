@@ -11,15 +11,15 @@
     <string name="settings_source">ソースとライセンス</string>
     <string name="settings_support_development">開発を支援</string>
     <string name="settings_csv_summary">最新の遅延ベンチマーク結果を CSV ファイルとしてエクスポートします。</string>
-    <string name="host_profile_footer">画面を離れる前にストリーミング設定を保存してください。表示モードは、そのダイアログの [表示モードを保存] で別途保存されます。変更は次回のストリームから適用されます。</string>
+    <string name="host_profile_footer">画面を離れる前にストリーミング設定を保存してください。表示モードは、そのダイアログの「表示モードを保存」で別に保存されます。変更は次のストリームから適用されます。</string>
     <string name="stream_overlay_menu">オーバーレイ</string>
     <string name="stream_bitrate_manual">ビットレートを設定</string>
     <string-array name="stream_preset_names">
-        <item>ネイティブ（推奨）</item>
+        <item>ネイティブ（おすすめ）</item>
         <item>エンスージアスト</item>
         <item>なめらか TV</item>
         <item>Wi-Fi / 外出先</item>
-        <item>バッテリー セーバー</item>
+        <item>バッテリーセーバー</item>
     </string-array>
     <string name="applist_menu_show_app">ゲームを表示</string>
 </resources>

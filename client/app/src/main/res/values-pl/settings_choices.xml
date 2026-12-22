@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_lower_bitrate">Adaptacyjna przepływność</string>
+    <string name="title_lower_bitrate">Adaptacyjna szybkość transmisji</string>
     <string name="lower_bitrate_pc">Domyślne ustawienie komputera</string>
     <string name="lower_bitrate_lost">Agresywna</string>
-    <string name="lower_bitrate_keep">Wyłączone (stała przepływność)</string>
-    <string name="summary_lower_bitrate">Wyłączone (stała przepływność) może zamrażać obraz w słabej sieci. Domyślne ustawienie komputera obniża przepływność przy utracie pakietów; Agresywna obniża ją wcześniej, aby zapobiec zacięciom.</string>
+    <string name="lower_bitrate_keep">Wyłączone (stała szybkość transmisji)</string>
+    <string name="summary_lower_bitrate">Wyłączone (stała szybkość transmisji) może zamrażać obraz w słabej sieci. Domyślne ustawienie komputera obniża szybkość transmisji przy utracie pakietów; Agresywna obniża ją wcześniej, aby zapobiec zacięciom.</string>
     <string name="title_back_button">Przycisk Wstecz</string>
     <string name="back_button_back">Wstecz</string>
     <string name="back_button_menu">Centrum sterowania</string>
@@ -13,8 +13,8 @@
     <string name="settings_choice_off">Wyłączone</string>
     <string name="system_keys_always">Zawsze</string>
     <string name="system_keys_full_screen">Na pełnym ekranie</string>
-    <string name="summary_system_keys">Wysyłaj skróty systemowe jak Alt+Tab i klawisz Windows do komputera, gdy Android na to pozwala. Tylko na pełnym ekranie przechwytuje je wyłącznie w trybie pełnoekranowym.</string>
+    <string name="summary_system_keys">Wysyłaj skróty systemowe, takie jak Alt+Tab i klawisz Windows, do komputera, gdy Android na to pozwala. „Na pełnym ekranie” przechwytuje je tylko w trybie pełnoekranowym.</string>
     <string name="roaming_not_metered">Oprócz danych komórkowych</string>
     <string name="roaming_any_network">Dowolna sieć</string>
-    <string name="summary_roaming">Utrzymuje strumień przy zmianie sieci zamiast go zrywać. Dowolna sieć przełącza również na dane komórkowe; wymaga wsparcia komputera.</string>
+    <string name="summary_roaming">Utrzymuje strumień przy zmianie sieci zamiast go zrywać. Dowolna sieć przełącza również na dane komórkowe; wymaga obsługi przez komputer.</string>
 </resources>

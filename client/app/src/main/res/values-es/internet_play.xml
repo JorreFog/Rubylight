@@ -4,6 +4,6 @@
     <string name="summary_internet_play">Conéctate a tu PC desde fuera de tu red doméstica sin abrir puertos. Conéctate primero una vez en tu red doméstica.</string>
     <string name="internet_path_label">Conectado por: %1$s</string>
     <string name="internet_path_ipv6">Internet (IPv6)</string>
-    <string name="internet_path_mapped">Internet (puerto reenviado)</string>
+    <string name="internet_path_mapped">Internet (puerto redirigido)</string>
     <string name="internet_path_punched">Internet (ruta directa)</string>
 </resources>

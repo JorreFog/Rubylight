@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="color_lut_title">Calibrazione colore (LUT 3D)</string>
-    <string name="color_lut_summary">Importa LUT 3D Adobe .cube per schermo per la calibrazione colore SDR e HDR10</string>
+    <string name="color_lut_summary">Importa LUT 3D Adobe .cube per ogni schermo, per calibrare i colori in SDR e HDR10</string>
     <string name="color_lut_off">Disattivato</string>
-    <string name="color_lut_disabled">Disabilitato</string>
+    <string name="color_lut_disabled">Disattivato</string>
     <string name="color_lut_display_header">Schermo: %1$s</string>
-    <string name="color_lut_explanation">Importa file LUT 3D Adobe .cube separati (fino a 65×65×65) per SDR e HDR10 su questo schermo. Applicata dopo tone mapping, ridimensionamento e Frame Warp; gli overlay restano invariati.</string>
+    <string name="color_lut_explanation">Importa file LUT 3D Adobe .cube separati (fino a 65×65×65) per SDR e HDR10 su questo schermo. Vengono applicate dopo tone mapping, ridimensionamento e Frame Warp; gli overlay restano invariati.</string>
     <string name="color_lut_inherited_note">Viene usata la calibrazione generica dello schermo integrato finché non importi una LUT per questo schermo.</string>
     <string name="color_lut_sdr_title">LUT colore SDR</string>
     <string name="color_lut_hdr_title">LUT colore HDR10</string>
@@ -26,10 +26,10 @@
     <string name="color_lut_unavailable_hdr">La LUT 3D HDR10 richiede il renderer Vulkan</string>
     <string name="color_lut_missing_file_notice">File LUT 3D salvato mancante; reimportalo nelle Impostazioni</string>
     <string name="color_lut_corrupt_notice">Impossibile caricare il file LUT 3D salvato; reimportalo nelle Impostazioni</string>
-    <string name="color_lut_reconnect_required">Riconnetti lo streaming per applicare la LUT 3D di questo schermo</string>
+    <string name="color_lut_reconnect_required">Riconnetti lo stream per applicare la LUT 3D di questo schermo</string>
     <string name="stream_color_lut">LUT colore</string>
     <string name="color_lut_gpu_failed_notice">Impossibile applicare la calibrazione LUT 3D su questa GPU</string>
-    <string name="color_lut_direct_fallback_notice">Calibrazione LUT 3D in pausa dopo il passaggio all\'uscita diretta</string>
+    <string name="color_lut_direct_fallback_notice">Calibrazione LUT 3D in pausa dopo il passaggio all’output diretto</string>
     <string name="color_lut_unknown_display">Identità dello schermo esterno non disponibile; la calibrazione LUT colore è disattivata su questo schermo.</string>
     <string name="color_lut_save_failed">Impossibile salvare le impostazioni della LUT colore</string>
 </resources>

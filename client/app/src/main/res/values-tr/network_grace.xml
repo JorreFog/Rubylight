@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_network_grace">Ağ kesintisi zaman aşımı</string>
-    <string name="summary_network_grace">Ağ kesintisinde akışı sonlandırmadan önce beklenecek süre. Kısa kesintiler bağlantıyı koparıyorsa artırın; bilgisayar zaman aşımı eşleşmelidir.</string>
+    <string name="summary_network_grace">Ağ kesintisinde yayını sonlandırmadan önce beklenecek süre. Kısa kesintiler bağlantıyı koparıyorsa artırın; bilgisayardaki zaman aşımı da aynı olmalıdır.</string>
     <string name="network_grace_off">Kapalı (10 saniye)</string>
     <string name="network_grace_15">15 saniye</string>
     <string name="network_grace_20">20 saniye</string>

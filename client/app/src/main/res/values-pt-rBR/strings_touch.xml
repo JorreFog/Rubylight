@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_touch_off_help">O toque está desativado. Deslize para voltar ou toque em Voltar para abrir a Central de controle.</string>
+    <string name="stream_touch_off_help">O toque está desativado. Faça o gesto de voltar ou pressione Voltar para abrir a Central de controle.</string>
     <string name="title_local_cursor_speed">Velocidade do cursor local</string>
     <string name="title_trackpad_acceleration">Aceleração do trackpad</string>
     <string name="summary_trackpad_acceleration">Deslizes lentos miram com precisão enquanto deslizes rápidos percorrem mais distância. Desative para movimento 1:1; vale na próxima transmissão.</string>
@@ -11,7 +11,7 @@
         <item>Forte</item>
     </string-array>
     <string name="title_trackpad_momentum">Inércia ao deslizar no trackpad</string>
-    <string name="summary_trackpad_momentum">Deixa o cursor deslizar brevemente após um toque rápido; toque de novo para parar na hora. Vale nos modos Trackpad e Cursor local.</string>
+    <string name="summary_trackpad_momentum">Deixa o cursor continuar por um instante após um deslize rápido; toque de novo para parar na hora. Vale nos modos Trackpad e Cursor local.</string>
     <string-array name="trackpad_momentum_glide_names">
         <item>@string/settings_choice_off</item>
         <item>Curta</item>
@@ -28,7 +28,7 @@
         <item>Metade superior</item>
     </string-array>
     <string name="title_three_finger_tap">Toque com três dedos</string>
-    <string name="summary_three_finger_tap">Ação ao tocar rápido com três dedos: teclado Android, teclado PC (com teclas F/Ctrl/Win), painel Teclado e mouse, clique do meio ou Desativado.</string>
+    <string name="summary_three_finger_tap">Ação de um toque rápido com três dedos: teclado do Android, teclado de PC (com teclas F/Ctrl/Win), painel Teclado e mouse, clique do meio ou Desativado.</string>
     <string-array name="three_finger_tap_names">
         <item>@string/desktop_controls_system_keyboard</item>
         <item>Clique do meio</item>
@@ -38,11 +38,11 @@
     </string-array>
     <string name="stream_cursor_shape_rejected">O Nightjar não consegue desenhar o formato do cursor do PC e mostra a seta padrão.</string>
     <string name="title_four_finger_tap">Toque com quatro dedos</string>
-    <string name="summary_four_finger_tap">Ação ao tocar rápido com quatro dedos: teclado Android, teclado PC (com teclas F/Ctrl/Win), painel Teclado e mouse, clique do meio ou Desativado.</string>
+    <string name="summary_four_finger_tap">Ação de um toque rápido com quatro dedos: teclado do Android, teclado de PC (com teclas F/Ctrl/Win), painel Teclado e mouse, clique do meio ou Desativado.</string>
     <string name="title_multi_touch_finger_taps">Toques com dedos no modo Multitoque</string>
-    <string name="title_finger_tap_on_cancel">Recuperar toques multidedo cancelados</string>
+    <string name="title_finger_tap_on_cancel">Recuperar toques cancelados com vários dedos</string>
     <string name="summary_finger_tap_on_cancel">Ainda aciona ações de três e quatro dedos quando o Android cancela o gesto cedo. Ative apenas se toques com vários dedos falharem.</string>
     <string name="summary_multi_touch_finger_taps">Aciona atalhos de toque com três e quatro dedos no modo Multitoque em vez de enviar esses toques ao PC.</string>
-    <string name="title_pinch_to_zoom">Pinçar para dar zoom</string>
-    <string name="summary_pinch_to_zoom">Faça pinça com dois dedos para dar zoom e mover a transmissão no modo Toque. Deixe desativado para reservar dois dedos à rolagem.</string>
+    <string name="title_pinch_to_zoom">Gesto de pinça para zoom</string>
+    <string name="summary_pinch_to_zoom">Faça o gesto de pinça com dois dedos para dar zoom e mover a transmissão a qualquer momento no modo de toque. Deixe desativado para reservar os gestos de dois dedos à rolagem.</string>
 </resources>

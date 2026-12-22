@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="controller_live_try">Appuyez sur les boutons ou déplacez les sticks</string>
-    <string name="controller_live_edit">Touchez une commande pour la réaffecter</string>
+    <string name="controller_live_edit">Appuyez sur une commande pour la réattribuer</string>
     <string name="controller_live_start">Tester les commandes</string>
     <string name="controller_live_end">Terminer le test</string>
     <string name="controller_live_capture">Navigation en pause. Maintenez B une seconde ou appuyez sur Retour pour terminer le test.</string>

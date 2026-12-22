@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_fec_choice">Correction d’erreurs (FEC)</string>
-    <string name="summary_fec_choice">Données supplémentaires pour réparer les paquets perdus (partage votre débit vidéo). Essayez Automatique si l’image se dégrade souvent.</string>
+    <string name="summary_fec_choice">Données supplémentaires pour réparer les paquets perdus (prises sur votre débit vidéo). Essayez Automatique si l’image se dégrade souvent.</string>
     <string name="fec_choice_host">Réglage du PC</string>
     <string name="fec_choice_auto">Automatique</string>
 </resources>

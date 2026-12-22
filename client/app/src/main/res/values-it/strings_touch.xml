@@ -36,11 +36,11 @@
         <item>@string/stream_disabled</item>
         <item>@string/pc_keyboard_title</item>
     </string-array>
-    <string name="stream_cursor_shape_rejected">Nightjar non può disegnare la forma del cursore del PC e mostra la freccia predefinita.</string>
+    <string name="stream_cursor_shape_rejected">Nightjar non riesce a riprodurre la forma del cursore del PC, quindi mostra la freccia predefinita.</string>
     <string name="title_four_finger_tap">Tocco con quattro dita</string>
     <string name="summary_four_finger_tap">Azione per un tocco rapido con quattro dita: Tastiera Android, Tastiera PC (con tasti F/Ctrl/Win), Pannello tastiera e mouse, Clic centrale o Disattivato.</string>
-    <string name="title_multi_touch_finger_taps">Tocchi con dita in modalità Multi-touch</string>
-    <string name="title_finger_tap_on_cancel">Recupera tocchi multi-dito annullati</string>
+    <string name="title_multi_touch_finger_taps">Tocchi con più dita in modalità Multi-touch</string>
+    <string name="title_finger_tap_on_cancel">Recupera i tocchi con più dita annullati</string>
     <string name="summary_finger_tap_on_cancel">Esegue comunque le azioni a tre e quattro dita se Android annulla il gesto in anticipo. Attiva solo se questi tocchi non vengono rilevati.</string>
     <string name="summary_multi_touch_finger_taps">Attiva le scorciatoie a tre e quattro dita in modalità Multi-touch invece di inviare quei tocchi al PC.</string>
     <string name="title_pinch_to_zoom">Pizzica per ingrandire</string>

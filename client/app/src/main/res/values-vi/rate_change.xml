@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stream_rate_change">Thay đổi tốc độ bit / tốc độ khung hình</string>
-    <string name="stream_rate_change_help">Tốc độ bit và tốc độ khung hình chỉ áp dụng cho phiên này. Giá trị nào để nguyên sẽ được giữ nguyên.</string>
+    <string name="stream_rate_change">Đổi tốc độ bit / tốc độ khung hình</string>
+    <string name="stream_rate_change_help">Tốc độ bit và tốc độ khung hình chỉ áp dụng cho phiên này. Giá trị bạn không đổi sẽ được giữ nguyên.</string>
     <string name="stream_rate_change_fps">Tốc độ khung hình (fps)</string>
     <string name="stream_rate_change_fps_invalid">Nhập tốc độ khung hình từ 10 đến 500 fps</string>
-    <string name="stream_rate_change_nothing">Hãy thay đổi tốc độ bit hoặc tốc độ khung hình trước</string>
+    <string name="stream_rate_change_nothing">Trước hết hãy đổi tốc độ bit hoặc tốc độ khung hình</string>
     <string name="stream_rate_change_not_sent">Không gửi được thay đổi đến PC.</string>
     <string name="stream_rate_change_stream_ended">Stream đã kết thúc trước khi thay đổi được gửi. Không có gì được thay đổi.</string>
     <string name="stream_rate_change_bitrate_applied">Tốc độ bit: %1$.1f Mbps</string>
@@ -15,11 +15,11 @@
     <string name="stream_rate_change_fps_refused">Tốc độ khung hình không thay đổi, vẫn là %1$s fps. %2$s</string>
     <string name="stream_rate_change_reason_invalid">PC không chấp nhận giá trị này.</string>
     <string name="stream_rate_change_reason_disabled">PC đã tắt các thay đổi này.</string>
-    <string name="stream_rate_change_reason_codec">Định dạng video của stream này không thể thay đổi trong khi đang stream.</string>
+    <string name="stream_rate_change_reason_codec">Định dạng video của stream này không cho đổi trong khi đang stream.</string>
     <string name="stream_rate_change_reason_host_limit">Đây là mức cao nhất mà PC hoặc thiết bị này cho phép.</string>
     <string name="stream_rate_change_reason_encoder_limit">Đây là mức cao nhất mà bộ mã hóa của PC xử lý được ở độ phân giải này.</string>
     <string name="stream_rate_change_reason_encoder_failed">Bộ mã hóa của PC không chạy được ở mức này, nên stream vẫn giữ như cũ.</string>
-    <string name="stream_rate_change_reason_superseded">Một thay đổi mới hơn đã thay thế nó.</string>
+    <string name="stream_rate_change_reason_superseded">Một thay đổi mới hơn đã thay thế thay đổi này.</string>
     <string name="stream_rate_change_reason_other">PC không áp dụng được.</string>
     <string name="stream_rate_change_auto_stopped">Đã dừng điều chỉnh tốc độ bit theo mất gói cho stream này: PC đã từ chối một thay đổi. %1$s</string>
     <string name="stream_rate_change_auto_not_sent">Đã dừng điều chỉnh tốc độ bit theo mất gói cho stream này: không gửi được một thay đổi đến PC.</string>

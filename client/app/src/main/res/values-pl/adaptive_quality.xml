@@ -12,7 +12,7 @@
     <string name="quality_battery">Wydłuż czas pracy baterii</string>
     <string name="quality_use_settings">Użyj ustawień aplikacji</string>
     <string name="quality_about">Jak to działa</string>
-    <string name="quality_stream_help">Zapisywane dla tego komputera. Płynność najpierw obniża rozdzielczość; Szczegóły najpierw obniżają FPS. Bateria stopniowo ogranicza pracę do maksymalnie 60 FPS i krótszej krawędzi 1080 pikseli, w granicach ustawionych minimów. Kodek, HDR i wybór ekranu pozostają zgodne z negocjacją.</string>
+    <string name="quality_stream_help">Zapisywane dla tego komputera. Płynność najpierw obniża rozdzielczość; Szczegóły najpierw obniżają FPS. Bateria stopniowo ogranicza pracę do maksymalnie 60 FPS i krótszej krawędzi 1080 pikseli, w granicach ustawionych minimów. Kodek, HDR i wybór ekranu pozostają takie, jak uzgodniono z komputerem.</string>
     <string name="quality_unavailable">Adaptacyjna jakość jest wyłączona: ten komputer lub urządzenie nie może zmieniać rozdzielczości i liczby klatek podczas strumienia.</string>
     <string name="quality_request_failed">Adaptacyjna jakość zatrzymana: komputer nie mógł zastosować nowej rozdzielczości. Wybierz inny tryb w Centrum sterowania.</string>
     <string name="quality_status">Adaptacyjna jakość: %1$s · %2$d × %3$d · cel %4$d FPS</string>

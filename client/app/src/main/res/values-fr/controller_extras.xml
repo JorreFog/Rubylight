@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Controller and keyboard options -->
-    <string name="title_checkbox_mouse_emulation_fixed_step">Souris manette pas à pas</string>
+    <string name="title_checkbox_mouse_emulation_fixed_step">Souris à la manette pas à pas</string>
     <string name="summary_checkbox_mouse_emulation_fixed_step">En mode souris à la manette, maintenez X pour déplacer le curseur par pas fixes en pixels sur les petits éléments. Appuyez sur Y pour changer le pas (1–128 px).</string>
     <string name="title_checkbox_capture_system_keys">Envoyer les touches système</string>
-    <string name="title_checkbox_back_as_meta">Retour du clavier en touche Windows</string>
-    <string name="summary_checkbox_back_as_meta">Associe la touche Retour d’un clavier physique à la touche Windows au lieu d’Esc. Le geste Retour d’Android et le raccourci du Centre de contrôle restent actifs.</string>
-    <string name="title_checkbox_right_alt_as_meta">Alt droite comme touche Windows</string>
+    <string name="title_checkbox_back_as_meta">Touche Retour comme touche Windows</string>
+    <string name="summary_checkbox_back_as_meta">Associe la touche Retour d’un clavier physique à la touche Windows au lieu d’Échap. Le geste Retour d’Android et le raccourci du Centre de contrôle restent actifs.</string>
+    <string name="title_checkbox_right_alt_as_meta">Alt droit comme touche Windows</string>
     <string name="summary_checkbox_right_alt_as_meta">Associe Alt droit à la touche Windows/Command. Laissez désactivé si vous utilisez AltGr pour les caractères spéciaux.</string>
     <string name="title_checkbox_keyboard_follows_text_fields">Ouvrir automatiquement le clavier dans les champs texte</string>
-    <string name="summary_checkbox_keyboard_follows_text_fields">Ouvre automatiquement le clavier à l’écran lorsqu’un champ texte est sélectionné sur le PC et le referme ensuite. Nécessite la prise en charge du PC.</string>
+    <string name="summary_checkbox_keyboard_follows_text_fields">Ouvre automatiquement le clavier à l’écran lorsqu’un champ texte est sélectionné sur le PC et le referme ensuite. Nécessite un PC compatible.</string>
 
     <!-- Controller test page -->
     <string name="controller_test_title">Test de la manette</string>
     <string name="controller_test_summary">Testez en direct boutons, sticks, gâchettes, vibrations, lumières et capteurs de mouvement.</string>
     <string name="controller_test_open">Tester la manette</string>
-    <string name="controller_test_hint">Appuyez sur des boutons et bougez les sticks. La croix directionnelle et A permettent aussi de naviguer dans cette page ; maintenez B ou Back une seconde pour quitter.</string>
+    <string name="controller_test_hint">Appuyez sur des boutons et bougez les sticks. La croix directionnelle et A permettent aussi de naviguer dans cette page ; maintenez B ou Back une seconde pour quitter.</string>
     <string name="controller_test_waiting">Connectez une manette et appuyez sur un bouton.</string>
     <string name="controller_test_waiting_short">Aucune manette pour l’instant.</string>
     <string name="controller_test_usb_device">Manette USB %1$s (pilote USB Nightjar)</string>
     <string name="controller_test_buttons">Boutons</string>
-    <string name="controller_test_pressed">Appuyé : %1$s</string>
+    <string name="controller_test_pressed">Appuyé : %1$s</string>
     <string name="controller_test_pressed_none">Aucun bouton appuyé</string>
     <string name="controller_test_sticks">Sticks et gâchettes</string>
-    <string name="controller_test_stick_values">Stick gauche  %1$+.2f %2$+.2f\nStick droit  %3$+.2f %4$+.2f\nLT %5$d%%  RT %6$d%%</string>
+    <string name="controller_test_stick_values">Stick gauche  %1$+.2f %2$+.2f\nStick droit  %3$+.2f %4$+.2f\nLT %5$d %%  RT %6$d %%</string>
     <string name="controller_test_rumble">Vibrations</string>
     <string name="controller_test_rumble_strong">Moteur fort</string>
     <string name="controller_test_rumble_weak">Moteur faible</string>
@@ -32,7 +32,7 @@
     <string name="controller_test_rumble_left_trigger">Gâchette gauche</string>
     <string name="controller_test_rumble_right_trigger">Gâchette droite</string>
     <string name="controller_test_rumble_stop">Arrêter</string>
-    <string name="controller_test_rumble_disabled_note">Désactiver les vibrations est activé : les streams ne vibreront pas. Ces tests vibrent quand même.</string>
+    <string name="controller_test_rumble_disabled_note">« Désactiver les vibrations » est activé : les streams ne feront pas vibrer la manette. Ces tests, si.</string>
     <string name="controller_test_lights">Lumières</string>
     <string name="controller_test_light_red">Rouge</string>
     <string name="controller_test_light_green">Vert</string>
@@ -44,15 +44,15 @@
     <string name="controller_test_waiting_motion">Bougez la manette</string>
     <string name="controller_test_touchpad">Pavé tactile</string>
     <string name="controller_test_touch_none">Touchez le pavé tactile pour voir où.</string>
-    <string name="controller_test_touch_at">Doigt à %1$d%% en largeur, %2$d%% en hauteur</string>
-    <string name="controller_test_misc">Share</string>
+    <string name="controller_test_touch_at">Doigt à %1$d %% en largeur, %2$d %% en hauteur</string>
+    <string name="controller_test_misc">Partager</string>
     <string name="controller_test_not_available">Non disponible sur cette manette.</string>
     <string name="controller_test_needs_android_12">Nécessite Android 12 ou version ultérieure.</string>
 
     <!-- USB Switch Pro driver -->
     <string name="title_usb_switch_pro">Pilote Switch Pro USB</string>
-    <string name="summary_usb_switch_pro">Utilise le pilote USB de Nightjar pour le gyroscope, les vibrations, Home et Capture d’une Switch Pro filaire. Bluetooth utilise l’entrée Android standard.</string>
-    <string name="usb_switch_pro_denied">Pas d’accès USB ; la Switch Pro Controller reste sur l’entrée d’Android.\nRebranchez le câble pour réessayer.</string>
+    <string name="summary_usb_switch_pro">Utilise le pilote USB de Nightjar pour le gyroscope, les vibrations et les boutons Home et Capture d’une manette Switch Pro filaire. En Bluetooth, l’entrée Android standard est utilisée.</string>
+    <string name="usb_switch_pro_denied">Pas d’accès USB ; la manette Switch Pro reste gérée par Android.\nRebranchez le câble pour réessayer.</string>
     <string name="title_seekbar_mouse_emulation_sensitivity">Sensibilité de la souris à la manette</string>
     <string name="summary_seekbar_mouse_emulation_sensitivity">Vitesse du curseur en mode souris à la manette. Des valeurs basses facilitent la précision.</string>
 </resources>

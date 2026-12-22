@@ -7,5 +7,5 @@
     <string name="network_grace_20">20 sekund</string>
     <string name="network_grace_30">30 sekund</string>
     <string name="network_grace_60">60 sekund</string>
-    <string name="network_grace_gave_up">Połączenie milczało dłużej niż tolerancja %1$d s albo komputer zakończył sesję. Jeśli komputer poddał się pierwszy, zwiększ też jego limit czasu klienta.</string>
+    <string name="network_grace_gave_up">Połączenie nie odpowiadało dłużej, niż pozwala tolerancja (%1$d s), albo komputer zakończył sesję. Jeśli komputer zrezygnował pierwszy, zwiększ też jego limit czasu klienta.</string>
 </resources>

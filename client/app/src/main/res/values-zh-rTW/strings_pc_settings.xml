@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pc_settings_title">電腦設定</string>
-    <string name="pc_settings_display">電腦上的顯示</string>
+    <string name="pc_settings_display">電腦上的顯示器</string>
     <string name="pc_settings_connection">連線</string>
     <string name="pc_settings_host">電腦</string>
     <string name="pc_settings_needs_online">電腦上線時才能使用</string>

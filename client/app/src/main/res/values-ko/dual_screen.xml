@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_dual_screen">듀얼 스크린 모드</string>
-    <string name="summary_checkbox_dual_screen">연결된 보조 화면에 스트림을 미러링합니다(오디오와 컨트롤러는 기본 화면 유지). PC 지원이 필요합니다.</string>
+    <string name="summary_checkbox_dual_screen">연결된 두 번째 화면에 스트림을 미러링합니다(오디오와 컨트롤러는 기본 화면 유지). PC 지원이 필요합니다.</string>
     <string name="title_resolution_screen2">두 번째 화면 해상도</string>
-    <string name="summary_resolution_screen2">보조 화면으로 전송하는 영상 해상도입니다.</string>
+    <string name="summary_resolution_screen2">두 번째 화면으로 전송하는 영상 해상도입니다.</string>
     <string name="resolution_screen2_native">두 번째 화면의 원래 크기</string>
     <string name="dual_screen_unavailable">두 번째 화면을 열 수 없습니다.</string>
 </resources>

@@ -28,8 +28,8 @@
     <string name="color_lut_corrupt_notice">Nie udało się wczytać zapisanego pliku 3D LUT; zaimportuj go ponownie w Ustawieniach</string>
     <string name="color_lut_reconnect_required">Połącz ponownie ze strumieniem, aby zastosować 3D LUT dla tego ekranu</string>
     <string name="stream_color_lut">LUT kolorów</string>
-    <string name="color_lut_gpu_failed_notice">Nie udało się zastosować kalibracji LUT 3D na tym GPU</string>
-    <string name="color_lut_direct_fallback_notice">Kalibracja LUT 3D wstrzymana po przełączeniu na wyjście bezpośrednie</string>
+    <string name="color_lut_gpu_failed_notice">Nie udało się zastosować kalibracji 3D LUT na tym GPU</string>
+    <string name="color_lut_direct_fallback_notice">Kalibracja 3D LUT wstrzymana po przełączeniu na wyjście bezpośrednie</string>
     <string name="color_lut_unknown_display">Nie można zidentyfikować zewnętrznego ekranu; kalibracja LUT kolorów jest wyłączona na tym ekranie.</string>
     <string name="color_lut_save_failed">Nie udało się zapisać ustawień LUT kolorów</string>
 </resources>

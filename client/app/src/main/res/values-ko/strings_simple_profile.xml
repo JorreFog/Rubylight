@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="simple_reset_title">스트리밍 설정을 초기화할까요?</string>
-    <string name="simple_reset_message">사용자 지정 해상도, 프레임 속도, 비트 전송률, 코덱, HDR, 부드러움 및 화질 설정이 대체됩니다. PC별 자동 비트 전송률 설정도 삭제됩니다. 콘솔 모드는 변경되지 않습니다.</string>
+    <string name="simple_reset_title">스트림 설정을 초기화할까요?</string>
+    <string name="simple_reset_message">사용자 지정한 해상도, 프레임 속도, 비트레이트, 코덱, HDR, 부드러움, 화질 설정을 추천 설정으로 바꿉니다. PC별로 선택한 자동 비트레이트도 지웁니다. 콘솔 모드는 변경되지 않습니다.</string>
 </resources>

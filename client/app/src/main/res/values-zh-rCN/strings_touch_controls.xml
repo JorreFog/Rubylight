@@ -13,7 +13,7 @@
     <string name="touch_layout_deadzone">死区（占摇杆行程的百分比，0–50）</string>
     <string name="touch_layout_wasd_keys">上、左、下、右的按键</string>
     <string name="touch_layout_wasd_help">按此顺序填写四个不同的按键，例如 W + A + S + D 或 UP + LEFT + DOWN + RIGHT。</string>
-    <string name="touch_layout_diagonal">斜向（度，0–90）：0 从不同时按住两个键，45 为八个均等方向</string>
+    <string name="touch_layout_diagonal">斜向（度，0–90）：0 表示从不同时按住两个键，45 表示八个方向均等</string>
     <string name="touch_layout_snap">对齐网格：%1$s</string>
     <string name="touch_layout_snap_title">对齐网格</string>
     <string name="touch_layout_error_json">这不是 Nightjar 布局、Artemis 键盘布局或 Artemis 自定义按键文件。</string>
@@ -40,6 +40,6 @@
     <string name="library_import_controls">导入游戏控件</string>
     <string name="library_import_controls_note">Nightjar 布局，或 Artemis 键盘布局和自定义按键文件</string>
     <string name="library_import_controls_title">%1$s 的控件</string>
-    <string name="library_import_controls_replace">替换此电脑上这个游戏的屏幕控件？</string>
+    <string name="library_import_controls_replace">要替换此电脑上这个游戏的控件吗？</string>
     <string name="library_import_controls_error">无法读取文件。</string>
 </resources>

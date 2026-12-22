@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_network_grace">Délai d’expiration en cas de coupure réseau</string>
-    <string name="summary_network_grace">Temps d’attente lors d’une coupure réseau avant de fermer le flux. Augmentez si de brèves coupures vous déconnectent ; le délai du PC doit correspondre.</string>
+    <string name="summary_network_grace">Temps d’attente lors d’une coupure réseau avant de fermer le stream. Augmentez si de brèves coupures vous déconnectent ; le délai du PC doit correspondre.</string>
     <string name="network_grace_off">Désactivé (10 secondes)</string>
     <string name="network_grace_15">15 secondes</string>
     <string name="network_grace_20">20 secondes</string>

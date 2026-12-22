@@ -2,14 +2,14 @@
 <resources>
     <string name="addpc_scan_qr">Сканировать QR-код</string>
     <string name="addpc_scan_code">Сканировать код сопряжения</string>
-    <string name="addpc_qr_hint">Покажите QR-код сопряжения на странице «Devices» компьютера и отсканируйте его, чтобы добавить ПК и выполнить сопряжение сразу.</string>
+    <string name="addpc_qr_hint">Покажите QR-код сопряжения на странице «Устройства» в веб-интерфейсе ПК и отсканируйте его, чтобы добавить ПК и выполнить сопряжение сразу.</string>
     <string name="addpc_qr_invalid">Это не действительный код сопряжения. Покажите новый QR-код на ПК и отсканируйте его снова.</string>
     <string name="addpc_link_ended">Android перезапустил этот экран до завершения. Если ПК нет в вашем списке, откройте ссылку ещё раз или отсканируйте новый QR-код.</string>
     <string name="pair_link_address">Адрес: %1$s</string>
     <string name="addpc_qr_camera_denied">Для сканирования нужна камера. Разрешите её в настройках Android для этого приложения или введите адрес ПК.</string>
     <string name="addpc_qr_paired">ПК добавлен и сопряжён</string>
     <string name="qr_scan_title">Сканировать QR-код ПК</string>
-    <string name="qr_scan_help">Наведите камеру на QR-код на странице «Devices» ПК.</string>
+    <string name="qr_scan_help">Наведите камеру на QR-код на странице «Устройства» в веб-интерфейсе ПК.</string>
     <string name="qr_scan_not_pairing">Этот QR-код не является кодом сопряжения ПК.</string>
     <string name="qr_scan_camera_failed">Камера не смогла запуститься. Введите вместо этого адрес ПК.</string>
     <string name="pair_qr_cert_mismatch">Сертификат этого ПК не совпадает с QR-кодом, поэтому Nightjar не выполнил сопряжение. Сканируйте только коды, показанные вашим собственным ПК.</string>

@@ -10,12 +10,12 @@
     <string name="settings_version">Version %1$s</string>
     <string name="settings_source">Code source et licences</string>
     <string name="settings_support_development">Soutenir le développement</string>
-    <string name="settings_csv_summary">Exporte les derniers résultats du test de latence au format CSV.</string>
-    <string name="host_profile_footer">Enregistrez les paramètres de stream avant de quitter. Le mode d’affichage s’enregistre à part, avec Enregistrer le mode d’affichage dans sa boîte de dialogue. Les modifications s’appliquent au prochain stream.</string>
+    <string name="settings_csv_summary">Exporte les derniers résultats du benchmark de latence au format CSV.</string>
+    <string name="host_profile_footer">Enregistrez les paramètres de stream avant de quitter. Le mode d’affichage s’enregistre à part, avec « Enregistrer le mode d’affichage » dans sa boîte de dialogue. Les modifications s’appliquent au prochain stream.</string>
     <string name="stream_overlay_menu">Superposition</string>
     <string name="stream_bitrate_manual">Régler le débit</string>
     <string-array name="stream_preset_names">
-        <item>Native (recommandé)</item>
+        <item>Natif (recommandé)</item>
         <item>Enthousiaste</item>
         <item>TV fluide</item>
         <item>Wi-Fi / En déplacement</item>

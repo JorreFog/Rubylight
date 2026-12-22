@@ -8,5 +8,5 @@
     <string name="stream_mouse_status_desktop_locked">Mysz: wskaźnik pulpitu (zablokowany)</string>
     <string name="stream_mouse_status_captured_locked">Mysz: przechwytywanie (zablokowane)</string>
     <string name="stream_mouse_status_unsupported">Mysz: przechwytywanie (ten komputer nie potrafi go przełączyć)</string>
-    <string name="stream_mouse_status_waiting">Mysz: przechwytywanie (czekanie na komputer)</string>
+    <string name="stream_mouse_status_waiting">Mysz: przechwytywanie (oczekiwanie na komputer)</string>
 </resources>

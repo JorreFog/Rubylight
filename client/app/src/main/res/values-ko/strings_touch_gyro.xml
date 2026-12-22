@@ -1,6 +1,6 @@
 <resources>
     <string name="touch_gyro">자이로 조준</string>
-    <string name="touch_gyro_off">끄기</string>
+    <string name="touch_gyro_off">사용 안함</string>
     <string name="touch_gyro_always">플레이 중 항상</string>
     <string name="touch_gyro_hold">선택한 버튼 중 하나를 누르는 동안</string>
     <string name="touch_gyro_move">자이로 조준을 이 영역으로 옮길까요?</string>

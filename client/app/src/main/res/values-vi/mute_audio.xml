@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_checkbox_mute_audio">Tắt âm thanh</string>
-    <string name="summary_checkbox_mute_audio">Tắt tiếng luồng phát trên thiết bị này trong khi vẫn giữ chuyển tiếp micrô và âm thanh trên PC.</string>
+    <string name="summary_checkbox_mute_audio">Tắt tiếng stream trên thiết bị này; micrô vẫn được chuyển tới PC và PC vẫn phát âm thanh.</string>
 </resources>

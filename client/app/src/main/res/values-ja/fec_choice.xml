@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_fec_choice">エラー訂正 (FEC)</string>
-    <string name="summary_fec_choice">失われたパケットを修復するための追加データです（映像ビットレートを共有）。映像が頻繁に乱れる場合は「自動」を試してください。</string>
+    <string name="title_fec_choice">エラー訂正（FEC）</string>
+    <string name="summary_fec_choice">失われたパケットを修復するための追加データです（映像のビットレートの一部を使います）。映像が頻繁に乱れる場合は「自動」を試してください。</string>
     <string name="fec_choice_host">PC の設定</string>
     <string name="fec_choice_auto">自動</string>
 </resources>

@@ -3,7 +3,7 @@
     <string name="host_menu_coop">Dołącz do co-op</string>
     <string name="host_menu_coop_note">Zajmij wolne miejsce gracza</string>
     <string name="coop_title">Co-op na %1$s</string>
-    <string name="coop_loading">Pytanie %1$s o sesje co-op…</string>
+    <string name="coop_loading">Sprawdzanie sesji co-op na %1$s…</string>
     <string name="coop_none">Żadna sesja co-op nie trwa. Uruchom „&lt;gra&gt; (Co-op)” z biblioteki, a inne urządzenia będą mogły tu dołączyć.</string>
     <string name="coop_status">Stan</string>
     <string name="coop_phase_starting">Uruchamianie</string>
@@ -14,7 +14,7 @@
     <string name="coop_player_free">Wolne</string>
     <string name="coop_player_unnamed">Urządzenie</string>
     <string name="coop_player_you">%1$s (to urządzenie)</string>
-    <string name="coop_player_away">%1$s, nieobecny</string>
+    <string name="coop_player_away">%1$s (nieobecny)</string>
     <string name="coop_end_ended">Sesja została zakończona.</string>
     <string name="coop_end_empty">Wszyscy gracze wyszli.</string>
     <string name="coop_end_crashed">Instancja gry uległa awarii.</string>
@@ -33,7 +33,7 @@
     <string name="coop_refresh">Sprawdź ponownie</string>
     <string name="coop_joining">Dołączanie do %1$s…</string>
     <string name="coop_unavailable_no_reason">Komputer nie może teraz uruchamiać sesji co-op.</string>
-    <string name="coop_problem_permission">„Can join co-op games” jest wyłączone dla tego urządzenia</string>
+    <string name="coop_problem_permission">„Dołączanie do gier co-op” jest wyłączone dla tego urządzenia</string>
     <string name="coop_problem_refused">%1$s odrzucił dołączenie</string>
     <string name="coop_problem_gone">Sesja co-op już nie istnieje</string>
     <string name="coop_problem_busy">Co-op jest zajęty na %1$s</string>

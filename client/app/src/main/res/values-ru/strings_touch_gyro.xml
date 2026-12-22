@@ -7,6 +7,6 @@
     <string name="touch_gyro_add">Сначала добавьте свою кнопку.</string>
     <string name="touch_gyro_sensitivity">Чувствительность гироскопа</string>
     <string name="touch_gyro_accel">Ускорение гироскопа</string>
-    <string name="touch_gyro_forwarded">Прицеливание приостановлено. Гироскоп устройства уже используется для отслеживания движений геймпада.</string>
+    <string name="touch_gyro_forwarded">Прицеливание приостановлено. Гироскоп устройства уже используется для отслеживания движений контроллера.</string>
     <string name="touch_gyro_unavailable">Прицеливание недоступно. Исправный гироскоп не найден.</string>
 </resources>

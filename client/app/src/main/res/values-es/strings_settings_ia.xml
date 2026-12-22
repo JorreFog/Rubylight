@@ -13,7 +13,7 @@
     <string name="settings_category_keyboard">Teclado</string>
     <string name="settings_category_diagnostics">Diagnóstico</string>
     <string name="settings_needs_host_support">Requiere compatibilidad del PC</string>
-    <string name="settings_help_summary">Guía de configuración, instrucciones de emparejamiento y soluciones comunes.</string>
+    <string name="settings_help_summary">Guía de configuración, instrucciones de vinculación y soluciones comunes.</string>
     <string name="settings_latency_benchmark_summary">Mide la latencia local de decodificación y visualización de vídeo de este dispositivo sin conectar a un PC.</string>
     <string name="upscaling_hdr_short">No se usa con HDR</string>
     <string name="upscaling_pyrowave_short">PyroWave usa SGSR</string>

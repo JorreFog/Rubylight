@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="title_usb_forwarding">Inoltro USB</string>
-    <string name="summary_usb_forwarding">Inoltra al PC i dispositivi USB collegati (come tavolette grafiche o chiavi di sicurezza) dal Centro di controllo. Richiede supporto sul PC.</string>
+    <string name="summary_usb_forwarding">Inoltra al PC i dispositivi USB collegati (come tavolette grafiche o chiavi di sicurezza) dal Centro di controllo. Richiede il supporto del PC.</string>
     <string name="stream_usb_devices">Dispositivi USB</string>
     <string name="usb_forwarding_pick_title">Inoltra un dispositivo USB</string>
     <string name="usb_forwarding_auto_button">Automatico</string>

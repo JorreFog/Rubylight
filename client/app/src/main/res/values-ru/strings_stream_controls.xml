@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stream_touch_mode">Сенсорный режим</string>
-    <string name="stream_controls_show">Показать экранные кнопки</string>
-    <string name="stream_controls_hide">Скрыть экранные кнопки</string>
+    <string name="stream_controls_show">Показать экранное управление</string>
+    <string name="stream_controls_hide">Скрыть экранное управление</string>
     <string name="stream_controls_layout">Изменить раскладку кнопок</string>
     <string name="stream_reconnect">Переподключить трансляцию</string>
     <string name="stream_reconnecting">Повторное подключение к запущенному приложению…</string>

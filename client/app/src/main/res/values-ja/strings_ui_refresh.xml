@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="add_pc_address_error">IP アドレスまたは PC 名を入力してください。必要に応じてポートも指定できます（例: 192.168.1.10:47989）。</string>
-    <string name="add_pc_connecting">接続しています…</string>
+    <string name="add_pc_connecting">接続中…</string>
     <string name="add_pc_service_unavailable">PC の検出を開始できませんでした。この画面を閉じてもう一度お試しください。</string>
     <string name="sheet_close">メニューを閉じる</string>
-    <string name="add_pc_port_error">ポート番号は 1～65535 の範囲で指定してください。省略すると既定のポートが使われます。</string>
+    <string name="add_pc_port_error">1～65535 のポートを指定してください。ポートを省略すると、デフォルトのポートが使われます。</string>
 </resources>

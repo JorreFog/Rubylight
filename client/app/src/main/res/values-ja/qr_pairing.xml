@@ -2,14 +2,14 @@
 <resources>
     <string name="addpc_scan_qr">QR コードをスキャン</string>
     <string name="addpc_scan_code">ペアリングコードをスキャン</string>
-    <string name="addpc_qr_hint">PC の「Devices」ページにペアリング用 QR コードを表示し、スキャンして PC を追加してペアリングまで一度に行います。</string>
+    <string name="addpc_qr_hint">PC の「デバイス」ページにペアリング用 QR コードを表示し、スキャンして PC を追加してペアリングまで一度に行います。</string>
     <string name="addpc_qr_invalid">これは有効なペアリングコードではありません。PC に新しい QR コードを表示し、もう一度スキャンしてください。</string>
-    <string name="addpc_link_ended">処理が終わる前に Android がこの画面を再起動しました。PC がリストにない場合は、リンクをもう一度開くか、新しい QR コードをスキャンしてください。</string>
+    <string name="addpc_link_ended">処理が終わる前に Android がこの画面を再起動しました。PC が一覧にない場合は、リンクをもう一度開くか、新しい QR コードをスキャンしてください。</string>
     <string name="pair_link_address">アドレス: %1$s</string>
     <string name="addpc_qr_camera_denied">スキャンにはカメラが必要です。このアプリの Android 設定で許可するか、PC のアドレスを入力してください。</string>
     <string name="addpc_qr_paired">PC を追加してペアリングしました</string>
     <string name="qr_scan_title">PC の QR コードをスキャン</string>
-    <string name="qr_scan_help">PC の「Devices」ページにある QR コードにカメラを向けてください。</string>
+    <string name="qr_scan_help">PC の「デバイス」ページにある QR コードにカメラを向けてください。</string>
     <string name="qr_scan_not_pairing">この QR コードは PC のペアリングコードではありません。</string>
     <string name="qr_scan_camera_failed">カメラを開始できませんでした。代わりに PC のアドレスを入力してください。</string>
     <string name="pair_qr_cert_mismatch">この PC の証明書が QR コードと一致しないため、Nightjar はペアリングしませんでした。自分の PC が表示したコードだけをスキャンしてください。</string>

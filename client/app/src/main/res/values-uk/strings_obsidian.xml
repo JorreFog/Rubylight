@@ -8,6 +8,6 @@
     <string name="game_info_critics">Критики</string>
     <string name="game_info_released">Вихід</string>
     <string name="game_info_publisher">Видавець</string>
-    <string name="game_info_ratings_count">%1$s оцінок</string>
+    <string name="game_info_ratings_count">Оцінок: %1$s</string>
     <string name="search_title">Пошук</string>
 </resources>

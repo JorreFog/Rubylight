@@ -9,7 +9,7 @@
         <item>Açık</item>
     </string-array>
     <string name="title_controllers">Kumandalar</string>
-    <string name="summary_controllers">Ayrı oyuncular her kumandaya kendi yuvasını atar. Tek oyuncu tüm kumandaları 1. Oyuncu\'da birleştirir; Kapalı kumanda girişini devre dışı bırakır.</string>
+    <string name="summary_controllers">“Ayrı oyuncular” her kumandaya kendi oyuncu yerini verir. “Tek oyuncu” tüm kumandaları 1. Oyuncu\'da birleştirir; “Kapalı” kumanda girişini devre dışı bırakır.</string>
     <string-array name="controllers_names">
         <item>Kapalı</item>
         <item>Tek oyuncu</item>
@@ -26,26 +26,26 @@
         <item>Son oyunuma devam et</item>
         <item>Seçilen bir oyun</item>
     </string-array>
-    <string name="summary_pace_calibration_row">Ağınız için en hızlı güvenli PyroWave paket hızını ölçer ve kaydeder (USB Ethernet bağdaştırıcıları için yararlıdır). 1-3 dakika sürer.</string>
-    <string name="summary_network_tests">Bilgisayarınıza olan ağ gecikmesini, titreşimi, paket kaybını ve indirme hızını test eder.</string>
+    <string name="summary_pace_calibration_row">Ağınız için en hızlı güvenli PyroWave gönderim hızını ölçer ve kaydeder (USB Ethernet bağdaştırıcıları için yararlıdır). 1-3 dakika sürer.</string>
+    <string name="summary_network_tests">Bilgisayarınıza olan ağ gecikmesini, jitter değerini, paket kaybını ve indirme hızını test eder.</string>
     <string name="settings_category_touch_mouse">Dokunma ve fare</string>
     <string name="settings_category_connection">Bağlantı</string>
     <string name="sharp_color_unavailable_pc">4:4:4 tam renk bu bilgisayar tarafından desteklenmiyor.</string>
     <string name="sharp_color_unavailable_device">4:4:4 tam renk bu cihazda desteklenmiyor.</string>
     <string name="sharp_color_stopped">4:4:4 tam renk durdu. Standart renkte yeniden bağlanılıyor.</string>
-    <string name="sharp_color_hdr_dropped">Bu bilgisayar 4:4:4 tam renk ile HDR desteklemediği için SDR akış yapılıyor.</string>
+    <string name="sharp_color_hdr_dropped">Bu bilgisayar 4:4:4 tam renk ile HDR desteklemediği için SDR yayın yapılıyor.</string>
     <string name="hint_show_onscreen_controls">Fiziksel kumanda olmadan oynamak için dokunmatik kumanda katmanı gösterir. Oyunu daha çok görmek için Opaklık değerini düşürün.</string>
     <string name="hint_mouse_speed">Fiziksel fare için imleç hızı. Dokunma modlarının ayrı hız ayarları vardır.</string>
-    <string name="hint_trackpad_speed">Trackpad dokunma modlarında ve ekran içi dokunmatik yüzeyde işaretçi ve kamera hızı. Yüksek değerler daha hızlı ancak daha az ince hassasiyetle hareket eder.</string>
-    <string name="hint_local_cursor_speed">Yerel imleç dokunma modunda işaretçi hızı. Varsayılan, parmak hareketini 1:1 eşler.</string>
-    <string name="hint_pc_keyboard_size">Ekran içi PC klavyesinin yüksekliği. Büyük değerler daha iri tuşlar, küçük değerler oyundan daha fazla alan gösterir.</string>
-    <string name="hint_pc_keyboard_opacity">Ekran içi PC klavyesinin saydamlığı. Düşük değerler oyunun alttan daha fazla görünmesini sağlar.</string>
+    <string name="hint_trackpad_speed">Trackpad dokunma modlarında ve ekran içi dokunmatik yüzeyde imleç ve kamera hızı. Yüksek değerler daha hızlı ancak daha az ince hassasiyetle hareket eder.</string>
+    <string name="hint_local_cursor_speed">Yerel imleç dokunma modunda imleç hızı. Varsayılan, parmak hareketini 1:1 eşler.</string>
+    <string name="hint_pc_keyboard_size">Ekran içi bilgisayar klavyesinin yüksekliği. Büyük değerler daha iri tuşlar, küçük değerler oyunun daha fazlasını gösterir.</string>
+    <string name="hint_pc_keyboard_opacity">Ekran içi bilgisayar klavyesinin saydamlığı. Düşük değerler oyunun alttan daha fazla görünmesini sağlar.</string>
     <string name="hint_vibrate_osc">Dokunmatik düğme basışlarında (sistem dokunma geri bildirimi açıksa) ve fiziksel kumanda bağlı değilken oyun titreşiminde cihazı titretir.</string>
     <string name="hint_show_guide_button">Ekran kumandasına bir Guide (Home/PS) düğmesi ekler.</string>
     <string name="hint_host_audio">Oyun sesini bu cihazın yanı sıra bilgisayarın hoparlörlerinden de çalmaya devam eder.</string>
-    <string name="hint_overlay_position">Performans katmanının ekran köşesi.</string>
+    <string name="hint_overlay_position">Performans katmanının gösterileceği ekran köşesi.</string>
     <string name="summary_reset_all">Tüm ayarları varsayılanlara sıfırlar. Eşleştirilmiş bilgisayarlar, oyunlar, profiller ve dil korunur.</string>
-    <string name="stream_controllers_off">Ayarlar’da Kumandalar Kapalı, bu yüzden PC’ye hiçbir kumanda ulaşmıyor.</string>
+    <string name="stream_controllers_off">Ayarlar’da “Kumandalar” kapalı, bu yüzden bilgisayara hiçbir kumanda ulaşmıyor.</string>
     <string name="title_compact_overlay_device_info">Kompakt katmanda pil ve saat</string>
     <string name="summary_compact_overlay_device_info">Kompakt performans katmanında pil yüzdesini ve yerel saati gösterir.</string>
 </resources>

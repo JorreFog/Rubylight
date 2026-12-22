@@ -3,9 +3,9 @@
     <!-- Show debug settings, and why a row Settings leaves out does nothing now (SettingRules.whenReason). -->
     <string name="title_show_debug_settings">显示调试设置</string>
     <string name="summary_show_debug_settings">显示用于故障排查与性能测试的调试分区。关闭后，已修改过的调试设置仍会保持可见。</string>
-    <string name="tag_unused_no_touchpad">未使用：未连接触控板</string>
+    <string name="tag_unused_no_touchpad">未使用：未连接触摸板</string>
     <string name="tag_unused_no_mouse">未使用：未连接鼠标</string>
-    <string name="tag_unused_no_mouse_or_touchpad">未使用：未连接鼠标或触控板</string>
+    <string name="tag_unused_no_mouse_or_touchpad">未使用：未连接鼠标或触摸板</string>
     <string name="tag_unused_no_keyboard">未使用：未连接键盘</string>
     <string name="tag_unused_no_touchscreen">未使用：此设备没有触摸屏</string>
 </resources>
