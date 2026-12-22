@@ -28,7 +28,7 @@ Nightjar uses the ports the host advertises, including custom port offsets; chec
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| Black or flickering picture, or misplaced video | A decoder or display-surface problem. | Try H.264 at 720p and 60 fps with HDR and upscaling off. For SDR streams, try **Settings → Advanced → Compatibility video view**; it is unavailable with HDR and PyroWave. |
+| Black or flickering picture, or misplaced video | A decoder or display-surface problem. | Try H.264 at 720p and 60 fps with HDR and upscaling off. |
 | The decoder crashes | An unstable combination of codec, resolution and driver. | Try another codec and a lower resolution or frame rate. After repeated decoder crashes, Nightjar resets the stream settings to safe values; check the PC's own settings as well. |
 | The picture freezes and the Android report says `0 outputs` | Video kept reaching the decoder, but it stopped returning pictures. | Nightjar asks for a fresh keyframe. Search the report for `recovery IDR` to see how long it took to decode the requested keyframe or a later picture. If the freeze repeats, note the time and include the problem report and latency CSV from the same stream. |
 | Network loss or stutter | The bitrate exceeds what the link sustains, or traffic arrives in bursts. | Lower the bitrate, connect the PC by Ethernet, or move closer to the access point. Try **Lower bitrate when the network is busy** (**Settings → Video**) with a host that supports it: Rubylight, or a Sunshine-based PC with its own automatic bitrate. |
