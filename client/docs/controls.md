@@ -58,6 +58,10 @@ Open **Sticks, triggers and D-pad** after selecting a controller. Each output st
 
 **Nintendo button layout** swaps A/B and X/Y. Raise **Stick dead zone** if a stationary stick drifts, and raise **Stick outer dead zone** (0–50%, default 0%, with a live saturation preview in Controller Studio) if a stick falls short of full deflection at its physical rim. **Trigger dead zone** (2% by default, 0% sends every press) ignores light trigger presses; raise it if a resting trigger presses by itself. On desktop, **Stick dead zone**, **Stick outer dead zone** and **Trigger dead zone** (0% by default) apply to every controller, and each controller's **Button remapping** page can set its own. **Vibrate device for rumble** gives you rumble on the phone or tablet when the controller has no motors. **Vibration** set to Off stops every vibration the host asks for: controller and trigger rumble (including the USB Switch Pro driver), USB DualSense waveform haptics and the device vibration above. It applies from the next stream.
 
+### Your phone as the gyro
+
+Does your controller have no motion sensors? Turn on **Settings → Controller → More settings → Use device motion sensors** (off by default; **Use device motion sensor** on iPhone and iPad). Nightjar then sends the phone's or tablet's own gyroscope and accelerometer for Player 1, so clip the device to the controller and aim by moving both. **Motion controls** must be on as well; fresh installations on Android 12 start with it off. The PC may treat the controller as a PlayStation controller, and the game has to read motion, directly or through Steam Input.
+
 ### Gyroscope mapping
 
 **Settings → Controller → Gyroscope mapping** lists the connected controllers with the mapping each uses. **Standard**, the default, sends the gyroscope as Android reports it. **Flydigi Apex 4 and Vader 4 Pro (Switch mode)** remaps those pads' axes, from measurements on them, for when their motion aiming turns on the wrong axes. A **custom profile** chooses which controller axis drives up and down (X), left and right (Y) and tilt (Z), inverts any of them, and scales left and right and up and down from 0.10× to 3.00×; tilt is never scaled and the accelerometer is sent as it is. Profiles have names and can be edited, duplicated or deleted under **Custom profiles**; a controller whose profile is deleted goes back to Standard. The choice is stored per controller, so two pads of one model (Flydigi pads in Switch mode both report as Pro Controller) can differ; a pad that Nightjar's USB driver owns uses the choice last made for its model. It applies from the next stream. The device's own motion sensors, used as a fallback, are never remapped.
@@ -135,7 +139,7 @@ Unplugging the controller releases every button and stops motion on the host; en
 
 ### Hold Start radial wheel
 
-Enable **Hold Start radial wheel** in Controller settings, then hold **Start** for about 0.4 seconds during a stream. Select an action and release **Start** to run it. A short press still goes to the game.
+Enable **Hold Start radial wheel** in Controller settings (off by default), then hold **Start** for about 0.4 seconds during a stream. Select an action and release **Start** to run it. A short press still goes to the game.
 
 The wheel has eight fixed actions. You can open Control Center, switch mouse mode, open the PC keyboard, change the performance overlay, take a screenshot, save a clip, mute or unmute the mic, or disconnect. To send a [saved keyboard shortcut](#custom-keyboard-shortcuts), choose **Control Center** on the wheel, then select the shortcut on **Quick** or open **Shortcuts** (LB by default).
 
@@ -143,7 +147,7 @@ The wheel has eight fixed actions. You can open Control Center, switch mouse mod
 
 With **Controller mouse mode** enabled, hold **Start** to toggle it or choose **Mouse** if the wheel is on. By default the left stick moves the pointer, the right stick scrolls, **A** left-clicks and **B** right-clicks. **Stick for scrolling** can swap the sticks or make both move the pointer.
 
-**Precise controller mouse** (off by default) helps with small targets: while you hold **X**, each stick push moves the pointer a fixed number of pixels in the stick's direction instead of speeding up with the push. Press **Y** to double the step, 1, 2, 4 and so on up to 128 pixels, then back to 1; a short message shows the new step.
+**Step-based controller mouse** (off by default) helps with small targets: while you hold **X**, each stick push moves the pointer a fixed number of pixels in the stick's direction instead of speeding up with the push. Press **Y** to double the step, 1, 2, 4 and so on up to 128 pixels, then back to 1; a short message shows the new step.
 
 ## Physical Back on a handheld
 
@@ -404,7 +408,7 @@ Every [video size](video-and-latency.md#video-size) mode maps touch and mouse in
 
 ## Microphone
 
-Turn on **Settings → Audio → Send microphone to the PC** to talk in games and chat apps on the PC; Nightjar asks for microphone access, and the PC hears it as its streaming microphone. Mute it with **Microphone** on the Control Center's Audio page or with the **microphone button**: a round button on the stream that mutes and unmutes with one tap. Drag it anywhere and it stays there. It shows while the PC takes the microphone; hide or show it on the Audio page, or turn it off with **Microphone button** in Settings.
+Turn on **Settings → Audio → Microphone forwarding** (off by default) to talk in games and chat apps on the PC; Nightjar asks for microphone access, and the PC hears it as its streaming microphone. Mute it with **Microphone** on the Control Center's Audio page or with the **microphone button**: a round button on the stream that mutes and unmutes with one tap. Drag it anywhere and it stays there. It shows while the PC takes the microphone; hide or show it on the Audio page, or turn it off with **Microphone button** in Settings.
 
 The microphone's effects sit under **More Audio settings**:
 
@@ -419,7 +423,7 @@ A device without one of these effects, or one that refuses to turn it on, says s
 
 ## Input-only on any PC
 
-Input-only turns the phone into a controller, keyboard or touchpad for a game shown elsewhere, for example on the PC's own screen or on another device's stream. Rubylight and Vibepollo list an Input-only tile, and Apollo lists its Remote Input app while its input-only mode is on; those start no video or audio at all.
+Input-only turns the phone into a controller, keyboard or touchpad for a game shown elsewhere, for example on the PC's own screen or on another device's stream. Rubylight, Vibepollo and Apollo have a Remote Input entry of their own that starts no video or audio at all. On a Rubylight PC it is off until you turn on **Settings → Sound & controls → Input devices → Remote Input app entry** in the PC's console; on Apollo, turn on its input-only mode.
 
 Other hosts (Sunshine, GameStream, Apollo with its input-only mode off) have no such mode. Turn on **Settings → Streaming → Input-only on any PC** (off by default), then long-press a game in the library and choose **Input-only**. Nightjar then starts an ordinary stream at the smallest size every host accepts and discards it on the phone:
 
@@ -478,7 +482,7 @@ On Android, the earlier Ctrl+Alt+Shift+C (cursor) still works while that hotkey 
 | --- | --- |
 | Android Back | Open the Control Center. Back in a page one level down returns to its tab; Back again closes it. A keyboard's Back key sends Esc (**Send system keys**) or Win (**Keyboard Back sends Windows key**) instead. |
 | Hold Start on a controller | Open the [radial wheel](#hold-start-radial-wheel) if enabled. Otherwise toggle controller mouse mode if enabled. |
-| Hold X / press Y in controller mouse mode | Move in fixed steps / double the step, with **Precise controller mouse** on. |
+| Hold X / press Y in controller mouse mode | Move in fixed steps / double the step, with **Step-based controller mouse** on. |
 | Start+Back+LB+RB on a controller, USB-driver pads included | Open the Control Center once all four are released. The stream keeps running. |
 | Start+LB when the controller has no Select/Back button | Send Select/Back. |
 | Start+Select when the controller has no Guide button | Send Guide; without Select, use Start+RB. |
@@ -487,7 +491,7 @@ On Android, the earlier Ctrl+Alt+Shift+C (cursor) still works while that hotkey 
 | Three-finger tap in Trackpad, Direct mouse or Local cursor mode | Toggle the system keyboard (or the PC keyboard when set so), or middle-click when **Three-finger tap** is set to Middle click. |
 | **Overlay** (RB) in the Control Center | Show or hide the overlay. **Diagnostics** on the Picture page chooses Compact, Statistics or Debug. |
 
-Nightjar can also pin app shortcuts to the Android launcher. For external game libraries and intent-based shortcuts, see [frontends](FRONTENDS.md).
+Nightjar can also put games on the Android home screen: **Create shortcut** in a game's menu pins that game (Android 8 and later), **Add to home screen** in a PC's settings pins its library, and the **Nightjar PC** widget has buttons to wake the PC, open its library and launch. For external game libraries and intent-based shortcuts, see [frontends](FRONTENDS.md).
 
 ## Nightjar for Windows and Linux
 
