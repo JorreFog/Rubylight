@@ -261,15 +261,15 @@ impl SessionThread<'_> {
         // A cursor snapshot can supersede an unclaimed desktop. Keep the
         // origin this encoder accepted, independently of the last Arc seen.
         let mut submitted_origin = 0;
-        // Only a Desktop launch gets the higher idle refresh rate. Check once,
+        // Only a Desktop launch has idle refresh rates of its own. Check once,
         // outside the frame loop, without relying on the app's display name.
-        let mut desktop_since = (vrr
-            && h.current_app
-                .lock()
-                .unwrap()
-                .as_ref()
-                .is_some_and(|app| app.id == s.launch.app_id && app.is_desktop()))
-        .then(Instant::now);
+        let mut still_desktop = h
+            .current_app
+            .lock()
+            .unwrap()
+            .as_ref()
+            .is_some_and(|app| app.id == s.launch.app_id && app.is_desktop())
+            .then(|| butterpollo_media_policy::reconfigure::StillDesktop::new(Instant::now()));
         // The couch menu's panel; one atomic load a frame while closed.
         let mut menu = crate::couch_menu::VideoOverlay::default();
         // Frame Warp's passes over captures, for a client that asked (0x5543).
@@ -404,6 +404,10 @@ impl SessionThread<'_> {
                     config::minimum_fps_target(&runtime_config),
                 );
                 stream_period = rates.period;
+                // Nightjar takes a new rate as failed unless pictures come at it.
+                still_desktop = still_desktop.map(|_| {
+                    butterpollo_media_policy::reconfigure::StillDesktop::new(Instant::now())
+                });
                 progress.set_period(rates.period);
                 cadence = butterpollo_media_policy::stream_policy::Cadence::new(
                     Instant::now(),
@@ -622,7 +626,7 @@ impl SessionThread<'_> {
                     submitted_origin,
                 );
             // Use one interval for admission, repeat checks and the resend grid.
-            let static_period = rates.static_period_for(desktop_since.map(|at| at.elapsed()));
+            let resend = rates.resend(still_desktop, Instant::now());
             let (admission_recovering, encoding, sending, encoding_limit) = match check_admission(
                 &ctx,
                 encoder,
@@ -636,8 +640,8 @@ impl SessionThread<'_> {
                 desktop_updated,
                 &last_image,
                 &stream,
-                rates.limit_static_rate,
-                static_period,
+                resend.limited,
+                resend.period,
                 &pacing,
                 arrival_pacing,
                 rebuild_encoder,
@@ -755,19 +759,19 @@ impl SessionThread<'_> {
                     RebuildOutcome::Continue => continue,
                 }
             }
-            let repeat_due = if !(vrr || rates.limit_static_rate || arrival_pacing) {
+            let repeat_due = if !(vrr || resend.limited || arrival_pacing) {
                 Instant::now() >= cadence.deadline()
             } else {
                 let now = Instant::now();
                 let repeat_deadline = if arrival_pacing {
                     let due = pacer.repeat_deadline(
-                        encoded_at + static_period,
+                        encoded_at + resend.period,
                         raw_image.captured,
                         pacing.source_interval,
                     );
                     pacer.resend_at(due, now)
                 } else {
-                    encoded_at + static_period
+                    encoded_at + resend.period
                 };
                 now >= repeat_deadline
             };
@@ -933,11 +937,8 @@ impl SessionThread<'_> {
                 submitted_origin = raw_image.origin;
                 // Cursor-only captures have new timestamps even when the device
                 // draws the pointer separately and the desktop pixels are unchanged.
-                if fresh
-                    && desktop_updated
-                    && let Some(since) = &mut desktop_since
-                {
-                    *since = raw_image.captured;
+                if fresh && let Some(still) = &mut still_desktop {
+                    still.submitted(raw_image.captured, desktop_updated, !pointer_left_out);
                 }
                 s.stats.pipeline.submitted(!fresh);
             }
@@ -966,7 +967,7 @@ impl SessionThread<'_> {
                 &mut encoded_at,
                 begin,
                 period,
-                static_period,
+                resend.period,
                 arrival_pacing,
                 config::phase_lock_enabled(&runtime_config),
                 fresh,

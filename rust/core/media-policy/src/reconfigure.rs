@@ -209,15 +209,69 @@ pub struct Rates {
     pub static_period: Duration,
     /// Resend interval once a picture has stayed still for a quarter second.
     idle_period: Duration,
+    /// Resend interval once nothing at all has changed for [`Rates::STILL_AFTER`].
+    still_period: Duration,
     /// An unchanged picture is resent below the stream rate.
     pub limit_static_rate: bool,
 }
+
+/// Since when a Desktop session has shown the same thing. A game has none.
+#[derive(Clone, Copy, Debug)]
+pub struct StillDesktop {
+    /// The last change to the desktop itself.
+    desktop: Instant,
+    /// The last change to the picture the device gets, a pointer drawn into it included.
+    picture: Instant,
+}
+impl StillDesktop {
+    pub fn new(now: Instant) -> Self {
+        Self {
+            desktop: now,
+            picture: now,
+        }
+    }
+    /// A new capture was encoded. Without `desktop_updated` only the pointer changed, which is
+    /// in the picture unless the device draws it. A capture from before the last change, which a
+    /// new encoder takes again, changes nothing.
+    pub fn submitted(
+        &mut self,
+        captured: Instant,
+        desktop_updated: bool,
+        pointer_in_picture: bool,
+    ) {
+        if desktop_updated {
+            self.desktop = self.desktop.max(captured);
+        }
+        if desktop_updated || pointer_in_picture {
+            self.picture = self.picture.max(captured);
+        }
+    }
+}
+
+/// How an unchanged picture is resent now.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Resend {
+    /// Time from one resend to the next.
+    pub period: Duration,
+    /// Below the stream rate, so off the stream's own grid.
+    pub limited: bool,
+}
+
 impl Rates {
+    /// How long nothing may change before a fixed-refresh Desktop is resent more slowly.
+    pub const STILL_AFTER: Duration = Duration::from_secs(5);
+    /// Aimed-at resends a second then. Not lower: a phone's Wi-Fi can doze after 100 ms without a
+    /// packet, and the first new picture would wait for it to wake. Nightjar's display checks
+    /// also need 15 pictures a second to judge anything.
+    const STILL_FPS: f64 = 30.;
+
     /// `minimum_fps_target` as configured. On fixed-refresh streams, an unset,
     /// zero or unreadable value matches the client's stream rate so a still
     /// screen stays in step with the display. Automatic VRR waits 50 ms between
     /// game frames to avoid inserting repeats into 24 or 30 fps content. Once
-    /// still, a Desktop session refreshes at up to 48 fps. Explicit rates apply throughout.
+    /// still, a Desktop session refreshes at up to 48 fps. On fixed refresh, a Desktop where
+    /// nothing changes for five seconds is resent about 30 times a second, so an idle stream
+    /// does not encode at the full rate (#180). Explicit rates apply throughout.
     pub fn new(stream: &Negotiated, minimum_fps_target: &str) -> Self {
         let fps = f64::from(stream.fps_millihz()) / 1000.;
         let period = crate::framegen::Rate(stream.fps_millihz()).period();
@@ -241,20 +295,32 @@ impl Rates {
         } else {
             static_period
         };
+        let still_period = if stream.vrr_low_latency || explicit.is_some() {
+            idle_period
+        } else {
+            // A whole number of stream periods, so resends stay on the client's refresh.
+            period * (fps / Self::STILL_FPS).round().max(1.) as u32
+        };
         Self {
             period,
             static_period,
             idle_period,
+            still_period,
             limit_static_rate,
         }
     }
 
-    /// Time since Desktop's last picture change. A game has no Desktop idle timer.
-    pub fn static_period_for(&self, desktop_idle: Option<Duration>) -> Duration {
-        if desktop_idle.is_some_and(|idle| idle >= Duration::from_millis(250)) {
-            self.idle_period
-        } else {
-            self.static_period
+    /// How to resend the picture at `now`.
+    pub fn resend(&self, still: Option<StillDesktop>, now: Instant) -> Resend {
+        let since = |at: Instant| now.saturating_duration_since(at);
+        let period = match still {
+            Some(still) if since(still.picture) >= Self::STILL_AFTER => self.still_period,
+            Some(still) if since(still.desktop) >= Duration::from_millis(250) => self.idle_period,
+            _ => self.static_period,
+        };
+        Resend {
+            period,
+            limited: self.limit_static_rate || period > self.period,
         }
     }
 }

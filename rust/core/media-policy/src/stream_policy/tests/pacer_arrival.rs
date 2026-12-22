@@ -90,7 +90,8 @@ fn vrr_with_repeats(fps: u32, frames: &[f64], minimum: &str) -> (usize, usize, f
             newest = Some(frames[next]);
             next += 1;
         }
-        let repeat = rates.static_period_for(Some(at(now) - picture));
+        let still = crate::reconfigure::StillDesktop::new(picture);
+        let repeat = rates.resend(Some(still), at(now)).period;
         let encode = match newest {
             Some(presented) => pacer.decide(at(now), at(presented), None) == Pace::Claim,
             None => at(now) >= pacer.resend_at(encoded_at + repeat, at(now)),

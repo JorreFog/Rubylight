@@ -310,15 +310,12 @@ fn rates_follow_the_stream_rate() {
     let unset = Rates::new(&at(60_000, 1), "");
     assert_eq!(unset.static_period, Duration::from_nanos(16_666_666));
     assert!(!unset.limit_static_rate);
-    assert_eq!(
-        unset.static_period_for(Some(Duration::from_secs(10))),
-        Duration::from_nanos(16_666_666)
-    );
+    assert_eq!(resent_after(&unset, None), Duration::from_nanos(16_666_666));
     let explicit = Rates::new(&at(60_000, 1), "20");
     assert_eq!(explicit.static_period, Duration::from_millis(50));
     assert!(explicit.limit_static_rate);
     assert_eq!(
-        explicit.static_period_for(Some(Duration::from_secs(10))),
+        resent_after(&explicit, Some(Duration::from_secs(10))),
         Duration::from_millis(50)
     );
     let pyrowave = Rates::new(&at(120_000, 3), "");
@@ -334,29 +331,29 @@ fn rates_follow_the_stream_rate() {
         let vrr = Rates::new(&vrr_at(120_000, 1), value);
         assert_eq!(vrr.static_period, Duration::from_millis(50));
         assert!(vrr.limit_static_rate);
-        assert_eq!(vrr.static_period_for(None), vrr.static_period);
+        assert_eq!(resent_after(&vrr, None), vrr.static_period);
         assert_eq!(
-            vrr.static_period_for(Some(Duration::from_millis(249))),
+            resent_after(&vrr, Some(Duration::from_millis(249))),
             vrr.static_period
         );
         assert_eq!(
-            vrr.static_period_for(Some(Duration::from_millis(250))),
+            resent_after(&vrr, Some(Duration::from_millis(250))),
             Duration::from_secs(1) / 48
         );
     }
     let idle = Some(Duration::from_secs(10));
     for fps in [15_000, 30_000, 47_952, 48_000] {
         let rates = Rates::new(&vrr_at(fps, 1), "");
-        assert_eq!(rates.static_period_for(idle), rates.period);
+        assert_eq!(resent_after(&rates, idle), rates.period);
     }
     for value in ["12.5", "20", "30", "120", "200"] {
         let rates = Rates::new(&vrr_at(120_000, 1), value);
-        assert_eq!(rates.static_period_for(idle), rates.static_period);
+        assert_eq!(resent_after(&rates, idle), rates.static_period);
     }
     let vrr_pyrowave = Rates::new(&vrr_at(120_000, 3), "");
     assert_eq!(vrr_pyrowave.static_period, Duration::from_millis(50));
     assert_eq!(
-        vrr_pyrowave.static_period_for(idle),
+        resent_after(&vrr_pyrowave, idle),
         Duration::from_secs(1) / 48
     );
     assert!(vrr_pyrowave.limit_static_rate);
@@ -372,4 +369,90 @@ fn rates_follow_the_stream_rate() {
         Rates::new(&at(120_000, 1), " \"12.5\" ").static_period,
         Duration::from_millis(80)
     );
+}
+
+/// The resend interval of a Desktop that has not changed for `idle`, or of a game (`None`).
+fn resent_after(rates: &Rates, idle: Option<Duration>) -> Duration {
+    let start = Instant::now();
+    let still = idle.map(|_| StillDesktop::new(start));
+    rates.resend(still, start + idle.unwrap_or_default()).period
+}
+
+/// Rubylight#180: a fixed-refresh Desktop was encoded at the full rate however long it was still.
+#[test]
+fn a_still_desktop_is_resent_less_often_after_five_seconds() {
+    let start = Instant::now();
+    let after = |seconds: f64| start + Duration::from_secs_f64(seconds);
+    for (fps, every) in [
+        (60_000, 2),
+        (59_940, 2),
+        (90_000, 3),
+        (120_000, 4),
+        (119_880, 4),
+        (144_000, 5),
+        (240_000, 8),
+        // Nothing to save at these rates.
+        (30_000, 1),
+        (24_000, 1),
+        (500, 1),
+    ] {
+        for codec in [0, 1, 2, 3] {
+            let rates = Rates::new(&at(fps, codec), "");
+            let still = StillDesktop::new(start);
+            let full = Resend {
+                period: rates.period,
+                limited: false,
+            };
+            assert_eq!(rates.resend(Some(still), after(4.99)), full, "{fps}");
+            // A game keeps the stream's rate.
+            assert_eq!(rates.resend(None, after(60.)), full, "{fps}");
+            let slow = rates.resend(Some(still), after(5.));
+            assert_eq!(slow.period, rates.period * every, "{fps}");
+            assert_eq!(slow.limited, every > 1, "{fps}");
+            // Close enough together to keep a phone's Wi-Fi awake.
+            assert!(
+                every == 1 || slow.period < Duration::from_millis(50),
+                "{fps}"
+            );
+
+            // The first change brings the stream's rate back for another five seconds.
+            let mut changed = still;
+            changed.submitted(after(60.), true, false);
+            assert_eq!(rates.resend(Some(changed), after(64.9)), full, "{fps}");
+            assert_eq!(rates.resend(Some(changed), after(65.)), slow, "{fps}");
+            // A new encoder takes the old picture again: no step back in time.
+            changed.submitted(start, true, false);
+            assert_eq!(rates.resend(Some(changed), after(64.9)), full, "{fps}");
+        }
+    }
+}
+
+#[test]
+fn a_pointer_counts_as_a_change_only_where_it_is_in_the_picture() {
+    let start = Instant::now();
+    let after = |seconds: u64| start + Duration::from_secs(seconds);
+    let rates = Rates::new(&at(60_000, 1), "");
+    let mut drawn = StillDesktop::new(start);
+    drawn.submitted(after(4), false, true);
+    assert!(!rates.resend(Some(drawn), after(8)).limited);
+    let mut left_out = StillDesktop::new(start);
+    left_out.submitted(after(4), false, false);
+    assert!(rates.resend(Some(left_out), after(8)).limited);
+}
+
+#[test]
+fn chosen_rates_and_vrr_keep_theirs_on_a_still_desktop() {
+    let idle = Some(Duration::from_secs(60));
+    for value in ["12.5", "20", "48", "60", "200"] {
+        let rates = Rates::new(&at(60_000, 1), value);
+        assert_eq!(resent_after(&rates, idle), rates.static_period, "{value}");
+    }
+    let vrr = Rates::new(
+        &Negotiated {
+            vrr_low_latency: true,
+            ..at(120_000, 1)
+        },
+        "",
+    );
+    assert_eq!(resent_after(&vrr, idle), Duration::from_secs(1) / 48);
 }
