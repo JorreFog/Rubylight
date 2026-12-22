@@ -17,6 +17,9 @@ use std::net::IpAddr;
 
 const SESSION_TTL: Duration = Duration::from_secs(300);
 const MAX_SESSIONS: usize = 32;
+/// [`SESSION_TTL`] is how long the attempts of an address count.
+const TOO_MANY_ATTEMPTS: &str =
+    "Too many pairings with this PC failed. Wait five minutes, then try again.";
 
 /// Active SPAKE2 pairing sessions and per-peer failed-attempt lockout state.
 #[derive(Default)]
@@ -178,10 +181,7 @@ pub(super) async fn pake_start(
     let (locked, abandoned) = h.pake_sessions.lock().unwrap().locked_out(peer);
     strike_abandoned_approvals(&h, abandoned);
     if locked {
-        return json_error(
-            StatusCode::TOO_MANY_REQUESTS,
-            "too many failed pairing attempts; try again later",
-        );
+        return json_error(StatusCode::TOO_MANY_REQUESTS, TOO_MANY_ATTEMPTS);
     }
     if req.unique_id.is_empty()
         || req.unique_id.len() > 256
@@ -321,10 +321,7 @@ pub(super) async fn pake_start(
         if locked {
             (
                 abandoned,
-                Some((
-                    StatusCode::TOO_MANY_REQUESTS,
-                    "too many failed pairing attempts; try again later",
-                )),
+                Some((StatusCode::TOO_MANY_REQUESTS, TOO_MANY_ATTEMPTS)),
             )
         } else {
             let replacing = store
@@ -439,10 +436,7 @@ pub(super) async fn pake_finish(
     }
     let Some(mut active) = active else {
         if locked {
-            return json_error(
-                StatusCode::TOO_MANY_REQUESTS,
-                "too many failed pairing attempts; try again later",
-            );
+            return json_error(StatusCode::TOO_MANY_REQUESTS, TOO_MANY_ATTEMPTS);
         }
         return json_error(StatusCode::NOT_FOUND, "unknown or expired SPAKE2 session");
     };
@@ -704,6 +698,42 @@ mod tests {
         let finished: serde_json::Value = serde_json::from_slice(&finish_body).unwrap();
         assert_eq!(finished["paired"], serde_json::json!(true));
         assert!(!f.host.pake_sessions.lock().unwrap().locked_out(peer.ip()).0);
+    }
+
+    #[tokio::test]
+    async fn a_device_with_too_many_attempts_is_told_to_wait() {
+        let f = crate::state::test_support::Fixture::new();
+        let client_id = test_client_identity();
+        let client_fp = cert_fingerprint_der(&client_id.der);
+        let host_fp = identity_fingerprint(&f.host.identity);
+        let peer: SocketAddr = "192.168.1.62:55555".parse().unwrap();
+        for _ in 0..PAKE_MAX_ATTEMPTS {
+            f.host
+                .pake_sessions
+                .lock()
+                .unwrap()
+                .record_attempt(peer.ip());
+        }
+        let (_, client_msg) = ClientPairing::begin("1234", &client_fp, &host_fp).unwrap();
+        let refused = pake_start(
+            State(f.host.clone()),
+            Extension(test_connection(peer, client_id.der.clone())),
+            Json(StartRequest {
+                unique_id: "tv".into(),
+                name: Some("TV".into()),
+                client_msg_hex: hex::encode(&client_msg),
+                otp_auth: None,
+                salt_hex: None,
+            }),
+        )
+        .await;
+        assert_eq!(refused.status(), StatusCode::TOO_MANY_REQUESTS);
+        let body = axum::body::to_bytes(refused.into_body(), 64 * 1024)
+            .await
+            .unwrap();
+        let body: serde_json::Value = serde_json::from_slice(&body).unwrap();
+        assert_eq!(body["error"], TOO_MANY_ATTEMPTS);
+        assert!(f.host.pins.lock().unwrap().is_empty());
     }
 
     #[tokio::test]

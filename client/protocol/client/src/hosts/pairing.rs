@@ -10,7 +10,7 @@ use rubylight_protocol::pairing_uri::PairingUri;
 
 use super::HostEntry;
 use crate::http::{
-    Error, HostClient, InfoPath, PairFailure, PairResult, certificate_sha256_der,
+    Error, HostClient, InfoPath, PairFailure, PairResult, PairStep, certificate_sha256_der,
     certificate_sha256_pem, pem_decode_certificate,
 };
 
@@ -217,6 +217,11 @@ fn pair_selected(
         )),
         PairResult::AlreadyInProgress => Err(PairFailureKind::AlreadyInProgress),
         PairResult::Failed(PairFailure::ServerSignature) => Err(PairFailureKind::ServerUnverified),
+        // Nobody types a PIN on the PC for a one-time code: refused at once, it was used, has
+        // expired or was wrong.
+        PairResult::Failed(PairFailure::Declined(PairStep::ServerCertificate)) if one_time => {
+            Err(classify_pairing_http_refusal(from_link, one_time))
+        }
         PairResult::Failed(PairFailure::Declined(_)) => Err(classify_pairing_failure(
             PairFailureState::Failed,
             from_link,

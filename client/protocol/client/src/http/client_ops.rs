@@ -310,7 +310,7 @@ impl HostClient {
         )?;
         // `tls` accepted only `server_der`, so for a paired PC this is its word or a stranger's.
         if refuses_pairing(start_resp.status.into())
-            && !matches!(start_resp.status, 404 | 409 | 429)
+            && !matches!(start_resp.status, 404 | 409)
             && let Some(reason) = refusal_text(&start_resp.body)
         {
             let mut state = self.state.lock().unwrap();
@@ -325,12 +325,12 @@ impl HostClient {
         match start_resp.status {
             404 => return Err(Error::NotFound(PAKE_START_PATH.into())),
             409 => return Ok(PairResult::AlreadyInProgress),
-            403 | 408 => {
+            // 429: too many attempts, refused before the PIN was looked at.
+            403 | 408 | 429 => {
                 return Ok(PairResult::Failed(PairFailure::Declined(
                     PairStep::ServerCertificate,
                 )));
             }
-            429 => return Ok(PairResult::PinWrong),
             200..=299 => {}
             code => {
                 return Err(Error::Status {

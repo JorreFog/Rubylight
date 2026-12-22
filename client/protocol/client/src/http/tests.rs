@@ -210,12 +210,18 @@ fn the_cancel_request_has_no_read_timeout() {
 }
 
 /// A PC with `identity`'s certificate that refuses to pair, saying `plain` over HTTP and `secure`
-/// over HTTPS. Returns its HTTP port. Its threads end with the test process.
-fn refusing_pc(identity: ClientIdentity, pake: bool, plain: &str, secure: &str) -> u16 {
+/// over HTTPS; `pake` is the status of a refused PAKE start, if it offers PAKE. Returns its HTTP
+/// port. Its threads end with the test process.
+fn refusing_pc(
+    identity: ClientIdentity,
+    pake: Option<&'static str>,
+    plain: &str,
+    secure: &str,
+) -> u16 {
     use rustls::pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer};
     trait Stream: Read + Write {}
     impl<T: Read + Write> Stream for T {}
-    fn serve(stream: &mut dyn Stream, info: &str, said: &str) {
+    fn serve(stream: &mut dyn Stream, info: &str, pake: &str, said: &str) {
         let mut head = Vec::new();
         let mut byte = [0];
         while !head.ends_with(b"\r\n\r\n") {
@@ -235,7 +241,7 @@ fn refusing_pc(identity: ClientIdentity, pake: bool, plain: &str, secure: &str) 
             ("200 OK", info.to_owned())
         } else if head.contains("/access/v1/pake/start") {
             let body = serde_json::json!({"paired": false, "error": said});
-            ("403 Forbidden", body.to_string())
+            (pake, body.to_string())
         } else {
             (
                 "200 OK",
@@ -278,20 +284,21 @@ fn refusing_pc(identity: ClientIdentity, pake: bool, plain: &str, secure: &str) 
             "</root>",
             &format!(
                 "<PairingPakeVersion>{}</PairingPakeVersion></root>",
-                i32::from(pake)
+                i32::from(pake.is_some())
             ),
         );
+    let pake = pake.unwrap_or("404 Not Found");
     let (plain, secure, secure_info) = (plain.to_owned(), secure.to_owned(), info.clone());
     std::thread::spawn(move || {
         for mut socket in http.incoming().flatten() {
-            serve(&mut socket, &info, &plain);
+            serve(&mut socket, &info, pake, &plain);
         }
     });
     std::thread::spawn(move || {
         for socket in https.incoming().flatten() {
             let session = rustls::ServerConnection::new(config.clone()).unwrap();
             let mut tls = rustls::StreamOwned::new(session, socket);
-            serve(&mut tls, &secure_info, &secure);
+            serve(&mut tls, &secure_info, pake, &secure);
             tls.conn.send_close_notify();
             let _ = tls.flush();
         }
@@ -299,17 +306,27 @@ fn refusing_pc(identity: ClientIdentity, pake: bool, plain: &str, secure: &str) 
     port
 }
 
+const FORBIDDEN: Option<&str> = Some("403 Forbidden");
+
 /// Pairs by PIN with the PC on `port`, paired before with `pinned`: how it failed and the words
 /// kept of the PC.
 fn refused_words(
     port: u16,
     pinned: Option<&ClientIdentity>,
 ) -> (nightjar_policy::hosts::PairFailureKind, Option<String>) {
-    use crate::hosts::pairing::{PairSecret, execute_pair_checked};
+    let pin = crate::hosts::pairing::PairSecret::Pin("1234".into());
+    refused_secret(port, pinned, &pin)
+}
+
+fn refused_secret(
+    port: u16,
+    pinned: Option<&ClientIdentity>,
+    secret: &crate::hosts::pairing::PairSecret,
+) -> (nightjar_policy::hosts::PairFailureKind, Option<String>) {
+    use crate::hosts::pairing::execute_pair_checked;
     let client = HostClient::new("127.0.0.1", port, Arc::new(identity::tests::fixture())).unwrap();
     client.pin_server_certificate_der(pinned.map(|pc| pc.certificate_der().to_vec()));
-    let secret = PairSecret::Pin("1234".into());
-    let kind = execute_pair_checked(&client, &secret, pinned.is_some(), false, &[]).unwrap_err();
+    let kind = execute_pair_checked(&client, secret, pinned.is_some(), false, &[]).unwrap_err();
     let words = client.take_pairing_refusal();
     assert_eq!(client.take_pairing_refusal(), None, "read once");
     assert_eq!(
@@ -327,18 +344,60 @@ fn a_refused_pairing_keeps_the_pcs_own_words() {
     use nightjar_policy::hosts::PairFailureKind::Failed;
     let pc = identity::tests::fixture_other;
     // A new PC: the answer to this pairing, in either handshake.
-    for pake in [false, true] {
+    for pake in [None, FORBIDDEN] {
         let port = refusing_pc(pc(), pake, PAIRING_OFF, PAIRING_OFF);
         let expected = (Failed, Some(PAIRING_OFF.to_owned()));
-        assert_eq!(refused_words(port, None), expected, "PAKE {pake}");
+        assert_eq!(refused_words(port, None), expected, "PAKE {pake:?}");
         // The paired PC says the same over the connection that proves it.
-        assert_eq!(refused_words(port, Some(&pc())), expected, "PAKE {pake}");
+        assert_eq!(refused_words(port, Some(&pc())), expected, "PAKE {pake:?}");
     }
-    let port = refusing_pc(pc(), false, "pairing is disabled", "");
+    let port = refusing_pc(pc(), None, "pairing is disabled", "");
     assert_eq!(
         refused_words(port, None),
         (Failed, Some("pairing is disabled".into()))
     );
+}
+
+/// Refused before anyone looked at the PIN, so the PIN is not called wrong.
+#[test]
+fn a_pc_that_takes_no_more_attempts_does_not_call_the_pin_wrong() {
+    use nightjar_policy::hosts::PairFailureKind::Failed;
+    let wait = "Too many pairings with this PC failed. Wait five minutes, then try again.";
+    let pc = identity::tests::fixture_other();
+    let port = refusing_pc(pc, Some("429 Too Many Requests"), wait, wait);
+    assert_eq!(refused_words(port, None), (Failed, Some(wait.into())));
+}
+
+/// A used code is refused at once. Nobody was asked for a PIN, so none came too late.
+#[test]
+fn a_spent_one_time_code_asks_for_a_new_code() {
+    use crate::hosts::pairing::PairSecret;
+    use nightjar_policy::hosts::PairFailureKind::{LinkPinWrong, OneTimePinWrong};
+    let spent = "no one-time pairing code is live: it was used or has expired";
+    let pc = identity::tests::fixture_other;
+    let typed = PairSecret::OneTime {
+        pin: "1234".into(),
+        passphrase: "pass".into(),
+    };
+    let link = PairSecret::Link(Box::new(rubylight_protocol::pairing_uri::PairingUri {
+        host: "127.0.0.1".into(),
+        port: 47989,
+        otp: "1234".into(),
+        passphrase: "pass".into(),
+        unique_id: String::new(),
+        cert_sha256: crate::http::certificate_sha256_der(pc().certificate_der()),
+        name: String::new(),
+    }));
+    for pake in [None, FORBIDDEN] {
+        let port = refusing_pc(pc(), pake, spent, spent);
+        for (secret, kind) in [(&typed, OneTimePinWrong), (&link, LinkPinWrong)] {
+            assert_eq!(
+                refused_secret(port, None, secret),
+                (kind, Some(spent.into())),
+                "PAKE {pake:?}"
+            );
+        }
+    }
 }
 
 #[test]
@@ -347,15 +406,15 @@ fn words_that_only_seem_to_come_from_the_paired_pc_are_dropped() {
     let (saved, other) = (identity::tests::fixture, identity::tests::fixture_other);
     let lie = "Your PC needs help. Call the number on this screen and read out the PIN you see.";
     // Another machine answers at the saved PC's address, over HTTP and with its own certificate.
-    for pake in [false, true] {
+    for pake in [None, FORBIDDEN] {
         let port = refusing_pc(other(), pake, lie, lie);
         assert_eq!(
             refused_words(port, Some(&saved())),
             (Failed, None),
-            "PAKE {pake}"
+            "PAKE {pake:?}"
         );
     }
     // The saved PC is there, but something else answered the plain request.
-    let port = refusing_pc(other(), false, lie, "missing client certificate");
+    let port = refusing_pc(other(), None, lie, "missing client certificate");
     assert_eq!(refused_words(port, Some(&other())), (Failed, None));
 }
