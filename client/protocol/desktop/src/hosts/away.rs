@@ -2,6 +2,8 @@
 //! `nightjar_policy::away`, which decides whether it is set up for that and what to do when it
 //! cannot be reached from the network this device is on.
 
+use std::net::IpAddr;
+
 use nightjar_core::http::ServerInfo;
 use nightjar_policy::away::{self, Advice, Readiness, Setup};
 
@@ -28,10 +30,24 @@ pub(super) fn readiness(record: &HostRecord, info: Option<&ServerInfo>) -> Optio
     away::readiness(has_own_way(record), setup(record, info))
 }
 
-/// The address the player typed for the PC, if any.
+/// The address the player typed for the PC, if any. A PC joined through an invite counts as added by
+/// hand, but the address it has came with the invite.
 fn typed(record: &HostRecord) -> Option<&str> {
     let typed = record.manual_endpoint.as_ref().map(|e| e.address.as_str());
-    typed.or(record.manual.then_some(record.address.as_str()))
+    typed.or((record.manual && !only_over_internet(record)).then_some(record.address.as_str()))
+}
+
+/// Whether the PC was only ever reached over the internet, as a friend's PC after an invite: it gave
+/// this device its key, and no address or name of it is on a local network.
+fn only_over_internet(record: &HostRecord) -> bool {
+    internet_reply(record).is_some_and(|reply| reply.secret.is_some())
+        && pc_local_addresses(record).iter().all(|address| {
+            address.parse::<IpAddr>().is_ok_and(|ip| {
+                // Apple systems bind a tunnel's end to 127.0.0.1, which outlives it here.
+                (cfg!(target_vendor = "apple") && ip.is_loopback())
+                    || nightjar_policy::hosts::poll::is_wan_address(address)
+            })
+        })
 }
 
 fn has_own_way(record: &HostRecord) -> bool {
@@ -47,8 +63,13 @@ pub(super) fn wake_arrives(record: &HostRecord, own: &[Subnet]) -> bool {
 }
 
 /// Whether a device on the subnets `own` is on another network than the PC's home network. False
-/// when that cannot be told: without a network here, or a PC whose address at home is not known.
+/// when that cannot be told: without a network here, or a PC whose address at home is not known,
+/// unless it was never met at home at all.
 fn is_away(record: &HostRecord, own: &[Subnet]) -> bool {
+    // Its broadcast address may be this network's too: most home routers use the same few ranges.
+    if !own.is_empty() && only_over_internet(record) {
+        return true;
+    }
     let addresses = pc_local_addresses(record);
     let known = !record.wake_broadcasts.is_empty()
         || addresses.iter().any(|address| {
@@ -141,6 +162,40 @@ mod tests {
             advice(&pc, None, "timed out", &on([10, 20, 30, 5])),
             Some(Advice::CheckVpn)
         );
+    }
+
+    /// A friend's PC, joined through an invite: known by its public address or by this device's end
+    /// of a tunnel.
+    #[test]
+    fn a_friends_pc_that_is_off_says_what_to_do() {
+        let silent = "a direct internet path: the PC did not answer in time";
+        let reply = format!(
+            r#"{{"version":1,"enabled":true,"secret":"{}","externalIpv4":"203.0.113.5","mappedPorts":true,"ports":{{"http":47989,"https":47984,"rtsp":48010,"video":47998,"audio":48000,"control":47999,"mic":48002}}}}"#,
+            "ab".repeat(32)
+        );
+        for address in ["203.0.113.5", "127.78.1.2", "2001:4860::5"] {
+            let mut pc = paired();
+            pc.address = address.into();
+            pc.manual = true;
+            pc.internet_play = Some(reply.clone());
+            // The friend's router uses the same range as the one here.
+            pc.wake_broadcasts = vec!["192.168.50.255".into()];
+            let here = on([192, 168, 50, 37]);
+            assert_eq!(
+                advice(&pc, None, silent, &here),
+                Some(Advice::PcSilent),
+                "{address}"
+            );
+            assert!(!has_own_way(&pc), "nobody typed {address}");
+            assert!(!wake_arrives(&pc, &here), "{address}");
+            assert_eq!(advice(&pc, None, silent, &[]), None, "no network at all");
+            // Met on a local network once, by address or by name: that one is its home.
+            for home in ["192.168.50.20", "pc.local"] {
+                let mut met = pc.clone();
+                met.other_addresses = vec![home.into()];
+                assert_eq!(advice(&met, None, silent, &here), None, "{home}");
+            }
+        }
     }
 
     #[test]
