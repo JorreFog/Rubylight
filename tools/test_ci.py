@@ -120,8 +120,9 @@ class Filters(unittest.TestCase):
                     self.assertIn('ios-deps.sh', line, f'{wf_path}: {line}')
                     self.assertIn('metal-command-queue.patch', line, f'{wf_path}: {line}')
 
-    def test_a_nightjar_release_restores_the_apple_libraries_main_built(self):
-        # A release only restores these caches, so a key main never writes means a cold build.
+    def test_a_nightjar_release_shares_its_apple_library_caches(self):
+        # Only a pull request, a manual run of ios.yml or macos.yml, and an earlier dry run fill these in
+        # the nightjar repository. One key per library set lets the release use what any of them built.
         def media_keys(name):
             workflow = yaml.safe_load((ci.ROOT / f'client/.github/workflows/{name}.yml').read_text(encoding='utf-8'))
             steps = [step for job in workflow['jobs'].values() for step in job.get('steps', [])]
