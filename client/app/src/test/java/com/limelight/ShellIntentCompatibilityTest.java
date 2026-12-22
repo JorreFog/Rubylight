@@ -210,6 +210,22 @@ public class ShellIntentCompatibilityTest {
     }
 
     @Test
+    public void thePcListOpensTheGamesItIsAskedForOnce() {
+        Intent asked = new Intent().putExtra(PcView.EXTRA_GAMES_UUID, "desk-id").putExtra(PcView.EXTRA_GAMES_NAME, "Desk");
+        android.os.Bundle state = new android.os.Bundle();
+        try (var list = Robolectric.buildActivity(PcViewLifecycleTest.Library.class, asked).setup()) {
+            Intent games = shadowOf(list.get()).getNextStartedActivity();
+            assertEquals(AppView.class.getName(), games.getComponent().getClassName());
+            assertEquals("desk-id", games.getStringExtra(AppView.UUID_EXTRA));
+            assertEquals("Desk", games.getStringExtra(AppView.NAME_EXTRA));
+            list.pause().stop().saveInstanceState(state);
+        }
+        try (var back = Robolectric.buildActivity(PcViewLifecycleTest.Library.class, asked).setup(state)) {
+            assertNull("not again on the way back", shadowOf(back.get()).getNextStartedActivity());
+        }
+    }
+
+    @Test
     public void theWayBackToThePcsKeepsItsExtra() {
         Intent intent = HomeSettings.pcList(context);
         assertEquals(PcView.class.getName(), intent.getComponent().getClassName());

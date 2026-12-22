@@ -96,6 +96,8 @@ public class AddComputerManually extends NightjarActivity {
         String text;
         /** The PC of an accepted invite, until its message is answered. */
         String accepted;
+        /** Whose games follow that message. */
+        String acceptedUuid;
         /** Why adding a PC failed, until that message is answered. */
         String failedTitle;
         String failed;
@@ -420,7 +422,8 @@ public class AddComputerManually extends NightjarActivity {
         }
         if (added != null) {
             String shown = added.name == null || added.name.isEmpty() ? name : added.name;
-            forAttempt(attempt, () -> inviteAccepted(shown));
+            String uuid = added.uuid;
+            forAttempt(attempt, () -> inviteAccepted(shown, uuid));
         } else {
             String words = failure;
             forAttempt(attempt, () -> {
@@ -430,11 +433,12 @@ public class AddComputerManually extends NightjarActivity {
         }
     }
 
-    /** Its OK closes the form. Until then the message comes back with the screen: an empty form would say nothing. */
+    /** Its OK opens the PC's games. Until then the message comes back with the screen: an empty form would say nothing. */
     @androidx.annotation.VisibleForTesting
-    void inviteAccepted(String name) {
+    void inviteAccepted(String name, String uuid) {
         kept.told();
         kept.accepted = name;
+        kept.acceptedUuid = uuid;
         if (started) showAccepted();
     }
 
@@ -453,7 +457,17 @@ public class AddComputerManually extends NightjarActivity {
 
     private void showAccepted() {
         Dialog.displayDialog(this, getString(R.string.invite_accepted_title),
-                getString(R.string.invite_accepted, kept.accepted), true);
+                getString(R.string.invite_accepted, kept.accepted), this::openInvited);
+    }
+
+    /** The games the invite was for. {@link #finish} opens them where a link opened this screen on its own. */
+    private void openInvited() {
+        if (kept.acceptedUuid != null && !(openedFromLink && isTaskRoot())) {
+            startActivity(new Intent(this, AppView.class)
+                    .putExtra(AppView.NAME_EXTRA, kept.accepted)
+                    .putExtra(AppView.UUID_EXTRA, kept.acceptedUuid));
+        }
+        finish();
     }
 
     /** The screen that asked may be gone by the answer. Without the service the PC of a spent invite could not be kept. */
@@ -833,11 +847,16 @@ public class AddComputerManually extends NightjarActivity {
         }
     }
 
-    /** A screen opened for a link has nothing under it when the app was closed: the PC list comes next. */
+    /**
+     * A screen opened for a link has nothing under it when the app was closed: the PC list comes next, and over it the
+     * games of a PC whose invite was accepted.
+     */
     @Override
     public void finish() {
         if (openedFromLink && isTaskRoot()) {
-            startActivity(new Intent(this, PcView.class));
+            startActivity(new Intent(this, PcView.class)
+                    .putExtra(PcView.EXTRA_GAMES_UUID, kept.acceptedUuid)
+                    .putExtra(PcView.EXTRA_GAMES_NAME, kept.accepted));
         }
         super.finish();
     }
@@ -851,6 +870,7 @@ public class AddComputerManually extends NightjarActivity {
         // The PIN or the search on screen ends with this screen; the one in its place asks again.
         boolean open = requested != null && (submitting || addedInBackground != null || hostActions.hasPairingPanel());
         state.putString("accepted", kept.accepted);
+        state.putString("acceptedUuid", kept.acceptedUuid);
         state.putString("failedTitle", kept.failedTitle);
         state.putString("failed", kept.failed);
         state.putLong("failedRequest", kept.failedRequest);
@@ -876,7 +896,10 @@ public class AddComputerManually extends NightjarActivity {
     private void goOn(Bundle state) {
         // Closed with the app, the screen on top comes back first and tells the ones under it how far things got.
         KeptLink.lastRequest = Math.max(KeptLink.lastRequest, state.getLong("lastRequest"));
-        if (kept.accepted == null) kept.accepted = state.getString("accepted");
+        if (kept.accepted == null) {
+            kept.accepted = state.getString("accepted");
+            kept.acceptedUuid = state.getString("acceptedUuid");
+        }
         if (kept.failed == null) {
             kept.failedTitle = state.getString("failedTitle");
             kept.failed = state.getString("failed");
@@ -943,6 +966,7 @@ public class AddComputerManually extends NightjarActivity {
         if (kept.accepted != null || kept.failed != null) {
             // Another link came while the message was up: its OK must not end this request.
             kept.accepted = null;
+            kept.acceptedUuid = null;
             kept.failed = null;
             Dialog.closeDialogs(this);
         }

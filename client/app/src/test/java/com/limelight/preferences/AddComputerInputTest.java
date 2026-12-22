@@ -507,6 +507,28 @@ public class AddComputerInputTest {
         }
     }
 
+    /** Opened by a link with the app closed, the PC list comes under the games, and opens them itself. */
+    @Test public void anInviteAcceptedInAClosedAppGoesOnToItsGamesOverThePcList() throws Exception {
+        LinkGate.reset();
+        try (var controller = Robolectric.buildActivity(Screen.class, fromLink()).setup()) {
+            Screen activity = controller.get();
+            org.robolectric.shadows.ShadowActivity screen = org.robolectric.Shadows.shadowOf(activity);
+            screen.setIsTaskRoot(true);
+            activity.inviteAccepted("Desk", "desk-id");
+            awaitMessage(activity.getString(R.string.invite_accepted, "Desk"));
+            ((androidx.appcompat.app.AlertDialog) org.robolectric.shadows.ShadowDialog.getLatestDialog())
+                    .getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick();
+            org.robolectric.shadows.ShadowLooper.idleMainLooper();
+            assertTrue(activity.isFinishing());
+            Intent list = screen.getNextStartedActivity();
+            assertEquals(com.limelight.PcView.class.getName(), list.getComponent().getClassName());
+            assertEquals("desk-id", list.getStringExtra(com.limelight.PcView.EXTRA_GAMES_UUID));
+            assertEquals("Desk", list.getStringExtra(com.limelight.PcView.EXTRA_GAMES_NAME));
+            assertNull("the list opens them", screen.getNextStartedActivity());
+        }
+        LinkGate.reset();
+    }
+
     @Test public void aNormalStartLeavesAConfirmedLinkAlone() {
         LinkGate.reset();
         LinkGate.confirm(LINK);
@@ -671,7 +693,7 @@ public class AddComputerInputTest {
         android.os.Bundle state = new android.os.Bundle();
         String told = RuntimeEnvironment.getApplication().getString(R.string.invite_accepted, "Desk");
         try (var controller = Robolectric.buildActivity(Screen.class).setup()) {
-            controller.get().inviteAccepted("Desk");
+            controller.get().inviteAccepted("Desk", "desk-id");
             awaitMessage(told);
             controller.pause().stop();
             org.robolectric.shadows.ShadowLooper.idleMainLooper();
@@ -690,6 +712,10 @@ public class AddComputerInputTest {
                     .getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick();
             org.robolectric.shadows.ShadowLooper.idleMainLooper();
             assertTrue(activity.isFinishing());
+            android.content.Intent games = org.robolectric.Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals("its games come next", com.limelight.AppView.class.getName(), games.getComponent().getClassName());
+            assertEquals("desk-id", games.getStringExtra(com.limelight.AppView.UUID_EXTRA));
+            assertEquals("Desk", games.getStringExtra(com.limelight.AppView.NAME_EXTRA));
         }
         LinkGate.reset();
     }
@@ -700,7 +726,7 @@ public class AddComputerInputTest {
         try (var controller = Robolectric.buildActivity(Screen.class, fromLink()).setup()) {
             Screen activity = controller.get();
             controller.pause().stop();
-            activity.inviteAccepted("Desk");
+            activity.inviteAccepted("Desk", "desk-id");
             org.robolectric.shadows.ShadowLooper.idleMainLooper();
             assertNull(org.robolectric.shadows.ShadowDialog.getLatestDialog());
             controller.restart().resume();

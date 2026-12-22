@@ -150,6 +150,9 @@ public class PcView extends NightjarActivity implements AdapterFragmentCallbacks
 
     /** "When Nightjar opens": the game's page, opened once this screen is set up. */
     private Intent openPlayPage;
+    /** A PC whose games open over the list: its ID and name. */
+    public static final String EXTRA_GAMES_UUID = "com.limelight.GAMES_UUID";
+    public static final String EXTRA_GAMES_NAME = "com.limelight.GAMES_NAME";
     // Takes the button of transfers a closed Files page left running away again (RunningTransfers.showOn).
     private Runnable transfersButton;
 
@@ -237,7 +240,7 @@ public class PcView extends NightjarActivity implements AdapterFragmentCallbacks
             finish();
             return;
         }
-        openPlayPage = openPlay;
+        openPlayPage = openPlay != null || savedInstanceState != null ? openPlay : askedGames();
 
         // Assume we're in the foreground when created to avoid a race
         // between binding to CMS and onResume()
@@ -297,6 +300,14 @@ public class PcView extends NightjarActivity implements AdapterFragmentCallbacks
             }
             return configs[0];
         }
+    }
+
+    private Intent askedGames() {
+        Intent intent = getIntent();
+        String uuid = intent == null ? null : intent.getStringExtra(EXTRA_GAMES_UUID);
+        return uuid == null ? null : new Intent(this, AppView.class)
+                .putExtra(AppView.NAME_EXTRA, intent.getStringExtra(EXTRA_GAMES_NAME))
+                .putExtra(AppView.UUID_EXTRA, uuid);
     }
 
     private boolean opensHome() {
