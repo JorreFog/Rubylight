@@ -175,6 +175,7 @@ impl InlineSender {
             target: "pacing",
             stream_id = %ctx.s.launch.id,
             frame = wire_frame,
+            bytes = frame.bytes.len(),
             presentation = ?frame.presentation,
             "packetized picture"
         );

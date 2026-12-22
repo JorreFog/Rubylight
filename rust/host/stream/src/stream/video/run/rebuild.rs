@@ -578,7 +578,8 @@ pub(super) fn resolve_frame_cap(
 }
 
 /// Computes and sets the recovery frame cap and scene-cut limit on `active` for non-PyroWave
-/// streams, updating `frame_checks` with the route lookup cost.
+/// streams, updating `frame_checks` with the route lookup cost. Returns the bitrate, in Kbps,
+/// up to which ordinary frames keep to the cap and to the size that has its full parity.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn apply_frame_cap(
     s: &Session,
@@ -592,7 +593,7 @@ pub(super) fn apply_frame_cap(
     fec_whole: &mut ((usize, usize, bool), usize),
     fec_whole_due: &mut Instant,
     frame_checks: &mut Duration,
-) {
+) -> u32 {
     let now = Instant::now();
     let encode_route = link_watch.get(peer);
     *frame_checks += now.elapsed();
@@ -689,6 +690,12 @@ pub(super) fn apply_frame_cap(
     // AMF does not hold a scene cut's inter frame to the cap: one
     // past this bound is encoded again as a keyframe, on NVENC too.
     active.set_cut_limit(cut_limit);
+    let whole = if s.config.fec_gf16 {
+        cap
+    } else {
+        cap.min(fec_whole.1 as u64)
+    };
+    butterpollo_media_policy::network_pacing::two_frame_kbps(whole, period)
 }
 
 #[cfg(test)]

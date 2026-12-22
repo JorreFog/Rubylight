@@ -279,6 +279,7 @@ pub(super) fn encode_frame(
     encoding_limit: usize,
     rebuilt: bool,
     still: &butterpollo_media_policy::stream_policy::StillRefresh,
+    share: &mut butterpollo_media_policy::stream_policy::BitrateShare,
     peer: SocketAddr,
     period: Duration,
 ) -> Result<EncodeStep> {
@@ -528,6 +529,7 @@ pub(super) fn encode_frame(
             *metadata_due = now + Duration::from_secs(1);
         }
     }
+    let mut cap_kbps = 0;
     // PyroWave owns its frame budget. Skip both the recovery cap and its
     // cache key, including the per-frame reads of FEC and link state.
     if s.config.codec != 3 {
@@ -557,7 +559,7 @@ pub(super) fn encode_frame(
                 })
             });
         if !reuse_frame_cap {
-            apply_frame_cap(
+            cap_kbps = apply_frame_cap(
                 s,
                 inline_sender.pacing_config,
                 active,
@@ -573,6 +575,16 @@ pub(super) fn encode_frame(
             FRAME_CAP_CACHE.with(|cache| cache.set(Some((cap_key, now))));
         }
     }
+    // A game below the stream's rate leaves bits unused: its pictures get them.
+    // Everything but the encoder's own rate goes on by the stream's `bitrate`.
+    let picture_bitrate = if picture == Picture::New && !recovering && !rebuilt {
+        let most = active.raise_limit().map_or(0, |limit| limit.min(cap_kbps));
+        share.new_picture(begin, pacing.source_rate, bitrate, most)
+    } else {
+        share.end(begin);
+        bitrate
+    };
+    active.set_raised(picture_bitrate > bitrate);
     // A map that failed on a frame turned focus off in
     // the encoder; keep it off for the stream, loudly.
     if let Some(error) = active.take_focus_failure() {
@@ -613,7 +625,7 @@ pub(super) fn encode_frame(
         crate::soak_fault::check("encoder failure")?;
         #[cfg(debug_assertions)]
         crate::soak_fault::check("DXGI_ERROR_DEVICE_REMOVED")?;
-        active.encode_gpu(presented_image, keyframe, bitrate)
+        active.encode_gpu(presented_image, keyframe, picture_bitrate)
     })();
     if let Some(at) = encode_trace_started {
         tracing::trace!(
@@ -631,6 +643,8 @@ pub(super) fn encode_frame(
             ok = encoded.is_ok(),
             idr,
             fresh,
+            bitrate_kbps = bitrate,
+            picture_kbps = picture_bitrate,
             "encode returned"
         );
     }
@@ -655,14 +669,17 @@ pub(super) fn encode_frame(
                     picture,
                 }),
                 EncodeOutcome::Shed => Ok(EncodeStep::Shed { output, begin }),
-                EncodeOutcome::Accepted => Ok(EncodeStep::Encoded {
-                    output,
-                    begin,
-                    fresh,
-                    picture,
-                    presented_captured: presented_image.captured,
-                    last_submitted,
-                }),
+                EncodeOutcome::Accepted => {
+                    share.sent(begin);
+                    Ok(EncodeStep::Encoded {
+                        output,
+                        begin,
+                        fresh,
+                        picture,
+                        presented_captured: presented_image.captured,
+                        last_submitted,
+                    })
+                }
             }
         }
         Err(error) => {

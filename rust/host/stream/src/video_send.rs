@@ -419,7 +419,7 @@ impl Sender {
                         s.launch.warnings.event("network_fec", "FEC was reduced or omitted for large video frames because they exceed Moonlight's four-block limit. Packet loss in those frames is harder to recover; lower bitrate or resolution to keep full FEC protection.", butterpollo_session::session::EVENT_PERIOD);
                     }
                     tracing::trace!(target: "pacing", stream_id = %s.launch.id,
-                        frame = wire_frame, presentation = ?frame.presentation,
+                        frame = wire_frame, bytes = payload_bytes, presentation = ?frame.presentation,
                         "packetized picture block by block");
                     return Ok(packetizer.frame);
                 }
@@ -462,7 +462,7 @@ impl Sender {
                 let planned_packets: usize = counts.iter().sum();
                 let planned = Some((planned_packets, planned_packets * wire_per_packet));
                 tracing::trace!(target: "pacing", stream_id = %s.launch.id,
-                    frame = wire_frame, presentation = ?frame.presentation,
+                    frame = wire_frame, bytes = payload_bytes, presentation = ?frame.presentation,
                     "packetized picture");
                 shared.enqueue(details(blocks, counts, plan.layout, None, None, planned))?;
                 Ok(packetizer.frame)

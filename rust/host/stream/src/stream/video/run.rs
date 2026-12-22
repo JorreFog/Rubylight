@@ -153,6 +153,7 @@ impl SessionThread<'_> {
             )
         };
         let mut still = still_refresh(&stream, &c);
+        let mut share = butterpollo_media_policy::stream_policy::BitrateShare::new(stream_period);
         let new_pacer = |period: Duration, cfg: &Config| {
             use butterpollo_media_policy::stream_policy::{Pacer, StillRefresh};
             Pacer::new(Instant::now(), period)
@@ -409,6 +410,7 @@ impl SessionThread<'_> {
                 );
                 still = still_refresh(&stream, &runtime_config).show_rate(Instant::now());
                 pacer = new_pacer(stream_period, &runtime_config);
+                share = butterpollo_media_policy::stream_policy::BitrateShare::new(stream_period);
                 phase_locked = false;
                 grid_period = stream_period;
                 latest.update_claim_grid(&capture_wake, stream_period, Instant::now());
@@ -804,6 +806,7 @@ impl SessionThread<'_> {
                     encoding_limit,
                     rebuilt,
                     &still,
+                    &mut share,
                     peer,
                     period,
                 )? {
