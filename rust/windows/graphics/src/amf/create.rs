@@ -241,6 +241,7 @@ impl Encoder {
         // Probe the actual planar target before choosing AMF's memory type.
         // Unsupported NV12/P010 UAV stores otherwise fail every frame after
         // AMF has already committed to D3D12.
+        let setup_started = std::time::Instant::now();
         let compute = compute.and_then(|compute| {
             let (width, height) = config.coded_size();
             let prepared = crate::compute::Converter::new(
@@ -260,6 +261,7 @@ impl Encoder {
                 }
             }
         });
+        let conversion_setup = setup_started.elapsed();
         let display_config = config.clone();
         let mut coded_config = config.clone();
         if config.chroma_packing != 0 {
@@ -450,6 +452,7 @@ impl Encoder {
                 last_accepted: None,
                 input_full: 0,
                 drain_telemetry: submit::QueueDrainTelemetry::default(),
+                conversion_setup,
                 unit_log: None,
                 slice_blocks: butterpollo_media_policy::encoder_policy::slice_delivery(config),
                 slices_joined: false,

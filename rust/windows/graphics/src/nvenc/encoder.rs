@@ -223,6 +223,7 @@ impl Encoder {
             config.chroma_packing,
         );
         let converter_ten_bit = config.ten_bit() && !planned_av1_8_to_10;
+        let setup_started = Instant::now();
         let converter = compute
             .clone()
             .map(|compute| -> Result<_> {
@@ -244,6 +245,7 @@ impl Encoder {
                 Ok(Box::new(converter))
             })
             .transpose()?;
+        let mut conversion_setup = setup_started.elapsed();
         if coded.yuv444 {
             use butterpollo_media_policy::nvenc::Input444;
             let input = match (
@@ -302,6 +304,7 @@ impl Encoder {
             // Release the previous converter's D3D12 descriptor heaps and YUV pools
             // before allocating the rebuilt one so both are never live at once.
             drop(converter);
+            let rebuild_started = Instant::now();
             let mut rebuilt = crate::compute::Converter::new(
                 compute,
                 coded.width,
@@ -313,6 +316,7 @@ impl Encoder {
                 rebuilt.pack_chroma()?;
             }
             rebuilt.prepare_yuv()?;
+            conversion_setup += rebuild_started.elapsed();
             Some(Box::new(rebuilt))
         } else {
             converter
@@ -350,6 +354,7 @@ impl Encoder {
             last_converted: None,
             rtx_pool: format_444_rtx::RtxPoolTransition::default(),
             output_event_warned: std::cell::Cell::new(false),
+            conversion_setup,
             output_event: OutputEvent::Off,
         };
         if encoder.session.d3d12.is_some() {

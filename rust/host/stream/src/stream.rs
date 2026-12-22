@@ -1138,13 +1138,20 @@ impl Media {
         rtx_hdr_peak: Option<u16>,
     ) -> Result<()> {
         let stream = s.effective_config();
-        *encoder = Some(wb::new_encoder_gpu(
-            &stream,
-            first,
-            c,
-            &s.launch.warnings,
-            true,
-        )?);
+        let started = Instant::now();
+        let created = wb::new_encoder_gpu(&stream, first, c, &s.launch.warnings, true)?;
+        // Tells a slow first stream after a host start apart: the conversion's shaders, or the
+        // driver's session.
+        let total = started.elapsed();
+        let conversion = created.conversion_setup();
+        tracing::info!(
+            encoder = created.backend(),
+            total_ms = total.as_millis() as u64,
+            conversion_setup_ms = conversion.map(|time| time.as_millis() as u64),
+            session_open_ms = conversion.map(|time| total.saturating_sub(time).as_millis() as u64),
+            "encoder startup timing"
+        );
+        *encoder = Some(created);
         *s.encoder.write().unwrap() = encoder.as_ref().unwrap().backend().into();
         let source_refresh_hz =
             butterpollo_win_display::display::mode(&first.gpu.display.display_name)

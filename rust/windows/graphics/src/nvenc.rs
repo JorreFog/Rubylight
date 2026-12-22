@@ -440,6 +440,8 @@ pub struct Encoder {
     /// warned about, so a failing arm warns once per episode, not per frame
     /// (reset when arming succeeds again).
     output_event_warned: std::cell::Cell<bool>,
+    /// How long the compute conversion took to set up, for the stream's timing line.
+    pub(crate) conversion_setup: std::time::Duration,
     /// `nvenc_output_event`: D3D12 output fence event or D3D11/CUDA async slot
     /// completion event. Declared last: it outlives the fence that may set it.
     output_event: OutputEvent,

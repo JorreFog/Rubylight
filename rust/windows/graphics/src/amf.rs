@@ -493,6 +493,8 @@ pub struct Encoder {
     /// High-refresh (VCN5 / RDNA 4) queue-drain telemetry around `wait_capacity`
     /// and `SubmitInput` backpressure retries.
     drain_telemetry: submit::QueueDrainTelemetry,
+    /// How long the compute conversion took to set up, for the stream's timing line.
+    pub(crate) conversion_setup: std::time::Duration,
     /// Every output unit, with when QueryOutput returned it. Set by the
     /// slice/tile delivery probe only.
     unit_log: Option<Vec<OutputUnit>>,

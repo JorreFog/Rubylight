@@ -170,6 +170,7 @@ impl Encoder {
         let mut config = config.clone();
         config.sdr_tone_map = tuning.hdr_sdr_tone_map();
         let config = &config;
+        let mut compute_setup = std::time::Duration::ZERO;
         let mut created = if config.codec == 3 {
             if config.hdr {
                 // The colour conversion (`gpu_color::constants`) encodes this curve.
@@ -199,10 +200,13 @@ impl Encoder {
                         && allow_compute
                         && crate::compute::shareable(&image.texture)
                     {
-                        match crate::compute::Compute::for_device_for_config(
+                        let started = std::time::Instant::now();
+                        let compute = crate::compute::Compute::for_device_for_config(
                             &image.gpu.device,
                             tuning,
-                        ) {
+                        );
+                        compute_setup = started.elapsed();
+                        match compute {
                             Ok(compute) => Some(compute),
                             Err(error) => {
                                 warnings.set("encoder_conversion", &format!("NVENC compute conversion unavailable ({error:#}); converting on the graphics queue. A busy game can delay frames; lower its GPU load or update the NVIDIA driver."));
@@ -240,6 +244,7 @@ impl Encoder {
                     };
                     match created {
                         Ok(mut encoder) => {
+                            encoder.conversion_setup += compute_setup;
                             if compute.is_some() && !encoder.converts_on_compute() {
                                 encoder.mark_compute_fallback();
                             }
@@ -262,10 +267,13 @@ impl Encoder {
                         && allow_compute
                         && crate::compute::shareable(&image.texture)
                     {
-                        match crate::compute::Compute::for_device_for_config(
+                        let started = std::time::Instant::now();
+                        let compute = crate::compute::Compute::for_device_for_config(
                             &image.gpu.device,
                             tuning,
-                        ) {
+                        );
+                        compute_setup = started.elapsed();
+                        match compute {
                             Ok(compute) => Some(compute),
                             Err(error) => {
                                 warnings.set("encoder_conversion", &format!("AMF compute conversion unavailable ({error:#}); converting on the graphics queue. A busy game can delay frames; lower its GPU load or update the AMD driver."));
@@ -292,6 +300,7 @@ impl Encoder {
                     };
                     match created {
                         Ok(mut encoder) => {
+                            encoder.conversion_setup += compute_setup;
                             attach_warnings(&mut encoder.warnings, warnings);
                             Self::Amf(Box::new(encoder))
                         }
@@ -330,6 +339,16 @@ impl Encoder {
             Self::Nvenc(e) => e.converts_on_compute(),
             Self::Qsv(_) => false,
             Self::Pyrowave(e) => e.converts_on_compute(),
+        }
+    }
+    /// How much of this encoder's creation went into the colour conversion's compute queue and
+    /// shaders. The rest is the driver's library and its session. `None` for a backend that does
+    /// not tell them apart.
+    pub fn conversion_setup(&self) -> Option<std::time::Duration> {
+        match self {
+            Self::Amf(e) => Some(e.conversion_setup),
+            Self::Nvenc(e) => Some(e.conversion_setup),
+            Self::Qsv(_) | Self::Pyrowave(_) => None,
         }
     }
     /// Whether NVENC fell back from its D3D12 session to the graphics queue
