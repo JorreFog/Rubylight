@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">Usuń komputer</string>
     <string name="pcview_menu_details">Pokaż szczegóły</string>
     <string name="pcview_menu_eol">GameStream wycofany</string>
-    <string name="nettest_text_blocked">Strumieniowanie przez internet może być zablokowane.\nW przypadku strumieniowania lokalnego sprawdź zaporę komputera.</string>
+    <string name="nettest_text_blocked">Ta sieć najwyraźniej blokuje strumieniowanie. Poza domem spróbuj innej sieci lub hotspotu w telefonie albo użyj VPN, na przykład Tailscale. W domu sprawdź zaporę na komputerze.</string>
     <string name="pairing">Parowanie…</string>
     <string name="pair_pc_offline">Wybudź komputer i uruchom na nim aplikację do strumieniowania.\nUżyj tej samej sieci, a potem spróbuj ponownie.</string>
     <string name="pair_pc_ingame">Zatrzymaj strumień na komputerze, a potem sparuj ponownie.</string>

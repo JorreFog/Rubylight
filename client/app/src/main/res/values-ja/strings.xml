@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">PC を削除</string>
     <string name="pcview_menu_details">詳細を表示</string>
     <string name="pcview_menu_eol">GameStream はサービス終了</string>
-    <string name="nettest_text_blocked">インターネット経由のストリーミングがブロックされている可能性があります。\nローカルでストリーミングする場合は、PC のファイアウォールを確認してください。</string>
+    <string name="nettest_text_blocked">このネットワークではストリーミングがブロックされているようです。外出先では、別のネットワークかスマートフォンのテザリングを試すか、Tailscale などの VPN を使ってください。自宅では、PC のファイアウォールを確認してください。</string>
     <string name="pairing">ペアリングしています…</string>
     <string name="pair_pc_offline">PC をウェイクしてストリーミングアプリを起動してください。\n同じネットワークに接続してから再試行してください。</string>
     <string name="pair_pc_ingame">PC のストリームを停止してから、もう一度ペアリングしてください。</string>

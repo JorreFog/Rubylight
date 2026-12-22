@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">Retirer le PC</string>
     <string name="pcview_menu_details">Voir les détails</string>
     <string name="pcview_menu_eol">GameStream abandonné</string>
-    <string name="nettest_text_blocked">Le streaming via Internet est peut-être bloqué.\nPour le streaming local, vérifiez le pare-feu du PC.</string>
+    <string name="nettest_text_blocked">Ce réseau semble bloquer le streaming. Hors de chez vous, essayez un autre réseau ou le partage de connexion d’un téléphone, ou utilisez un VPN comme Tailscale. Chez vous, vérifiez le pare-feu du PC.</string>
     <string name="pairing">Association…</string>
     <string name="pair_pc_offline">Réveillez le PC et lancez son application de streaming.\nUtilisez le même réseau, puis réessayez.</string>
     <string name="pair_pc_ingame">Arrêtez le stream du PC, puis associez de nouveau.</string>

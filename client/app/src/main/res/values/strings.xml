@@ -40,7 +40,7 @@
     <string name="pcview_menu_eol">GameStream discontinued</string>
 
     <!-- Network test strings -->
-    <string name="nettest_text_blocked">Internet streaming may be blocked.\nFor local streaming, check the PC firewall.</string>
+    <string name="nettest_text_blocked">This network seems to block streaming. Away from home, try another network or a phone’s hotspot, or use a VPN such as Tailscale. At home, check the firewall on the PC.</string>
 
     <!-- Pair messages -->
     <string name="pairing">Pairing…</string>

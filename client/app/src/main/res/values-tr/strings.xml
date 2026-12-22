@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">Bilgisayarı kaldır</string>
     <string name="pcview_menu_details">Ayrıntıları göster</string>
     <string name="pcview_menu_eol">GameStream’in desteği sona erdi</string>
-    <string name="nettest_text_blocked">İnternet üzerinden yayın engellenmiş olabilir.\nYerel yayın için bilgisayarın güvenlik duvarını kontrol edin.</string>
+    <string name="nettest_text_blocked">Bu ağ yayını engelliyor gibi görünüyor. Ev dışındaysanız başka bir ağı veya bir telefonun erişim noktasını deneyin ya da Tailscale gibi bir VPN kullanın. Evdeyseniz bilgisayardaki güvenlik duvarını kontrol edin.</string>
     <string name="pairing">Eşleştiriliyor…</string>
     <string name="pair_pc_offline">Bilgisayarı uyandırın ve üzerindeki yayın uygulamasını başlatın.\nAynı ağı kullanıp tekrar deneyin.</string>
     <string name="pair_pc_ingame">Bilgisayardaki yayını durdurun, ardından yeniden eşleştirin.</string>

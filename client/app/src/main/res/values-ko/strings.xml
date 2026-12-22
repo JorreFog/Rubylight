@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">PC 제거</string>
     <string name="pcview_menu_details">세부정보 보기</string>
     <string name="pcview_menu_eol">GameStream 지원 종료</string>
-    <string name="nettest_text_blocked">인터넷 스트리밍이 차단되었을 수 있습니다.\n로컬 스트리밍의 경우 PC 방화벽을 확인하세요.</string>
+    <string name="nettest_text_blocked">이 네트워크가 스트리밍을 차단하는 것 같습니다. 밖에서는 다른 네트워크나 휴대폰 핫스팟을 사용해 보거나 Tailscale 같은 VPN을 사용하세요. 집에서는 PC의 방화벽을 확인하세요.</string>
     <string name="pairing">페어링 중…</string>
     <string name="pair_pc_offline">PC를 절전 해제하고 스트리밍 앱을 실행하세요.\n같은 네트워크를 사용한 후 다시 시도하세요.</string>
     <string name="pair_pc_ingame">PC의 스트림을 중지한 후 다시 페어링하세요.</string>

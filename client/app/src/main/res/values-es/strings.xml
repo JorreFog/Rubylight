@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">Quitar PC</string>
     <string name="pcview_menu_details">Ver detalles</string>
     <string name="pcview_menu_eol">GameStream descontinuado</string>
-    <string name="nettest_text_blocked">Puede que la transmisión por Internet esté bloqueada.\nPara transmitir en local, comprueba el cortafuegos del PC.</string>
+    <string name="nettest_text_blocked">Parece que esta red bloquea la transmisión. Fuera de casa, prueba con otra red o con el punto de acceso de un móvil, o usa una VPN como Tailscale. En casa, comprueba el cortafuegos del PC.</string>
     <string name="pairing">Vinculando…</string>
     <string name="pair_pc_offline">Activa el PC e inicia su aplicación de transmisión.\nUsa la misma red y vuelve a intentarlo.</string>
     <string name="pair_pc_ingame">Detén la transmisión del PC y vuelve a vincular.</string>

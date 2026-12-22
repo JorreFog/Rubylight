@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">Gỡ PC</string>
     <string name="pcview_menu_details">Xem chi tiết</string>
     <string name="pcview_menu_eol">GameStream đã ngừng hoạt động</string>
-    <string name="nettest_text_blocked">Stream qua Internet có thể bị chặn.\nĐể stream trong mạng cục bộ, hãy kiểm tra tường lửa của PC.</string>
+    <string name="nettest_text_blocked">Có vẻ mạng này chặn stream. Khi ở ngoài, hãy thử mạng khác hoặc điểm phát sóng của điện thoại, hoặc dùng VPN như Tailscale. Ở nhà, hãy kiểm tra tường lửa trên PC.</string>
     <string name="pairing">Đang ghép đôi…</string>
     <string name="pair_pc_offline">Hãy đánh thức PC và khởi động ứng dụng stream của PC.\nDùng cùng một mạng rồi thử lại.</string>
     <string name="pair_pc_ingame">Hãy dừng stream trên PC rồi ghép đôi lại.</string>

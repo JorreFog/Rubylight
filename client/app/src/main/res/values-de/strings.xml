@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">PC entfernen</string>
     <string name="pcview_menu_details">Details anzeigen</string>
     <string name="pcview_menu_eol">GameStream eingestellt</string>
-    <string name="nettest_text_blocked">Internet-Streaming eventuell gesperrt.\nIm Heimnetz: Prüfe die PC-Firewall.</string>
+    <string name="nettest_text_blocked">Dieses Netzwerk blockiert Streaming offenbar. Versuche es unterwegs mit einem anderen Netzwerk oder dem Hotspot eines Handys, oder nutze ein VPN wie Tailscale. Prüfe zu Hause die Firewall des PCs.</string>
     <string name="pairing">Wird gekoppelt…</string>
     <string name="pair_pc_offline">Wecke den PC und starte seine Streaming-App.\nNutze dasselbe Netzwerk und versuch es erneut.</string>
     <string name="pair_pc_ingame">Beende den Stream am PC und kopple erneut.</string>

@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">Rimuovi PC</string>
     <string name="pcview_menu_details">Visualizza dettagli</string>
     <string name="pcview_menu_eol">GameStream non più supportato</string>
-    <string name="nettest_text_blocked">Lo streaming via Internet potrebbe essere bloccato.\nPer lo streaming locale, controlla il firewall del PC.</string>
+    <string name="nettest_text_blocked">Questa rete sembra bloccare lo streaming. Fuori casa, prova un’altra rete o l’hotspot di un telefono, oppure usa una VPN come Tailscale. A casa, controlla il firewall del PC.</string>
     <string name="pairing">Accoppiamento…</string>
     <string name="pair_pc_offline">Riattiva il PC e avvia la sua app di streaming.\nUsa la stessa rete, poi riprova.</string>
     <string name="pair_pc_ingame">Interrompi lo stream del PC, poi accoppia di nuovo.</string>

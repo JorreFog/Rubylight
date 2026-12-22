@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">移除電腦</string>
     <string name="pcview_menu_details">查看詳細資料</string>
     <string name="pcview_menu_eol">GameStream 已停止服務</string>
-    <string name="nettest_text_blocked">透過網際網路串流可能遭到封鎖。\n如要在本機網路串流，請檢查電腦的防火牆。</string>
+    <string name="nettest_text_blocked">這個網路似乎會封鎖串流。外出時，請嘗試其他網路或手機熱點，或使用 Tailscale 等 VPN。在家時，請檢查電腦上的防火牆。</string>
     <string name="pairing">正在配對…</string>
     <string name="pair_pc_offline">請喚醒電腦並啟動其串流應用程式。\n使用同一個網路，然後重試。</string>
     <string name="pair_pc_ingame">請停止電腦的串流，然後重新配對。</string>

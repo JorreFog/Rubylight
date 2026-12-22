@@ -26,7 +26,7 @@
     <string name="pcview_menu_delete_pc">Убрать ПК</string>
     <string name="pcview_menu_details">Подробности</string>
     <string name="pcview_menu_eol">GameStream больше не поддерживается</string>
-    <string name="nettest_text_blocked">Трансляция через интернет может быть заблокирована.\nДля локальной трансляции проверьте брандмауэр ПК.</string>
+    <string name="nettest_text_blocked">Похоже, эта сеть блокирует трансляцию. Вне дома попробуйте другую сеть или точку доступа телефона либо используйте VPN, например Tailscale. Дома проверьте брандмауэр на ПК.</string>
     <string name="pairing">Сопряжение…</string>
     <string name="pair_pc_offline">Разбудите ПК и запустите на нём приложение для трансляции.\nПодключитесь к той же сети и повторите попытку.</string>
     <string name="pair_pc_ingame">Остановите трансляцию на ПК и повторите сопряжение.</string>
