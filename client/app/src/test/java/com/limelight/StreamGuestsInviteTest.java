@@ -1,10 +1,12 @@
 package com.limelight;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Application;
 import android.content.Context;
 
+import com.limelight.nativeapi.NativeApiException;
 import com.limelight.nativeapi.NativeGuests;
 
 import org.junit.Test;
@@ -23,6 +25,17 @@ public class StreamGuestsInviteTest {
         String message = StreamGuests.inviteMessage(context, link);
         assertTrue(message, message.startsWith("Join my game with Nightjar"));
         assertTrue(message, message.endsWith("\n" + link));
+    }
+
+    @Test
+    public void aRefusedChangeSaysWhy() {
+        Context context = RuntimeEnvironment.getApplication();
+        String failed = context.getString(R.string.guests_failed) + ": ";
+        assertEquals(failed + context.getString(R.string.guests_failed_gone), StreamGuests.failureText(context,
+                new NativeApiException(NativeApiException.Kind.API, "That guest or request is no longer there.", 404,
+                        "not_found", null, 0)));
+        assertEquals(failed + context.getString(R.string.native_error_unreachable), StreamGuests.failureText(context,
+                new NativeApiException(NativeApiException.Kind.NETWORK, "timed out")));
     }
 
     @Test

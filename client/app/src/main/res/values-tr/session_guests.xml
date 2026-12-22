@@ -25,4 +25,9 @@
     <string name="guest_time_ended">Konuk olarak süren doldu. Oynayan kişiden seni yeniden içeri almasını iste.</string>
     <string name="guest_nothing_to_join">Yalnızca birinin bu bilgisayarda oynadığı bir oyuna katılabilirsin. Bir oyun başlatılmasını iste, sonra onu buradan seç.</string>
     <string name="guest_waiting">Oynayan kişinin seni içeri alması bekleniyor…</string>
+    <string name="session_error_permission">Bu cihazın buna izni yok. İzinleri, bilgisayarın web arayüzündeki Cihazlar sayfasındadır.</string>
+    <string name="session_error_no_session">Bilgisayarda artık çalışan bir oyun yok.</string>
+    <string name="session_error_not_owner">Bunu yalnızca oynayan cihaz ya da ana makine denetimi olan bir cihaz yapabilir.</string>
+    <string name="session_error_guests_watching">Diğer cihazdaki yayını konuklar izliyor. Önce orada bitirin ya da ayrılmalarını bekleyin.</string>
+    <string name="guests_failed_gone">Konuk çoktan ayrıldı ya da artık katılmak istemiyor.</string>
 </resources>

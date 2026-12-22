@@ -26,4 +26,9 @@
     <string name="guest_time_ended">Your time as a guest is over. Ask the person playing to let you in again.</string>
     <string name="guest_nothing_to_join">You can only join a game someone is playing on this PC. Ask them to start one, then select it here.</string>
     <string name="guest_waiting">Waiting for the person playing to let you in…</string>
+    <string name="session_error_permission">This device isn’t allowed to do that. Its rights are in the PC’s web UI, on the Devices page.</string>
+    <string name="session_error_no_session">No game is running on the PC any more.</string>
+    <string name="session_error_not_owner">Only the device that is playing, or one with Host control, can do that.</string>
+    <string name="session_error_guests_watching">Guests are watching the stream on the other device. End it there first, or let them leave.</string>
+    <string name="guests_failed_gone">They already left, or no longer want to join.</string>
 </resources>

@@ -25,4 +25,9 @@
     <string name="guest_time_ended">Thời gian làm khách của bạn đã hết. Hãy nhờ người đang chơi cho bạn vào lại.</string>
     <string name="guest_nothing_to_join">Bạn chỉ có thể tham gia trò chơi mà ai đó đang chơi trên PC này. Hãy nhờ họ bắt đầu một trò chơi rồi chọn trò chơi đó tại đây.</string>
     <string name="guest_waiting">Đang chờ người đang chơi cho bạn vào…</string>
+    <string name="session_error_permission">Thiết bị này không được phép làm việc đó. Quyền của thiết bị nằm trong giao diện web của PC, ở trang Thiết bị.</string>
+    <string name="session_error_no_session">Không còn trò chơi nào đang chạy trên PC.</string>
+    <string name="session_error_not_owner">Chỉ thiết bị đang chơi hoặc thiết bị có quyền điều khiển máy chủ mới làm được việc này.</string>
+    <string name="session_error_guests_watching">Khách đang xem stream trên thiết bị kia. Hãy kết thúc ở đó trước hoặc đợi họ rời đi.</string>
+    <string name="guests_failed_gone">Khách đã rời đi hoặc không còn muốn tham gia.</string>
 </resources>
