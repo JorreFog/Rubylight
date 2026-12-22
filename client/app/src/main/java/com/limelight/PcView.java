@@ -16,6 +16,7 @@ import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.http.NvApp;
 import com.limelight.nvstream.http.PairingManager.PairState;
 import com.limelight.preferences.GlPreferences;
+import com.limelight.preferences.GlRendererProbe;
 import com.limelight.preferences.PreferenceConfiguration;
 import com.limelight.ui.ActionSheet;
 import com.limelight.ui.AdapterFragment;
@@ -229,6 +230,7 @@ public class PcView extends NightjarActivity implements AdapterFragmentCallbacks
         // app updates, which this screen does when it stays.
         Intent openPlay = com.limelight.console.OpenPlay.atEntry(this, savedInstanceState);
         if (savedInstanceState == null && opensHome()) {
+            GlRendererProbe.refreshAfterUpdate(this);
             Intent home = new Intent(this, com.limelight.console.ConsoleHomeActivity.class);
             if (openPlay != null) {
                 // The game's page over Home: Cancel, a failed start and the stream's end all land there.
@@ -316,10 +318,8 @@ public class PcView extends NightjarActivity implements AdapterFragmentCallbacks
                 || intent.getBooleanExtra(HomeSettings.EXTRA_STAY, false)) {
             return false;
         }
-        GlPreferences glPrefs = GlPreferences.readPreferences(this);
         // Before the first GL renderer is read this screen has work to do; Home waits for the next start.
-        return glPrefs.savedFingerprint.equals(Build.FINGERPRINT) && !glPrefs.glRenderer.isEmpty()
-                && HomeSettings.opensOnHome(this);
+        return !GlPreferences.readPreferences(this).glRenderer.isEmpty() && HomeSettings.opensOnHome(this);
     }
 
     private void completeOnCreate() {

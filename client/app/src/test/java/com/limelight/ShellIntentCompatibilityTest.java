@@ -141,6 +141,19 @@ public class ShellIntentCompatibilityTest {
         }
     }
 
+    @Test
+    public void theFirstStartAfterAnAndroidUpdateOpensHomeToo() throws Exception {
+        cacheALibrary();
+        GlPreferences gl = GlPreferences.readPreferences(context);
+        gl.savedFingerprint = "before the update";
+        gl.writePreferences();
+        try (var controller = Robolectric.buildActivity(PcViewLifecycleTest.Library.class, new Intent(Intent.ACTION_MAIN)).create()) {
+            Intent forwarded = shadowOf(controller.get()).getNextStartedActivity();
+            assertEquals(ConsoleHomeActivity.class.getName(), forwarded.getComponent().getClassName());
+            assertTrue(controller.get().isFinishing());
+        }
+    }
+
     /** Home that counts its update checks instead of asking GitHub. */
     public static class CountingHome extends com.limelight.console.HomeShellTest.Home {
         int checks;
