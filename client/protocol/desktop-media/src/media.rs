@@ -30,6 +30,7 @@ mod decoder;
 mod decoder_io;
 mod frame;
 mod hardware;
+mod picture_wait;
 mod sw_av1;
 #[cfg(not(target_os = "tvos"))]
 mod sw_h264;
@@ -54,6 +55,9 @@ pub use frame::{Frame, Picture, VkMeta};
 pub use frame::V4l2Meta;
 #[cfg(target_os = "linux")]
 pub use hardware::vaapi_device;
+pub use picture_wait::PictureWait;
+#[cfg(test)]
+pub use picture_wait::ASYNC_POLL_US;
 pub use hardware::{
     pool_extra, vaapi_node, Codec, DeviceRef, Hardware, Pictures, ProbeHardware, VaapiNode,
     EXTRA_HW_FRAMES, HELD_BEYOND_WAITING,

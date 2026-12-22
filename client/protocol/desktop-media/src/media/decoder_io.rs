@@ -171,6 +171,25 @@ impl VideoDecoder {
         self.hardware == Hardware::V4l2m2m && !self.is_prime()
     }
 
+    /// Takes the device this V4L2 M2M decoder just opened, `before` being the ones open until then.
+    #[cfg(target_os = "linux")]
+    pub(super) fn find_device(&mut self, before: &[i32]) {
+        self.device = super::picture_wait::opened_device(before, &super::picture_wait::open_devices());
+        if self.device.is_none() {
+            eprintln!(
+                "nightjar: the device of {} is not known: asking for its pictures every {} us",
+                self.name,
+                super::picture_wait::ASYNC_POLL_US
+            );
+        }
+    }
+
+    /// The waits between two `receive` calls for the picture of the frame just sent, for a decoder
+    /// that is [`Self::asynchronous`].
+    pub fn picture_wait(&self) -> super::PictureWait {
+        super::PictureWait::new(self.device)
+    }
+
     /// Whether its pictures hold a surface of the decoder's fixed pool until they are dropped
     /// (D3D11VA, VAAPI, Vulkan video): only [`EXTRA_HW_FRAMES`] are there beyond what the decoder
     /// itself needs. NVDEC's are copied out, and a refused decoder's are in memory.

@@ -235,6 +235,8 @@ pub struct VideoDecoder {
     /// said so.
     pub(super) refused: bool,
     pub(super) told: bool,
+    /// The V4L2 M2M decoder's device, once known (picture_wait.rs).
+    pub(super) device: Option<i32>,
     /// Separate `D3D11_CREATE_DEVICE_VIDEO_SUPPORT` decode device bridged to SDL3's renderer via
     /// NT-handle shared textures and monitored `ID3D11Fence`s. None when decoding in software,
     /// running a probe-only device, or falling back to SDL3's shared renderer device.
@@ -518,6 +520,7 @@ impl VideoDecoder {
                 sw: None,
                 frames: std::sync::Arc::new(FramePool::new()),
                 refused: false,
+                device: None,
                 told: false,
                 #[cfg(windows)]
                 d3d11_bridge: None,
@@ -646,8 +649,14 @@ impl VideoDecoder {
                 context.coded_width = width;
                 context.coded_height = height;
             }
+            #[cfg(target_os = "linux")]
+            let devices = video.asynchronous().then(super::picture_wait::open_devices);
             let status = avcodec_open2(video.context, found, &mut options);
             av_dict_free(&mut options);
+            #[cfg(target_os = "linux")]
+            if status >= 0 && let Some(before) = devices {
+                video.find_device(&before);
+            }
             if status < 0 {
                 // The software rung (AV1, HEVC and H.264 floors) FFmpeg cannot open its
                 // decoder for: rav1d/libde265/openh264 decodes the stream instead, under its
@@ -810,6 +819,7 @@ impl VideoDecoder {
             sw: Some(sw),
             frames,
             refused: false,
+            device: None,
             told: false,
             #[cfg(windows)]
             d3d11_bridge: None,
@@ -918,10 +928,18 @@ impl VideoDecoder {
             if self.name == "libdav1d" {
                 av_dict_set(&mut options, c"max_frame_delay".as_ptr(), c"1".as_ptr(), 0);
             }
+            // The device closed with the last context.
+            self.device = None;
+            #[cfg(target_os = "linux")]
+            let devices = self.asynchronous().then(super::picture_wait::open_devices);
             let status = avcodec_open2(self.context, self.found, &mut options);
             av_dict_free(&mut options);
             if status < 0 {
                 return Err(format!("Opening the decoder again: {}", error(status)));
+            }
+            #[cfg(target_os = "linux")]
+            if let Some(before) = devices {
+                self.find_device(&before);
             }
             Ok(())
         }

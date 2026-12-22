@@ -151,9 +151,6 @@ pub(super) struct FedFrame {
     pub(super) device_removed: D3d11Removal,
 }
 
-/// How often an asynchronous decoder is asked again for the picture of the frame just sent.
-pub(super) const ASYNC_POLL_US: u64 = 250;
-
 /// How long an asynchronous decoder is waited for: half a frame at `fps_millihz`, so the wait
 /// never holds up the next frame, and no more than 8 ms.
 pub(super) fn async_wait_us(fps_millihz: u32) -> u64 {
@@ -162,18 +159,18 @@ pub(super) fn async_wait_us(fps_millihz: u32) -> u64 {
 
 /// Sends a frame (`pts`, its number in the top 32 bits) to `decoder` and hands each picture that
 /// comes out to `picture`. A decoder that says EAGAIN has its ready pictures read and gets the
-/// frame again. An asynchronous decoder (V4L2 M2M) is asked again every [`ASYNC_POLL_US`]
-/// (`poll` waits that long) until this frame's picture comes out, as moonlight-qt's decode loop
-/// does, until `wait_us` after the send by `elapsed_us` (microseconds since the call), one
-/// deadline for reading after EAGAIN and for the frame's own picture; what is still in flight
-/// then comes out with a later frame.
+/// frame again. An asynchronous decoder (V4L2 M2M) is asked again after each `poll`, which waits for
+/// its device ([`media::PictureWait`]; told the time left and the pictures so far), until this
+/// frame's picture comes out, until `wait_us` after the send by `elapsed_us` (microseconds since
+/// the call), one deadline for reading after EAGAIN and for the frame's own picture; what is still
+/// in flight then comes out with a later frame.
 pub(super) fn feed<D: PictureDecoder>(
     decoder: &mut D,
     data: &[u8],
     pts: i64,
     wait_us: u64,
     elapsed_us: impl Fn() -> u64,
-    mut poll: impl FnMut(),
+    mut poll: impl FnMut(u64, u32),
     mut picture: impl FnMut(D::Picture),
 ) -> FedFrame {
     let number = (pts >> 32) as u32;
@@ -189,7 +186,9 @@ pub(super) fn feed<D: PictureDecoder>(
                     fed.pictures += 1;
                     picture(out);
                 }
-                Received::None if asynchronous && !done(fed) && elapsed_us() < wait_us => poll(),
+                Received::None if asynchronous && !done(fed) && elapsed_us() < wait_us => {
+                    poll(wait_us.saturating_sub(elapsed_us()), fed.pictures)
+                }
                 Received::None => return,
                 Received::Error => {
                     fed.failed = true;
@@ -975,6 +974,7 @@ impl Decoder {
         let fps_millihz = self.shared.fps_millihz.load(Ordering::Relaxed).max(1);
         let (shared, in_flight, pool_waiting) =
             (&self.shared, &mut self.in_flight, self.pool_waiting);
+        let mut wait = decoder.picture_wait();
         let sent_at = std::time::Instant::now();
         // FFmpeg takes the frame's bytes by reference, not copied; ours goes back after the frame,
         // so they return to the receiver's pool once FFmpeg lets go too.
@@ -985,7 +985,7 @@ impl Decoder {
             pts,
             async_wait_us(fps_millihz),
             || sent_at.elapsed().as_micros() as u64,
-            || std::thread::sleep(std::time::Duration::from_micros(ASYNC_POLL_US)),
+            |left_us, pictures| wait.wait(left_us, pictures),
             |picture| {
                 let ready = session::now_us();
                 // An asynchronous decoder's picture is an earlier frame's: its own times, by pts.

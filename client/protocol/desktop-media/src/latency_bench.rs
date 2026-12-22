@@ -428,13 +428,15 @@ fn time(decoder: &mut media::VideoDecoder, samples: &[Vec<u8>], cancel: &AtomicB
 /// Whether the frame just sent gave a picture; any further pictures are taken too.
 fn take_picture(decoder: &mut media::VideoDecoder) -> Result<bool, String> {
     let deadline = Instant::now() + PICTURE_TIMEOUT;
+    let mut wait = decoder.picture_wait();
     let mut got = false;
     loop {
         match decoder.receive() {
             media::Received::Frame(_) => got = true,
             media::Received::Error => return Err("the decoder failed".into()),
             media::Received::None if !got && decoder.asynchronous() && Instant::now() < deadline => {
-                std::thread::sleep(Duration::from_micros(500));
+                let left = deadline.saturating_duration_since(Instant::now());
+                wait.wait(left.as_micros() as u64, 0);
             }
             media::Received::None => return Ok(got),
         }

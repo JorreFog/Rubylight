@@ -7,7 +7,7 @@ use std::sync::Mutex;
 use super::super::ffmpeg::*;
 use super::super::*;
 use super::{decoder, notices};
-use crate::media::Received;
+use crate::media::{ASYNC_POLL_US, Received};
 
 /// A fake FFmpeg decoder. Synchronous, each frame's picture comes out at the first receive
 /// after its send; asynchronous, as FFmpeg's V4L2 M2M decoder: a frame's picture is ready
@@ -113,7 +113,10 @@ fn feed_frame(
         pts(number),
         wait_us,
         || u64::from(polls.get()) * ASYNC_POLL_US,
-        || polls.set(polls.get() + 1),
+        |left_us, _| {
+            assert_eq!(left_us, wait_us - u64::from(polls.get()) * ASYNC_POLL_US);
+            polls.set(polls.get() + 1);
+        },
         |picture| pictures.push(picture),
     );
     (fed, pictures, polls.get())
