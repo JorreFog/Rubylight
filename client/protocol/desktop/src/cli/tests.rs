@@ -1066,6 +1066,7 @@ fn second_screen_join_launches_immediately_via_host_seen_without_waiting_for_app
                 identity: true,
                 host: Some(host_seen),
                 message: None,
+                waking: false,
                 busy: false,
                 confirming: false,
             }),
