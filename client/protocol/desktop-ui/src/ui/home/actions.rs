@@ -1,4 +1,5 @@
-//! Home's first-pair setup card: what a stream from the PC just paired starts with, until dismissed.
+//! The card after the first pairing, on that PC's page and on Home: nothing is left to set up, and how
+//! to start. It stays until dismissed or until the first stream.
 
 use super::*;
 
@@ -6,24 +7,9 @@ use super::*;
 const SETUP_CARD_W: f32 = 420.0;
 const SETUP_CARD_CLOSE: f32 = 36.0;
 
-/// The line under the setup card's title: what a stream from this PC asks for with `settings`
-/// (the PC's resolved settings), as the game page says it, then HDR or SDR as the start requests it,
-/// then the codec: Auto is negotiated when the stream starts, a forced one is named.
-pub(in crate::ui) fn setup_line(settings: &Settings, display: Display) -> String {
-    let (w, h, fps, kbps) = stream_mode(settings, display);
-    let mut line = console::stream_summary(w, h, fps, kbps);
-    line.push_str(if settings.hdr { " · HDR" } else { " · SDR" });
-    line.push_str(" · ");
-    line.push_str(match settings.codec {
-        CodecPreference::Auto => tr("codec chosen when the stream starts"),
-        codec => settings::codec_name(codec),
-    });
-    line
-}
-
 impl Launcher {
     /// A pairing succeeded and `paired_pcs` PCs are paired now: the first one on this install
-    /// (exactly one paired, no pairing seen before) gets Home's setup card. Every pairing counts
+    /// (exactly one paired, no pairing seen before) gets the setup card. Every pairing counts
     /// as seen, so one made beside another PC leaves none for later either. True when the
     /// settings changed and want saving.
     pub fn offer_setup_card(&mut self, host: u64, paired_pcs: usize) -> bool {
@@ -46,9 +32,9 @@ impl Launcher {
 
     /// The setup card's title and line while it shows: its PC is still paired, no device waits to
     /// pair (that banner goes first), and the settings are what "Auto (recommended)" writes in all
-    /// three Recommended choices. With Custom settings it says nothing, and stays for later. The
-    /// rule is Android's: Recommended's own settings decide, the ones its page shows, and the line
-    /// then gives what a stream to this PC starts with, a value of the PC's own included.
+    /// three Recommended choices. With Custom settings it says nothing, and stays for later.
+    /// Resolution, bitrate and codec stay out: they mean nothing to a first-time player, and the
+    /// game page has them.
     pub(in crate::ui) fn setup_card_words(&self, view: &View<'_>) -> Option<(String, String)> {
         let host = view.hosts.get(self.settings.setup_card_host?)?;
         if !host.paired()
@@ -60,10 +46,6 @@ impl Launcher {
         {
             return None;
         }
-        let kind = self.network.kind(&self.profiles.home_wifi);
-        let settings = host
-            .record
-            .settings(&self.profiles.settings(&self.settings, kind));
         let vrr_capable = self.vrr_capable();
         let caps = settings::simple_caps(&self.display, self.hdr_display, vrr_capable);
         let (choices, custom) =
@@ -72,13 +54,16 @@ impl Launcher {
             return None;
         }
         Some((
-            trf("Set up for this device and {}", &[&host.display_name()]),
-            setup_line(&settings, self.display),
+            tr("Everything is ready").to_owned(),
+            trf(
+                "Choose a game to play it. Nightjar has already picked the settings for this device and {}, so you don’t need to change anything.",
+                &[&host.display_name()],
+            ),
         ))
     }
 
-    /// Home's card after the first pairing: the page's first content, where the pairing banner
-    /// stands, so the hero and the shelves start beneath it and it scrolls away with them. Its
+    /// The card after the first pairing: the first content of that PC's page, which pairing opens,
+    /// and of Home, where the pairing banner stands. What follows starts beneath it and scrolls with it. Its
     /// close button is the only control, reached by Tab and the arrow keys as Home's others are.
     /// True when it was dismissed.
     pub(in crate::ui) fn setup_card(&mut self, ui: &mut Ui, view: &View<'_>) -> bool {
@@ -155,6 +140,8 @@ impl Launcher {
         ui.add_space(space::M);
         if close.clicked() {
             self.settings.setup_card_host = None;
+            // Its button goes with it: a controller goes on at the page's first item.
+            self.focus_screen |= close.has_focus();
         }
         close.clicked()
     }

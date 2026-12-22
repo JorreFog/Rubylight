@@ -318,6 +318,10 @@ impl Launcher {
         let Apps::Loaded(apps) = &host.apps else {
             return;
         };
+        // The first pairing opens this page: here is where its player reads that they can start.
+        if self.settings.setup_card_host == Some(id) && self.setup_card(ui, view) {
+            commands.push(Command::SaveSettings);
+        }
         ui.spacing_mut().item_spacing.y = GRID_ROW_GAP;
         // Hidden games stay out of the PC's list as off Home, unless asked for.
         let source = Source::of(host);

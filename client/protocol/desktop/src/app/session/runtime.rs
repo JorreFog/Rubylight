@@ -112,8 +112,14 @@ impl App {
         linux_diagnosis::stream_start(self.hardware(settings), &present)
     }
 
-    /// Notes the game of a stream that just started, for Home's "Recently played".
+    /// Notes the game of a stream that just started, for Home's "Recently played". The card after
+    /// the first pairing says how to start one, so the first stream ends it.
     pub(super) fn remember_recent(&mut self, connecting: &Connecting) {
+        if self.launcher.settings.setup_card_host.take().is_some()
+            && let Err(e) = self.store.save_settings(&self.launcher.settings)
+        {
+            eprintln!("nightjar: saving settings failed: {e}");
+        }
         let Some(entry) = connecting.recent_game() else {
             return;
         };

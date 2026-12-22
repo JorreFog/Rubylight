@@ -1336,7 +1336,7 @@ impl App {
                     {
                         *host = id;
                     }
-                    // The first pairing on this install: Home says what Auto set up for this PC.
+                    // The first pairing on this install: the PC's page says that everything is ready.
                     if result.is_ok()
                         && self
                             .launcher

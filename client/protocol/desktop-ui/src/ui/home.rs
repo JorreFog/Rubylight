@@ -769,5 +769,3 @@ fn shelf_image(cover: &Response) -> Rect {
 }
 
 mod actions;
-#[cfg(test)]
-pub(super) use actions::setup_line;

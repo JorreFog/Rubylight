@@ -13,13 +13,9 @@ fn the_setup_card_says_what_auto_chose_and_is_dismissed_from_the_keys() {
     f.l.settings.setup_card_host = Some(id);
     f.l.settings.setup_card_seen = true;
     f.settle();
-    let line = home::setup_line(&f.l.settings, f.l.display);
+    let line = setup_card_line("Desk");
     assert!(
-        line.ends_with(" · SDR · codec chosen when the stream starts"),
-        "{line}"
-    );
-    assert!(
-        shows(&f, "Set up for this device and Desk") && shows(&f, &line),
+        shows(&f, "Everything is ready") && shows(&f, &line),
         "{:?}",
         f.drawn
     );
@@ -27,7 +23,7 @@ fn the_setup_card_says_what_auto_chose_and_is_dismissed_from_the_keys() {
     let title = f
         .placed
         .iter()
-        .find(|(t, ..)| t == "Set up for this device and Desk")
+        .find(|(t, ..)| t == "Everything is ready")
         .map(|p| p.1)
         .expect("the card is drawn");
     let line_bottom = f
@@ -68,12 +64,10 @@ fn the_setup_card_says_what_auto_chose_and_is_dismissed_from_the_keys() {
     // Custom settings: no card, and it waits.
     f.l.settings.fps = 30;
     f.settle();
-    assert!(
-        !shows(&f, "Set up for this device and Desk") && f.l.settings.setup_card_host == Some(id)
-    );
+    assert!(!shows(&f, "Everything is ready") && f.l.settings.setup_card_host == Some(id));
     f.l.settings.fps = Settings::default().fps;
     f.settle();
-    assert!(shows(&f, "Set up for this device and Desk"));
+    assert!(shows(&f, "Everything is ready"));
 
     // The arrow keys (a controller's D-pad) reach its close button; Enter dismisses it for good.
     let mut reached = false;
@@ -111,7 +105,7 @@ fn the_setup_card_says_what_auto_chose_and_is_dismissed_from_the_keys() {
         commands.iter().any(|c| matches!(c, Command::SaveSettings)),
         "and that is saved"
     );
-    assert!(!shows(&f, "Set up for this device and Desk"));
+    assert!(!shows(&f, "Everything is ready"));
 }
 
 /// Home with the setup card after the first pairing:
@@ -136,10 +130,7 @@ fn the_setup_card_yields_to_a_device_waiting_to_pair() {
     let id = f.hosts.list[0].id;
     f.l.screen = Screen::Home;
     f.l.settings.setup_card_host = Some(id);
-    let name = format!(
-        "Set up for this device and {}",
-        f.hosts.list[0].display_name()
-    );
+    let name = setup_card_line(f.hosts.list[0].display_name());
     f.settle();
     assert!(shows(&f, &name), "{:?}", f.drawn);
     f.hosts.list[0].native.pairing_requests = vec![tv_request("a1")];
@@ -147,48 +138,41 @@ fn the_setup_card_yields_to_a_device_waiting_to_pair() {
     assert!(shows(&f, "TV wants to pair") && !shows(&f, &name));
 }
 
-/// The card's line: the game page's resolution, rate and bitrate, then HDR or SDR as the start asks,
-/// then the codec: negotiated under Auto, named when forced.
+/// Pairing opens the PC's page, not Home: the card is there too, over the games, and only on the
+/// page of the PC just paired. Dismissed with the keys, the focus goes on at the first game.
 #[test]
-fn the_setup_cards_line_names_hdr_and_a_forced_codec() {
-    let display = Display {
-        width: 1920,
-        height: 1080,
-        refresh_hz: 60.0,
-        refresh_reported: true,
-    };
-    let (w, h, fps, kbps) = stream_mode(&Settings::default(), display);
-    let summary = console::stream_summary(w, h, fps, kbps);
-    assert_eq!(
-        home::setup_line(&Settings::default(), display),
-        format!("{summary} · SDR · codec chosen when the stream starts")
-    );
-    assert_eq!(
-        home::setup_line(
-            &Settings {
-                hdr: true,
-                ..Settings::default()
-            },
-            display
-        ),
-        format!("{summary} · HDR · codec chosen when the stream starts")
-    );
-    assert_eq!(
-        home::setup_line(
-            &Settings {
-                codec: CodecPreference::Hevc,
-                ..Settings::default()
-            },
-            display
-        ),
-        format!("{summary} · SDR · HEVC")
-    );
-    crate::strings::with_lang(crate::strings::Lang::De, || {
-        assert!(
-            home::setup_line(&Settings::default(), display)
-                .ends_with(" · SDR · Codec wird beim Start des Streams gewählt")
-        );
-    });
+fn the_page_pairing_opens_says_that_everything_is_ready() {
+    let mut f = app_grid(3, 0);
+    let id = f.hosts.list[0].id;
+    assert!(!shows(&f, "Everything is ready"));
+    f.l.settings.setup_card_host = Some(id);
+    f.settle();
+    let at = |f: &Frames, text: &str| f.placed.iter().find(|(t, ..)| t == text).map(|p| p.1);
+    let line = at(&f, &setup_card_line("Den")).expect("the card is on the PC's page");
+    let game = at(&f, "App 1").expect("its games are listed");
+    assert!(game.top() > line.bottom(), "{game:?} beneath {line:?}");
+
+    // The card of another PC says nothing here.
+    f.l.settings.setup_card_host = Some(id + 1);
+    f.settle();
+    assert!(!shows(&f, "Everything is ready"));
+
+    f.l.settings.setup_card_host = Some(id);
+    f.settle();
+    f.l.restore_key = Some("setup-card-dismiss".into());
+    f.settle();
+    let commands = f.press(Key::Enter);
+    assert!(commands.iter().any(|c| matches!(c, Command::SaveSettings)));
+    assert_eq!(f.l.settings.setup_card_host, None);
+    f.settle();
+    assert_eq!(f.l.focused_key.as_deref(), Some("app:1"));
+}
+
+/// What the setup card says under its title for the PC `name`.
+fn setup_card_line(name: &str) -> String {
+    format!(
+        "Choose a game to play it. Nightjar has already picked the settings for this device and {name}, so you don’t need to change anything."
+    )
 }
 
 /// nightjar#51: the Home grid follows the focus down and back up when the arrow keys (or the
