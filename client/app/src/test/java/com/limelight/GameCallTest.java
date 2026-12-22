@@ -188,6 +188,38 @@ public class GameCallTest {
         assertPaused(false, game);
     }
 
+    /** Turned on during the call and off again: off is the player's choice, also for the stream after a reconnect. */
+    @Test
+    public void aMicrophoneThePlayerMutedDuringTheCallStaysMutedAfterIt() {
+        Game game = stream();
+        mode(AudioManager.MODE_IN_COMMUNICATION, game);
+        assertFalse("the call's own mute ends with it", game.lifecycle.microphoneMutedForReconnect());
+        game.conn.setMicrophoneMuted(false);
+        game.conn.setMicrophoneMuted(true);
+        assertTrue(game.lifecycle.microphoneMutedForReconnect());
+        mode(AudioManager.MODE_IN_CALL, game);
+        mode(AudioManager.MODE_NORMAL, game);
+        assertTrue(game.conn.isMicrophoneMuted());
+
+        // The next call mutes nothing, so it gives nothing back either.
+        mode(AudioManager.MODE_IN_COMMUNICATION, game);
+        mode(AudioManager.MODE_NORMAL, game);
+        assertTrue(game.conn.isMicrophoneMuted());
+    }
+
+    @Test
+    public void aReconnectWhileThePhoneRingsKeepsTheCallPaused() {
+        Game replaced = stream();
+        mode(AudioManager.MODE_IN_COMMUNICATION, replaced);
+        mode(AudioManager.MODE_RINGTONE, replaced);
+        Game successor = stream();
+        end(open.get(0));
+        assertPaused(true, successor);
+        assertEquals(View.VISIBLE, keep(successor).getVisibility());
+        mode(AudioManager.MODE_NORMAL, successor);
+        assertPaused(false, successor);
+    }
+
     @Test
     public void aRingingPhoneChangesNothingAboutTheCallThatIsOn() {
         Game game = stream();

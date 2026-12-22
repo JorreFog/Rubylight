@@ -206,7 +206,7 @@ On a host that offers them and allows them for this device, the PC's options can
 
 ### Microphone only
 
-**Microphone only** sends this device's microphone to the PC with no picture, for voice chat while the game plays elsewhere. On Android it keeps running with the screen off or another app open, with a notification and its **Stop**, and a phone call pauses it until the call ends. On Windows and Linux it runs in a small window with **Mute** and **Stop** and leaves the mouse and keyboard to you. It needs a host that offers it (Rubylight 3.4 or newer) and permission to start apps on the PC.
+**Microphone only** sends this device's microphone to the PC with no picture, for voice chat while the game plays elsewhere. On Android it keeps running with the screen off or another app open, with a notification and its **Stop**, and a call on the phone or in another app pauses it until the last call has ended. On Windows and Linux it runs in a small window with **Mute** and **Stop** and leaves the mouse and keyboard to you. It needs a host that offers it (Rubylight 3.4 or newer) and permission to start apps on the PC.
 
 ### PC and game menus on Windows and Linux
 

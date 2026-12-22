@@ -47,6 +47,14 @@ public final class MicOnlySession {
         return true;
     }
 
+    /**
+     * What this device's audio mode ({@link AudioManager#getMode()}) says about calls. Ringing hides a call that is
+     * still on, so only another mode ends it. Returns whether the microphone's mute changed.
+     */
+    public synchronized boolean audioMode(int mode) {
+        return call(isCall(mode) || (inCall && mode == AudioManager.MODE_RINGTONE));
+    }
+
     /** The microphone could not be opened or stopped working. Returns whether the phase changed. */
     public synchronized boolean unavailable() {
         if (ended || unavailable) return false;
@@ -89,6 +97,14 @@ public final class MicOnlySession {
         return mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION
                 || mode == AudioManager.MODE_CALL_SCREENING || mode == AudioManager.MODE_CALL_REDIRECT
                 || mode == AudioManager.MODE_COMMUNICATION_REDIRECT;
+    }
+
+    /**
+     * Below Android 12, which has no mode listener: how long until the mode is looked at again. A ringing phone may be
+     * answered at any moment.
+     */
+    public static long callPollMs(int mode) {
+        return mode == AudioManager.MODE_RINGTONE ? 100 : 1000;
     }
 
     /**

@@ -116,6 +116,8 @@ public class NvConnection {
     volatile boolean micEnabled, micPermitted, micMuted;
     // A controller left while the PC held its microphone muted, and nobody unmuted since. Guarded by this.
     boolean controllerLeftMuted;
+    // Guarded by this.
+    private int microphoneMutes;
     MicrophoneCapture microphone;
     volatile MicRoute.InputMode micInputMode = MicRoute.InputMode.AUTO;
     volatile boolean micAllowBluetooth;
@@ -667,6 +669,7 @@ public class NvConnection {
         synchronized (this) {
             changed = micMuted != muted;
             micMuted = muted;
+            if (changed && muted) microphoneMutes++;
             if (!muted) controllerLeftMuted = false;
             if (microphone != null) microphone.setMuted(muted);
         }
@@ -675,6 +678,8 @@ public class NvConnection {
     }
 
     public boolean isMicrophoneMuted() { return micMuted; }
+    /** How often a live microphone was muted on request, not by a failure: tells the mute of a call from a later one. */
+    public synchronized int microphoneMutes() { return microphoneMutes; }
     public synchronized boolean isMicrophoneCapturing() { return microphone != null && microphone.isCapturing(); }
     public synchronized boolean isMicrophoneMutedForReconnect() { return NvConnectionAudio.isMicrophoneMutedForReconnect(this); }
     /** Whether the PC muted a controller's microphone, that of one that left since included, whatever the session's own mute is. */

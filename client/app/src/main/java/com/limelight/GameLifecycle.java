@@ -62,6 +62,9 @@ final class GameLifecycle {
     // The microphone was unmuted until the call muted it: only then does the call unmute it
     // again, so a user's own mute is never undone by a call ending.
     private boolean mutedMicForCall;
+    // The connection's microphoneMutes() with the call's own mute. More since then: the player turned the microphone on
+    // during the call and off again.
+    private int callMute;
     private AudioManager audioManager;
     private AudioFocusRequest audioFocusRequest;
     // Transient focus is held only while a call is on (requested on entering the call,
@@ -74,8 +77,9 @@ final class GameLifecycle {
         @Override
         public void run() {
             if (audioManager == null) return;
-            onCallMode(audioManager.getMode());
-            mainHandler.postDelayed(this, 1000);
+            int mode = audioManager.getMode();
+            onCallMode(mode);
+            mainHandler.postDelayed(this, MicOnlySession.callPollMs(mode));
         }
     };
 
@@ -416,7 +420,12 @@ final class GameLifecycle {
         } else {
             mainHandler.post(callPoll);
         }
-        onCallMode(audioManager.getMode());
+        int mode = audioManager.getMode();
+        // Ringing hides the call that the old screen knows of and that still goes on.
+        if (mode == AudioManager.MODE_RINGTONE && replaced != null && replaced != this && replaced.inCall) {
+            mode = replaced.phoneCall ? AudioManager.MODE_IN_CALL : AudioManager.MODE_IN_COMMUNICATION;
+        }
+        onCallMode(mode);
         // The old screen may have silenced the engine for a call that is over. It no longer gives the sound back, and
         // before Android 10 nothing tells this one that it is in front.
         if (replaced != null) applyAudioFrontState(replaced.lastInFront);
@@ -509,16 +518,16 @@ final class GameLifecycle {
      * Undoes the call's microphone mute, only when it is still the state on the connection.
      * If the user unmuted during the call (the state no longer equals the call-imposed
      * mute), their toggle stands: nothing is set again (re-setting false would also
-     * restart microphone capture needlessly). Limitation: a user who toggles twice
-     * during the call and ends muted again is indistinguishable from the call's own
-     * mute, so the restore still unmutes; a mute the user set before the call never
-     * sets {@code mutedMicForCall} and is never undone. Nor is that of a controller the
+     * restart microphone capture needlessly). If they muted it again after that, it
+     * stays muted. A mute the user set before the call never sets
+     * {@code mutedMicForCall} and is never undone. Nor is that of a controller the
      * PC muted and that left during the call.
      */
     private void restoreMicAfterCall() {
         if (!mutedMicForCall) return;
         mutedMicForCall = false;
-        if (game.conn != null && game.conn.isMicrophoneMuted() && !game.conn.controllerLeftMuted()) {
+        if (game.conn != null && game.conn.isMicrophoneMuted() && game.conn.microphoneMutes() == callMute
+                && !game.conn.controllerLeftMuted()) {
             game.conn.setMicrophoneMuted(false);
         }
     }
@@ -529,7 +538,8 @@ final class GameLifecycle {
      * the user's and stay. A controller the PC muted stays muted, also when it did so in the call.
      */
     boolean microphoneMutedForReconnect() {
-        return mutedMicForCall ? game.conn.isMicrophoneMutedByController() : game.conn.isMicrophoneMutedForReconnect();
+        return mutedMicForCall && game.conn.microphoneMutes() == callMute
+                ? game.conn.isMicrophoneMutedByController() : game.conn.isMicrophoneMutedForReconnect();
     }
 
     // On the main thread (mode listener executor, or the poll above).
@@ -586,6 +596,7 @@ final class GameLifecycle {
         if (game.conn == null || game.conn.isMicrophoneMuted()) return;
         game.conn.setMicrophoneMuted(true);
         mutedMicForCall = true;
+        callMute = game.conn.microphoneMutes();
     }
 
     /**

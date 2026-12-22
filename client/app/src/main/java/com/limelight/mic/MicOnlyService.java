@@ -70,8 +70,6 @@ public class MicOnlyService extends Service {
     private static final String CHANNEL = "mic_only";
     private static final int NOTIFICATION = 0x4d49;
     private static final int ENDED_NOTIFICATION = 0x4d4a;
-    // Below Android 12, which has no mode listener: how often the call state is looked at.
-    private static final long CALL_POLL_MS = 1000;
     // How often an unavailable microphone (another app holds it) is tried again, and how long a try has to fail.
     private static final long MIC_RETRY_MS = 5000;
     private static final long MIC_CONFIRM_MS = 2000;
@@ -92,8 +90,9 @@ public class MicOnlyService extends Service {
     private final Runnable callPoll = new Runnable() {
         @Override
         public void run() {
-            modeChanged(audio.getMode());
-            main.postDelayed(this, CALL_POLL_MS);
+            int mode = audio.getMode();
+            modeChanged(mode);
+            main.postDelayed(this, MicOnlySession.callPollMs(mode));
         }
     };
     private final Runnable micRetry = this::retryMicrophone;
@@ -320,13 +319,13 @@ public class MicOnlyService extends Service {
             audio.addOnModeChangedListener(ContextCompat.getMainExecutor(this), modeListener);
             modeChanged(audio.getMode());
         } else {
-            main.post(callPoll);
+            callPoll.run();
         }
     }
 
     // On the main thread.
     private void modeChanged(int mode) {
-        if (session == null || !session.call(MicOnlySession.isCall(mode))) return;
+        if (session == null || !session.audioMode(mode)) return;
         LimeLog.info("Microphone only: " + (session.muted() ? "paused for a call" : "the call ended, sending again"));
         applyMute();
         showPhase();
@@ -405,10 +404,9 @@ public class MicOnlyService extends Service {
         }, BUSY_POLL_MS, BUSY_POLL_MS, TimeUnit.MILLISECONDS);
     }
 
+    // While connecting too: the microphone starts with the connection, before connectionStarted gets here.
     private void applyMute() {
-        if (connection != null && session.phase() != MicOnlySession.Phase.CONNECTING) {
-            connection.setMicrophoneMuted(session.muted());
-        }
+        if (connection != null) connection.setMicrophoneMuted(session.muted());
     }
 
     private void showPhase() {
