@@ -997,7 +997,7 @@ fn no_text_is_left_in_the_ui_code() {
 
 /// What the webOS app says without a translation: the statistics' labels, as in the desktop's
 /// overlay, the name the TV pairs with, and details of the TV's libraries.
-const TV_IN_ENGLISH: [&str; 11] = [
+const TV_IN_ENGLISH: [&str; 13] = [
     "TV buffer",
     "Round trip",
     "PC encode",
@@ -1009,6 +1009,8 @@ const TV_IN_ENGLISH: [&str; 11] = [
     "NDL stayed in {other:?} after requesting PCM fallback",
     "SDL is shutting down",
     "SDL2 lacks {}: {e}",
+    "SDL audio could not start: {}",
+    "SDL audio device could not open: {}",
 ];
 
 /// `line: text` for every literal that reads like a sentence or a label (a capital first, more
