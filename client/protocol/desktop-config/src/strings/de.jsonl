@@ -3020,3 +3020,4 @@
 ["This QR code is not a pairing code from a PC.", "Dieser QR-Code ist kein Kopplungscode eines PCs."]
 ["The camera could not start. Type the PC’s address instead.", "Die Kamera konnte nicht starten. Gib stattdessen die Adresse des PCs ein."]
 ["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "„Hier fortsetzen“ holt das Spiel auf dieses Gerät und beendet den Stream auf {0}. „Beitreten“ zeigt es auf beiden Geräten; eventuell musst du auf {0} erst reingelassen werden."]
+["Share", "Teilen"]

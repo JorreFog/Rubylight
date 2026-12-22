@@ -1195,6 +1195,8 @@ pub struct OpenDvrClips {
     pub error: Option<String>,
     pub action_error: Option<String>,
     pub done: Option<String>,
+    /// The clip `done` tells of, when it was saved on this device.
+    pub saved: Option<std::path::PathBuf>,
     sender: std::sync::mpsc::Sender<ClipAnswer>,
     answers: std::sync::mpsc::Receiver<ClipAnswer>,
 }
@@ -1235,6 +1237,7 @@ impl DvrClips {
             error: None,
             action_error: None,
             done: None,
+            saved: None,
             sender,
             answers,
         });
@@ -1335,6 +1338,7 @@ impl DvrClips {
         });
         open.action_error = None;
         open.done = None;
+        open.saved = None;
         let (source, sender, waker) =
             (open.source.clone(), open.sender.clone(), open.waker.clone());
         if let Err(e) = std::thread::Builder::new()
@@ -1366,6 +1370,7 @@ impl DvrClips {
         open.deleting_id = Some(id.clone());
         open.action_error = None;
         open.done = None;
+        open.saved = None;
         let (source, sender, waker) =
             (open.source.clone(), open.sender.clone(), open.waker.clone());
         if let Err(e) = std::thread::Builder::new()
@@ -1436,8 +1441,12 @@ impl DvrClips {
                     }
                     match result {
                         Ok((saved_path, _)) => {
-                            let msg = trf(en("Saved clip to {}"), &[&saved_path.display()]);
+                            let msg = trf(
+                                en("Saved clip to {}"),
+                                &[&nightjar_desktop_config::shown_path(&saved_path)],
+                            );
                             open.done = Some(msg.clone());
+                            open.saved = Some(saved_path);
                             open.action_error = None;
                             toast = Some(msg);
                         }
@@ -1654,6 +1663,10 @@ mod tests {
         }
         assert!(save_toast.is_some());
         assert_eq!(src.downloaded.lock().unwrap().len(), 1);
+        assert_eq!(
+            browser.state_for(7).unwrap().saved,
+            Some(src.downloaded.lock().unwrap()[0].1.clone())
+        );
 
         browser.delete_clip(7, clip.id.clone());
         let mut del_toast = None;
@@ -1666,6 +1679,10 @@ mod tests {
         }
         assert!(del_toast.is_some());
         assert!(browser.state_for(7).unwrap().clips.is_empty());
+        assert!(
+            browser.state_for(7).unwrap().saved.is_none(),
+            "no Share beside \"Clip deleted.\""
+        );
         assert_eq!(src.deleted.lock().unwrap().as_slice(), &[clip.id]);
 
         // Leaving Host Details closes the browser cleanly.

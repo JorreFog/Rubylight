@@ -3020,3 +3020,4 @@
 ["This QR code is not a pairing code from a PC.", "この QR コードは PC のペアリングコードではありません。"]
 ["The camera could not start. Type the PC’s address instead.", "カメラを開始できませんでした。代わりに PC のアドレスを入力してください。"]
 ["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "「ここで続ける」を選ぶと、ゲームがこのデバイスに移り、{0} の配信は終了します。「参加」を選ぶと両方のデバイスに表示されます。先に {0} で参加の許可が必要な場合があります。"]
+["Share", "共有"]

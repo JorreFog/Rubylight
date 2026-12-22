@@ -1159,6 +1159,12 @@ impl Launcher {
         if let Some(done) = &open.done {
             ui.label(RichText::new(done).color(ON_SURFACE));
         }
+        // iPhone and iPad: on to Photos, a message or another app.
+        if let Some(saved) = open.saved.as_ref().filter(|_| self.ios)
+            && quiet_button(ui, "Share").clicked()
+        {
+            commands.push(Command::ShareFile(saved.clone()));
+        }
         ui.add_space(6.0);
         if !open.loading && open.error.is_none() && open.clips.is_empty() {
             ui.label(

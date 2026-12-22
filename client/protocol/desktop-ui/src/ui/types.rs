@@ -306,6 +306,8 @@ pub enum Command {
     OpenFiles(u64),
     /// Show the system's file dialog for files to send from the open Files page.
     ChooseFiles,
+    /// iPhone and iPad: offer a file saved here to other apps (the system's share sheet).
+    ShareFile(std::path::PathBuf),
     /// The PIN screen let a start through (or unlocked the app): the start that waited goes on.
     PinPassed,
     /// The PIN screen for a stream start was cancelled: the start that waited is dropped.

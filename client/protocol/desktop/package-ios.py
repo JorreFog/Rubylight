@@ -237,6 +237,10 @@ def build_info_plist(
         "NSCameraUsageDescription": (
             "Scan QR pairing and guest invite codes from your Rubylight host."
         ),
+        # The share sheet's Save Video and Save Image end the app without it.
+        "NSPhotoLibraryAddUsageDescription": (
+            "Save clips you share from Nightjar to your photo library."
+        ),
         "UIFileSharingEnabled": True,
         "LSSupportsOpeningDocumentsInPlace": True,
         "CFBundleURLTypes": [

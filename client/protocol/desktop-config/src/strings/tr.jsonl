@@ -3020,3 +3020,4 @@
 ["This QR code is not a pairing code from a PC.", "Bu QR kodu bir bilgisayarın eşleştirme kodu değildir."]
 ["The camera could not start. Type the PC’s address instead.", "Kamera başlatılamadı. Bunun yerine bilgisayarın adresini yazın."]
 ["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "“Burada devam et” oyunu bu cihaza taşır ve {0} üzerindeki yayını bitirir. “Katıl” oyunu iki cihazda da gösterir; önce {0} üzerinden içeri alınman gerekebilir."]
+["Share", "Paylaş"]

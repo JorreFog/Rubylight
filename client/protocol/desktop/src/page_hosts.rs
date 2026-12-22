@@ -237,21 +237,34 @@ pub fn start_folders(
 }
 
 /// Destination folder for saved DVR clips: OS Videos/`Nightjar Clips` (falling back to Downloads
-/// when a headless environment exposes no Videos directory).
+/// when a headless environment exposes no Videos directory), or on iPhone and iPad `Clips` in
+/// Nightjar's folder of the Files app.
 pub fn clips_output_dir() -> Result<PathBuf, String> {
-    let base = directories::UserDirs::new()
-        .and_then(|dirs| dirs.video_dir().map(Path::to_path_buf))
-        .or_else(|| {
-            directories::UserDirs::new().and_then(|dirs| dirs.download_dir().map(Path::to_path_buf))
-        })
-        .or_else(nightjar_desktop_config::downloads_dir)
-        .ok_or_else(|| {
-            tr(nightjar_desktop_config::strings::en(
-                "This system names no Videos folder, so clips cannot be saved.",
-            ))
-            .to_owned()
-        })?;
-    Ok(base.join("Nightjar Clips"))
+    let user = directories::UserDirs::new();
+    clips_folder(
+        cfg!(target_os = "ios"),
+        user.as_ref().and_then(|dirs| {
+            dirs.video_dir()
+                .or_else(|| dirs.download_dir())
+                .map(Path::to_path_buf)
+        }),
+        nightjar_desktop_config::downloads_dir(),
+    )
+    .ok_or_else(|| {
+        tr(nightjar_desktop_config::strings::en(
+            "This system names no Videos folder, so clips cannot be saved.",
+        ))
+        .to_owned()
+    })
+}
+
+/// `user`: the user's Videos or Downloads. An iOS app has neither, though `directories` names
+/// folders beside the app's own, where iOS lets nothing be made.
+fn clips_folder(ios: bool, user: Option<PathBuf>, downloads: Option<PathBuf>) -> Option<PathBuf> {
+    if ios {
+        return downloads.map(|folder| folder.join("Clips"));
+    }
+    user.or(downloads).map(|base| base.join("Nightjar Clips"))
 }
 
 /// Command::DvrClips: opens the Host Details Clips browser for `host`, reporting why if it cannot.
@@ -415,6 +428,25 @@ mod tests {
     use std::time::{Duration, Instant};
 
     use crate::hosts::{Hosts, Reach};
+
+    #[test]
+    fn an_ios_clip_goes_where_the_files_app_shows_it() {
+        let folder = |name: &str| Some(PathBuf::from(name));
+        assert_eq!(
+            clips_folder(true, folder("Movies"), folder("Documents")),
+            Some(PathBuf::from("Documents").join("Clips")),
+            "the app may not make a Movies folder beside its own"
+        );
+        assert_eq!(
+            clips_folder(false, folder("Videos"), folder("Downloads")),
+            Some(PathBuf::from("Videos").join("Nightjar Clips"))
+        );
+        assert_eq!(
+            clips_folder(false, None, folder("Downloads")),
+            Some(PathBuf::from("Downloads").join("Nightjar Clips"))
+        );
+        assert_eq!(clips_folder(false, None, None), None);
+    }
 
     struct FakeProbe {
         answer: Mutex<Option<Result<RemoteCheck, Error>>>,

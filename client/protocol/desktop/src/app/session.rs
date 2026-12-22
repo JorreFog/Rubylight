@@ -1452,7 +1452,10 @@ impl App {
         // present thread on the PNG compression.
         for result in sdl::take_screenshot_results() {
             match result {
-                Ok(path) => streaming.show_toast(trf("Saved to {}", &[&path.display()])),
+                Ok(path) => streaming.show_toast(trf(
+                    "Saved to {}",
+                    &[&nightjar_desktop_config::shown_path(&path)],
+                )),
                 Err(error) => {
                     eprintln!("nightjar: screenshot failed: {error}");
                     streaming.show_toast(trf("Screenshot failed: {}", &[&error]));

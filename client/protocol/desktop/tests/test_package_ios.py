@@ -88,6 +88,8 @@ class IosPackagingTests(unittest.TestCase):
         verify_ios_bundle.check_info_plist(dev, platform="device")
         self.assertEqual(dev["CFBundleSupportedPlatforms"], ["iPhoneOS"])
         self.assertEqual(dev["UIDeviceFamily"], [1, 2])
+        # iOS ends an app without this text when Save Video is chosen in its share sheet.
+        self.assertTrue(dev["NSPhotoLibraryAddUsageDescription"])
 
         sim = package_ios.build_info_plist("7.5.1-rc.1", "16.0", simulator=True)
         verify_ios_bundle.check_info_plist(sim, platform="simulator")

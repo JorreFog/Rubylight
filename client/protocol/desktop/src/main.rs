@@ -534,6 +534,17 @@ fn main() {
     ios_main::enter();
 }
 
+/// `screenshots` beside the settings, or on iPhone and iPad, where nobody can open that folder,
+/// `Screenshots` in Nightjar's folder of the Files app.
+fn default_screenshot_dir(store: &Store) -> PathBuf {
+    config::downloads_dir()
+        .filter(|_| cfg!(target_os = "ios"))
+        .map_or_else(
+            || store.dir().join("screenshots"),
+            |folder| folder.join("Screenshots"),
+        )
+}
+
 #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
 fn main() {
     // Before any thread starts and anything loads Vulkan: the loader sees the bundled driver only.
@@ -1077,7 +1088,7 @@ fn init_app_inner(
     };
     let screenshot_dir = std::env::var_os("NIGHTJAR_SCREENSHOT_DIR")
         .map(PathBuf::from)
-        .unwrap_or_else(|| store.dir().join("screenshots"));
+        .unwrap_or_else(|| default_screenshot_dir(&store));
     let mut pads = Gamepads::default();
     pads.mappings = mappings;
     pads.configure(&settings);

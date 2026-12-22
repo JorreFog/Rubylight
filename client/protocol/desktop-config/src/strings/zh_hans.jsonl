@@ -3020,3 +3020,4 @@
 ["This QR code is not a pairing code from a PC.", "此 QR 码不是电脑的配对码。"]
 ["The camera could not start. Type the PC’s address instead.", "相机无法启动。请改为输入电脑的地址。"]
 ["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "“在此继续”会将游戏转到此设备，并结束 {0} 上的串流。选择“加入”会在两台设备上同时显示游戏，可能需要先在 {0} 上允许你加入。"]
+["Share", "分享"]

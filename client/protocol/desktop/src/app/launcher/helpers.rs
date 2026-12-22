@@ -185,7 +185,10 @@ pub(crate) fn apply_screenshot_results(
         match result {
             Ok(path) => {
                 eprintln!("nightjar: screenshot {}", path.display());
-                toast(trf("Saved to {}", &[&path.display()]));
+                toast(trf(
+                    "Saved to {}",
+                    &[&nightjar_desktop_config::shown_path(&path)],
+                ));
             }
             Err(error) => {
                 eprintln!("nightjar: screenshot failed: {error}");

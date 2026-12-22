@@ -28,6 +28,7 @@ REQUIRED_INFO_KEYS = COMMON_KEYS + (
     "UIApplicationSupportsIndirectInputEvents",
     "NSMicrophoneUsageDescription",
     "NSCameraUsageDescription",
+    "NSPhotoLibraryAddUsageDescription",
 )
 TVOS_KEYS = COMMON_KEYS + ("DTPlatformName", "DTPlatformVersion", "DTSDKName", "DTSDKBuild")
 

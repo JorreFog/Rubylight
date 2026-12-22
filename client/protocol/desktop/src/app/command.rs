@@ -848,6 +848,12 @@ Redacted logs, oldest line first; addresses, PC names, user folders, PINs and cr
                     .files
                     .choose(|done| sdl::choose_files(window, done));
             }
+            Command::ShareFile(path) => {
+                let window = crate::ios_bridge::uikit_window(self.window);
+                if !crate::ios_bridge::share_file(window, &path) {
+                    eprintln!("nightjar: no share sheet for {}", path.display());
+                }
+            }
             Command::OpenWebUi(url) => {
                 if let Some((title, body)) = host_page::open_web_ui(&url, sdl::open_url) {
                     self.launcher.message(title, body);
