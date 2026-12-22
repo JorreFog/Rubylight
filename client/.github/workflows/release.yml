@@ -2144,18 +2144,6 @@ jobs:
         run: |
           set -euo pipefail
           mkdir out
-          if [[ $WINDOWS_SIGNED == true ]]; then
-            DESKTOP_SIGNING="the Windows installers and nightjar.exe are signed by Ramazan Kara (Certum open-source code signing certificate), and the bundled Windows DLLs are also signed; the other packages (Linux .deb, .rpm, AppImage, Flatpak and tar.gz; macOS universal .dmg and iOS/iPadOS and Apple TV .ipa with an ad-hoc signature, not notarized; LG webOS .ipk; Decky plugin ZIP) are not signed."
-          else
-            DESKTOP_SIGNING="the desktop, iOS/iPadOS and TV packages (Windows installer and zip; Linux .deb, .rpm, AppImage, Flatpak and tar.gz; macOS universal .dmg and iOS/iPadOS and Apple TV .ipa with an ad-hoc signature, not notarized; LG webOS .ipk; Decky plugin ZIP) are not signed."
-          fi
-          SIGNING_NOTE="The APKs are signed by CI with the Nightjar release key; $DESKTOP_SIGNING SHA-256 hashes of everything are in SHA256SUMS-$VERSION.txt."
-          VERSION_CODE=$(sed -n 's/^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*\([0-9][0-9]*\).*/\1/p' app/build.gradle | head -n 1 || true)
-          python3 scripts/extract_release_notes.py \
-            --version "$VERSION" \
-            --version-code "$VERSION_CODE" \
-            --signing-note "$SIGNING_NOTE" \
-            --out release-notes.md
           cp desktop/nightjar-desktop-* android/* webos/*.ipk flatpak-meta/nightjar.flatpakref out/
           ipa="ios/nightjar-ios-${VERSION}-arm64.ipa"
           if [[ -s "$ipa" ]]; then
@@ -2170,6 +2158,31 @@ jobs:
             cp "$ipk" out/
             cp webos44-meta/manifest.json out/com.butterpollo.nightjar.manifest.json
           fi
+          # Name only what this release has: its optional packages can be missing.
+          apple=() others=("Linux .deb, .rpm, AppImage, Flatpak and tar.gz")
+          if [[ -s "out/nightjar-desktop-${VERSION}-macos-universal.dmg" ]]; then apple+=("macOS universal .dmg"); fi
+          if [[ -s "out/nightjar-ios-${VERSION}-arm64.ipa" ]]; then apple+=("iOS/iPadOS .ipa"); fi
+          if [[ -s "out/nightjar-tvos-${VERSION}-arm64.ipa" ]]; then apple+=("Apple TV .ipa"); fi
+          if [[ ${#apple[@]} -gt 0 ]]; then
+            printf -v list '%s, ' "${apple[@]}"
+            others+=("${list%, } with an ad-hoc signature, not notarized")
+          fi
+          others+=("LG webOS .ipk")
+          if [[ -s out/nightjar-decky.zip ]]; then others+=("Decky plugin ZIP"); fi
+          printf -v list '%s; ' "${others[@]}"
+          if [[ $WINDOWS_SIGNED == true ]]; then
+            DESKTOP_SIGNING="the Windows installers and nightjar.exe are signed by Ramazan Kara (Certum open-source code signing certificate), and the bundled Windows DLLs are also signed; the other packages (${list%; }) are not signed."
+          else
+            # scripts/sign-windows-release.ps1 looks for this beginning.
+            DESKTOP_SIGNING="the desktop, iOS/iPadOS and TV packages (Windows installer and zip; ${list%; }) are not signed."
+          fi
+          SIGNING_NOTE="The APKs are signed by CI with the Nightjar release key; $DESKTOP_SIGNING SHA-256 hashes of everything are in SHA256SUMS-$VERSION.txt."
+          VERSION_CODE=$(sed -n 's/^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*\([0-9][0-9]*\).*/\1/p' app/build.gradle | head -n 1 || true)
+          python3 scripts/extract_release_notes.py \
+            --version "$VERSION" \
+            --version-code "$VERSION_CODE" \
+            --signing-note "$SIGNING_NOTE" \
+            --out release-notes.md
           (cd out && sha256sum nightjar-* nightjar.apk nightjar.flatpakref com.butterpollo.nightjar* >"SHA256SUMS-$VERSION.txt")
           flags=()
           if [[ $VERSION == *-* ]]; then flags+=(--prerelease --latest=false); fi

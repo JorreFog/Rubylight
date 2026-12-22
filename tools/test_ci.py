@@ -1642,7 +1642,6 @@ else ostree --repo="$repo" summary -u "${sign[@]}"; fi
         self.assertIn('"tvos-release"', preflight.split('optional_files = {', 1)[1].split('all_known_files =', 1)[0])
         runs = '\n'.join(s.get('run', '') for s in steps)
         self.assertIn('"tvos-release": ["tvos"]', runs)
-        self.assertEqual(runs.count('iOS/iPadOS and Apple TV .ipa with an ad-hoc signature'), 2)
         self.assertRegex(runs, r'\("tvos-release", "tvos", \[\n\s+f"nightjar-tvos-\{version\}-arm64\.ipa",\n\s+\], False\)')
         publish = next(s['run'] for s in steps if s.get('id') == 'publish')
         self.assertIn('ipa="tvos/nightjar-tvos-${VERSION}-arm64.ipa"', publish)
@@ -1691,7 +1690,6 @@ else ostree --repo="$repo" summary -u "${sign[@]}"; fi
         runs = '\n'.join(s.get('run', '') for s in steps)
         self.assertIn('"decky-release": ["decky-plugin"]', runs)
         self.assertIn('("decky-release", "decky-plugin", [', runs)
-        self.assertEqual(runs.count('LG webOS .ipk; Decky plugin ZIP) are not signed'), 2)
         # One fixed name: Decky users type releases/latest/download/nightjar-decky.zip.
         self.assertIn('cp decky-plugin/nightjar-decky.zip out/', next(s['run'] for s in steps if s.get('id') == 'publish'))
 
@@ -2053,6 +2051,50 @@ class NightjarAutomationScripts(unittest.TestCase):
             self.assertEqual(len(comments), 1)
             self.assertIn('<!-- device-results-bot -->', comments[0]['body'])
             self.assertIn('/actions/runs/777', comments[0]['body'])
+
+    @unittest.skipUnless(sys.platform == 'linux', "runs the publish step's own script")
+    def test_the_signing_note_names_only_files_the_release_has(self):
+        release = yaml.safe_load((ci.ROOT / 'client/.github/workflows/release.yml').read_text(encoding='utf-8'))
+        script = next(s['run'] for s in release['jobs']['release']['steps'] if s.get('id') == 'publish')
+        script = script.split('(cd out && sha256sum', 1)[0]
+        optional = {
+            'macOS universal .dmg': 'desktop/nightjar-desktop-9.9.9-macos-universal.dmg',
+            'iOS/iPadOS .ipa': 'ios/nightjar-ios-9.9.9-arm64.ipa',
+            'Apple TV .ipa': 'tvos/nightjar-tvos-9.9.9-arm64.ipa',
+            'Decky plugin ZIP': 'decky-plugin/nightjar-decky.zip',
+        }
+
+        def note(signed, *missing):
+            with tempfile.TemporaryDirectory() as td:
+                root = pathlib.Path(td)
+                files = ['desktop/nightjar-desktop-9.9.9-linux-x86_64.deb', 'android/nightjar.apk', 'webos/a_arm.ipk',
+                         'flatpak-meta/nightjar.flatpakref', 'nightjar-source.json', 'app/build.gradle']
+                for file in files + [path for name, path in optional.items() if name not in missing]:
+                    (root / file).parent.mkdir(parents=True, exist_ok=True)
+                    (root / file).write_text('x', encoding='utf-8')
+                stub = root / 'bin/python3'
+                stub.parent.mkdir()
+                stub.write_text('#!/bin/sh\nwhile [ "$1" != --signing-note ]; do shift; done\nprintf %s "$2" > note\n', encoding='utf-8')
+                stub.chmod(0o755)
+                subprocess.run(['bash', '--noprofile', '--norc', '-eo', 'pipefail', '-c', script], cwd=root, check=True,
+                               env={**os.environ, 'PATH': f'{stub.parent}:{os.environ["PATH"]}', 'VERSION': '9.9.9',
+                                    'WINDOWS_SIGNED': signed}, capture_output=True, text=True, timeout=30)
+                return (root / 'note').read_text(encoding='utf-8')
+
+        full = note('true')
+        self.assertIn('the other packages (Linux .deb, .rpm, AppImage, Flatpak and tar.gz; macOS universal .dmg, '
+                      'iOS/iPadOS .ipa, Apple TV .ipa with an ad-hoc signature, not notarized; LG webOS .ipk; '
+                      'Decky plugin ZIP) are not signed.', full)
+        self.assertIn('signed by Ramazan Kara (Certum', full)
+        for name in optional:
+            with self.subTest(missing=name):
+                text = note('true', name)
+                self.assertNotIn(name, text)
+                self.assertEqual([n for n in optional if n in text], [n for n in optional if n != name])
+        bare = note('false', *optional)
+        self.assertNotIn('ad-hoc', bare)
+        self.assertNotIn('Certum', bare)
+        self.assertIn('the desktop, iOS/iPadOS and TV packages (Windows installer and zip; Linux .deb, .rpm, AppImage, Flatpak and tar.gz; LG webOS .ipk) are not signed.', bare)
 
     def test_release_extracts_full_release_notes_with_play_fallback(self):
         release = yaml.safe_load((ci.ROOT / 'client/.github/workflows/release.yml').read_text(encoding='utf-8'))
