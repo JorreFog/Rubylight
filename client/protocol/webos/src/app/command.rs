@@ -469,6 +469,20 @@ impl<'a> App<'a> {
             | Command::WakeAddresses { .. } => {
                 self.apply_record_command(command);
             }
+            Command::RemoteCheck(id) => {
+                let waker = self.page_waker();
+                if let Some(host) = self.model.get(id) {
+                    let client = self.hosts.client(&host.record.unique_id);
+                    crate::pages::start_check(&mut self.launcher.remote, host, client, waker);
+                }
+            }
+            Command::Coop(id) => {
+                let waker = self.page_waker();
+                if let Some(host) = self.model.get(id) {
+                    let client = self.hosts.client(&host.record.unique_id);
+                    crate::pages::open_coop(&mut self.launcher.coop, host, client, waker);
+                }
+            }
             Command::PinAddress { host, address } => {
                 if let Some(uuid) = self.uuid_of(host) {
                     self.hosts.pin_address(&uuid, address.as_deref());
@@ -598,6 +612,14 @@ impl<'a> App<'a> {
             });
             self.dirty = true;
         }
+    }
+
+    /// Draws the open page again once its worker has an answer.
+    fn page_waker(&self) -> nightjar_desktop_config::hosts_types::Waker {
+        let tx = self.tx.clone();
+        std::sync::Arc::new(move || {
+            send_event(&tx, Event::PageAnswered);
+        })
     }
 
     pub(super) fn host_name(&self, id: u64) -> String {

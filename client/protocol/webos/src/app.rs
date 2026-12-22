@@ -120,6 +120,8 @@ pub enum Event {
     Bitrate { session_id: u64, result: Result<u32, String> },
     /// The host's launch curtain state (control message 0x5548).
     Curtain { session_id: u64, state: rubylight_protocol::launch_curtain::CurtainState },
+    /// A PC page's worker has an answer (`pages`), which the page takes in when it is drawn.
+    PageAnswered,
     /// A line to show from a worker.
     Toast(String),
     /// A change to the PC list that a worker or the host manager could not save.

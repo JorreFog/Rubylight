@@ -555,6 +555,7 @@ impl<'a> App<'a> {
                     self.dirty = true;
                 }
             }
+            Event::PageAnswered => self.dirty = true,
             Event::Toast(text) => self.toast(text),
             Event::SaveFailed { what, error } => self.save_failed(what, &error),
             Event::Guests { session_id, answer } => {
