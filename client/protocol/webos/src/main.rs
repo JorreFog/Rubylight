@@ -79,18 +79,24 @@ fn local_day(secs: u64) -> i64 {
 #[cfg(target_os = "linux")]
 fn register_platform_hooks() {
     nightjar_desktop_config::register_internet_hook(nightjar_core::internet::set_enabled);
-    nightjar_desktop_ui::platform_hooks::register(
-        nightjar_desktop_ui::platform_hooks::PlatformHooks {
-            pyrowave_probe: |_, _, _| {
-                let why = nightjar_desktop_config::strings::tr("PyroWave isn’t available on a TV");
-                Some(Err(why.to_owned()))
-            },
-            local_day,
-            copy_text: |_| false,
-            font_loader: Some((gfx::webos_system_fonts, gfx::is_usable_outline_face)),
-            ..nightjar_desktop_ui::platform_hooks::PlatformHooks::default()
+    nightjar_desktop_ui::platform_hooks::register(platform_hooks());
+}
+
+#[cfg(target_os = "linux")]
+fn platform_hooks() -> nightjar_desktop_ui::platform_hooks::PlatformHooks {
+    nightjar_desktop_ui::platform_hooks::PlatformHooks {
+        pyrowave_probe: |_, _, _| {
+            let why = nightjar_desktop_config::strings::tr("PyroWave isn’t available on a TV");
+            Some(Err(why.to_owned()))
         },
-    );
+        local_day,
+        copy_text: |_| false,
+        font_loader: Some((gfx::webos_system_fonts, gfx::is_usable_outline_face)),
+        // Homebrew Channel updates the app, from the repository added for this TV's webOS: a
+        // release has two packages under one app ID, and Nightjar offers neither.
+        self_update_checks: || false,
+        ..nightjar_desktop_ui::platform_hooks::PlatformHooks::default()
+    }
 }
 
 #[cfg(target_os = "linux")]
@@ -253,4 +259,12 @@ fn run() -> i32 {
     unsafe { (sdl.quit)() };
     log::flush();
     0
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod tests {
+    #[test]
+    fn the_tv_app_offers_no_package_of_its_own() {
+        assert!(!(super::platform_hooks().self_update_checks)());
+    }
 }
