@@ -3032,3 +3032,4 @@
 ["No new picture for {} s", "已有 {} 秒沒有新畫面"]
 ["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "沒有新畫面傳到此裝置。如果半分鐘後仍不動，請重新連線。如果經常發生，請用網路線連接電腦，並檢查它是否負載過高。"]
 ["Turn on controllers for this stream", "為此串流開啟控制器"]
+["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "此串流顯示的遊戲視窗在電腦上消失了。電腦正在等它恢復。如果沒有恢復，請在電腦上重新啟動遊戲，然後重新連線。"]

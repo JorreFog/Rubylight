@@ -309,4 +309,10 @@ fn the_streams_warnings_reach_its_player_as_problems_until_the_host_clears_them(
     warnings.clear("input_gamepad");
     warnings.clear("input_gamepad_driver");
     assert!(problems(&warnings.snapshot()).is_empty());
+    // A co-op player's stream shows one window, and waits while that is gone.
+    warnings.set(
+        "capture_window",
+        "The window closed; the stream waits for it to return",
+    );
+    assert_eq!(problems(&warnings.snapshot()), [HostProblem::WindowLost]);
 }

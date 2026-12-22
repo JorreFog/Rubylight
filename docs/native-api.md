@@ -969,6 +969,7 @@ The caller's stream is the one its device plays or watches; without one, `sessio
 | --- | --- |
 | `picture_stopped` | The capture or the encoder failed and is being restarted |
 | `display_lost` | The display the stream shows went away |
+| `window_lost` | The game window the stream shows went away (a co-op player's stream) |
 | `sound_stopped` | The audio worker ended; only a new stream brings sound back |
 | `sound_unavailable` | The host cannot capture its sound, sends silence and retries |
 | `sound_not_connected` | The client's audio ping never reached the host |

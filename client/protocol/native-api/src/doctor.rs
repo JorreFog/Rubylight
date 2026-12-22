@@ -60,6 +60,8 @@ pub enum HostProblem {
     PictureStopped,
     /// The display the stream shows went away; the host waits for it.
     DisplayLost,
+    /// The game window the stream shows went away; the host waits for it.
+    WindowLost,
     /// The audio worker ended: silence until the device reconnects.
     SoundStopped,
     /// The host cannot capture its sound, sends silence and retries.

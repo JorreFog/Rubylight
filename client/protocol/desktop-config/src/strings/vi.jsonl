@@ -3032,3 +3032,4 @@
 ["No new picture for {} s", "Không có hình ảnh mới trong {} giây"]
 ["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "Không có hình ảnh mới nào đến thiết bị này. Nếu sau nửa phút hình vẫn không chuyển động, hãy kết nối lại. Nếu việc này xảy ra thường xuyên, hãy nối PC bằng cáp và kiểm tra xem PC có quá tải không."]
 ["Turn on controllers for this stream", "Bật tay cầm cho luồng này"]
+["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "Cửa sổ trò chơi mà luồng này hiển thị đã biến mất trên PC. PC đang chờ cửa sổ trở lại. Nếu không thấy, hãy khởi động lại trò chơi trên PC rồi kết nối lại."]

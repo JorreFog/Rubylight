@@ -39,7 +39,9 @@ enum Part {
 
 fn part(problem: HostProblem) -> Option<Part> {
     Some(match problem {
-        HostProblem::PictureStopped | HostProblem::DisplayLost => Part::Picture,
+        HostProblem::PictureStopped | HostProblem::DisplayLost | HostProblem::WindowLost => {
+            Part::Picture
+        }
         HostProblem::SoundStopped
         | HostProblem::SoundUnavailable
         | HostProblem::SoundNotConnected => Part::Sound,
@@ -82,6 +84,7 @@ pub fn key(problem: HostProblem) -> &'static str {
     match problem {
         HostProblem::PictureStopped => "picture_stopped",
         HostProblem::DisplayLost => "display_lost",
+        HostProblem::WindowLost => "window_lost",
         HostProblem::SoundStopped => "sound_stopped",
         HostProblem::SoundUnavailable => "sound_unavailable",
         HostProblem::SoundNotConnected => "sound_not_connected",
@@ -181,6 +184,7 @@ mod tests {
         for problem in [
             PictureStopped,
             DisplayLost,
+            WindowLost,
             SoundStopped,
             SoundUnavailable,
             SoundNotConnected,

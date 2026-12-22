@@ -220,6 +220,9 @@ pub fn problem(problem: HostProblem) -> Option<&'static str> {
         HostProblem::DisplayLost => tr(
             "The screen this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, reconnect.",
         ),
+        HostProblem::WindowLost => tr(
+            "The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.",
+        ),
         HostProblem::SoundStopped => tr("The PC stopped sending sound. Reconnect to get it back."),
         HostProblem::SoundUnavailable => tr(
             "The PC can’t pick up its sound right now, so the stream is silent. It keeps trying. If the sound stays away, check the sound output on the PC and reconnect.",

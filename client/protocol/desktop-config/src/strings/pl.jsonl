@@ -3032,3 +3032,4 @@
 ["No new picture for {} s", "Brak nowego obrazu od {} s"]
 ["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "Do tego urządzenia nie dociera nowy obraz. Jeśli po pół minuty nie ruszy, połącz się ponownie. Jeśli zdarza się to często, podłącz komputer kablem i sprawdź, czy nie jest przeciążony."]
 ["Turn on controllers for this stream", "Włącz kontrolery dla tej transmisji"]
+["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "Okno gry pokazywane w tej transmisji zniknęło na komputerze. Komputer czeka na jego powrót. Jeśli nie wróci, uruchom grę ponownie na komputerze i połącz się ponownie."]

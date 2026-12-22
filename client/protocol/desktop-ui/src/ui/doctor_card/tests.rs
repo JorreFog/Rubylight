@@ -140,9 +140,10 @@ fn verdicts() -> Vec<UpscalerVerdict> {
     verdicts
 }
 
-const PROBLEMS: [HostProblem; 10] = [
+const PROBLEMS: [HostProblem; 11] = [
     HostProblem::PictureStopped,
     HostProblem::DisplayLost,
+    HostProblem::WindowLost,
     HostProblem::SoundStopped,
     HostProblem::SoundUnavailable,
     HostProblem::SoundNotConnected,

@@ -24,6 +24,7 @@ const PROBLEMS: &[(&str, HostProblem)] = &[
     ("encoder_recovery", HostProblem::PictureStopped),
     ("gpu_recovery", HostProblem::PictureStopped),
     ("capture_display", HostProblem::DisplayLost),
+    ("capture_window", HostProblem::WindowLost),
     ("audio_stopped", HostProblem::SoundStopped),
     ("audio_capture", HostProblem::SoundUnavailable),
     ("audio_game_only", HostProblem::SoundUnavailable),
