@@ -205,12 +205,12 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
             this.earlierStream = earlierStream;
         }
 
-        /** Whether Android's own low-latency flag went with them; records up to 8.0.1 kept it. */
+        /** Whether Android's own low-latency flag went with them; a decoder that lost only its vendor keys keeps it. */
         boolean withAndroidFlag() { return keys.contains(VendorKeyHangs.ANDROID_FLAG); }
         /** What the log calls them. */
         String kind() { return kind(keys); }
         static String kind(List<String> keys) {
-            return keys.size() == 1 && keys.contains(VendorKeyHangs.ANDROID_FLAG) ? "low-latency keys" : "vendor low-latency keys";
+            return keys.contains(VendorKeyHangs.ANDROID_FLAG) ? "low-latency keys" : "vendor low-latency keys";
         }
     }
 

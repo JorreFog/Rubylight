@@ -1101,7 +1101,7 @@
     <string name="controller_studio_rumble_visual_only">Tester la vibration (visuel seul)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Tester la vibration. La manette connectée ne prend pas en charge la vibration ; aperçu visuel uniquement.</string>
     <string name="full_range_vulkan_switched_mediatek">Le décodeur a ignoré la plage complète. Passage à Vulkan, ce qui désactive les clés faible latence MediaTek et peut ajouter du délai ; désactivez Plage de couleurs complète pour garder une faible latence.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Les clés faible latence du fabricant ont été ignorées après un blocage précédent de ce décodeur. Réinitialisez-les dans Paramètres &gt; Avancé &gt; Compatibilité pour réessayer.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">Les clés faible latence ont été désactivées pour ce décodeur, car il s’est bloqué avec elles. Réinitialisez-les dans Paramètres &gt; Avancé &gt; Compatibilité pour réessayer.</string>
     <string name="title_reset_vendor_key_hangs">Réessayer les clés faible latence du décodeur</string>
     <string name="summary_reset_vendor_key_hangs">Ignoré après un blocage précédent : %1$s. Sélectionnez pour effacer et réessayer au prochain flux.</string>
     <string name="toast_vendor_key_hangs_reset">Les clés faible latence du décodeur seront réessayées au prochain flux</string>

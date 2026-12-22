@@ -571,6 +571,11 @@ final class MediaCodecSession {
         return false;
     }
 
+    /** Whether the stream is AV1, also where a Dolby Vision decoder (profile 10) takes it under its own MIME type. */
+    boolean streamsAv1() {
+        return (r.videoFormat & MoonBridge.VIDEO_FORMAT_MASK_AV1) != 0;
+    }
+
     boolean prepareVendorLowLatency(MediaCodecInfo selectedDecoderInfo, String mimeType) {
         boolean vendorLowLatency = MediaCodecHelper.usesVendorLowLatency(true,
                 selectedDecoderInfo.getName(), r.wantVulkan);
@@ -588,7 +593,7 @@ final class MediaCodecSession {
         }
         lowLatencyKeysDecoder = decoderKey;
         int av1LowLatencyMode = r.prefs != null ? r.prefs.av1LowLatencyMode : PreferenceConfiguration.AV1_LOW_LATENCY_AUTO;
-        boolean av1 = "video/av01".equals(mimeType);
+        boolean av1 = streamsAv1();
         wantsAndroidLowLatency = !av1 || av1LowLatencyMode != PreferenceConfiguration.AV1_LOW_LATENCY_OFF;
         if (!wantsAndroidLowLatency) {
             vendorLowLatencyOffReason = "av1_off";

@@ -1105,7 +1105,7 @@
     <string name="controller_studio_rumble_visual_only">Testuj wibracje (tylko wizualnie)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Testuj wibracje. Podłączony kontroler nie obsługuje wibracji; odtwarzany jest tylko podgląd wizualny.</string>
     <string name="full_range_vulkan_switched_mediatek">Dekoder pominął pełny zakres. Przełączono na Vulkan, co wyłącza klucze niskiego opóźnienia MediaTek i może zwiększyć opóźnienie; wyłącz Pełny zakres kolorów, aby zachować niskie opóźnienie.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Klucze niskiego opóźnienia producenta zostały pominięte po wcześniejszym zawieszeniu tego dekodera. Zresetuj je w Ustawienia &gt; Zaawansowane &gt; Zgodność, aby spróbować ponownie.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">Klucze niskiego opóźnienia wyłączono dla tego dekodera, ponieważ się z nimi zawiesił. Zresetuj je w Ustawienia &gt; Zaawansowane &gt; Zgodność, aby spróbować ponownie.</string>
     <string name="title_reset_vendor_key_hangs">Ponów klucze niskiego opóźnienia dekodera</string>
     <string name="summary_reset_vendor_key_hangs">Pominięte po wcześniejszym zawieszeniu: %1$s. Wybierz, aby wyczyścić i spróbować ponownie w następnym strumieniu.</string>
     <string name="toast_vendor_key_hangs_reset">Klucze niskiego opóźnienia dekodera zostaną ponowione w następnym strumieniu</string>

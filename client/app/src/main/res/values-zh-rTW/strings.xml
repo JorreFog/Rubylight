@@ -1099,7 +1099,7 @@
     <string name="controller_studio_rumble_visual_only">測試震動（僅視覺）</string>
     <string name="controller_studio_rumble_unsupported_a11y">測試震動。目前連接的控制器不支援震動，僅播放視覺預覽。</string>
     <string name="full_range_vulkan_switched_mediatek">解碼器捨棄了全範圍色彩，已切換到 Vulkan，這會關閉 MediaTek 低延遲參數並可能增加延遲；關閉「全色彩範圍」可維持低延遲。</string>
-    <string name="vendor_keys_dropped_after_hang_notice">此解碼器先前發生過卡死，已略過廠商低延遲參數。可在設定 &gt; 進階 &gt; 相容性中重設以重試。</string>
+    <string name="vendor_keys_dropped_after_hang_notice">此解碼器曾因低延遲參數卡死，已為其關閉這些參數。可在設定 &gt; 進階 &gt; 相容性中重設以重試。</string>
     <string name="title_reset_vendor_key_hangs">重試解碼器低延遲參數</string>
     <string name="summary_reset_vendor_key_hangs">先前卡死後已略過：%1$s。選取以清除並在下次串流時重試。</string>
     <string name="toast_vendor_key_hangs_reset">將在下次串流時重試解碼器低延遲參數</string>

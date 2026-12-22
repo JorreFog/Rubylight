@@ -1101,7 +1101,7 @@
     <string name="controller_studio_rumble_visual_only">Vibration testen (nur visuell)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Vibration testen. Der verbundene Controller unterstützt keine Vibration; nur visuelle Vorschau.</string>
     <string name="full_range_vulkan_switched_mediatek">Decoder verwirft den vollen Farbbereich. Auf Vulkan gewechselt, was MediaTek-Low-Latency-Parameter abschaltet und die Latenz erhöhen kann; schalten Sie Voller Farbbereich aus, um niedrige Latenz zu behalten.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Hersteller-Low-Latency-Parameter wurden nach einem früheren Hänger dieses Decoders übersprungen. In Einstellungen &gt; Erweitert &gt; Kompatibilität zurücksetzen, um sie erneut zu testen.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">Low-Latency-Parameter wurden für diesen Decoder abgeschaltet, weil er damit hängen blieb. In Einstellungen &gt; Erweitert &gt; Kompatibilität zurücksetzen, um sie erneut zu testen.</string>
     <string name="title_reset_vendor_key_hangs">Decoder-Low-Latency-Parameter erneut testen</string>
     <string name="summary_reset_vendor_key_hangs">Nach früherem Hänger übersprungen: %1$s. Zum Zurücksetzen und erneuten Testen im nächsten Stream wählen.</string>
     <string name="toast_vendor_key_hangs_reset">Decoder-Low-Latency-Parameter werden beim nächsten Stream erneut getestet</string>

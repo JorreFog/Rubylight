@@ -1101,7 +1101,7 @@
     <string name="controller_studio_rumble_visual_only">Titreşimi test et (yalnızca görsel)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Titreşimi test et. Bağlı kumanda titreşimi desteklemiyor; yalnızca görsel önizleme oynatılır.</string>
     <string name="full_range_vulkan_switched_mediatek">Kod çözücü tam aralığı bıraktı. MediaTek düşük gecikme anahtarlarını kapatan ve gecikme ekleyebilen Vulkan\'a geçildi; düşük gecikmeyi korumak için Tam renk aralığını kapatın.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Bu kod çözücüdeki önceki bir donmadan sonra üretici düşük gecikme anahtarları atlandı. Yeniden denemek için Ayarlar &gt; Gelişmiş &gt; Uyumluluk bölümünden sıfırlayın.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">Bu kod çözücü düşük gecikme anahtarlarıyla takıldığı için bu anahtarlar kapatıldı. Yeniden denemek için Ayarlar &gt; Gelişmiş &gt; Uyumluluk bölümünden sıfırlayın.</string>
     <string name="title_reset_vendor_key_hangs">Kod çözücü düşük gecikme anahtarlarını yeniden dene</string>
     <string name="summary_reset_vendor_key_hangs">Önceki donmadan sonra atlandı: %1$s. Temizleyip sonraki akışta yeniden denemek için seçin.</string>
     <string name="toast_vendor_key_hangs_reset">Kod çözücü düşük gecikme anahtarları sonraki akışta yeniden denenecek</string>

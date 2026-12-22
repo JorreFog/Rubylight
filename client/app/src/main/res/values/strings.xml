@@ -1156,7 +1156,7 @@
     <string name="controller_studio_rumble_visual_only">Test rumble (visual only)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Test rumble. Connected controller does not support rumble; plays visual preview only.</string>
     <string name="full_range_vulkan_switched_mediatek">The decoder dropped full color range. Switched to Vulkan, which turns off MediaTek low-latency keys and can add delay; turn off Full color range to keep low latency.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Vendor low-latency keys were skipped after an earlier hang on this decoder. Reset them in Settings &gt; Advanced &gt; Compatibility to try again.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">Low-latency options were turned off for this decoder because it hung with them. Reset them in Settings &gt; Advanced &gt; Compatibility to try again.</string>
     <string name="title_reset_vendor_key_hangs">Retry decoder low-latency keys</string>
     <string name="summary_reset_vendor_key_hangs">Skipped after an earlier hang: %1$s. Select to clear and try again on the next stream.</string>
     <string name="toast_vendor_key_hangs_reset">Decoder low-latency keys will be retried on the next stream</string>

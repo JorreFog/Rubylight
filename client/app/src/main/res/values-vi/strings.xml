@@ -1099,7 +1099,7 @@
     <string name="controller_studio_rumble_visual_only">Thử rung (chỉ hiển thị)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Thử rung. Tay cầm đang kết nối không hỗ trợ rung; chỉ phát hiệu ứng xem trước.</string>
     <string name="full_range_vulkan_switched_mediatek">Bộ giải mã đã bỏ dải màu đầy đủ. Đã chuyển sang Vulkan, thao tác này tắt các khóa độ trễ thấp của MediaTek và có thể làm tăng độ trễ; hãy tắt Dải màu đầy đủ để giữ độ trễ thấp.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Đã bỏ qua các khóa độ trễ thấp của nhà sản xuất sau lần treo trước đó trên bộ giải mã này. Đặt lại trong Cài đặt &gt; Nâng cao &gt; Tương thích để thử lại.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">Đã tắt các khóa độ trễ thấp cho bộ giải mã này vì nó bị treo khi dùng chúng. Đặt lại trong Cài đặt &gt; Nâng cao &gt; Tương thích để thử lại.</string>
     <string name="title_reset_vendor_key_hangs">Thử lại khóa độ trễ thấp của bộ giải mã</string>
     <string name="summary_reset_vendor_key_hangs">Đã bỏ qua sau lần treo trước: %1$s. Chọn để xóa và thử lại trong luồng tiếp theo.</string>
     <string name="toast_vendor_key_hangs_reset">Khóa độ trễ thấp của bộ giải mã sẽ được thử lại trong luồng tiếp theo</string>

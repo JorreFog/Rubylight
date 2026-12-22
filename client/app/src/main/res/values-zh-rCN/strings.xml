@@ -1099,7 +1099,7 @@
     <string name="controller_studio_rumble_visual_only">测试震动（仅视觉）</string>
     <string name="controller_studio_rumble_unsupported_a11y">测试震动。当前连接的手柄不支持震动，仅播放视觉预览。</string>
     <string name="full_range_vulkan_switched_mediatek">解码器丢弃了全范围色彩，已切换到 Vulkan，这会关闭 MediaTek 低延迟参数并可能增加延迟；关闭“全色彩范围”可保持低延迟。</string>
-    <string name="vendor_keys_dropped_after_hang_notice">此解码器此前发生过卡死，已跳过厂商低延迟参数。可在设置 &gt; 高级 &gt; 兼容性中重置以重试。</string>
+    <string name="vendor_keys_dropped_after_hang_notice">此解码器曾因低延迟参数卡死，已为其关闭这些参数。可在设置 &gt; 高级 &gt; 兼容性中重置以重试。</string>
     <string name="title_reset_vendor_key_hangs">重试解码器低延迟参数</string>
     <string name="summary_reset_vendor_key_hangs">此前卡死后已跳过：%1$s。选择以清除并在下次串流时重试。</string>
     <string name="toast_vendor_key_hangs_reset">将在下次串流时重试解码器低延迟参数</string>

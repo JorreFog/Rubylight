@@ -767,7 +767,7 @@ final class MediaCodecRecovery {
 
     /**
      * The low-latency keys the configured decoder was asked for: the vendor's, and Android's own flag. A hang
-     * may come from either (nightjar#243: AV1 on an Amlogic box), so the setup after it does without both.
+     * may come from either (nightjar#243: AV1 on an Amlogic box).
      */
     private List<String> askedLowLatencyKeys() {
         List<String> keys = new ArrayList<>(r.lowLatencyKeysVendor);
@@ -785,10 +785,12 @@ final class MediaCodecRecovery {
         // Hung without its keys before it ran well: the keys were not all of it, nothing is recorded.
         // Cleared before the reset's frames and uptime change, which recordVendorKeyHang reads first.
         r.session.vendorKeyHangUnrecorded.set(false);
-        List<String> askedKeys = askedLowLatencyKeys();
         String decoder = r.session.lowLatencyKeysDecoder;
         MediaCodecDecoderRenderer.HungKeys earlier = decoder == null ? null : r.hungKeys.get(decoder);
-        // A record up to 8.0.1 left Android's flag on: hanging with that too, the decoder loses it now.
+        // The vendor keys are the likelier cause and go first, but AV1 loses Android's flag with them (nightjar#243).
+        boolean vendorKeysFirst = earlier == null && !r.lowLatencyKeysVendor.isEmpty() && !r.session.streamsAv1();
+        List<String> askedKeys = vendorKeysFirst ? new ArrayList<>(r.lowLatencyKeysVendor) : askedLowLatencyKeys();
+        // Set up without its vendor keys before, in this stream or an earlier one, it still had Android's flag to lose.
         boolean nothingLeft = earlier != null && (earlier.withAndroidFlag() || askedKeys.isEmpty());
         final int framesOut = r.numFramesOut;
         int decision = NightjarPolicyJni.decoderRecoveryOp(2, !askedKeys.isEmpty(), decoder != null,

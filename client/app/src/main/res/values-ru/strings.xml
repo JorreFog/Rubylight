@@ -1105,7 +1105,7 @@
     <string name="controller_studio_rumble_visual_only">Проверить вибрацию (только визуально)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Проверить вибрацию. Подключённый контроллер не поддерживает вибрацию; показывается только визуальный предпросмотр.</string>
     <string name="full_range_vulkan_switched_mediatek">Декодер отбросил полный диапазон. Включён Vulkan, который отключает ключи низкой задержки MediaTek и может добавить задержку; выключите Полный цветовой диапазон, чтобы сохранить низкую задержку.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Ключи низкой задержки производителя пропущены после предыдущего зависания этого декодера. Сбросьте их в Настройки &gt; Дополнительно &gt; Совместимость, чтобы попробовать снова.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">Ключи низкой задержки отключены для этого декодера, потому что он с ними завис. Сбросьте их в Настройки &gt; Дополнительно &gt; Совместимость, чтобы попробовать снова.</string>
     <string name="title_reset_vendor_key_hangs">Повторить ключи низкой задержки декодера</string>
     <string name="summary_reset_vendor_key_hangs">Пропущено после зависания: %1$s. Выберите, чтобы сбросить и повторить при следующем запуске.</string>
     <string name="toast_vendor_key_hangs_reset">Ключи низкой задержки декодера будут повторно применены при следующем запуске</string>

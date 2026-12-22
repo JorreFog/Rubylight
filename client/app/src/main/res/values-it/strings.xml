@@ -1101,7 +1101,7 @@
     <string name="controller_studio_rumble_visual_only">Prova vibrazione (solo visiva)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Prova vibrazione. Il controller connesso non supporta la vibrazione; solo anteprima visiva.</string>
     <string name="full_range_vulkan_switched_mediatek">Il decoder ha ignorato la gamma completa. Passaggio a Vulkan, che disattiva i parametri a bassa latenza MediaTek e può aumentare il ritardo; disattiva Gamma colori completa per mantenere bassa latenza.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">I parametri a bassa latenza del produttore sono stati saltati dopo un blocco precedente di questo decoder. Ripristinali in Impostazioni &gt; Avanzate &gt; Compatibilità per riprovare.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">I parametri a bassa latenza sono stati disattivati per questo decoder perché si è bloccato con essi. Ripristinali in Impostazioni &gt; Avanzate &gt; Compatibilità per riprovare.</string>
     <string name="title_reset_vendor_key_hangs">Riprova parametri bassa latenza decoder</string>
     <string name="summary_reset_vendor_key_hangs">Saltato dopo un blocco precedente: %1$s. Seleziona per cancellare e riprovare al prossimo stream.</string>
     <string name="toast_vendor_key_hangs_reset">I parametri a bassa latenza del decoder verranno riprovati al prossimo stream</string>

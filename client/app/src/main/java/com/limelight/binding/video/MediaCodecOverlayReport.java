@@ -513,7 +513,8 @@ final class MediaCodecOverlayReport {
                         " (configured for Vulkan rendering)");
             }
         } else if ("hang".equals(offReason) || (offReason == null && hung != null)) {
-            appendLine(out, "Vendor low-latency keys: off after an earlier hang on " + decoder +
+            appendLine(out, (hung != null && hung.withAndroidFlag() ? "Low-latency keys" : "Vendor low-latency keys") +
+                    ": off after an earlier hang on " + decoder +
                     (hung != null ? " (" + MediaCodecTelemetry.describeKeys(hung.keys) + ")" : "") +
                     " — reset in Settings > Advanced > Compatibility to retry");
         } else if ("setting".equals(offReason)) {

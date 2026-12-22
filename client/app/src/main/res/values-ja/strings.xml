@@ -1099,7 +1099,7 @@
     <string name="controller_studio_rumble_visual_only">振動をテスト（視覚のみ）</string>
     <string name="controller_studio_rumble_unsupported_a11y">振動をテスト。接続中のコントローラーは振動に非対応のため、視覚プレビューのみ再生します。</string>
     <string name="full_range_vulkan_switched_mediatek">デコーダーがフルレンジを適用しないため Vulkan に切り替えましたが、MediaTek の低遅延キーが無効になり遅延が増える場合があります。低遅延を保つには「フルカラーレンジ」をオフにしてください。</string>
-    <string name="vendor_keys_dropped_after_hang_notice">このデコーダーで以前ハングしたため、ベンダーの低遅延キーを省略しました。再試行するには設定 &gt; 詳細設定 &gt; 互換性でリセットしてください。</string>
+    <string name="vendor_keys_dropped_after_hang_notice">このデコーダーは低遅延キーを使うと停止したため、低遅延キーをオフにしました。再試行するには設定 &gt; 詳細設定 &gt; 互換性でリセットしてください。</string>
     <string name="title_reset_vendor_key_hangs">デコーダー低遅延キーを再試行</string>
     <string name="summary_reset_vendor_key_hangs">以前のハング後に省略: %1$s。選択するとクリアされ、次のストリームで再試行します。</string>
     <string name="toast_vendor_key_hangs_reset">次のストリームでデコーダー低遅延キーを再試行します</string>

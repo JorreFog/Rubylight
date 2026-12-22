@@ -1099,7 +1099,7 @@
     <string name="controller_studio_rumble_visual_only">진동 테스트(시각 효과만)</string>
     <string name="controller_studio_rumble_unsupported_a11y">진동 테스트. 연결된 컨트롤러가 진동을 지원하지 않아 시각 미리보기만 재생됩니다.</string>
     <string name="full_range_vulkan_switched_mediatek">디코더가 풀 레인지를 적용하지 않아 Vulkan으로 전환했지만, MediaTek 저지연 키가 꺼져 지연이 늘 수 있습니다. 낮은 지연을 유지하려면 전체 색상 범위를 끄세요.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">이 디코더에서 이전에 멈춤이 발생해 제조사 저지연 키를 건너뛰었습니다. 다시 시도하려면 설정 &gt; 고급 &gt; 호환성에서 초기화하세요.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">이 디코더가 저지연 키를 사용하다 멈춰서 저지연 키를 껐습니다. 다시 시도하려면 설정 &gt; 고급 &gt; 호환성에서 초기화하세요.</string>
     <string name="title_reset_vendor_key_hangs">디코더 저지연 키 다시 시도</string>
     <string name="summary_reset_vendor_key_hangs">이전 멈춤 후 건너뜀: %1$s. 선택하여 지우고 다음 스트림에서 다시 시도합니다.</string>
     <string name="toast_vendor_key_hangs_reset">다음 스트림에서 디코더 저지연 키를 다시 시도합니다</string>

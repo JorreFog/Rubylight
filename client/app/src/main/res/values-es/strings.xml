@@ -1101,7 +1101,7 @@
     <string name="controller_studio_rumble_visual_only">Probar vibración (solo visual)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Probar vibración. El mando conectado no admite vibración; solo vista previa visual.</string>
     <string name="full_range_vulkan_switched_mediatek">El decodificador descartó el rango completo. Cambiado a Vulkan, que desactiva las claves de baja latencia de MediaTek y puede añadir retraso; desactiva Rango de color completo para mantener baja latencia.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Las claves de baja latencia del fabricante se omitieron tras un bloqueo previo de este decodificador. Restablécelas en Ajustes &gt; Avanzado &gt; Compatibilidad para volver a probarlas.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">Las claves de baja latencia se desactivaron para este decodificador porque se bloqueó con ellas. Restablécelas en Ajustes &gt; Avanzado &gt; Compatibilidad para volver a probarlas.</string>
     <string name="title_reset_vendor_key_hangs">Reintentar claves de baja latencia del decodificador</string>
     <string name="summary_reset_vendor_key_hangs">Omitido tras un bloqueo previo: %1$s. Selecciona para borrar y volver a probar en la próxima transmisión.</string>
     <string name="toast_vendor_key_hangs_reset">Las claves de baja latencia del decodificador se volverán a probar en la próxima transmisión</string>

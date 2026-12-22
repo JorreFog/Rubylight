@@ -25,8 +25,8 @@ public final class VendorKeyHangs {
     static final String PREFS = "vendor-key-hangs";
     static final String STAMP = "stamp";
     /**
-     * Android's own low-latency flag as a record lists it. Records up to 8.0.1 never have it: those
-     * decoders ran well with the flag, and keep it.
+     * Android's own low-latency flag as a record lists it. A record without it names a decoder that ran
+     * well with the flag once its vendor keys were gone, and keeps it: every record up to 8.0.1.
      */
     static final String ANDROID_FLAG = MediaFormat.KEY_LOW_LATENCY + "=1";
     private static final String SEPARATOR = ", ";

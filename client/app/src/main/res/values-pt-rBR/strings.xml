@@ -1101,7 +1101,7 @@
     <string name="controller_studio_rumble_visual_only">Testar vibração (somente visual)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Testar vibração. O controle conectado não suporta vibração; reproduz apenas a prévia visual.</string>
     <string name="full_range_vulkan_switched_mediatek">O decodificador ignorou a faixa completa. Mudou para Vulkan, que desativa as chaves de baixa latência da MediaTek e pode adicionar atraso; desative Faixa de cores completa para manter baixa latência.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">As chaves de baixa latência do fabricante foram ignoradas após um travamento anterior neste decodificador. Redefina-as em Configurações &gt; Avançado &gt; Compatibilidade para tentar novamente.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">As chaves de baixa latência foram desativadas para este decodificador porque ele travou com elas. Redefina-as em Configurações &gt; Avançado &gt; Compatibilidade para tentar novamente.</string>
     <string name="title_reset_vendor_key_hangs">Tentar novamente chaves de baixa latência do decodificador</string>
     <string name="summary_reset_vendor_key_hangs">Ignorado após travamento anterior: %1$s. Selecione para limpar e tentar novamente na próxima transmissão.</string>
     <string name="toast_vendor_key_hangs_reset">As chaves de baixa latência do decodificador serão testadas novamente na próxima transmissão</string>
