@@ -63,8 +63,6 @@ const RECONNECT_FRAME: std::time::Duration = std::time::Duration::from_millis(50
 
 /// The failure card's network test.
 pub enum CardTest {
-    /// This app has none (webOS).
-    Missing,
     Offered,
     Running(std::sync::mpsc::Receiver<conn_test::Outcome>),
     Done(conn_test::Outcome),
@@ -274,17 +272,12 @@ impl Launcher {
         settings: Option<String>,
         failure: Failure,
     ) {
-        let test = if self.tv && !cfg!(target_os = "tvos") {
-            CardTest::Missing
-        } else {
-            CardTest::Offered
-        };
         self.ask(Dialog::ConnectFailed {
             launch,
             failure,
             body,
             settings,
-            test,
+            test: CardTest::Offered,
         });
     }
 
@@ -816,11 +809,10 @@ impl FailureCard<'_> {
         }
         if self.primary == Remedy::Retry {
             ui.add_space(gap);
-            let test = match self.test {
-                CardTest::Missing => None,
-                CardTest::Offered => Some((false, None)),
-                CardTest::Running(_) => Some((true, Some(tr("Testing…")))),
-                CardTest::Done(outcome) => Some((false, Some(test_words(*outcome)))),
+            let (running, result) = match self.test {
+                CardTest::Offered => (false, None),
+                CardTest::Running(_) => (true, Some(tr("Testing…"))),
+                CardTest::Done(outcome) => (false, Some(test_words(*outcome))),
             };
             let mut rows = Vec::new();
             if let Some(line) = self.settings {
@@ -831,15 +823,12 @@ impl FailureCard<'_> {
                     false,
                 ));
             }
-            if let Some((running, result)) = test {
-                rows.push((
-                    Id::unique("launch-test"),
-                    tr("Test the network"),
-                    result,
-                    running,
-                ));
-            }
-            let running = matches!(self.test, CardTest::Running(_));
+            rows.push((
+                Id::unique("launch-test"),
+                tr("Test the network"),
+                result,
+                running,
+            ));
             match card_rows(ui, &rows) {
                 Some(id) if id == Id::unique("launch-settings") => pressed = Some(Remedy::Settings),
                 Some(_) if !running => pressed = Some(Remedy::Test),

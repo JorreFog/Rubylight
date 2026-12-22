@@ -419,7 +419,7 @@ fn a_decoder_blocker_points_to_stream_settings() {
 }
 
 #[test]
-fn a_webos_tv_offers_no_network_test_it_does_not_have() {
+fn a_failed_start_on_a_tv_offers_the_network_test() {
     let (mut f, launch) = launching();
     f.connecting = None;
     f.l.tv = true;
@@ -430,7 +430,9 @@ fn a_webos_tv_offers_no_network_test_it_does_not_have() {
     );
     f.settle();
     assert!(shows(&f, "Try again") && shows(&f, "Stream settings"));
-    assert!(!shows(&f, "Test the network"), "{:?}", f.drawn);
+    let row = f.ctx.read_response(Id::unique("launch-test")).unwrap();
+    let commands = f.click_at(row.rect.center(), egui::PointerButton::Primary);
+    assert!(matches!(commands[..], [Command::TestConnection]));
 }
 
 #[test]

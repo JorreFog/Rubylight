@@ -496,6 +496,10 @@ impl<'a> App<'a> {
                     crate::pages::open_coop(&mut self.launcher.coop, host, client, waker);
                 }
             }
+            Command::TestConnection => {
+                let waker = self.page_waker();
+                self.launcher.test_connection(waker);
+            }
             Command::PinAddress { host, address } => {
                 if let Some(uuid) = self.uuid_of(host) {
                     self.hosts.pin_address(&uuid, address.as_deref());

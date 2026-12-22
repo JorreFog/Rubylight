@@ -29,6 +29,8 @@ mod media;
 #[cfg(target_os = "linux")]
 mod ndl;
 #[cfg(target_os = "linux")]
+mod net_test;
+#[cfg(target_os = "linux")]
 mod opus;
 #[cfg(target_os = "linux")]
 mod pads;
@@ -97,6 +99,7 @@ fn platform_hooks() -> nightjar_desktop_ui::platform_hooks::PlatformHooks {
         // Homebrew Channel updates the app, from the repository added for this TV's webOS: a
         // release has two packages under one app ID, and Nightjar offers neither.
         self_update_checks: || false,
+        conn_test_start: net_test::start,
         ..nightjar_desktop_ui::platform_hooks::PlatformHooks::default()
     }
 }
