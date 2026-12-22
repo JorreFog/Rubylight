@@ -457,8 +457,9 @@ impl TimingsWindow {
             cc_feedback_bytes = cc_u64("feedback_bytes"),
             "stream timings"
         );
-        // Each sent frame's gap against the frame period (`send_gaps`), beside the
-        // microphone's and the pointer's arrival gaps: whether the host sent evenly.
+        // Each new picture's gap against the frame period or the game's own
+        // (`send_gaps`), beside the microphone's and the pointer's arrival gaps:
+        // whether the host sent evenly.
         if send_gaps.frames > 0 {
             let to_ms = |us: u32| f64::from(us) / 1000.;
             tracing::info!(

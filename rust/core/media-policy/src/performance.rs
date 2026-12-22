@@ -495,7 +495,7 @@ impl Performance {
             age,
             sent,
         } = timing;
-        self.send_gaps.note(now, period);
+        self.send_gaps.period = period;
         if let Some(start) = self.bucket
             && now.saturating_duration_since(start) >= Duration::from_secs(1)
         {
@@ -596,6 +596,7 @@ impl Performance {
             "picture"
         );
         let at = stamps.last_sent;
+        self.send_gaps.note(stamps.presented, at);
         self.stutter_seq = self.stutter_seq.saturating_add(1);
         self.stages.push_back(StageSample {
             at,
