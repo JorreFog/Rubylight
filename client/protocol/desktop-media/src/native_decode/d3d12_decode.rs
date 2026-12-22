@@ -3638,6 +3638,7 @@ mod session_impl {
             if free.is_some() || self.transient_count >= self.transient_limit {
                 return free;
             }
+            let started = std::time::Instant::now();
             let made = transient_texture(&self.device, self.width, self.height, self.format)
                 .and_then(|texture| {
                     let fence: ID3D12Fence = win(
@@ -3654,6 +3655,12 @@ mod session_impl {
                     self.presenter_signals
                         .push(Arc::new(PresenterSignal::default()));
                     self.transient_count += 1;
+                    eprintln!(
+                        "nightjar: native D3D12VA made output picture {} of at most {} in {} us, as every other is held",
+                        self.transient_count,
+                        self.transient_limit,
+                        started.elapsed().as_micros()
+                    );
                     Some(self.resources.len() - 1)
                 }
                 Err(error) => {
