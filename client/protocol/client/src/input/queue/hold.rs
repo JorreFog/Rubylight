@@ -4,7 +4,6 @@
 use std::time::Instant;
 
 use super::poll::note_sent;
-use super::watch::event_kind;
 use super::{InputKind, InputQueue, InputSink, MAX_MOTION_TYPES, Miss, Pending};
 use crate::control::negotiation::feature;
 use crate::control::wire::Delivery;
@@ -89,8 +88,9 @@ impl InputQueue {
         self.held.dropped = self.held.dropped.wrapping_add(1);
     }
 
-    pub(super) fn hold(&mut self, mut pending: Pending) {
-        self.note_held(event_kind(&pending.event));
+    /// `kind`: what the player did, for the log.
+    pub(super) fn hold(&mut self, mut pending: Pending, kind: Option<InputKind>) {
+        self.note_held(kind);
         let touchpad_single = self.feature_flags & feature::TOUCHPAD_EVENTS != 0;
         let held = &mut self.held;
         match pending.event {
@@ -329,18 +329,24 @@ mod tests {
 
         // Main Enter (VK_RETURN = 0x0D, non-extended) pressed down, then keypad Enter
         // (same low byte 0x0D, modifier::EXTENDED) released during host silence.
-        queue.hold(Pending::new(InputEvent::Keyboard {
-            key_code: 0x800D,
-            down: true,
-            modifiers: 0,
-            flags: 0,
-        }));
-        queue.hold(Pending::new(InputEvent::Keyboard {
-            key_code: 0x800D,
-            down: false,
-            modifiers: modifier::EXTENDED,
-            flags: 0,
-        }));
+        queue.hold(
+            Pending::new(InputEvent::Keyboard {
+                key_code: 0x800D,
+                down: true,
+                modifiers: 0,
+                flags: 0,
+            }),
+            Some(InputKind::Key),
+        );
+        queue.hold(
+            Pending::new(InputEvent::Keyboard {
+                key_code: 0x800D,
+                down: false,
+                modifiers: modifier::EXTENDED,
+                flags: 0,
+            }),
+            Some(InputKind::Key),
+        );
 
         assert!(queue.held.keyboard[0x0D].is_some());
         assert!(queue.held.keyboard[0x0D + 256].is_some());

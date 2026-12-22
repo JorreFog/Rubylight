@@ -6,7 +6,8 @@ use rubylight_protocol::direct_input::FLAG_ADDITIVE;
 
 use super::{
     entry_channel, entry_kind, is_controller_setup_for, is_controller_touch_barrier_for,
-    is_mouse_entry, Entry, InputBatch, InputPacket, InputQueue, InputSink, Pending, TEXT_SETTLE,
+    is_mouse_entry, Entry, InputBatch, InputKind, InputPacket, InputQueue, InputSink, Pending,
+    TEXT_SETTLE,
 };
 use crate::control::wire::Delivery;
 use crate::input::packets::{motion_type, touch_event, InputEvent};
@@ -230,7 +231,7 @@ impl InputQueue {
                 }
             }
             let (entry, since) = self.entries.remove(index).expect("entry at index exists");
-            let kind = entry_kind(&entry);
+            let made = entry_kind(&entry);
             match entry {
                 Entry::Event(pending) => {
                     if let InputEvent::Pen { event, buttons, .. } = pending.event
@@ -238,9 +239,9 @@ impl InputQueue {
                     {
                         let latest = self.collapse_pen(index, pending, event, buttons);
                         self.last_pen = Some(now);
-                        self.emit(latest, contact_lost, out);
+                        self.emit(latest, made, contact_lost, out);
                         if !contact_lost {
-                            self.watch.left(kind, since, now);
+                            self.watch.left(made, since, now);
                         }
                         continue;
                     }
@@ -248,16 +249,16 @@ impl InputQueue {
                         // A key event means Windows needs `TEXT_SETTLE` before later text.
                         self.text_ready_at = None;
                     }
-                    self.emit(pending, contact_lost, out);
+                    self.emit(pending, made, contact_lost, out);
                 }
-                Entry::Controller { id, state } => {
+                Entry::Controller { id, state, .. } => {
                     if let InputEvent::Controller { number, .. } = state.event {
                         let slot = &mut self.controller_batch[usize::from(number)];
                         if *slot == Some(id) {
                             *slot = None;
                         }
                     }
-                    self.emit(state, contact_lost, out);
+                    self.emit(state, made, contact_lost, out);
                 }
                 Entry::RelativeMouse => {
                     let split = |remaining: i32| remaining.clamp(i32::from(i16::MIN), i32::from(i16::MAX)) as i16;
@@ -277,7 +278,7 @@ impl InputQueue {
                         } else {
                             self.relative.0 -= i32::from(dx);
                             self.relative.1 -= i32::from(dy);
-                            self.emit(Pending::new(event), contact_lost, out);
+                            self.emit(Pending::new(event), made, contact_lost, out);
                         }
                     }
                     if held_back {
@@ -314,7 +315,7 @@ impl InputQueue {
                         } else {
                             self.absolute_dirty = false;
                             self.last_mouse = Some(now);
-                            self.emit(Pending::new(event), contact_lost, out);
+                            self.emit(Pending::new(event), made, contact_lost, out);
                         }
                     } else {
                         // Ordered before another queued mouse event (e.g. a click): send reliably
@@ -325,7 +326,7 @@ impl InputQueue {
                         }
                         self.absolute_dirty = false;
                         self.last_mouse = Some(now);
-                        self.emit(Pending::new(event), contact_lost, out);
+                        self.emit(Pending::new(event), made, contact_lost, out);
                     }
                 }
                 Entry::Motion { number, kind } => {
@@ -352,6 +353,7 @@ impl InputQueue {
                             delivery,
                             event,
                         },
+                        made,
                         contact_lost,
                         out,
                     );
@@ -362,12 +364,13 @@ impl InputQueue {
                     self.text_ready_at = Some(now);
                     if contact_lost {
                         // Text typed while the host is silent would arrive late.
-                        self.note_held(kind);
+                        self.note_held(made);
                         continue;
                     }
                     for code_point in code_points(&text) {
                         self.emit(
                             Pending::new(InputEvent::Text(code_point.to_vec())),
+                            made,
                             contact_lost,
                             out,
                         );
@@ -375,7 +378,7 @@ impl InputQueue {
                 }
             }
             if !contact_lost {
-                self.watch.left(kind, since, now);
+                self.watch.left(made, since, now);
             }
         }
         if waited_for_window {
@@ -432,9 +435,15 @@ impl InputQueue {
         pending
     }
 
-    fn emit<S: InputSink>(&mut self, pending: Pending, contact_lost: bool, out: &mut S) {
+    fn emit<S: InputSink>(
+        &mut self,
+        pending: Pending,
+        kind: Option<InputKind>,
+        contact_lost: bool,
+        out: &mut S,
+    ) {
         if contact_lost {
-            self.hold(pending);
+            self.hold(pending, kind);
             return;
         }
         note_sent(self.frame_warp.as_deref(), &pending.event);

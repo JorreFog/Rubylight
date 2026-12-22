@@ -694,3 +694,49 @@ fn input_in_time_leaves_no_line() {
     q.poll(Instant::now(), false, &mut Vec::new());
     assert_eq!(q.watch_line(t0 + Duration::from_secs(4), true), None);
 }
+
+/// A controller that arrives before the connection is no late input, but what the player does with
+/// it meanwhile is, from that moment on.
+#[test]
+fn only_what_the_player_did_with_a_waiting_controller_is_late() {
+    let ms = Duration::from_millis;
+    let line_after = |act: &dyn Fn(&mut InputQueue), contact_lost: bool| {
+        let mut q = queue(&sunshine());
+        q.send_controller_arrival(0, 1, 1, 0, 0).unwrap();
+        std::thread::sleep(ms(300));
+        act(&mut q);
+        let acted = Instant::now();
+        q.poll(acted + ms(100), contact_lost, &mut Vec::new());
+        q.watch_line(acted + ms(100), true)
+    };
+    let stick = |q: &mut InputQueue, x: i16| q.send_controller(0, 1, 0, 0, 0, (x, 0), (0, 0)).unwrap();
+
+    // Another neutral state, as a second controller's arrival brings one, or the PC silent.
+    let neutral = line_after(&|q| q.send_controller(0, 3, 0, 0, 0, (0, 0), (0, 0)).unwrap(), false);
+    assert_eq!(neutral, None);
+    assert_eq!(line_after(&|_| {}, true), None, "nothing the player did was missed");
+
+    // Merged into the arrival's state: late since the stick moved, not since the controller came.
+    let moved = line_after(&|q| stick(q, 9000), false).expect("a moved stick is late");
+    assert!(moved.starts_with("Input: 1 late, 0 missed; last late: controller, 1"), "{moved}");
+    let tapped = line_after(
+        &|q| {
+            stick(q, 9000);
+            stick(q, 0);
+        },
+        false,
+    )
+    .expect("a stick that is back in the middle was moved all the same");
+    assert!(tapped.starts_with("Input: 1 late, 0 missed; last late: controller, 1"), "{tapped}");
+
+    // Letting go counts after the pressed state has left, also behind a touch.
+    let mut q = queue(&sunshine());
+    q.send_controller(0, 1, button::A, 0, 0, (0, 0), (0, 0)).unwrap();
+    q.poll(Instant::now(), false, &mut Vec::new());
+    q.send_controller_touch(0, touch_event::DOWN, 0, 1, 0.5, 0.5, 1.0).unwrap();
+    q.poll(Instant::now(), false, &mut Vec::new());
+    q.send_controller(0, 1, 0, 0, 0, (0, 0), (0, 0)).unwrap();
+    q.poll(Instant::now() + ms(100), false, &mut Vec::new());
+    let line = q.watch_line(Instant::now() + ms(100), true).expect("the release is late");
+    assert!(line.starts_with("Input: 1 late"), "{line}");
+}

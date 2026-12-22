@@ -49,7 +49,7 @@ impl std::fmt::Display for InputKind {
 }
 
 /// None for what no player did, such as a controller's arrival, which waits for the connection.
-pub(super) fn event_kind(event: &InputEvent) -> Option<InputKind> {
+fn event_kind(event: &InputEvent) -> Option<InputKind> {
     Some(match event {
         InputEvent::Keyboard { .. } => InputKind::Key,
         InputEvent::Text(_) => InputKind::Text,
@@ -73,7 +73,7 @@ pub(super) fn event_kind(event: &InputEvent) -> Option<InputKind> {
 pub(super) fn entry_kind(entry: &Entry) -> Option<InputKind> {
     match entry {
         Entry::Event(Pending { event, .. }) => event_kind(event),
-        Entry::Controller { .. } => Some(InputKind::Controller),
+        Entry::Controller { by_player, .. } => by_player.then_some(InputKind::Controller),
         Entry::RelativeMouse | Entry::AbsoluteMouse => Some(InputKind::MouseMove),
         Entry::Motion { .. } => Some(InputKind::ControllerMotion),
         Entry::Text(_) => Some(InputKind::Text),
@@ -111,8 +111,13 @@ impl Entries {
         self.list.remove(index).zip(self.since.remove(index))
     }
 
-    pub(super) fn iter_mut(&mut self) -> std::collections::vec_deque::IterMut<'_, Entry> {
-        self.list.iter_mut()
+    pub(super) fn get_mut(&mut self, index: usize) -> Option<&mut Entry> {
+        self.list.get_mut(index)
+    }
+
+    /// Counts the entry's wait from `since` instead of when it was queued.
+    pub(super) fn restart(&mut self, index: usize, since: Instant) {
+        self.since[index] = since;
     }
 
     pub(super) fn clear(&mut self) {
