@@ -187,13 +187,10 @@ impl RouteUpkeep {
                 let _com = match ComGuard::new() {
                     Ok(com) => com,
                     Err(error) => {
+                        // No session warning: the audio thread takes the rounds over
+                        // (`finished`), so sound goes on, and `audio_route` tells the
+                        // player that there is none.
                         tracing::warn!(%error, "audio route upkeep unavailable");
-                        warnings.set(
-                            "audio_route",
-                            format!(
-                                "Audio route upkeep failed ({error:#}); playback device changes may not be tracked."
-                            ),
-                        );
                         return;
                     }
                 };
