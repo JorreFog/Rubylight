@@ -441,6 +441,14 @@ impl Sc26Manager {
             .fold(0, |m, c| m | (1 << c.sent_as))
     }
 
+    /// The slot each linked controller is sent as, with its name.
+    pub fn players(&self) -> impl Iterator<Item = (u8, &str)> + '_ {
+        self.controllers
+            .iter()
+            .filter(|c| c.linked && !c.refused && usize::from(c.sent_as) < MAX_PADS)
+            .map(|c| (c.sent_as, sc26_hid::product_name(c.info.pid)))
+    }
+
     pub fn launch_mask(&self) -> u32 {
         self.controllers
             .iter()

@@ -62,6 +62,15 @@ impl std::fmt::Debug for PadEntry {
     }
 }
 
+/// A controller in a list: its name with the player games know it as, "Player 1: Xbox Controller",
+/// or the name alone while none is sent (`player` None). `player` counts from 0.
+pub fn player_line(player: Option<u8>, name: &str) -> String {
+    player.map_or_else(
+        || name.to_owned(),
+        |n| crate::strings::trf("Player {}: {}", &[&(n + 1), &name]),
+    )
+}
+
 impl PadEntry {
     pub fn preview(&self, mapping: &Mapping, settings: impl Into<PadSettings>) -> Report {
         let (buttons, axes) = self.read_raw.as_ref().map_or((0, [0; 6]), |read| read());

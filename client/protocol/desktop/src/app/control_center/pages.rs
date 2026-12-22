@@ -482,6 +482,16 @@ impl Host<'_> {
             }
             ui.add_space(cards::GAP);
         }
+        // Which controller is which player. A guest's number is the PC's to give.
+        if tab == DrawerTab::ControlsPc && !self.s.plan.join && self.s.sends_controllers() {
+            let players = self.pads.player_lines();
+            for line in &players {
+                menu_style::note(ui, line);
+            }
+            if !players.is_empty() {
+                ui.add_space(cards::GAP);
+            }
+        }
         if tab == DrawerTab::ControlsPc
             && self.s.facts.role == nightjar_core::http::AppRole::Stream
             && self

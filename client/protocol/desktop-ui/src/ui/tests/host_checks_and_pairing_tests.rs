@@ -571,6 +571,29 @@ fn settings_scroll_beside_their_column_on_a_wide_window() {
     );
 }
 
+/// Two controllers of one model look alike in the list but for the player each one is; with One
+/// player both are player 1, and with Controllers Off neither is a player.
+#[test]
+fn a_controller_is_listed_with_its_player() {
+    use crate::pads_view::player_line;
+    use nightjar_policy::controllers::Controllers;
+    let lines = |controllers: Controllers| {
+        [0, 1].map(|index| player_line(controllers.sent_index(index), "Xbox Controller"))
+    };
+    assert_eq!(
+        lines(Controllers::PlayerEach),
+        ["Player 1: Xbox Controller", "Player 2: Xbox Controller"]
+    );
+    assert_eq!(
+        lines(Controllers::OnePlayer),
+        ["Player 1: Xbox Controller", "Player 1: Xbox Controller"]
+    );
+    assert_eq!(
+        lines(Controllers::Off),
+        ["Xbox Controller", "Xbox Controller"]
+    );
+}
+
 #[test]
 fn controller_test_exits_only_after_one_continuous_physical_hold() {
     use std::sync::{

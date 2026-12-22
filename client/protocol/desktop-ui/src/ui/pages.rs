@@ -176,12 +176,18 @@ impl Launcher {
         } else {
             &self.controller_mapping.name
         };
+        let players = nightjar_policy::controllers::Controllers::from_saved(
+            self.settings.controllers,
+            self.settings.multi_controller,
+        );
         let chooser = Combo::from_id_salt("controller-model")
             .selected_text(selected)
             .show_ui(ui, |ui| {
                 for pad in &pads.pads {
+                    let line =
+                        crate::pads_view::player_line(players.sent_index(pad.index), &pad.name);
                     if ui
-                        .selectable_label(pad.key == self.controller_key, &pad.name)
+                        .selectable_label(pad.key == self.controller_key, line)
                         .clicked()
                     {
                         commands.push(Command::EditController {

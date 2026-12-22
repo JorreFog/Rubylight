@@ -279,6 +279,14 @@ fn a_host_that_takes_four_controllers_gets_four() {
         assert!(pads.pads[..4].iter().all(|pad| pad.announced));
         assert!(!pads.pads[4].announced, "the fifth is not announced");
         assert_eq!(pad_slots(&pads), [Some(0), Some(1), Some(2), Some(3), None]);
+        let name = &pads.pads[0].name;
+        assert_eq!(
+            pads.player_lines(),
+            (1..=4)
+                .map(|player| format!("Player {player}: {name}"))
+                .collect::<Vec<_>>(),
+            "the players as games number them, without the fifth"
+        );
 
         // Nothing the fifth does reaches the PC; its buttons still drive Nightjar's own menu.
         let mut out = Vec::new();
