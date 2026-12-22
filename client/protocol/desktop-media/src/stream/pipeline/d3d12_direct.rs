@@ -102,6 +102,16 @@ fn output_waiting(host_times: bool, queue_limit: usize, fps: i32) -> usize {
         .min(MAX_TRANSIENT_OUTPUTS - HELD_BEYOND_WAITING)
 }
 
+/// The size of the session's textures while it decodes `parsed`. AV1 pictures may be smaller
+/// than the sequence's largest, which the textures are made for. The rest is cropped away
+/// (`resolve_picture_geometry`). Pure.
+fn texture_size(parsed: &Parsed) -> (u32, u32) {
+    match parsed {
+        Parsed::Av1(info) => (info.params.max_frame_width, info.params.max_frame_height),
+        _ => parsed_coded_size(parsed),
+    }
+}
+
 /// The `D3d12Meta.format_name` for a picture's leased-resource format: the packed
 /// 4:4:4 formats by depth, else the 4:2:0 pair. Pure, so the meta/lease pairing the
 /// presenter checks is testable without a session.
@@ -294,7 +304,7 @@ impl D3d12Direct {
             self.shapes.clear();
             for shape_parsed in &pictures {
                 let (display_w, display_h) = parsed_display_size(shape_parsed);
-                let (coded_w, coded_h) = parsed_coded_size(shape_parsed);
+                let (coded_w, coded_h) = texture_size(shape_parsed);
                 let (supported_shape, ten_bit, chroma444) = match shape_parsed {
                     Parsed::H264(info) => (
                         info.params.chroma_format_idc == 1
@@ -751,6 +761,23 @@ mod tests {
         );
         assert_eq!(output_waiting(false, 2, 240), 3, "other pacing holds few");
         assert_eq!(output_waiting(true, 8, 0), output_waiting(true, 8, 1));
+    }
+
+    #[test]
+    fn a_small_av1_picture_is_shown_from_the_sequences_largest_texture() {
+        let clip = crate::mp4::read(crate::latency_bench::AV1_CLIP).unwrap();
+        let mut info = crate::native_decode::Av1Parser::new()
+            .parse_access_unit(&clip.samples[0])
+            .unwrap();
+        let texture = (info.params.max_frame_width, info.params.max_frame_height);
+        let small = (texture.0 / 2, texture.1 / 2);
+        (info.frame.upscaled_width, info.frame.frame_height) = small;
+        info.frame.frame_width = small.0;
+        // Rendered at the full size, which scaling the small picture up gives.
+        (info.frame.render_width, info.frame.render_height) = texture;
+        let parsed = Parsed::Av1(Box::new(info));
+        assert_eq!(texture_size(&parsed), texture);
+        assert_eq!(parsed_display_size(&parsed), small, "none of the rest");
     }
 
     #[test]

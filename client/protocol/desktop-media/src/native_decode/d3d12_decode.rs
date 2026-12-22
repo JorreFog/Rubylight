@@ -1422,7 +1422,7 @@ fn build_av1_film_grain(grain: &Av1FilmGrainInfo, matrix_coefficients: u8) -> Re
 
 /// Pure `DXVA_PicParams_AV1` builder, mirroring FFmpeg's `dxva2_av1.c` field mapping:
 /// `mirror` maps AV1 slots to DPB images (the `RefFrameMapTextureIndex` table and each
-/// name's surface index), `ref_sizes` keeps each DPB image's coded extent so a
+/// name's surface index), `ref_sizes` keeps each DPB image's extent (after superres) so a
 /// reference entry carries the referenced picture's size, and `curr_slot` is the DPB
 /// image this picture decodes into. Surface indices are 0xFF when an AV1 slot has
 /// never been refreshed. Global motion is the current frame's per-reference-name
@@ -1461,6 +1461,12 @@ pub fn build_av1_pic_params(
     }
     if frame.frame_width == 0 || frame.frame_height == 0 {
         return Err(D3d12DecodeError::BadParams("AV1 frame size is zero"));
+    }
+    if frame.upscaled_width > params.max_frame_width || frame.frame_height > params.max_frame_height
+    {
+        return Err(D3d12DecodeError::BadParams(
+            "AV1 frame is larger than its sequence allows, which the textures are made for",
+        ));
     }
     let tile = &frame.tile_info;
     if tile.tile_cols == 0 || tile.tile_rows == 0 || tile.tile_cols > 64 || tile.tile_rows > 64 {
@@ -1724,7 +1730,8 @@ pub fn build_av1_pic_params(
         feature_data: frame.segmentation.feature_data,
     };
     Ok(PicParamsAv1 {
-        width: frame.frame_width,
+        // The width after superres, as FFmpeg passes it; `superres_denom` gives the coded one.
+        width: frame.upscaled_width,
         height: frame.frame_height,
         max_width: params.max_frame_width,
         max_height: params.max_frame_height,
@@ -4150,7 +4157,7 @@ mod session_impl {
                 SessionState::Av1 {
                     mirror, ref_sizes, ..
                 } => {
-                    ref_sizes[setup_dpb] = (info.frame.frame_width, info.frame.frame_height);
+                    ref_sizes[setup_dpb] = (info.frame.upscaled_width, info.frame.frame_height);
                     mirror.apply_refresh(&info.frame, setup_dpb);
                 }
                 _ => unreachable!("state matched AV1 above"),

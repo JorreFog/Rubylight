@@ -1528,6 +1528,31 @@ fn av1_pic_params_mirror_the_clip_sequence_and_frame() {
     let _ = info1;
 }
 
+#[test]
+fn av1_pictures_may_be_smaller_than_the_sequence_allows_but_not_larger() {
+    let (_, mut info) = av1_clip_pictures().swap_remove(0);
+    let (width, height) = (info.params.max_frame_width, info.params.max_frame_height);
+    let mirror = Av1SlotMirror::new(9);
+    let mut sizes = |upscaled, frame_width, frame_height| {
+        info.frame.upscaled_width = upscaled;
+        info.frame.frame_width = frame_width;
+        info.frame.frame_height = frame_height;
+        build_av1_pic_params(&info, &mirror, &[(0, 0); 9], 0)
+            .map(|pp| ((pp.width, pp.height), (pp.max_width, pp.max_height)))
+    };
+    let largest = (width, height);
+    let half = (width / 2, height / 2);
+    assert_eq!(sizes(half.0, half.0, half.1).unwrap(), (half, largest));
+    // Superres codes half the width and the driver gets the whole.
+    assert_eq!(sizes(width, half.0, height).unwrap(), (largest, largest));
+    for (wide, high) in [(width + 1, height), (width, height + 1)] {
+        assert!(matches!(
+            sizes(wide, wide, high),
+            Err(D3d12DecodeError::BadParams(reason)) if reason.contains("larger")
+        ));
+    }
+}
+
 /// The expected values are FFmpeg's `get_shear_params_valid` for the same matrices.
 #[test]
 fn av1_global_motion_the_warp_filter_cannot_follow_is_marked_invalid() {
