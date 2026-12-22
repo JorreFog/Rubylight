@@ -1,0 +1,120 @@
+# Multi-link: a copy of the stream over a second network path
+
+[Nightjar docs](../index.md) › [Engineering notes](../index.md#engineering-notes) · [Client roaming](client-roaming.md)
+
+Status: version 1, experimental. The wire format is `rubylight_protocol::multilink`.
+
+A client with two network paths to the host (Wi-Fi and USB tethering, or two Wi-Fi bands) gets every video datagram, FEC included, over both. The first copy wins, so a pause or loss on one path is not seen. Audio is copied too. Control and input stay on the main path. It costs twice the network traffic.
+
+The session itself keeps living on the main path. The second path only receives copies; losing it changes nothing.
+
+## Negotiation
+
+The host adds this line to the RTSP DESCRIBE answer when its `multi_link` setting is on (it is off by default):
+
+```text
+a=x-rl-multilink:1
+```
+
+The number is the highest version the host speaks. Without the line the client sends nothing. With it, the client asks by sending OPEN; there is no other request, and a client that sends none gets exactly the stream it gets today.
+
+## Exchange
+
+All datagrams below go between one **new client UDP socket**, bound to the second network, and the host's **control UDP port**. They are outside ENet.
+
+1. **OPEN** (client to host), every 250 ms until answered, with one random `nonce_c` per attempt.
+2. **CHALLENGE** (host to client), to the address OPEN came from.
+3. **CONFIRM** (client to host), from the same socket to the address CHALLENGE came from, every 250 ms until answered, at most 3 s. Do not send OPEN meanwhile.
+4. **ACCEPT** (host to client). Copies start now. They come from the host's `video_port` and `audio_port`, two new sockets, to the client socket that opened the path. The port tells video from audio; `audio_port` 0 means audio is not copied.
+5. **KEEPALIVE** (client to host), at once on ACCEPT and then every 250 ms, returning the newest token.
+6. **STATUS** (host to client), one per KEEPALIVE, with the next token.
+7. **CLOSE** (client to host) ends it; the host answers **CLOSED** with a reason.
+
+**The host's address on the second path.** Use the host address of the main path when the second network reaches it. When it does not (with USB tethering the PC has another address on that link), send OPEN to the link's directed broadcast address, such as 192.168.42.255. The host answers from its own address there; use that one from then on. This needs a host that listens on all addresses, as it does by default.
+
+**Client firewalls.** ACCEPT comes from the control port but copies from other ports. A client behind a stateful firewall sends each KEEPALIVE to `video_port` and `audio_port` as well (the same bytes); the host ignores those.
+
+## Wire format, version 1
+
+52 bytes, little-endian, AES-128-GCM, the same layout as [roaming](client-roaming.md#wire-format-version-1) with magic `0F FD 52 4C`:
+
+| Offset | Size | Field |
+|---|---|---|
+| 0 | 4 | magic `0F FD 52 4C` |
+| 4 | 1 | version, `1` |
+| 5 | 1 | type, below; odd is client to host, even is host to client |
+| 6 | 2 | reserved, `0` |
+| 8 | 8 | session tag |
+| 16 | 4 | seq: per sender per launch key, starts at 1, strictly increasing, separate from roaming's |
+| 20 | 16 | GCM tag |
+| 36 | 16 | ciphertext of the payload |
+
+AAD is bytes 0 to 19. Nonce: `type, direction (1 or 2), 0, 0, seq (4 bytes), 0, 0, 0, 0`.
+
+- multi-link key = AES-128-ECB(rikey, `"RLMLNK-KEY-v1\0\0\0"`)
+- session tag = the first 8 bytes of AES-128-ECB(rikey, `"RLMLNK-TAG-v1\0\0\0"`)
+
+| Type | Payload (16 bytes, unused bytes zero) |
+|---|---|
+| 1 OPEN | `nonce_c` u64 |
+| 2 CHALLENGE | `nonce_c` u64, `challenge` u64 |
+| 3 CONFIRM | `challenge` u64 |
+| 4 ACCEPT | `challenge` u64, `video_port` u16, `audio_port` u16, `token` u32 |
+| 5 KEEPALIVE | `token` u32, `received` u32, `first` u32, `main` u32 |
+| 6 STATUS | `echo_seq` u32, `token` u32, `sent` u32, `dropped` u32 |
+| 7 CLOSE | none |
+| 8 CLOSED | `reason` u32 |
+
+A receiver drops, without an answer, a datagram that is not exactly 52 bytes, has another version, an unknown type, nonzero reserved bytes, seq 0, an unknown session tag, a GCM tag that does not verify, nonzero padding, or (on both sides) a seq not above the last one accepted. Reordering therefore loses a datagram; every message is repeated, so that is harmless.
+
+A reconnect under the same launch key continues the client's seq; a new launch starts at 1.
+
+Known answers are in `rubylight_protocol::multilink::vectors`.
+
+## Media copies
+
+- A copy is **byte for byte** the datagram sent on the main path: same RTP sequence number, same ciphertext, same nonce. The host never encrypts anything anew for the second path.
+- The client feeds both paths into the same receive queue and drops the second copy of a datagram **before** it counts loss, FEC reports or arrival times. Reports to the host describe the merged stream, by first arrival. So a duplicate never looks like a gain, and a bad second path never looks like loss.
+- On the second socket the client accepts media only from the IP that sent ACCEPT, from `video_port` or `audio_port`.
+- Copies may be missing at any time. The host drops them rather than wait.
+- Wi-Fi keep-awake datagrams are not copied.
+
+## Keepalive, expiry, health
+
+- Each STATUS (and ACCEPT) carries a new random token. A KEEPALIVE returns the newest one the client has. The host stops sending 3 s after it issued the newest token the client returned. So the address must keep *receiving*, not only sending, or its copies stop.
+- The client treats the path as dead after 3 s without STATUS: it closes the attempt and may send OPEN with a new `nonce_c`, at once the first time, then after 1, 2, 4 ... at most 30 s.
+- Health for the host: `received`, `first` (copies that arrived before the main path's, or without one) and `main` in KEEPALIVE. Counters start at ACCEPT and wrap.
+- Health for the client: `sent` minus `received` is the loss on the path, `dropped` is what the host left out, `echo_seq` gives the round trip.
+
+## Closing
+
+| Reason | Meaning | Client |
+|---|---|---|
+| 1 | The client sent CLOSE | done |
+| 2 | The setting is off, or was turned off | do not ask again in this session |
+| 3 | The path has the main path's IP | try another network |
+| 4 | No path is open here (expired or replaced) | OPEN again |
+| 5 | The host could not set it up | OPEN again after a pause |
+
+CLOSED is also the answer to a KEEPALIVE without an open path, and to a CONFIRM for the main path's IP. When the session ends the host just stops.
+
+## With roaming
+
+- A roam to a third address leaves the second path open.
+- A roam onto the second path's IP closes it (reason 3). The client may open the network it left, once it is back.
+- When the main path dies, the client roams as today. It may move at once to the second path's network, since it knows that one works; the copies carry the picture until MIGRATED arrives. The normal roaming exchange proves the new main address; an open second path is never taken as that proof.
+- At most one second path per session. A confirmed OPEN from another address replaces the open one.
+
+## Limits on the host
+
+At most 20 authentic datagrams a second per session are handled. Each answer is the size of its request.
+
+## Security
+
+| Threat | Result |
+|---|---|
+| Video sent to a victim | Copies go only to an address that returned a random challenge sealed under the session's key, and only while it keeps returning new tokens. |
+| Forged or replayed datagrams | Sealed under a key from the rikey (sent only in `/launch` over TLS); seq must increase. No answer. |
+| Amplification | Control answers are 1:1 in size and count. Media needs the proof above. |
+| Nonce reuse | Its own key; seq never repeats; copies are identical ciphertext, not a new encryption. |
+| Someone takes over the address | Copies stop within 3 s. Video is only as secret as on the main path. |

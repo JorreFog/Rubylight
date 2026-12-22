@@ -6,7 +6,7 @@
 
 use crate::{
     audio_ext, capture_latency, control, controller_identity, cursor_shape, fec_report, frame_warp,
-    frame_warp_v2, keyboard_layout, pairing_uri, pen, phase_lock, pipeline_rates, ps_speaker_pcm,
+    frame_warp_v2, keyboard_layout, multilink, pairing_uri, pen, phase_lock, pipeline_rates, ps_speaker_pcm,
     quick_suspend, rate_change, roaming, steam_controller, text_input, transport_feedback, usb,
     usbip,
 };

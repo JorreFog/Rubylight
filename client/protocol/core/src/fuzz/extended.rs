@@ -72,6 +72,28 @@ round_trip!(
     |v| Some(v.encode().to_vec())
 );
 round_trip!(
+    multilink_datagram,
+    (1u8..=8, any::<[u8; 8]>(), any::<u32>(), any::<[u8; 16]>(), any::<[u8; 16]>()).prop_map(
+        |(kind, session_tag, seq, gcm_tag, ciphertext)| {
+            let kind = multilink::Kind::from_u8(kind).unwrap();
+            let header = multilink::Header {
+                kind,
+                session_tag,
+                seq,
+            };
+            multilink::Datagram {
+                header,
+                gcm_tag,
+                ciphertext,
+            }
+            .encode()
+            .to_vec()
+        }
+    ),
+    |b| multilink::Datagram::decode(b).ok(),
+    |v| Some(v.encode().to_vec())
+);
+round_trip!(
     steam_haptic,
     (
         any::<u16>(),
@@ -403,6 +425,16 @@ proptest! {
         if let Some(payload) = roaming::Payload::decode(kind, &plaintext) {
             prop_assert_eq!(payload.kind(), kind);
             prop_assert_eq!(roaming::Payload::decode(kind, &payload.encode()), Some(payload));
+        }
+    }
+
+    /// The sealed payload of each multi-link kind.
+    #[test]
+    fn multilink_payload(kind in 1u8..=8, plaintext in any::<[u8; multilink::PAYLOAD_BYTES]>()) {
+        let kind = multilink::Kind::from_u8(kind).unwrap();
+        if let Some(payload) = multilink::Payload::decode(kind, &plaintext) {
+            prop_assert_eq!(payload.kind(), kind);
+            prop_assert_eq!(payload.encode(), plaintext);
         }
     }
 
