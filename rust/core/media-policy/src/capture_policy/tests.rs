@@ -323,6 +323,28 @@ fn another_a_resized_or_a_covered_window_is_learned_anew() {
     assert_eq!(desk.play(250, &[SCREEN], &[[0, 0, 900, 1080]]), 250);
 }
 #[test]
+fn a_desktop_update_without_rectangles_is_the_games_and_joined_ones_are_judged_together() {
+    // Desktop Duplication hands over the pointer on its own, so an update that
+    // names no rectangle is no pointer move, unlike with WGC.
+    let mut desk = Desk::new(SCREEN);
+    let update = |desk: &mut Desk, dirty: &[[i32; 4]]| {
+        desk.now += Duration::from_millis(8);
+        desk.frames
+            .observe_update(desk.now, dirty, Some(desk.window))
+    };
+    desk.play(125, &[SCREEN], &[ON_TOP]);
+    assert_eq!(update(&mut desk, &[SCREEN]), Some(true));
+    assert_eq!(update(&mut desk, &[ON_TOP]), Some(false));
+    assert_eq!(update(&mut desk, &[]), Some(true));
+    // Two compositions between two polls: the game's frame and the video's.
+    assert_eq!(update(&mut desk, &[ON_TOP, SCREEN]), Some(true));
+    let now = desk.now;
+    assert_eq!(desk.frames.observe(now, &[], Some(desk.window)), None);
+    // Without a foreground window on the display nothing can be told.
+    assert_eq!(desk.frames.observe_update(now, &[], None), None);
+    assert_eq!(desk.frames.observe_update(now, &[SCREEN], None), None);
+}
+#[test]
 fn a_share_counts_what_rectangles_have_in_common_once() {
     let window = [100, 100, 1100, 1100];
     let share = |dirty: &[[i32; 4]]| changed_share(dirty, window);

@@ -82,8 +82,9 @@ pub struct GpuImage {
     /// A shared texture read in place rather than copied (a WGC helper's or
     /// the display driver's); it goes back with the last clone of this image.
     pub(super) lease: Option<std::sync::Arc<bridge::Lease>>,
-    /// Whether the picture changed the foreground window, from WGC's dirty
-    /// regions: `None` when the capture cannot tell (`Freshness::observe_focus`).
+    /// Whether the picture has a new frame of the foreground window, from the
+    /// rectangles WGC or Desktop Duplication reports (`FocusFrames`): `None` when
+    /// the capture cannot tell (`Freshness::observe_focus`).
     pub focus: Option<bool>,
     /// The capture publication that first carried this content: static-desktop
     /// cursor-only updates keep it, so repeat caches and enhancements reuse the

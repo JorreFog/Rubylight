@@ -9,7 +9,10 @@ use std::time::{Duration, Instant};
 use windows::Graphics::Capture::Direct3D11CaptureFrame;
 use windows::Win32::{
     Foundation::RECT,
-    Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute},
+    Graphics::{
+        Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute},
+        Dxgi::{DXGI_OUTDUPL_FRAME_INFO, DXGI_OUTDUPL_MOVE_RECT, IDXGIOutputDuplication},
+    },
     UI::WindowsAndMessaging::{GetForegroundWindow, IsIconic},
 };
 
@@ -24,6 +27,10 @@ pub(super) struct Focus {
     /// 24H2): every composition is then unlabelled, as before.
     regions: bool,
     dirty: Vec<[i32; 4]>,
+    /// What Desktop Duplication writes its rectangles to, kept so that a frame
+    /// allocates nothing.
+    changed: Vec<RECT>,
+    moved: Vec<DXGI_OUTDUPL_MOVE_RECT>,
     /// The label of the compositions since the last `take`.
     since: Option<bool>,
 }
@@ -39,6 +46,8 @@ impl Focus {
             checked: None,
             regions: true,
             dirty: Vec::new(),
+            changed: Vec::new(),
+            moved: Vec::new(),
             since: None,
         }
     }
@@ -76,13 +85,82 @@ impl Focus {
             self.since = Some(true);
             return;
         }
-        self.label();
-    }
-    /// Label the composition whose rectangles are in `dirty`.
-    fn label(&mut self) {
         let label = self
             .frames
             .observe(Instant::now(), &self.dirty, self.window);
+        self.label(label);
+    }
+    /// Label a desktop update Desktop Duplication handed over, before its frame is
+    /// released. Windows put its rectangles together when the frame was acquired, so
+    /// both calls only copy them, and only while the foreground window is on the
+    /// display. A pointer move brings no desktop update and is left out.
+    pub(super) fn observe_duplication(
+        &mut self,
+        duplicate: &IDXGIOutputDuplication,
+        info: &DXGI_OUTDUPL_FRAME_INFO,
+    ) {
+        if info.LastPresentTime == 0 || self.window.is_none() {
+            return;
+        }
+        self.dirty.clear();
+        if let Err(error) = self.duplication_rectangles(duplicate, info.TotalMetadataBufferSize) {
+            tracing::debug!(%error, "Desktop Duplication rectangles unreadable for one update");
+            self.dirty.clear();
+        }
+        let label = self
+            .frames
+            .observe_update(Instant::now(), &self.dirty, self.window);
+        self.label(label);
+    }
+    /// Read the changed and the moved rectangles of the acquired frame, `bytes` long
+    /// together, into `dirty`. A moved one changed where it moved to; Windows names
+    /// what it left behind as changed.
+    fn duplication_rectangles(
+        &mut self,
+        duplicate: &IDXGIOutputDuplication,
+        bytes: u32,
+    ) -> windows::core::Result<()> {
+        if bytes == 0 {
+            return Ok(());
+        }
+        let sides = |rect: &RECT| [rect.left, rect.top, rect.right, rect.bottom];
+        self.changed
+            .resize(bytes as usize / size_of::<RECT>(), RECT::default());
+        let mut used = 0;
+        // SAFETY: the caller holds an acquired frame of `duplicate`; the buffer is
+        // live and at least as long as the size given, and `used` is a live local.
+        unsafe {
+            duplicate.GetFrameDirtyRects(
+                size_of_val(&self.changed[..]) as u32,
+                self.changed.as_mut_ptr(),
+                &mut used,
+            )?;
+        }
+        let count = used as usize / size_of::<RECT>();
+        self.dirty
+            .extend(self.changed.iter().take(count).map(sides));
+        let left = bytes.saturating_sub(used) as usize / size_of::<DXGI_OUTDUPL_MOVE_RECT>();
+        if left == 0 {
+            return Ok(());
+        }
+        self.moved.resize(left, DXGI_OUTDUPL_MOVE_RECT::default());
+        // SAFETY: as above.
+        unsafe {
+            duplicate.GetFrameMoveRects(
+                size_of_val(&self.moved[..]) as u32,
+                self.moved.as_mut_ptr(),
+                &mut used,
+            )?;
+        }
+        let count = used as usize / size_of::<DXGI_OUTDUPL_MOVE_RECT>();
+        let moved = self.moved.iter().take(count);
+        self.dirty
+            .extend(moved.map(|moved| sides(&moved.DestinationRect)));
+        Ok(())
+    }
+    /// Keep `label` of the composition whose rectangles are in `dirty` for the
+    /// next published picture.
+    fn label(&mut self, label: Option<bool>) {
         self.since = merge_focus(self.since, label);
         let (share, usual) = self.frames.shares();
         // Belongs to the next `publish` line. The shares are of `whole`, and

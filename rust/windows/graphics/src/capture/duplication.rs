@@ -11,6 +11,9 @@ pub struct Duplication {
     /// copying the desktop again.
     last_desktop: Option<std::sync::Arc<GpuImage>>,
     pub(super) cursor: crate::cursor::State,
+    /// Whether the desktop updates since the last published one have a new
+    /// frame of the foreground window.
+    focus: focus::Focus,
     frame_owned: bool,
     hdr: bool,
     supports_fp16: bool,
@@ -218,6 +221,13 @@ impl Duplication {
             pre_open_color_space,
             current_desc,
         );
+        let shown = &gpu.display;
+        let focus = focus::Focus::new(Some([
+            shown.x,
+            shown.y,
+            shown.x.saturating_add(shown.width as i32),
+            shown.y.saturating_add(shown.height as i32),
+        ]));
         Ok(Self {
             gpu,
             duplicate,
@@ -225,6 +235,7 @@ impl Duplication {
             owned: GpuPool::default(),
             last_desktop: None,
             cursor: Default::default(),
+            focus,
             frame_owned: false,
             hdr,
             supports_fp16,
@@ -307,9 +318,11 @@ impl Duplication {
         }
         let Some((info, resource)) = acquire_snapshot_frame(available, || self.acquire_frame(0))?
         else {
+            self.focus.refresh(Instant::now());
             return Ok(None);
         };
         let detected = Instant::now();
+        self.focus.observe_duplication(&self.duplicate, &info);
         let shown = self.cursor.shown();
         let desktop_updated = info.LastPresentTime != 0;
         // The picture is a fresh copy, and so the new cache, unless a
@@ -350,6 +363,13 @@ impl Duplication {
                 image.published = Instant::now();
                 image.origin = next_duplication_origin(image.origin, desktop_updated, origin);
                 image.desktop_updated = desktop_updated;
+                // A pointer move re-publishes the cached desktop, whose label was
+                // the earlier picture's.
+                image.focus = if desktop_updated {
+                    self.focus.take()
+                } else {
+                    None
+                };
             }
             Ok(image)
         })();

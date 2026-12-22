@@ -775,6 +775,20 @@ impl FocusFrames {
         self.small = false;
         Some(true)
     }
+    /// `observe` for a capture that hands over the pointer on its own (Desktop
+    /// Duplication): a desktop update without rectangles is no pointer move there,
+    /// but a change Windows did not name, and counts as the focus window's.
+    pub fn observe_update(
+        &mut self,
+        now: Instant,
+        dirty: &[[i32; 4]],
+        focus: Option<FocusWindow>,
+    ) -> Option<bool> {
+        if dirty.is_empty() {
+            return focus.map(|_| true);
+        }
+        self.observe(now, dirty, focus)
+    }
     /// The share of the focus window the latest composition changed and the
     /// share its own frames usually change, in 1/`WHOLE`, for the trace.
     pub fn shares(&self) -> (u32, u32) {
