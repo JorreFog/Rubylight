@@ -676,6 +676,12 @@ pub struct FocusWindow {
 /// The usual share is learned rather than taken as the whole window: a
 /// letterboxed game or a video player leaves the bars alone, a title bar does not
 /// change, and Windows may leave out what a window on top covers.
+///
+/// A capture without rectangles (WGC before Windows 11 24H2, the virtual display
+/// driver) stays unlabelled. The game's present events (`present_timing`) cannot
+/// stand in for them: they tell when the game asked for a frame to be shown, not
+/// when its GPU finished it, a refresh or more later. "No present since the last
+/// capture" would then be said of many captures that do have a new frame.
 #[derive(Debug, Default)]
 pub struct FocusFrames {
     /// The window the rest was learned from, and its size.
