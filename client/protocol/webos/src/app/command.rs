@@ -3,6 +3,7 @@
 
 use std::time::{Duration, Instant};
 
+use nightjar_core::hosts::pairing::PairSecret;
 use nightjar_core::session::Interrupt;
 use nightjar_core::wol::{WakeStep, WakeWait};
 use nightjar_desktop_config::app_types::{ControllersFrom, controllers_notice};
@@ -280,7 +281,23 @@ impl<'a> App<'a> {
                         host,
                         pin: pin.clone(),
                     };
-                    self.hosts.pair(&uuid, pin);
+                    self.hosts.pair(&uuid, PairSecret::Pin(pin));
+                }
+            }
+            Command::PairOtp {
+                host,
+                pin,
+                passphrase,
+            } => {
+                let unpaired = self.model.get(host).is_some_and(|pc| !pc.paired());
+                if let Some(uuid) = self.uuid_of(host).filter(|_| unpaired) {
+                    // Without a PIN to show: the PC knows it already.
+                    self.launcher.ask(Dialog::Pairing {
+                        host,
+                        pin: String::new(),
+                    });
+                    self.hosts
+                        .pair(&uuid, PairSecret::OneTime { pin, passphrase });
                 }
             }
             Command::CancelPair => {}

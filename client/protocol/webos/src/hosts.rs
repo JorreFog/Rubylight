@@ -358,8 +358,9 @@ impl Hosts {
         send_event(&self.events, Event::HostsChanged);
     }
 
-    /// Pairs with `pin`, which the person types into the PC (Sunshine's PIN page).
-    pub fn pair(&self, uuid: &str, pin: String) {
+    /// Pairs with a PIN the person types into the PC (Sunshine's PIN page), or with the one-time PIN
+    /// and passphrase the PC's web page made.
+    pub fn pair(&self, uuid: &str, secret: PairSecret) {
         let manager = self.manager.clone();
         let events = self.events.clone();
         let uuid = uuid.to_owned();
@@ -368,9 +369,8 @@ impl Hosts {
             let result = (|| -> Result<(), String> {
                 let reach = reach.ok_or(tr("This PC is no longer in your list."))?;
                 let client = request_client(&manager, &reach)?;
-                let der =
-                    execute_pair_for_entry(&client, &PairSecret::Pin(pin), &reach.entry, false)
-                        .map_err(|kind| pair_failure(kind, client.take_pairing_refusal()))?;
+                let der = execute_pair_for_entry(&client, &secret, &reach.entry, false)
+                    .map_err(|kind| pair_failure(kind, client.take_pairing_refusal()))?;
                 manager
                     .save_pairing(&reach, &der)
                     .map_err(|e| e.to_string())?;
@@ -941,9 +941,8 @@ fn pair_failure(kind: PairFailureKind, said: Option<String>) -> String {
 /// with another certificate is one that failed its identity check.
 fn pair_failure_advice(kind: PairFailureKind) -> &'static str {
     tr(match kind {
-        PairFailureKind::PinWrong
-        | PairFailureKind::OneTimePinWrong
-        | PairFailureKind::LinkPinWrong => words::PAIR_PIN_WRONG,
+        PairFailureKind::PinWrong | PairFailureKind::LinkPinWrong => words::PAIR_PIN_WRONG,
+        PairFailureKind::OneTimePinWrong => words::PAIR_OTP_PIN_WRONG,
         PairFailureKind::AlreadyInProgress => words::PAIR_IN_PROGRESS,
         PairFailureKind::InGame => words::PAIR_IN_GAME,
         PairFailureKind::Network => words::PAIR_NETWORK,
@@ -1020,6 +1019,10 @@ mod tests {
         assert_eq!(
             pair_failure(PairFailureKind::PinWrong, Some(whole.into())),
             words::PAIR_PIN_WRONG
+        );
+        assert_eq!(
+            pair_failure(PairFailureKind::OneTimePinWrong, None),
+            words::PAIR_OTP_PIN_WRONG
         );
         // The TV reads no link: another certificate is a PC that failed its identity check.
         assert_eq!(
