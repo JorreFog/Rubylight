@@ -40,7 +40,9 @@ use std::sync::atomic::Ordering;
 #[cfg(target_os = "linux")]
 use nightjar_core::session;
 use nightjar_core::session::{DecodeStatus, VideoSetup};
-use nightjar_core::video::{Frame, FrameType};
+use nightjar_core::video::Frame;
+#[cfg(target_os = "linux")]
+use nightjar_core::video::FrameType;
 
 #[cfg(target_os = "linux")]
 use super::Decoded;
