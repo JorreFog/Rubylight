@@ -12,6 +12,7 @@ import com.limelight.computers.ComputerManagerService.ComputerManagerBinder;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.http.NvApp;
 import com.limelight.nvstream.http.PairingManager;
+import com.limelight.ui.NavigationDialogBuilder;
 import com.limelight.utils.ServerHelper;
 import com.limelight.utils.UiHelper;
 
@@ -79,8 +80,18 @@ public final class GameAction {
     public static boolean allowed(Activity activity, int problem) {
         if (!inFront(activity)) return false;
         if (problem == 0) return true;
-        Toast.makeText(activity, problem, Toast.LENGTH_LONG).show();
+        say(activity, problem);
         return false;
+    }
+
+    /** What the player can do about a missing permission stays until it is read: Android 12 and later cut a toast after two lines. */
+    public static void say(Activity activity, int problem) {
+        if (problem == R.string.host_launch_permission_denied) {
+            UiHelper.showDialog(activity, new NavigationDialogBuilder(activity).setMessage(problem)
+                    .setPositiveButton(android.R.string.ok, null).create());
+        } else {
+            Toast.makeText(activity, problem, Toast.LENGTH_LONG).show();
+        }
     }
 
     /** Resume and Quit in the PC options on both Home and the PCs page. */

@@ -14,6 +14,8 @@ import com.limelight.console.HomeWake;
 import com.limelight.console.HostWaker;
 import com.limelight.grid.AppGridAdapter;
 import com.limelight.nativeapi.HiddenStore;
+import com.limelight.nativeapi.KnownCapabilities;
+import com.limelight.nativeapi.NativeCapabilities;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.http.HostCapabilities;
 import com.limelight.nvstream.http.NvApp;
@@ -937,7 +939,11 @@ public class AppView extends NightjarActivity implements AdapterFragmentCallback
         }
         boolean ordinary = app.app.getControl() == NvApp.Control.NONE;
         boolean running = app.app.matchesRunningApp(computer.runningGameId, computer.runningGameUuid);
-        boolean launch = ordinary && !running || app.app.getControl() == NvApp.Control.TERMINATE;
+        // The PC names its running game only to the device that plays it. A device that may join another one's game, but
+        // start none, asks the PC, which lets it join or says that there is nothing to join.
+        boolean mayJoin = !computer.hasRunningGame()
+                && NativeCapabilities.offersJoining(KnownCapabilities.of(computer.uuid));
+        boolean launch = ordinary && !running && !mayJoin || app.app.getControl() == NvApp.Control.TERMINATE;
         int issue = GameAction.accessProblem(computer, launch);
         if (!computer.hasPermission(ComputerDetails.PERMISSION_LIST)) issue = R.string.applist_permission_required;
         if (ordinary && app.isRunning && !running) issue = R.string.library_replace_changed;

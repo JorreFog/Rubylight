@@ -398,6 +398,31 @@ public class GameDetailWakeTest {
         }
     }
 
+    /** A friend with an invite may join the game that is played, start none and quit none. */
+    @Test
+    public void aFriendWithAnInviteJoinsTheGameThatIsPlayedAndIsOfferedNoQuit() throws Exception {
+        for (boolean played : new boolean[] {true, false}) {
+            Page page = new Page("aa:bb:cc:dd:ee:ff");
+            try {
+                page.waitForWakeButton();
+                page.otherDeviceRuns(played);
+                ComputerDetails tower = nativeHost("tower", "Tower", true);
+                tower.permission = ComputerDetails.PERMISSION_LIST | ComputerDetails.PERMISSION_VIEW;
+                page.feed.update(tower);
+                String play = page.screen.getString(R.string.library_play);
+                await(() -> page.play.getText().toString().equals(play) && page.play.isEnabled());
+                await(() -> page.screen.model.runsForOtherDevice == played && page.screen.model.playingElsewhere);
+                page.readsDone();
+                assertFalse(page.screen.findViewById(R.id.detail_end).isShown());
+                assertTrue(page.play.performClick());
+                page.pass(1);
+                assertEquals(played ? Collections.singletonList("Portal") : Collections.emptyList(), page.screen.plays);
+            } finally {
+                page.close();
+            }
+        }
+    }
+
     @Test
     public void closingThePageBeforeThePcAnsweredSaysThatNothingWasQuit() throws Exception {
         Page page = new Page("aa:bb:cc:dd:ee:ff");

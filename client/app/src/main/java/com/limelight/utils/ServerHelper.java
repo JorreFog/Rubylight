@@ -15,6 +15,7 @@ import com.limelight.R;
 import com.limelight.ShortcutTrampoline;
 import com.limelight.binding.PlatformBinding;
 import com.limelight.computers.ComputerManagerService;
+import com.limelight.computers.GameAction;
 import com.limelight.nativeapi.ConsoleRepository;
 import com.limelight.nativeapi.HostEndpoint;
 import com.limelight.nativeapi.JniNativeApiTransport;
@@ -323,7 +324,7 @@ public class ServerHelper {
                               final ComputerManagerService.ComputerManagerBinder managerBinder,
                               final java.util.function.Consumer<Boolean> onDone) {
         if (!computer.hasPermission(ComputerDetails.PERMISSION_LAUNCH)) {
-            Toast.makeText(parent, R.string.host_launch_permission_denied, Toast.LENGTH_LONG).show();
+            GameAction.say(parent, R.string.host_launch_permission_denied);
             onDone.accept(false);
             return;
         }

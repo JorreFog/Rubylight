@@ -681,7 +681,8 @@ public class GameDetailActivity extends NightjarActivity implements HostFeed.Lis
         }
         NvApp app = model.app();
         boolean reported = app.matchesRunningApp(computer.runningGameId, computer.runningGameUuid);
-        int issue = GameAction.accessProblem(computer, !model.resumes() && !reported);
+        // Playing a game another device plays joins it, which a friend with an invite may do too: the PC decides.
+        int issue = GameAction.accessProblem(computer, !model.resumes() && !reported && !model.runsForOtherDevice);
         if (issue == 0 && model.resumes() && !model.stillRunning(app, computer)) issue = R.string.library_replace_changed;
         if (issue != 0) {
             openPlay.wakeFailed(issue, null);

@@ -169,6 +169,15 @@ public final class NativeCapabilities {
         }
     }
 
+    /**
+     * Whether a device without Launch can join a game someone plays there: as a guest ({@code session.guests}), or as a
+     * friend with an invite, whom the host lets ask even while other devices may not ({@code session.guest-invites}).
+     */
+    public static boolean offersJoining(String knownJson) {
+        NativeCapabilities capabilities = parseOptional(knownJson);
+        return capabilities != null && (capabilities.has(SESSION_GUESTS) || capabilities.has(GUEST_INVITES));
+    }
+
     /** Whether the host advertises {@code feature} (one of the constants here, or any other name). */
     public boolean has(String feature) {
         return features.contains(feature);

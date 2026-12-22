@@ -130,7 +130,7 @@ public class GameActionRefreshTest {
             feed.answer(LIBRARY);
             confirm();
             assertNull(shadowOf(feed.screen).getNextStartedActivity());
-            assertEquals(feed.screen.getString(R.string.host_launch_permission_denied), ShadowToast.getTextOfLatestToast());
+            closePermissionNote(feed.screen);
 
             Dialog sheet = openGameSheet(feed.grid, "Racing Game");
             assertNull(sheetRow(sheet, feed.screen.getString(R.string.applist_menu_quit)));
@@ -188,6 +188,43 @@ public class GameActionRefreshTest {
             confirm();
             assertNull(Quits.app);
             assertEquals(R.string.library_offline, feed.screen.libraryStatus);
+        }
+    }
+
+    /** What to turn on, and where, is too long for a toast: it stays until the player closes it. */
+    private static void closePermissionNote(Activity screen) {
+        AlertDialog note = (AlertDialog) ShadowDialog.getLatestDialog();
+        assertTrue(note.isShowing());
+        assertEquals(screen.getString(R.string.host_launch_permission_denied),
+                String.valueOf(note.<android.widget.TextView>findViewById(android.R.id.message).getText()));
+        note.dismiss();
+        idle();
+    }
+
+    /** The PC names its running game to its owner only: a friend with an invite learns from the PC whether it can join. */
+    @Test public void aDeviceThatMayOnlyJoinAsksThePcAndIsToldHereOnlyWhereNobodyCanJoin() {
+        for (String features : new String[]{"", "\"session.guest-invites\"", "\"session.guests\""}) {
+            try (var controller = library()) {
+                Feed feed = new Feed(controller.get());
+                feed.pc.permission = ComputerDetails.PERMISSION_LIST | ComputerDetails.PERMISSION_VIEW;
+                org.robolectric.util.ReflectionHelpers.callStaticMethod(com.limelight.nativeapi.KnownCapabilities.class, "record",
+                        org.robolectric.util.ReflectionHelpers.ClassParameter.from(String.class, feed.pc.uuid),
+                        org.robolectric.util.ReflectionHelpers.ClassParameter.from(String.class,
+                                "{\"api_version\":1,\"host\":{\"name\":\"Studio PC\",\"version\":\"8.0.2\",\"unique_id\":\"studio\"},"
+                                + "\"features\":[" + features + "],"
+                                + "\"permissions\":{\"list\":true,\"view\":true,\"launch\":false,\"host_control\":false}}"));
+                feed.answer(LIBRARY);
+                replace(feed);
+                Intent started = shadowOf(feed.screen).getNextStartedActivity();
+                if (features.isEmpty()) {
+                    assertNull(started);
+                    closePermissionNote(feed.screen);
+                } else {
+                    assertEquals(features, 3, started.getIntExtra(Game.EXTRA_APP_ID, 0));
+                }
+            } finally {
+                com.limelight.nativeapi.KnownCapabilities.clear();
+            }
         }
     }
 

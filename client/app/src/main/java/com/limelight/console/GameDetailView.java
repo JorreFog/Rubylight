@@ -494,16 +494,8 @@ final class GameDetailView {
             note.setVisibility(View.GONE);
         }
 
-        switch (m.endAction) {
-            case CLOSE_GAME:
-            case QUIT:
-                end.setText(R.string.applist_menu_quit);
-                end.setVisibility(View.VISIBLE);
-                break;
-            default:
-                end.setVisibility(View.GONE);
-                break;
-        }
+        end.setText(R.string.applist_menu_quit);
+        end.setVisibility(offersEnd(m) ? View.VISIBLE : View.GONE);
 
         favourite.setEnabled(true);
         if (topFavPill != null) topFavPill.setEnabled(true);
@@ -679,6 +671,12 @@ final class GameDetailView {
         return spoken.length() == 0 ? null : spoken.toString();
     }
 
+    /** The game runs, and the PC lets this device quit games: a friend with an invite can only join one. */
+    private boolean offersEnd(GameDetailModel m) {
+        return m.endAction != GameDetailModel.EndAction.NONE
+                && shownComputer != null && shownComputer.hasPermission(ComputerDetails.PERMISSION_LAUNCH);
+    }
+
     /** The PC is away, can be woken from here and may then start the game: Play is Wake up the PC and play. */
     boolean offersWake(GameDetailModel m) {
         ComputerDetails pc = shownComputer;
@@ -714,7 +712,7 @@ final class GameDetailView {
         });
 
         boolean settings = !wake && activity.findViewById(R.id.detail_sheet) != null && configurable(m)
-                && m.endAction == GameDetailModel.EndAction.NONE;
+                && !offersEnd(m);
         streamOptions.setVisibility(wake || settings ? View.VISIBLE : View.GONE);
         streamOptions.setEnabled(wake ? !waking && !checking : settings);
         streamOptions.setFocusable(wake || settings);
