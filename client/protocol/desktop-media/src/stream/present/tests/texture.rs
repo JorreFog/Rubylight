@@ -413,6 +413,54 @@ fn the_texture_gets_the_display_white_and_the_peak_as_headroom() {
     assert_eq!(hdr_properties(true, 1.0, Some(empty)).headroom, None);
 }
 
+/// HDR turned off in the desktop, or the window moved to an SDR monitor, in an HDR stream: its
+/// plane pictures are still drawn, with the peak SDL tone maps them down from. They were refused
+/// here once, and the stream ended although the notice says that it goes on in SDR.
+#[test]
+fn an_hdr10_plane_picture_is_drawn_on_an_output_without_hdr() {
+    // SAFETY: SDL calls on a surface and renderer made and used on this thread.
+    unsafe {
+        let surface = SDL_CreateSurface(64, 64, SDL_PIXELFORMAT_RGBA32);
+        assert!(!surface.is_null(), "{}", crate::sdl::error());
+        let renderer = SDL_CreateSoftwareRenderer(surface);
+        assert!(!renderer.is_null(), "{}", crate::sdl::error());
+        assert!(!crate::sdl::hdr_available(renderer));
+        let mut video = VideoTexture {
+            hdr_mode: Some(true),
+            hdr_stream: true,
+            hdr_frame: true,
+            hdr_metadata: Some(nightjar_core::control::HdrMetadata {
+                max_display_luminance: 1000,
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+        let info = frame(TRC_PQ, 9, 1);
+        let layout = media::PlanarLayout {
+            width: 1920,
+            height: 1080,
+            chroma444: false,
+            ten_bit: true,
+        };
+        let parameters = video.planar_target(renderer, &info, layout, 1.0, true);
+        assert!(parameters.is_some(), "{:?}", video.failure);
+        assert_eq!(
+            parameters.map(|parameters| parameters[6] & 2),
+            Some(2),
+            "read as PQ, not as SDR"
+        );
+        let headroom = SDL_GetFloatProperty(
+            SDL_GetTextureProperties(video.texture),
+            SDL_PROP_TEXTURE_HDR_HEADROOM_FLOAT,
+            0.0,
+        );
+        assert_eq!(headroom, 12.5, "1000 nits over the 80-nit white of SDR");
+        video.destroy();
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroySurface(surface);
+    }
+}
+
 #[test]
 fn macos_hdr_white_level_maps_sdl_edr_unity_to_bt2408_reference_white() {
     let metadata = nightjar_core::control::HdrMetadata {

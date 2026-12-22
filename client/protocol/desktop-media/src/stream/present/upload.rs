@@ -1080,19 +1080,8 @@ impl VideoTexture {
         self.hlg_frame = route.is_hlg() && hdr;
         self.dolby_vision_frame = meta.dolby_vision.is_some();
         self.centred_chroma = meta.centred_chroma;
-        // An HLG picture needs no HDR output (`planar_target`'s rule): on an
-        // SDR output it is drawn for HLG's reference display below.
-        if hdr && !route.is_hlg() && !crate::sdl::hdr_available(renderer) {
-            self.destroy();
-            self.fail(
-                format!(
-                    "an HDR {coded_width}x{coded_height} native Vulkan picture needs HDR output, which the renderer {} does not offer",
-                    crate::sdl::renderer_name(renderer)
-                ),
-                "the display has no HDR output".into(),
-            );
-            return false;
-        }
+        // An HDR picture needs no HDR output (`planar_target`'s rule): SDL's
+        // tone map brings it into SDR, an HLG one from the display below.
         // SAFETY: The live renderer belongs to the presenting thread.
         let white_level = if hdr {
             unsafe { hdr_white_level(renderer) }

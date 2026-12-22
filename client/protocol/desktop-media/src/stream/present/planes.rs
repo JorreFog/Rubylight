@@ -526,22 +526,11 @@ impl VideoTexture {
         vulkan: bool,
     ) -> Option<[u32; 8]> {
         let hdr = shows_hdr(self.hdr_mode, self.hdr_stream, info.color_trc);
-        // An HLG picture needs no HDR output: on an SDR one it is drawn for HLG's reference
-        // display and SDL's tone map brings it into SDR (`planar_hlg`).
+        // An HDR picture needs no HDR output: a stream whose display stops showing HDR plays on in
+        // SDR (`Streaming::present`). SDL's tone map brings an HDR10 picture into it from the peak
+        // the host said (`hdr_properties`), and an HLG one from HLG's reference display
+        // (`planar_hlg`).
         let hdr_output = crate::sdl::hdr_available(renderer);
-        if hdr && info.color_trc != TRC_HLG && !hdr_output {
-            self.destroy();
-            self.fail(
-                format!(
-                    "an HDR {}x{} picture needs HDR output, which the renderer {} does not offer",
-                    layout.width,
-                    layout.height,
-                    crate::sdl::renderer_name(renderer)
-                ),
-                "the display has no HDR output".into(),
-            );
-            return None;
-        }
         // SAFETY: The live renderer belongs to the presenting thread.
         let headroom = if hdr_output {
             unsafe {
