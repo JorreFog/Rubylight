@@ -1,0 +1,25 @@
+[Unit]
+Description=Rubylight game streaming host
+Documentation=https://github.com/RamazanKara/Rubylight/blob/main/docs/linux.md
+# The host captures, plays and types in the user's graphical session, so it lives and dies with it.
+PartOf=graphical-session.target
+After=graphical-session.target pipewire.service wireplumber.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/butterpollo --config-dir %E/rubylight
+Restart=on-failure
+RestartSec=2
+# Leaves room for the host to put the display layout and audio routing back.
+TimeoutStopSec=15
+# Games the host started stay open when it stops, restarts or crashes, as on Windows.
+KillMode=process
+LimitNOFILE=65536
+LimitRTPRIO=20
+LimitNICE=-11
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

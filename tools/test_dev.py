@@ -1749,7 +1749,8 @@ class LinuxTier0(unittest.TestCase):
         planned, _ = checks('rust/core/config/src/lib.rs', platform='linux')
         self.assertEqual(
             planned['host'].items,
-            ['butterpollo-config', 'butterpollo-input-policy', 'butterpollo-media-policy', 'butterpollo-session', 'rubylight-mcp'],
+            ['butterpollo-config', 'butterpollo-input-policy', 'butterpollo-media-policy', 'butterpollo-session',
+             'rubylight-linux-display', 'rubylight-linux-graphics', 'rubylight-linux-io', 'rubylight-mcp'],
         )
         self.assertEqual(planned['host'].skip, '')
         self.assertIn('host-windows', planned)
@@ -1765,7 +1766,8 @@ class LinuxTier0(unittest.TestCase):
         self.assertEqual(planned['host'].items, ['butterpollo-config'])
         self.assertEqual(
             planned['host'].check_only,
-            ['butterpollo-input-policy', 'butterpollo-media-policy', 'butterpollo-session', 'rubylight-mcp'],
+            ['butterpollo-input-policy', 'butterpollo-media-policy', 'butterpollo-session',
+             'rubylight-linux-display', 'rubylight-linux-graphics', 'rubylight-linux-io', 'rubylight-mcp'],
         )
         self.assertTrue(planned['host-windows'].skip.startswith('windows-only:'))
 

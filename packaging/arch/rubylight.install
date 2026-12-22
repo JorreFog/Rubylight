@@ -1,0 +1,21 @@
+post_install() {
+	udevadm control --reload 2>/dev/null || :
+	udevadm trigger --subsystem-match=misc 2>/dev/null || :
+	systemd-modules-load rubylight.conf 2>/dev/null || /usr/lib/systemd/systemd-modules-load rubylight.conf 2>/dev/null || :
+	cat <<-'MSG'
+	  Start Rubylight as your own user, not with sudo:
+	      systemctl --user enable --now rubylight
+	  Then open https://localhost:47990 to set the console password and pair a device.
+	  For virtual displays also install rubylight-vdisplay-dkms.
+	MSG
+}
+
+post_upgrade() {
+	udevadm control --reload 2>/dev/null || :
+	echo "  Restart the host to use the new version: systemctl --user restart rubylight"
+}
+
+pre_remove() {
+	echo "  Stop the host first if it runs: systemctl --user disable --now rubylight"
+	echo "  Settings and pairings stay in ~/.config/rubylight; delete that folder to remove them."
+}

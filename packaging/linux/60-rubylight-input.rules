@@ -1,0 +1,4 @@
+# Virtual keyboards, mice, touch screens and controllers for the user at the seat. `uaccess` gives
+# an ACL to the active local session only; no world-writable node and no group membership needed.
+KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess"
+KERNEL=="uhid", SUBSYSTEM=="misc", OPTIONS+="static_node=uhid", TAG+="uaccess"

@@ -1,0 +1,64 @@
+# Build with ./build.sh, which makes the source archive from this checkout and runs makepkg.
+pkgname=rubylight
+pkgver=8.0.1
+pkgrel=1
+pkgdesc='Game streaming host for Nightjar, Moonlight and browsers (Linux port)'
+arch=(x86_64)
+url='https://github.com/RamazanKara/Rubylight'
+license=(GPL-3.0-only)
+depends=(gcc-libs glibc ffmpeg libcap libdrm libevdev libpipewire libpulse libva libxkbcommon mesa opus systemd-libs wayland x264)
+makedepends=(cargo clang cmake nasm nodejs npm pkgconf vulkan-headers wayland-protocols)
+optdepends=(
+  'rubylight-vdisplay-dkms: virtual displays per device'
+  'libva-mesa-driver: hardware encoding on AMD graphics'
+  'intel-media-driver: hardware encoding on Intel graphics'
+  'nvidia-utils: hardware encoding on NVIDIA graphics'
+  'pipewire-pulse: sound capture and virtual speakers'
+  'libkscreen: display layout control on KDE Plasma'
+  'xdg-desktop-portal: screen capture where the compositor needs permission'
+  'gamescope: isolated game sessions'
+)
+install=rubylight.install
+options=(!lto !debug)
+source=("rubylight-$pkgver.tar.gz")
+sha256sums=(SKIP) # made locally by build.sh from the checkout
+
+prepare() {
+  cd "rubylight-$pkgver"
+  # Arch ships the current stable; upstream pins its toolchain for rustup users only.
+  rm -f rust-toolchain.toml
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+  cd rust/web && npm ci --no-audit --no-fund
+}
+
+build() {
+  cd "rubylight-$pkgver"
+  export CARGO_TARGET_DIR=target
+  cargo build --release --frozen -p butterpollo -p rubylight-linux-limiter
+  cd rust/web && RUBYLIGHT_TARGET=linux npm run build
+}
+
+check() {
+  cd "rubylight-$pkgver"
+  target/release/butterpollo --help >/dev/null
+  test -f rust/web/dist/index.html
+}
+
+package() {
+  cd "rubylight-$pkgver"
+  install -Dm755 target/release/butterpollo "$pkgdir/usr/bin/butterpollo"
+  ln -s butterpollo "$pkgdir/usr/bin/rubylight"
+  # The frame limiter that the host switches on in the games it starts.
+  install -Dm755 target/release/librubylight_linux_limiter.so "$pkgdir/usr/lib/librubylight_linux_limiter.so"
+  install -Dm644 rust/linux/limiter/VkLayer_rubylight_limiter.json "$pkgdir/usr/share/vulkan/implicit_layer.d/VkLayer_rubylight_limiter.json"
+  # The host finds its console at <executable>/../share/rubylight/assets/web.
+  install -d "$pkgdir/usr/share/rubylight/assets"
+  cp -r rust/web/dist "$pkgdir/usr/share/rubylight/assets/web"
+  install -Dm644 packaging/linux/rubylight.service "$pkgdir/usr/lib/systemd/user/rubylight.service"
+  install -Dm644 packaging/linux/60-rubylight-input.rules "$pkgdir/usr/lib/udev/rules.d/60-rubylight-input.rules"
+  install -Dm644 packaging/linux/rubylight-modules.conf "$pkgdir/usr/lib/modules-load.d/rubylight.conf"
+  install -Dm644 packaging/linux/rubylight.desktop "$pkgdir/usr/share/applications/rubylight.desktop"
+  install -Dm644 packaging/linux/rubylight-host.desktop "$pkgdir/usr/share/applications/rubylight-host.desktop"
+  install -Dm644 NOTICE "$pkgdir/usr/share/licenses/rubylight/NOTICE"
+  install -Dm644 docs/linux.md "$pkgdir/usr/share/doc/rubylight/linux.md"
+}

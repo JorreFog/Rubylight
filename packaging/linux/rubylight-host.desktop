@@ -1,0 +1,9 @@
+[Desktop Entry]
+# Not in the menu: KWin reads from here which of its protocols the program at Exec= may use.
+Type=Application
+Name=Rubylight host
+Exec=/usr/bin/butterpollo
+Icon=rubylight
+Terminal=false
+NoDisplay=true
+X-KDE-Wayland-Interfaces=zkde_screencast_unstable_v1

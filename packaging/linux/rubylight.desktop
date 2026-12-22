@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rubylight
+GenericName=Game streaming host
+Comment=Open the Rubylight console
+Exec=xdg-open https://localhost:47990
+Icon=rubylight
+Terminal=false
+Categories=Game;Network;RemoteAccess;
+Keywords=stream;moonlight;nightjar;remote;
