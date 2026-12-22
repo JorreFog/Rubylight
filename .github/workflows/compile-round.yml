@@ -1,0 +1,392 @@
+{
+ "name": "Compile round",
+ "on": {
+  "push": {
+   "branches": [
+    "wip/802-lane-round"
+   ]
+  }
+ },
+ "permissions": {
+  "contents": "read"
+ },
+ "concurrency": {
+  "group": "compile-round",
+  "cancel-in-progress": true
+ },
+ "jobs": {
+  "host-check": {
+   "timeout-minutes": 25,
+   "env": {
+    "CARGO_PROFILE_DEV_DEBUG": 0,
+    "BUTTERPOLLO_SHADER_PLACEHOLDERS": 1,
+    "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS": "-Clink-arg=-fuse-ld=lld"
+   },
+   "runs-on": "windows-2022",
+   "steps": [
+    {
+     "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "with": {
+      "persist-credentials": false
+     }
+    },
+    {
+     "uses": "./.github/actions/setup-windows-rust",
+     "id": "msys",
+     "with": {
+      "components": "clippy"
+     }
+    },
+    {
+     "uses": "actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae",
+     "with": {
+      "path": "~/AppData/Local/ButterpolloRust/sdk/pyrowave-a32b05e0\n~/AppData/Local/ButterpolloRust/sdk/ffmpeg-8.1.3\n",
+      "key": "rust-sdk-v8-pyro-a32b05e0-patched-${{ hashFiles('rust/codec-patches/pyrowave/*.patch', 'rust/tools/build_pyrowave.sh', 'rust/tools/build_ffmpeg.sh') }}-ffmpeg-8.1.3"
+     }
+    },
+    {
+     "id": "key",
+     "shell": "pwsh",
+     "run": "python .github/actions/setup-windows-rust/cache_keys.py rust"
+    },
+    {
+     "uses": "Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "with": {
+      "workspaces": ". -> ../../_temp/butterpollo-rust-target",
+      "save-if": false,
+      "shared-key": "profile-${{ steps.key.outputs.key }}-lint"
+     }
+    },
+    {
+     "name": "lane",
+     "shell": "pwsh",
+     "run": "$ErrorActionPreference = 'Stop'\n$sdk = \"$env:LOCALAPPDATA\\ButterpolloRust\\sdk\"; $msys = '${{ steps.msys.outputs.msys2-location }}'\nforeach ($need in \"$sdk\\pyrowave-a32b05e0\", \"$sdk\\ffmpeg-8.1.3\") { if (!(Test-Path $need)) { throw \"The SDK cache has no $need\" } }\n$env:PATH = \"$msys\\ucrt64\\bin;$env:USERPROFILE\\.cargo\\bin;\" + $env:PATH\n$env:LIBCLANG_PATH = \"$msys\\ucrt64\\bin\"; $env:BUTTERPOLLO_VULKAN_INCLUDE = \"$msys\\ucrt64\\include\"\n$env:BUTTERPOLLO_PYROWAVE_ROOT = \"$sdk\\pyrowave-a32b05e0\"; $env:BUTTERPOLLO_TEST_FFMPEG_ROOT = \"$sdk\\ffmpeg-8.1.3\\bin\"\n$env:CARGO_TARGET_DIR = \"$env:RUNNER_TEMP\\butterpollo-rust-target\"\n$channel = (Select-String -Path rust-toolchain.toml -Pattern '^channel\\s*=\\s*\"([^\"]+)\"').Matches[0].Groups[1].Value\n$cargo = \"+$channel-x86_64-pc-windows-gnu\"\n& cargo $cargo check --workspace --tests --locked --keep-going\nexit $LASTEXITCODE\n"
+    }
+   ]
+  },
+  "client-check": {
+   "timeout-minutes": 25,
+   "env": {
+    "RUSTUP_TOOLCHAIN": "1.98.1",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+   },
+   "runs-on": "ubuntu-24.04",
+   "steps": [
+    {
+     "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "with": {
+      "persist-credentials": false
+     }
+    },
+    {
+     "run": "git submodule update --init --depth 1 client/protocol/vendor/sdl3-src/SDL"
+    },
+    {
+     "uses": "Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "with": {
+      "workspaces": "client/protocol -> target",
+      "save-if": false,
+      "shared-key": "570c4dcd10d2a9aaf2fc92cf4336d07b6d51baac2dd17abb9097d090a390ff5c-desktop"
+     }
+    },
+    {
+     "uses": "actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae",
+     "with": {
+      "path": "~/apt-archives",
+      "key": "desktop-apt-Linux-none",
+      "restore-keys": "desktop-apt-Linux-"
+     }
+    },
+    {
+     "timeout-minutes": 12,
+     "run": "mkdir -p ~/apt-archives/partial\napt=\"-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=300 -o Dir::Cache::Archives=$HOME/apt-archives\"\nsudo apt-get $apt update -q\nsudo apt-get $apt install -y -q --no-install-recommends ninja-build pkg-config libclang-dev nasm libavcodec-dev libavutil-dev libopus-dev libva-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libegl-dev libgl-dev libgles-dev libdrm-dev libgbm-dev libpulse-dev libasound2-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libdecor-0-dev glslang-tools libvulkan1 mesa-vulkan-drivers\n"
+    },
+    {
+     "name": "lane",
+     "working-directory": "client/protocol",
+     "run": "cargo check --workspace --tests --locked --keep-going\n"
+    }
+   ]
+  },
+  "client-windows": {
+   "timeout-minutes": 40,
+   "env": {
+    "RUSTUP_TOOLCHAIN": "1.98.1-x86_64-pc-windows-gnu",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "LIBCLANG_PATH": "C:\\msys64\\ucrt64\\bin"
+   },
+   "runs-on": "windows-2022",
+   "steps": [
+    {
+     "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "with": {
+      "persist-credentials": false
+     }
+    },
+    {
+     "name": "toolchain",
+     "shell": "bash",
+     "run": "rustup toolchain install \"$RUSTUP_TOOLCHAIN\" --profile minimal\n/c/msys64/usr/bin/pacman.exe -Syu --noconfirm\n/c/msys64/usr/bin/pacman.exe -Syu --noconfirm --needed make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-clang mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-opus mingw-w64-ucrt-x86_64-ffmpeg mingw-w64-ucrt-x86_64-vulkan-headers\n"
+    },
+    {
+     "name": "lane",
+     "shell": "pwsh",
+     "working-directory": "client/protocol",
+     "run": "$env:PATH = 'C:\\msys64\\ucrt64\\bin;' + $env:PATH\ncargo check --tests --locked --keep-going -p nightjar-desktop -p nightjar-desktop-config -p nightjar-desktop-ui -p nightjar-desktop-media -p nightjar-desktop-usb\nexit $LASTEXITCODE\n"
+    }
+   ]
+  },
+  "java": {
+   "timeout-minutes": 25,
+   "env": {
+    "RUSTUP_TOOLCHAIN": "1.98.1",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+   },
+   "runs-on": "ubuntu-latest",
+   "steps": [
+    {
+     "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "with": {
+      "persist-credentials": false
+     }
+    },
+    {
+     "uses": "actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6",
+     "with": {
+      "distribution": "temurin",
+      "java-version": "21"
+     }
+    },
+    {
+     "uses": "actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae",
+     "with": {
+      "path": "~/.gradle/caches/modules-2\n~/.gradle/wrapper\n",
+      "key": "gradle-unit-tests-${{ hashFiles('client/gradle/wrapper/gradle-wrapper.properties') }}-${{ hashFiles('client/**/*.gradle', 'client/gradle.properties') }}",
+      "restore-keys": "gradle-unit-tests-${{ hashFiles('client/gradle/wrapper/gradle-wrapper.properties') }}-\ngradle-build-${{ hashFiles('client/gradle/wrapper/gradle-wrapper.properties') }}-\n"
+     }
+    },
+    {
+     "uses": "actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae",
+     "with": {
+      "path": "~/.gradle/caches/build-cache-1",
+      "key": "gradle-buildcache-v2-${{ hashFiles('client/gradle/wrapper/gradle-wrapper.properties') }}-none",
+      "restore-keys": "gradle-buildcache-v2-${{ hashFiles('client/gradle/wrapper/gradle-wrapper.properties') }}-\n"
+     }
+    },
+    {
+     "id": "robolectric",
+     "run": "digest=$(grep -F 'org.robolectric:robolectric:' client/app/build.gradle | sha256sum)\necho \"hash=${digest%% *}\" >> \"$GITHUB_OUTPUT\"\n"
+    },
+    {
+     "uses": "actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae",
+     "with": {
+      "path": "~/.m2/repository/org/robolectric/android-all-instrumented",
+      "key": "robolectric-android-${{ steps.robolectric.outputs.hash }}"
+     }
+    },
+    {
+     "uses": "Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "with": {
+      "workspaces": "client/protocol -> target",
+      "shared-key": "unit-tests",
+      "save-if": false
+     }
+    },
+    {
+     "name": "lane",
+     "run": "cd client\nbash scripts/ci-gradle.sh --no-daemon --build-cache --max-workers=4 :app:compileDebugJavaWithJavac\n"
+    }
+   ]
+  },
+  "web": {
+   "timeout-minutes": 25,
+   "env": {},
+   "runs-on": "ubuntu-24.04",
+   "steps": [
+    {
+     "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "with": {
+      "persist-credentials": false
+     }
+    },
+    {
+     "uses": "actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+     "with": {
+      "node-version": 22
+     }
+    },
+    {
+     "name": "lane",
+     "run": "cd rust/web\nnpm ci --no-audit --no-fund\nnpm run check\nnode --test \"*.test.mjs\"\nnpm run build\n"
+    }
+   ]
+  },
+  "host-tests": {
+   "timeout-minutes": 40,
+   "env": {
+    "CARGO_PROFILE_DEV_DEBUG": 0,
+    "BUTTERPOLLO_SHADER_PLACEHOLDERS": 1,
+    "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS": "-Clink-arg=-fuse-ld=lld",
+    "RUST_TEST_THREADS": 8,
+    "NEXTEST_TEST_THREADS": 8
+   },
+   "runs-on": "windows-2022",
+   "steps": [
+    {
+     "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "with": {
+      "persist-credentials": false
+     }
+    },
+    {
+     "uses": "./.github/actions/setup-windows-rust",
+     "id": "msys",
+     "with": {
+      "components": "rustfmt"
+     }
+    },
+    {
+     "uses": "taiki-e/install-action@2b545d4fd42fdd72ed2a44eab8fedd1850e8f731"
+    },
+    {
+     "uses": "actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae",
+     "with": {
+      "path": "~/AppData/Local/ButterpolloRust/sdk/pyrowave-a32b05e0\n~/AppData/Local/ButterpolloRust/sdk/ffmpeg-8.1.3\n",
+      "key": "rust-sdk-v8-pyro-a32b05e0-patched-${{ hashFiles('rust/codec-patches/pyrowave/*.patch', 'rust/tools/build_pyrowave.sh', 'rust/tools/build_ffmpeg.sh') }}-ffmpeg-8.1.3"
+     }
+    },
+    {
+     "id": "key",
+     "shell": "pwsh",
+     "run": "python .github/actions/setup-windows-rust/cache_keys.py rust"
+    },
+    {
+     "uses": "Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "with": {
+      "workspaces": ". -> ../../_temp/butterpollo-rust-target",
+      "save-if": false,
+      "shared-key": "profile-${{ steps.key.outputs.key }}-test"
+     }
+    },
+    {
+     "name": "environment",
+     "shell": "pwsh",
+     "run": "$ErrorActionPreference = 'Stop'\n$sdk = \"$env:LOCALAPPDATA\\ButterpolloRust\\sdk\"; $msys = '${{ steps.msys.outputs.msys2-location }}'\nforeach ($need in \"$sdk\\pyrowave-a32b05e0\", \"$sdk\\ffmpeg-8.1.3\") { if (!(Test-Path $need)) { throw \"The SDK cache has no $need\" } }\n$env:PATH = \"$msys\\ucrt64\\bin;$env:USERPROFILE\\.cargo\\bin;\" + $env:PATH\n$env:LIBCLANG_PATH = \"$msys\\ucrt64\\bin\"; $env:BUTTERPOLLO_VULKAN_INCLUDE = \"$msys\\ucrt64\\include\"\n$env:BUTTERPOLLO_PYROWAVE_ROOT = \"$sdk\\pyrowave-a32b05e0\"; $env:BUTTERPOLLO_TEST_FFMPEG_ROOT = \"$sdk\\ffmpeg-8.1.3\\bin\"\n$env:CARGO_TARGET_DIR = \"$env:RUNNER_TEMP\\butterpollo-rust-target\"\n$channel = (Select-String -Path rust-toolchain.toml -Pattern '^channel\\s*=\\s*\"([^\"]+)\"').Matches[0].Groups[1].Value\n$cargo = \"+$channel-x86_64-pc-windows-gnu\"\nforeach ($name in 'LIBCLANG_PATH', 'BUTTERPOLLO_VULKAN_INCLUDE', 'BUTTERPOLLO_PYROWAVE_ROOT', 'BUTTERPOLLO_TEST_FFMPEG_ROOT', 'CARGO_TARGET_DIR') {\n  \"$name=$([Environment]::GetEnvironmentVariable($name))\" >> $env:GITHUB_ENV }\n\"$env:USERPROFILE\\.cargo\\bin\" >> $env:GITHUB_PATH; \"$msys\\ucrt64\\bin\" >> $env:GITHUB_PATH\n\"LANE_TOOLCHAIN=$($cargo.Substring(1))\" >> $env:GITHUB_ENV\n"
+    },
+    {
+     "name": "lane",
+     "shell": "python",
+     "run": "import json, os, re, subprocess, sys\n# Tests of the crates in LANE_CRATES. A crate that does not compile is left out and the rest runs; the job still fails.\ncommand, select, crates = (json.loads(os.environ[k]) for k in ('LANE_COMMAND', 'LANE_SELECT', 'LANE_CRATES'))\nmeta = subprocess.run([*command[:command.index('nextest')], 'metadata', '--format-version', '1', '--no-deps'], capture_output=True, text=True, encoding='utf-8')\nneeds = {p['name']: {d['name'] for d in p['dependencies']} for p in json.loads(meta.stdout)['packages']}\nbroken, code = {}, 1\nfor attempt in range(8):\n    left = [c for c in crates if c not in broken]\n    if not left:\n        print('LANE no crate left to test', flush=True)\n        break\n    chosen = [f'-p={c}' for c in select if c not in broken] if select else ['--workspace', *(f'--exclude={c}' for c in {*json.loads(os.environ['LANE_EXCLUDE']), *broken})]\n    run = subprocess.Popen([*command, *chosen, '-E', ' + '.join(f'package(={c})' for c in left)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')\n    found = []\n    for line in run.stdout:\n        print(line, end='', flush=True)\n        found += re.findall(r'could not compile `([^`]+)` \\(([^)]*)\\)', re.sub(r'\\x1b\\[[0-9;]*m', '', line))\n    code = run.wait()\n    new = {}\n    for name, what in found:\n        new.setdefault(name, what)\n        if what in ('lib', 'build script') or what.startswith('bin') and 'test' not in what:\n            stack = [name]\n            while stack and what != 'bin':\n                broke = stack.pop()\n                for other, deps in needs.items():\n                    if broke in deps and other not in new:\n                        new[other] = f'needs {broke}'\n                        stack.append(other)\n    new = {n: w for n, w in new.items() if n not in broken}\n    if code == 0 or not new:\n        break\n    broken.update(new)\n    print(f\"LANE does not compile, left out: {', '.join(f'{n} ({w})' for n, w in new.items())}; testing the rest\", flush=True)\nprint(f\"LANE tested {len([c for c in crates if c not in broken])} of {len(crates)} changed crates; not compiled: {', '.join(broken) or 'none'}\", flush=True)\nsys.exit(code or (1 if broken else 0))\n",
+     "env": {
+      "PYTHONIOENCODING": "utf-8",
+      "LANE_COMMAND": "[\"cargo\", \"nextest\", \"run\", \"--config-file\", \".config/nextest.toml\", \"--profile\", \"ci\", \"--locked\", \"--no-fail-fast\"]",
+      "LANE_CRATES": "[\"butterpollo-config\", \"butterpollo-host-tests\", \"butterpollo-media-policy\", \"butterpollo-probes\", \"butterpollo-session\", \"butterpollo-stream\", \"butterpollo-webrtc\", \"butterpollo-win-display\", \"butterpollo-win-graphics\", \"butterpollo-win-io\"]",
+      "LANE_SELECT": "[]",
+      "LANE_EXCLUDE": "[]",
+      "RUSTUP_TOOLCHAIN": "${{ env.LANE_TOOLCHAIN }}"
+     }
+    }
+   ]
+  },
+  "desktop-tests": {
+   "timeout-minutes": 40,
+   "env": {
+    "RUSTUP_TOOLCHAIN": "1.98.1",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+   },
+   "runs-on": "ubuntu-24.04",
+   "steps": [
+    {
+     "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "with": {
+      "persist-credentials": false
+     }
+    },
+    {
+     "run": "git submodule update --init --depth 1 client/protocol/vendor/sdl3-src/SDL"
+    },
+    {
+     "uses": "Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "with": {
+      "workspaces": "client/protocol -> target",
+      "save-if": false,
+      "shared-key": "570c4dcd10d2a9aaf2fc92cf4336d07b6d51baac2dd17abb9097d090a390ff5c-desktop"
+     }
+    },
+    {
+     "uses": "actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae",
+     "with": {
+      "path": "~/apt-archives",
+      "key": "desktop-apt-Linux-none",
+      "restore-keys": "desktop-apt-Linux-"
+     }
+    },
+    {
+     "timeout-minutes": 12,
+     "run": "mkdir -p ~/apt-archives/partial\napt=\"-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=300 -o Dir::Cache::Archives=$HOME/apt-archives\"\nsudo apt-get $apt update -q\nsudo apt-get $apt install -y -q --no-install-recommends ninja-build pkg-config libclang-dev nasm libavcodec-dev libavutil-dev libopus-dev libva-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev libxtst-dev libxkbcommon-dev libwayland-dev wayland-protocols libegl-dev libgl-dev libgles-dev libdrm-dev libgbm-dev libpulse-dev libasound2-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libdecor-0-dev glslang-tools libvulkan1 mesa-vulkan-drivers\n"
+    },
+    {
+     "uses": "taiki-e/install-action@2b545d4fd42fdd72ed2a44eab8fedd1850e8f731"
+    },
+    {
+     "name": "lane",
+     "shell": "python",
+     "run": "import json, os, re, subprocess, sys\n# Tests of the crates in LANE_CRATES. A crate that does not compile is left out and the rest runs; the job still fails.\ncommand, select, crates = (json.loads(os.environ[k]) for k in ('LANE_COMMAND', 'LANE_SELECT', 'LANE_CRATES'))\nmeta = subprocess.run([*command[:command.index('nextest')], 'metadata', '--format-version', '1', '--no-deps'], capture_output=True, text=True, encoding='utf-8')\nneeds = {p['name']: {d['name'] for d in p['dependencies']} for p in json.loads(meta.stdout)['packages']}\nbroken, code = {}, 1\nfor attempt in range(8):\n    left = [c for c in crates if c not in broken]\n    if not left:\n        print('LANE no crate left to test', flush=True)\n        break\n    chosen = [f'-p={c}' for c in select if c not in broken] if select else ['--workspace', *(f'--exclude={c}' for c in {*json.loads(os.environ['LANE_EXCLUDE']), *broken})]\n    run = subprocess.Popen([*command, *chosen, '-E', ' + '.join(f'package(={c})' for c in left)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')\n    found = []\n    for line in run.stdout:\n        print(line, end='', flush=True)\n        found += re.findall(r'could not compile `([^`]+)` \\(([^)]*)\\)', re.sub(r'\\x1b\\[[0-9;]*m', '', line))\n    code = run.wait()\n    new = {}\n    for name, what in found:\n        new.setdefault(name, what)\n        if what in ('lib', 'build script') or what.startswith('bin') and 'test' not in what:\n            stack = [name]\n            while stack and what != 'bin':\n                broke = stack.pop()\n                for other, deps in needs.items():\n                    if broke in deps and other not in new:\n                        new[other] = f'needs {broke}'\n                        stack.append(other)\n    new = {n: w for n, w in new.items() if n not in broken}\n    if code == 0 or not new:\n        break\n    broken.update(new)\n    print(f\"LANE does not compile, left out: {', '.join(f'{n} ({w})' for n, w in new.items())}; testing the rest\", flush=True)\nprint(f\"LANE tested {len([c for c in crates if c not in broken])} of {len(crates)} changed crates; not compiled: {', '.join(broken) or 'none'}\", flush=True)\nsys.exit(code or (1 if broken else 0))\n",
+     "env": {
+      "PYTHONIOENCODING": "utf-8",
+      "LANE_COMMAND": "[\"cargo\", \"nextest\", \"run\", \"--config-file\", \"../../.config/nextest.toml\", \"--config\", \"profile.dev.package.nightjar-desktop-ui.opt-level=1\", \"--profile\", \"ci\", \"--locked\", \"--no-fail-fast\"]",
+      "LANE_CRATES": "[\"nightjar-desktop\", \"nightjar-desktop-config\", \"nightjar-desktop-media\", \"nightjar-desktop-ui\", \"nightjar-webos\"]",
+      "LANE_SELECT": "[\"nightjar-desktop\", \"nightjar-desktop-config\", \"nightjar-desktop-ui\", \"nightjar-desktop-media\", \"nightjar-desktop-usb\", \"nightjar-webos\"]",
+      "LANE_EXCLUDE": "[\"nightjar-desktop\", \"nightjar-desktop-config\", \"nightjar-desktop-ui\", \"nightjar-desktop-media\", \"nightjar-desktop-usb\", \"nightjar-webos\"]"
+     },
+     "working-directory": "client/protocol"
+    }
+   ]
+  },
+  "core-tests": {
+   "timeout-minutes": 40,
+   "env": {
+    "RUSTUP_TOOLCHAIN": "1.98.1",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+   },
+   "runs-on": "ubuntu-latest",
+   "steps": [
+    {
+     "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+     "with": {
+      "persist-credentials": false
+     }
+    },
+    {
+     "uses": "Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0",
+     "with": {
+      "workspaces": "client/protocol -> target",
+      "save-if": false,
+      "shared-key": "570c4dcd10d2a9aaf2fc92cf4336d07b6d51baac2dd17abb9097d090a390ff5c-build"
+     }
+    },
+    {
+     "uses": "taiki-e/install-action@2b545d4fd42fdd72ed2a44eab8fedd1850e8f731"
+    },
+    {
+     "name": "lane",
+     "shell": "python",
+     "run": "import json, os, re, subprocess, sys\n# Tests of the crates in LANE_CRATES. A crate that does not compile is left out and the rest runs; the job still fails.\ncommand, select, crates = (json.loads(os.environ[k]) for k in ('LANE_COMMAND', 'LANE_SELECT', 'LANE_CRATES'))\nmeta = subprocess.run([*command[:command.index('nextest')], 'metadata', '--format-version', '1', '--no-deps'], capture_output=True, text=True, encoding='utf-8')\nneeds = {p['name']: {d['name'] for d in p['dependencies']} for p in json.loads(meta.stdout)['packages']}\nbroken, code = {}, 1\nfor attempt in range(8):\n    left = [c for c in crates if c not in broken]\n    if not left:\n        print('LANE no crate left to test', flush=True)\n        break\n    chosen = [f'-p={c}' for c in select if c not in broken] if select else ['--workspace', *(f'--exclude={c}' for c in {*json.loads(os.environ['LANE_EXCLUDE']), *broken})]\n    run = subprocess.Popen([*command, *chosen, '-E', ' + '.join(f'package(={c})' for c in left)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')\n    found = []\n    for line in run.stdout:\n        print(line, end='', flush=True)\n        found += re.findall(r'could not compile `([^`]+)` \\(([^)]*)\\)', re.sub(r'\\x1b\\[[0-9;]*m', '', line))\n    code = run.wait()\n    new = {}\n    for name, what in found:\n        new.setdefault(name, what)\n        if what in ('lib', 'build script') or what.startswith('bin') and 'test' not in what:\n            stack = [name]\n            while stack and what != 'bin':\n                broke = stack.pop()\n                for other, deps in needs.items():\n                    if broke in deps and other not in new:\n                        new[other] = f'needs {broke}'\n                        stack.append(other)\n    new = {n: w for n, w in new.items() if n not in broken}\n    if code == 0 or not new:\n        break\n    broken.update(new)\n    print(f\"LANE does not compile, left out: {', '.join(f'{n} ({w})' for n, w in new.items())}; testing the rest\", flush=True)\nprint(f\"LANE tested {len([c for c in crates if c not in broken])} of {len(crates)} changed crates; not compiled: {', '.join(broken) or 'none'}\", flush=True)\nsys.exit(code or (1 if broken else 0))\n",
+     "env": {
+      "PYTHONIOENCODING": "utf-8",
+      "LANE_COMMAND": "[\"cargo\", \"nextest\", \"run\", \"--config-file\", \"../../.config/nextest.toml\", \"--profile\", \"ci\", \"--locked\", \"--no-fail-fast\"]",
+      "LANE_CRATES": "[\"nightjar-android\", \"nightjar-core\", \"nightjar-policy\", \"rubylight-native-api\", \"rubylight-protocol\"]",
+      "LANE_SELECT": "[]",
+      "LANE_EXCLUDE": "[\"nightjar-desktop\", \"nightjar-desktop-config\", \"nightjar-desktop-ui\", \"nightjar-desktop-media\", \"nightjar-desktop-usb\", \"nightjar-webos\"]"
+     },
+     "working-directory": "client/protocol"
+    }
+   ]
+  }
+ }
+}
