@@ -71,15 +71,18 @@ fn from_file(path: &Path) -> Option<String> {
     ui_language(&read_answer(file))
 }
 
-/// Asks with webOS's own command for apps without the system's rights.
 fn from_service() -> Option<String> {
+    ui_language(&ask_webos(
+        "luna://com.webos.settingsservice/getSystemSettings",
+        r#"{"keys":["localeInfo"]}"#,
+    )?)
+}
+
+/// What the webOS service at `uri` answers to `request`, asked with webOS's own command for apps
+/// without the system's rights.
+pub fn ask_webos(uri: &str, request: &str) -> Option<Vec<u8>> {
     let mut child = Command::new("luna-send-pub")
-        .args([
-            "-n",
-            "1",
-            "luna://com.webos.settingsservice/getSystemSettings",
-            r#"{"keys":["localeInfo"]}"#,
-        ])
+        .args(["-n", "1", uri, request])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -95,7 +98,7 @@ fn from_service() -> Option<String> {
     // One that still waits for its answer is stopped, which also ends the reader.
     let _ = child.kill();
     let _ = child.wait();
-    ui_language(&reader.join().ok()?)
+    reader.join().ok()
 }
 
 fn read_answer(from: impl Read) -> Vec<u8> {

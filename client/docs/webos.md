@@ -88,9 +88,9 @@ Nightjar writes `nightjar.log` (and `nightjar.log.prev` from the run before) to 
 - **Usual location:** `/media/developer/temp/nightjar/`. Open it in Dev Manager's **Files**. This folder is kept across restarts and reinstalls.
 - **Fallback:** if the TV doesn't let the app write there, the log goes to the next writable folder. The log's first lines list the folders it couldn't use.
 - **A damaged pairing key:** if `identity.json` can't be read, Nightjar says so at the start and offers **Try again**, **Pair again** and **Close**. **Pair again** gives the TV a new key, so every PC has to be paired once more; the old file stays beside it as `identity.json.old1`.
-- **What the log shows:** each stream's start and what failed (the decoder, a PC's answer, saving). Covers are cached in its `covers/` folder.
+- **What the log shows:** each stream's start and what failed (the decoder, a PC's answer, saving, a crash). Covers are cached in its `covers/` folder.
 
-- **The app closes right after it starts (webOS 24 and later):** a firmware update can leave Developer Mode's jail without its settings. Turn Developer Mode off, restart the TV and turn it on again.
+- **The app closes right after it starts:** `nightjar.log` has the reason. When the TV gives Nightjar no window, it also asks the TV to show a message naming that file; some TVs may not allow it. On webOS 24 and later, a firmware update can leave Developer Mode's jail without its settings: turn Developer Mode off, restart the TV and turn it on again. If it still closes, send `nightjar.log` and `nightjar.log.prev` with your report.
 - **It worked before a webOS update and now hangs:** reinstall the `.ipk`.
 - **No PCs appear:** add the PC by its address. Discovery needs mDNS, which some networks block.
 - **"The PC answered, but no video arrived":** the PC's firewall must let TCP 48010 and UDP 47998–48000 through.

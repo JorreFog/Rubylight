@@ -5,7 +5,7 @@
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Mutex, OnceLock, TryLockError};
 use std::time::{Duration, Instant};
 
 /// Cap each log file to 3 MiB before rotating to `nightjar.log.prev`.
@@ -70,6 +70,17 @@ impl LogWriter {
         }
     }
 
+    fn line(&mut self, message: &str) {
+        let elapsed = self.start.elapsed();
+        let text = format!(
+            "[{:>5}.{:03}] {message}\n",
+            elapsed.as_secs(),
+            elapsed.subsec_millis()
+        );
+        eprint!("{text}");
+        self.write_formatted(&text, is_urgent(message));
+    }
+
     fn flush(&mut self) {
         if let Some(file) = self.file.as_mut() {
             let _ = file.flush();
@@ -97,15 +108,30 @@ fn sink() -> &'static Mutex<LogWriter> {
 }
 
 pub fn line(message: &str) {
-    let mut sink = sink().lock().unwrap_or_else(|p| p.into_inner());
-    let elapsed = sink.start.elapsed();
-    let text = format!(
-        "[{:>5}.{:03}] {message}\n",
-        elapsed.as_secs(),
-        elapsed.subsec_millis()
-    );
-    eprint!("{text}");
-    sink.write_formatted(&text, is_urgent(message));
+    sink()
+        .lock()
+        .unwrap_or_else(|p| p.into_inner())
+        .line(message);
+}
+
+/// Keeps a crash in the log. The TV's build aborts on a panic, and what Rust prints of it goes to
+/// stderr, which nobody sees there. Call it once the log is open.
+pub fn keep_panics() {
+    let previous = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        previous(info);
+        // Never waits: the panic may come from a thread that holds the log.
+        match sink().try_lock() {
+            Ok(mut sink) => sink.line(&panic_line(info)),
+            Err(TryLockError::Poisoned(sink)) => sink.into_inner().line(&panic_line(info)),
+            Err(TryLockError::WouldBlock) => {}
+        }
+    }));
+}
+
+/// Named so that [`is_urgent`] writes it, and all before it, to the file at once.
+fn panic_line(info: impl std::fmt::Display) -> String {
+    format!("panic: {info}")
 }
 
 /// Flushes any buffered log lines to disk (called before process exit).
@@ -146,6 +172,23 @@ mod tests {
         assert!(prev.len() <= 64, "rotated log exceeded cap: {}", prev.len());
         assert!(current.contains("line-09"), "latest line should be in active log: {current:?}");
         assert!(!prev.is_empty(), "prev log should hold rotated lines");
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_crash_is_in_the_file_with_what_came_before_it() {
+        let dir = std::env::temp_dir().join(format!("nightjar-webos-crash-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).expect("create temp dir");
+
+        let mut writer = LogWriter::open(dir.clone(), MAX_LOG_BYTES);
+        writer.line("SDL2 from the package");
+        writer.line(&panic_line("panicked at src/gfx.rs:71: no version"));
+        // Nothing flushes after an abort.
+        let log = fs::read_to_string(dir.join("nightjar.log")).expect("log");
+        assert!(log.contains("SDL2 from the package"), "{log}");
+        assert!(log.contains("src/gfx.rs:71"), "{log}");
 
         let _ = fs::remove_dir_all(&dir);
     }

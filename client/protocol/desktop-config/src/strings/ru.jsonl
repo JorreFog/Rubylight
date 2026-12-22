@@ -3008,6 +3008,7 @@
 ["Your PCs know this TV by its pairing key. Try again first. Pair again gives the TV a new key: every PC then has to be paired once more. The old key is kept in the same folder.", "Ваши ПК узнают этот телевизор по ключу сопряжения. Сначала повторите попытку. «Выполнить сопряжение заново» создаёт для телевизора новый ключ: после этого каждый ПК нужно сопрячь ещё раз. Старый ключ останется в той же папке."]
 ["Nightjar cannot open its data", "Nightjar не может открыть свои данные"]
 ["Restarting the TV or freeing storage often helps.", "Часто помогает перезапуск телевизора или освобождение памяти."]
+["Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.", "Nightjar не удалось открыть своё окно. Перезапустите телевизор и повторите попытку. Причина указана в {}."]
 ["Pair again", "Выполнить сопряжение заново"]
 ["Poor connection to PC", "Слабое соединение с ПК"]
 ["Could not quit the previous session. End it on the PC and try again.", "Не удалось закрыть предыдущий сеанс. Завершите его на ПК и повторите попытку."]

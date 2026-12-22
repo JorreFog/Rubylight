@@ -3008,6 +3008,7 @@
 ["Your PCs know this TV by its pairing key. Try again first. Pair again gives the TV a new key: every PC then has to be paired once more. The old key is kept in the same folder.", "Các PC của bạn nhận ra TV này qua khóa ghép nối. Trước tiên hãy thử lại. Ghép nối lại sẽ tạo khóa mới cho TV: sau đó mỗi PC phải được ghép nối thêm một lần nữa. Khóa cũ được giữ trong cùng thư mục."]
 ["Nightjar cannot open its data", "Nightjar không mở được dữ liệu của mình"]
 ["Restarting the TV or freeing storage often helps.", "Khởi động lại TV hoặc giải phóng bộ nhớ thường giúp khắc phục."]
+["Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.", "Nightjar không mở được cửa sổ của mình. Hãy khởi động lại TV rồi thử lại. Lý do nằm trong {}."]
 ["Pair again", "Ghép nối lại"]
 ["Poor connection to PC", "Kết nối kém với PC"]
 ["Could not quit the previous session. End it on the PC and try again.", "Không thể thoát phiên trước. Hãy kết thúc phiên trên PC rồi thử lại."]

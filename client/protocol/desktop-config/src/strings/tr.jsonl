@@ -3008,6 +3008,7 @@
 ["Your PCs know this TV by its pairing key. Try again first. Pair again gives the TV a new key: every PC then has to be paired once more. The old key is kept in the same folder.", "Bilgisayarlarınız bu TV’yi eşleştirme anahtarından tanır. Önce yeniden deneyin. Yeniden eşleştir, TV’ye yeni bir anahtar verir: ardından her bilgisayarın bir kez daha eşleştirilmesi gerekir. Eski anahtar aynı klasörde kalır."]
 ["Nightjar cannot open its data", "Nightjar verilerini açamıyor"]
 ["Restarting the TV or freeing storage often helps.", "TV’yi yeniden başlatmak veya depolama alanı açmak çoğu zaman işe yarar."]
+["Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.", "Nightjar penceresini açamadı. TV’yi yeniden başlatıp tekrar deneyin. Nedeni {} dosyasında yazıyor."]
 ["Pair again", "Yeniden eşleştir"]
 ["Poor connection to PC", "Bilgisayarla bağlantı zayıf"]
 ["Could not quit the previous session. End it on the PC and try again.", "Önceki oturumdan çıkılamadı. Oturumu bilgisayarda sonlandırıp tekrar deneyin."]

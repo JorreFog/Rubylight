@@ -3008,6 +3008,7 @@
 ["Your PCs know this TV by its pairing key. Try again first. Pair again gives the TV a new key: every PC then has to be paired once more. The old key is kept in the same folder.", "PC はペアリングキーでこのテレビを識別します。まずもう一度お試しください。「ペアリングし直す」を選ぶとテレビに新しいキーが作られ、すべての PC でペアリングをやり直す必要があります。古いキーは同じフォルダーに残ります。"]
 ["Nightjar cannot open its data", "Nightjar のデータを開けません"]
 ["Restarting the TV or freeing storage often helps.", "テレビを再起動するか、ストレージの空きを増やすと解決することがよくあります。"]
+["Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.", "Nightjar のウィンドウを開けませんでした。テレビを再起動して、もう一度お試しください。理由は {} に記録されています。"]
 ["Pair again", "ペアリングし直す"]
 ["Poor connection to PC", "PC との接続が不安定です"]
 ["Could not quit the previous session. End it on the PC and try again.", "前のセッションを終了できませんでした。PC でセッションを終了してから、もう一度お試しください。"]

@@ -3008,6 +3008,7 @@
 ["Your PCs know this TV by its pairing key. Try again first. Pair again gives the TV a new key: every PC then has to be paired once more. The old key is kept in the same folder.", "Vos PC reconnaissent ce téléviseur à sa clé d’appairage. Réessayez d’abord. Appairer à nouveau donne une nouvelle clé au téléviseur : il faut ensuite réappairer chaque PC. L’ancienne clé est conservée dans le même dossier."]
 ["Nightjar cannot open its data", "Nightjar ne peut pas ouvrir ses données"]
 ["Restarting the TV or freeing storage often helps.", "Redémarrer le téléviseur ou libérer du stockage suffit souvent."]
+["Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.", "Nightjar n’a pas pu ouvrir sa fenêtre. Redémarrez le téléviseur, puis réessayez. La raison se trouve dans {}."]
 ["Pair again", "Appairer à nouveau"]
 ["Poor connection to PC", "Mauvaise connexion au PC"]
 ["Could not quit the previous session. End it on the PC and try again.", "Impossible de quitter la session précédente. Terminez-la sur le PC et réessayez."]

@@ -3008,6 +3008,7 @@
 ["Your PCs know this TV by its pairing key. Try again first. Pair again gives the TV a new key: every PC then has to be paired once more. The old key is kept in the same folder.", "您的電腦透過配對金鑰識別此電視。請先重試。「重新配對」會為電視產生新金鑰：之後每台電腦都需要再配對一次。舊金鑰會保留在同一個資料夾中。"]
 ["Nightjar cannot open its data", "Nightjar 無法開啟其資料"]
 ["Restarting the TV or freeing storage often helps.", "重新啟動電視或釋放儲存空間通常有幫助。"]
+["Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.", "Nightjar 無法開啟視窗。請重新啟動電視後再試一次。原因記錄在 {} 中。"]
 ["Pair again", "重新配對"]
 ["Poor connection to PC", "與電腦的連線品質不佳"]
 ["Could not quit the previous session. End it on the PC and try again.", "無法結束先前的工作階段。請在電腦上結束後再試一次。"]

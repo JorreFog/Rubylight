@@ -3008,6 +3008,7 @@
 ["Your PCs know this TV by its pairing key. Try again first. Pair again gives the TV a new key: every PC then has to be paired once more. The old key is kept in the same folder.", "PC는 페어링 키로 이 TV를 알아봅니다. 먼저 다시 시도해 보세요. 다시 페어링을 선택하면 TV에 새 키가 만들어지며, 모든 PC를 한 번 더 페어링해야 합니다. 이전 키는 같은 폴더에 보관됩니다."]
 ["Nightjar cannot open its data", "Nightjar가 데이터를 열 수 없습니다"]
 ["Restarting the TV or freeing storage often helps.", "TV를 다시 시작하거나 저장 공간을 확보하면 해결되는 경우가 많습니다."]
+["Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.", "Nightjar 창을 열 수 없습니다. TV를 다시 시작한 후 다시 시도하세요. 이유는 {}에 있습니다."]
 ["Pair again", "다시 페어링"]
 ["Poor connection to PC", "PC와의 연결이 불안정합니다"]
 ["Could not quit the previous session. End it on the PC and try again.", "이전 세션을 종료할 수 없습니다. PC에서 세션을 종료한 후 다시 시도하세요."]

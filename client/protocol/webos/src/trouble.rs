@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use egui::{Key, Modifiers, PointerButton, Pos2, Rect, vec2};
 use nightjar_core::hosts::IdentityStore;
-use nightjar_desktop_config::strings::{current, en, tr};
+use nightjar_desktop_config::strings::{current, en, tr, trf};
 use nightjar_desktop_ui::{gui, menu_style, theme};
 
 use crate::app::{App, background_after};
@@ -16,6 +16,7 @@ use crate::input;
 use crate::logf;
 use crate::pads::Pads;
 use crate::sdl::{self, Event as SdlEvent, Sdl};
+use crate::{APP_ID, locale, paths};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Choice {
@@ -66,6 +67,33 @@ pub fn of(dir: &Path, error: &str) -> Trouble {
             choices: DATA_CHOICES,
         },
     }
+}
+
+/// Says that Nightjar found no window, which leaves it no screen to say it on: in the log, and with
+/// a message of the TV's own. LG doesn't say whether an app like this one may show such a message,
+/// so the TV's answer goes to the log too.
+pub fn without_a_window(error: &str) {
+    logf!("Nightjar could not start: {error}");
+    crate::log::flush();
+    locale::speak();
+    let log = paths::data_dir().join("nightjar.log");
+    let request = no_window_message(&log);
+    match locale::ask_webos("luna://com.webos.notification/createToast", &request) {
+        Some(answer) => logf!(
+            "asked the TV to say so: {}",
+            String::from_utf8_lossy(&answer).trim()
+        ),
+        None => logf!("the TV could not be asked to say so"),
+    }
+    crate::log::flush();
+}
+
+fn no_window_message(log: &Path) -> String {
+    let text = trf(
+        "Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.",
+        &[&log.display()],
+    );
+    serde_json::json!({ "sourceId": APP_ID, "message": text }).to_string()
 }
 
 /// Moves the unreadable `identity.json` to a free name beside it, so the next start makes a new
@@ -206,6 +234,15 @@ fn draw(ui: &mut egui::Ui, trouble: &Trouble) -> Option<Choice> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_start_without_a_window_names_the_file_that_says_why() {
+        let request = no_window_message(Path::new("/media/a \"b\"/nightjar.log"));
+        let request: serde_json::Value = serde_json::from_str(&request).expect("JSON");
+        assert_eq!(request["sourceId"], APP_ID);
+        let message = request["message"].as_str().expect("text");
+        assert!(message.contains("/media/a \"b\"/nightjar.log"), "{message}");
+    }
 
     #[test]
     fn an_unreadable_pairing_key_is_said_and_only_moved_when_the_player_asks() {
