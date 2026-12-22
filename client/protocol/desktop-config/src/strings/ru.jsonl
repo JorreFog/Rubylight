@@ -3028,3 +3028,6 @@
 ["Free or capture the mouse", "Освободить или захватить мышь"]
 ["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Leave the PC on before you go, or ask someone at home to turn it on.", "Это устройство не в сети {}, а сигнал пробуждения извне туда обычно не доходит. Оставьте ПК включённым перед уходом или попросите кого-нибудь дома включить его."]
 ["Retry sends the signal anyway. That can work if your router passes it on.", "«Повторить» всё равно отправит сигнал. Это сработает, если роутер его пропускает."]
+["The picture stands still", "Изображение застыло"]
+["No new picture for {} s", "Нет нового изображения уже {} с"]
+["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "На это устройство не поступает новое изображение. Если через полминуты оно не сдвинется, переподключитесь. Если это случается часто, подключите ПК кабелем и проверьте, не перегружен ли он."]

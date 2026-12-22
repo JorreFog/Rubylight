@@ -58,6 +58,7 @@ pub fn mbps(kbps: u32) -> String {
 pub fn title(diagnosis: &Diagnosis) -> &'static str {
     match (diagnosis.cause, diagnosis.stage) {
         (RootCause::Gathering, _) => tr("Gathering a few seconds of video…"),
+        (RootCause::Frozen, _) => tr("The picture stands still"),
         (RootCause::Healthy, _) | (_, Stage::None) => tr("Your stream is running smoothly"),
         (_, Stage::Network) => tr("Wi-Fi or network"),
         (_, Stage::HostEncode) => tr("The PC’s encoder"),
@@ -73,6 +74,9 @@ pub fn explanation(diagnosis: &Diagnosis) -> &'static str {
         RootCause::Gathering => {
             tr("Play for a few seconds with this menu closed, then come back just after a stutter.")
         }
+        RootCause::Frozen => tr(
+            "No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.",
+        ),
         RootCause::Healthy => tr(
             "Nothing repeated in the last 30 seconds. A single short spike can still cause a stutter now and then.",
         ),
@@ -102,6 +106,7 @@ pub fn key_line(key: &KeyNumber) -> Option<String> {
     let ms = |value: f32| decimal(value, 1);
     Some(match *key {
         KeyNumber::None => return None,
+        KeyNumber::NoPicture { seconds } => trf("No new picture for {} s", &[&seconds]),
         KeyNumber::LossPercent { percent } => {
             if !percent.is_finite() || percent < 0.0 {
                 return None;

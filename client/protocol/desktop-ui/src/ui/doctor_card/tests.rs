@@ -11,8 +11,9 @@ use rubylight_native_api::doctor::{
     EncoderFacts, HostProblem, HostStages, PipelineRates, StageTimes,
 };
 
-const CAUSES: [(RootCause, Stage); 9] = [
+const CAUSES: [(RootCause, Stage); 10] = [
     (RootCause::Gathering, Stage::None),
+    (RootCause::Frozen, Stage::None),
     (RootCause::Healthy, Stage::None),
     (RootCause::ReceiveBufferShort, Stage::Network),
     (RootCause::HostOverload, Stage::HostEncode),
@@ -77,6 +78,7 @@ fn keys() -> Vec<KeyNumber> {
             granted_kib: 208,
             asked_kib: 4096,
         },
+        KeyNumber::NoPicture { seconds: 12 },
     ]
 }
 
@@ -463,6 +465,16 @@ fn gathering_offers_no_remedy_but_keeps_an_undo() {
     let d = diagnosis(RootCause::Healthy, Stage::None, KeyNumber::None);
     let (_, texts) = with_lang(Lang::En, || frame(&ctx, &view(&d, None), Vec::new()));
     assert!(shows(&texts, "Your stream is running smoothly") && shows(&texts, "Copy report"));
+}
+
+/// With the picture frozen there is nothing to play on for: the card names the freeze.
+#[test]
+fn a_frozen_picture_is_called_that() {
+    let d = nightjar_policy::doctor_v2::frozen(Some(12_000)).unwrap();
+    let ctx = context();
+    let (_, texts) = with_lang(Lang::En, || frame(&ctx, &view(&d, None), Vec::new()));
+    assert!(shows(&texts, "The picture stands still") && shows(&texts, "No new picture for 12 s"));
+    assert!(!shows(&texts, "Gathering a few seconds of video…"));
 }
 
 #[test]

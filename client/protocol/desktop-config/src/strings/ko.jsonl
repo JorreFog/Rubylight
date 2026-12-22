@@ -3028,3 +3028,6 @@
 ["Free or capture the mouse", "마우스 해제 또는 캡처"]
 ["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Leave the PC on before you go, or ask someone at home to turn it on.", "이 기기는 {}의 네트워크에 있지 않으며, 외부에서 보낸 절전 해제 신호는 보통 도달하지 않습니다. 외출하기 전에 PC를 켜 두거나 집에 있는 사람에게 켜 달라고 부탁하세요."]
 ["Retry sends the signal anyway. That can work if your router passes it on.", "'다시 시도'를 누르면 그래도 신호를 보냅니다. 라우터가 신호를 전달하면 될 수 있습니다."]
+["The picture stands still", "화면이 멈췄습니다"]
+["No new picture for {} s", "{}초 동안 새 화면 없음"]
+["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "이 기기에 새 화면이 도착하지 않습니다. 30초가 지나도 다시 움직이지 않으면 다시 연결하세요. 자주 발생하면 PC를 유선으로 연결하고 과부하 상태가 아닌지 확인하세요."]

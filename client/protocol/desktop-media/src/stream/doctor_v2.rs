@@ -257,7 +257,11 @@ impl Streaming {
             steamos_vrr::overlay_warning::live_vrr_overlay_warning,
         );
         let host = self.doctor_v2.snapshot.as_ref().filter(|_| offered);
-        let diagnosis = policy::diagnose(&report, host, &stream, &device, &can);
+        let still_ms = self
+            .last_arrival
+            .map(|(_, at)| session::now_us().saturating_sub(at) / 1000);
+        let diagnosis = policy::frozen(still_ms)
+            .unwrap_or_else(|| policy::diagnose(&report, host, &stream, &device, &can));
         let mut technical = doctor::report_text(&report);
         let wlan_hint = self.doctor.wlan_streaming_hint();
         let hints = [

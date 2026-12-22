@@ -21,12 +21,19 @@ pub const HOST_LATE_PER_MILLE: u64 = 20;
 /// Below this frame loss a short receive buffer is not what the player sees.
 pub const RECEIVE_LOSS_PERCENT: f32 = 0.5;
 
+/// A picture that stands still this long is frozen: PCs send even a still desktop several times a
+/// second, and a lost frame is replaced much sooner.
+pub const FROZEN_MS: u64 = 3_000;
+
 /// What cost the stream its smoothness, in the order the doctor checks them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum RootCause {
     /// Too little recent video to judge: the first seconds, or a menu held open.
     Gathering,
+    /// No new picture for [`FROZEN_MS`] ([`frozen`]): there is nothing to measure, and the player
+    /// sees it stand still.
+    Frozen,
     /// Nothing repeated on either side.
     Healthy,
     /// The system granted the video socket less receive buffer than asked, and video was lost.
@@ -60,6 +67,10 @@ pub enum Stage {
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum KeyNumber {
     None,
+    /// How long no new picture came.
+    NoPicture {
+        seconds: u64,
+    },
     /// The worst frame loss of the window.
     LossPercent {
         percent: f32,
@@ -400,6 +411,24 @@ pub fn step_down(stream: &StreamFacts) -> Option<(u32, u32)> {
         .filter(|&(w, h)| (w, h) != (stream.width, stream.height))
 }
 
+/// The verdict while the picture stands still, `still_ms` after the last one; None while pictures
+/// come, or before the first. It goes before [`diagnose`], which has no samples then and could only
+/// ask the player to go on playing.
+pub fn frozen(still_ms: Option<u64>) -> Option<Diagnosis> {
+    let still_ms = still_ms.filter(|&ms| ms >= FROZEN_MS)?;
+    Some(Diagnosis {
+        cause: RootCause::Frozen,
+        stage: Stage::None,
+        key: KeyNumber::NoPicture {
+            seconds: still_ms / 1000,
+        },
+        remedies: Vec::new(),
+        advice: Vec::new(),
+        upscaler: UpscalerVerdict::Fine,
+        host_measured: false,
+    })
+}
+
 /// The doctor's verdict. `host` is the host's snapshot while it offers `stream.doctor_v2`.
 pub fn diagnose(
     report: &Report,
@@ -538,7 +567,7 @@ pub fn diagnose(
             .unwrap_or(RecommendedUpscaler::None)
     };
     match cause {
-        RootCause::Gathering | RootCause::Healthy => {}
+        RootCause::Gathering | RootCause::Frozen | RootCause::Healthy => {}
         RootCause::ReceiveBufferShort => {
             remedies.extend(bitrate);
             if let Some((_, asked)) = short_buffer {

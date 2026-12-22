@@ -85,6 +85,18 @@ fn host(stage: HostStage, late: u64, step_down: bool) -> DoctorSnapshot {
 }
 
 #[test]
+fn a_picture_that_stands_still_is_named_instead_of_asking_to_play_on() {
+    assert_eq!(frozen(None), None, "before the first picture");
+    assert_eq!(frozen(Some(FROZEN_MS - 1)), None);
+    let d = frozen(Some(12_400)).expect("frozen");
+    assert_eq!(
+        (d.cause, d.key),
+        (RootCause::Frozen, KeyNumber::NoPicture { seconds: 12 })
+    );
+    assert!(d.remedies.is_empty() && d.advice.is_empty());
+}
+
+#[test]
 fn the_first_seconds_and_a_clean_stream_offer_nothing() {
     let gathering = Report {
         samples: 2,

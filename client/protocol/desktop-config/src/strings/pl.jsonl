@@ -3028,3 +3028,6 @@
 ["Free or capture the mouse", "Zwalnianie lub przechwytywanie myszy"]
 ["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Leave the PC on before you go, or ask someone at home to turn it on.", "To urządzenie nie jest w sieci komputera {}, a sygnał wybudzenia z zewnątrz zwykle tam nie dociera. Zostaw komputer włączony przed wyjściem albo poproś kogoś w domu o jego włączenie."]
 ["Retry sends the signal anyway. That can work if your router passes it on.", "„Ponów” mimo to wyśle sygnał. Może się udać, jeśli router go przekazuje."]
+["The picture stands still", "Obraz stoi w miejscu"]
+["No new picture for {} s", "Brak nowego obrazu od {} s"]
+["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "Do tego urządzenia nie dociera nowy obraz. Jeśli po pół minuty nie ruszy, połącz się ponownie. Jeśli zdarza się to często, podłącz komputer kablem i sprawdź, czy nie jest przeciążony."]
