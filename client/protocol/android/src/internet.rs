@@ -98,7 +98,8 @@ mod tests {
             Setup {
                 on_here: false,
                 host_version: Some(1),
-                key: true
+                key: true,
+                pinned: false
             }
         );
     }
