@@ -349,6 +349,7 @@ Use the version number on the [latest download page](https://github.com/RamazanK
 | **Operating system** | Windows 10 or Windows 11, x64. Virtual displays need Windows 11 23H2 or later. Workstation Mode needs Windows Pro, Education, or Enterprise. |
 | **Graphics** | AMD Radeon with AMF and AMD Software, or NVIDIA with NVENC and its graphics driver ([NVENC](docs/nvenc.md)). AV1 on Radeon needs an RX 7000 or RX 9000 series GPU or a Radeon 780M or 890M. |
 | **Intel** | [Quick Sync](docs/quick-sync.md) probes supported codecs on an Intel GPU with its Intel graphics driver (automatic selection keeps AMD or NVIDIA preferred on multi-GPU PCs). See the [hardware matrix](docs/hardware-matrix.md) for codec availability and verification status. |
+| **Linux (experimental)** | CachyOS or Arch with PipeWire, built from source: [Linux host](docs/linux.md), [what works](PARITY.md), [known issues](docs/linux-known-issues.md). |
 | **Network** | Local network, private VPN, or [direct internet play](docs/internet-play.md). Ethernet is recommended for the host. PyroWave works best on Gigabit Ethernet or Wi-Fi 6E/7. |
 | **Client** | Any [Moonlight-compatible client](#works-with-the-client-you-already-have) or modern WebRTC browser. |
 

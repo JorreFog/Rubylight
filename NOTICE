@@ -801,3 +801,8 @@ HID-PCM wire-format facts originally documented by Geocld/PeaSyo (AGPL-3.0; wire
 no code copied). Nightjar Android's in-stream microphone input switcher and opt-in classic
 Bluetooth headset capture UX (MicRoute.java, MicrophoneCapture.java, MicInputSheet.java) draw
 inspiration from qiin2333/moonlight-vplus (#727, GPL-3.0).
+
+The Linux host's KDE display support (rust/linux/desktop/protocols/kde-output-device-v2.xml and
+kde-output-management-v2.xml, unmodified) uses the protocol descriptions of
+KDE/plasma-wayland-protocols (MIT-CMU; Kristian Høgsberg, Intel Corporation, Collabora, Ltd.,
+Sebastian Kügler, Méven Car, Xaver Hugl), whose copyright and licence notices stay in the files.

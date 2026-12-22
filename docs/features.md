@@ -213,3 +213,9 @@ These stay off until you turn them on in the console on the PC.
 | Save the last moments as a clip, or record | **Settings → Picture → Stream DVR and clips → Instant replay & clips** ([Stream DVR and clips](configuration.md#stream-dvr-and-clips)) |
 | Play in a TV or console browser, with no app | **Settings → Network → WebRTC → WebRTC server**, then restart Rubylight ([Play in a TV browser](webrtc.md#play-in-a-tv-browser)) |
 | A controller only, no picture | **Settings → Sound & controls → Input devices → Remote Input app entry** |
+
+## Linux host (experimental)
+
+The host also builds and runs on CachyOS and Arch Linux. It is not a release: there is no package to download. [Rubylight on Linux](linux.md) has the
+steps, [PARITY.md](../PARITY.md) compares it with the Windows host feature by feature, and [known issues](linux-known-issues.md) lists what is
+missing or was never tried.

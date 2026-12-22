@@ -10461,6 +10461,11 @@ and 3.54 ms on 4.0.0 against 3.57 and 3.55 ms on this build (p99 4.01 and 3.86 a
 frame nothing these runs can show.
 
 
+## December 22: the Linux host on a GeForce RTX 4080 SUPER
+
+Before and after for each latency change of the Linux host, with the method and the spread: [BENCHMARKS.md](../BENCHMARKS.md#on-a-pc-with-a-graphics-card).
+None of it changes the Windows host.
+
 ## Hardware covered
 
 Measurements ran with AMD AMF on an RX 7900 XT host, with real-client Wi-Fi
