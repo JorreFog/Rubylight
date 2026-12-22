@@ -104,6 +104,12 @@ fn helper_is_not_given_the_retired_realtime_setting() {
     assert!(!filtered.values.contains_key("compute_queue_realtime"));
     assert!(filtered.boolean("amd_realtime_gpu_priority", false));
 }
+/// The helper makes the capture's device itself, so it has to know the setting (#315).
+#[test]
+fn helper_is_told_the_capture_gpu_priority() {
+    let source = Config::parse("capture_gpu_priority = false\n").unwrap();
+    assert!(!capture_config(&source).boolean("capture_gpu_priority", true));
+}
 #[test]
 fn helper_receives_only_capture_settings_and_no_host_secrets_or_commands() {
     let source = Config::parse("adapter_name = AMD\nwgc_high_rate_capture = true\nwgc_drain_to_newest = true\nwgc_helper_streaming_scope = true\ncredentials_file = secret\nprep_cmd = run-something\nport = 47989\nwgc_user_helper = true\n").unwrap();

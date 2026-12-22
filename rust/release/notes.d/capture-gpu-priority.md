@@ -1,0 +1,1 @@
+- **A switch for the GPU priority of capture.** The 8.0.0 notes said that high GPU priority was limited to AMD. That was wrong: capture kept it on every GPU, NVIDIA included, and still does. If your GPU is busy or the picture flickers while a still desktop is streamed, turn off **High GPU priority for capture** in the encoder settings and tell us whether it helps. (#315)

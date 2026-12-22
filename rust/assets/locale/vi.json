@@ -781,7 +781,9 @@
     "nvidia_virtual_display_vsync_desc": "Tùy chọn (mặc định tắt). Tạm bật VSync toàn cục của NVIDIA trong suốt phiên màn hình ảo để khắc phục bỏ khung hình (như với DLSS Frame Generation). Khôi phục cài đặt ban đầu khi kết thúc; hồ sơ từng trò chơi và giá trị tùy chỉnh được giữ nguyên. Khởi động lại trò chơi đang chạy.",
     "sdl_gamepad_compatibility": "Khả năng tương thích với Xbox trong trò chơi SDL",
     "sdl_gamepad_compatibility_desc": "Giúp các nút và cần analog hoạt động trở lại trong các trò chơi SDL cũ chỉ nhận LT và RT. Thoát rồi mở lại trò chơi để áp dụng thay đổi.",
-    "sdl_gamepad_compatibility_details": "Ở chế độ tự động, Rubylight tắt SDL Raw Input khi khởi chạy trò chơi với 1–4 tay cầm Xbox One hoặc Xbox Series ảo. Bật tùy chọn này để áp dụng cho cả tay cầm kết nối sau đó hoặc tắt để giữ thiết lập mặc định của trò chơi. Các thiết lập đầu vào SDL được chỉ định rõ sẽ được ưu tiên. XInput hỗ trợ bốn tay cầm và có thể thay đổi cách gán nút."
+    "sdl_gamepad_compatibility_details": "Ở chế độ tự động, Rubylight tắt SDL Raw Input khi khởi chạy trò chơi với 1–4 tay cầm Xbox One hoặc Xbox Series ảo. Bật tùy chọn này để áp dụng cho cả tay cầm kết nối sau đó hoặc tắt để giữ thiết lập mặc định của trò chơi. Các thiết lập đầu vào SDL được chỉ định rõ sẽ được ưu tiên. XInput hỗ trợ bốn tay cầm và có thể thay đổi cách gán nút.",
+    "capture_gpu_priority": "Ưu tiên GPU cao cho việc ghi hình",
+    "capture_gpu_priority_desc": "Việc ghi hình và chuyển đổi màu được xử lý trước trò chơi đang dùng hết GPU. Hãy tắt nếu GPU bận hoặc hình ảnh nhấp nháy khi truyền một màn hình nền đứng yên."
   },
   "index": {
     "description": "Rubylight là một nền tảng phát trực tiếp game tự chủ cho Moonlight.",

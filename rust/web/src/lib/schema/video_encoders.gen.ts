@@ -39,6 +39,17 @@ export const settings: Setting[] = [
     advanced: true,
   },
   {
+    key: 'capture_gpu_priority',
+    label: 'High GPU priority for capture',
+    description: 'Lets capture and colour conversion go ahead of a game that fills the GPU. Turn it off if the GPU is busy or the picture flickers while a still desktop is streamed.',
+    details: 'Applies to NVIDIA, AMD and Intel GPUs from the next stream. While it is off, capture can wait behind a demanding game, so frames can arrive late. The realtime GPU priority settings for AMD and NVIDIA are separate.',
+    category: 'encoders',
+    group: 'Encoder',
+    control: { kind: 'toggle' },
+    default: true,
+    advanced: true,
+  },
+  {
     key: 'encoder_focus',
     label: 'Static area sharpening',
     description: 'Allocates more bitrate to static text and HUDs and less to motion. Increases scene-cut frame sizes; best for text-heavy desktop work.',

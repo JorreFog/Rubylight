@@ -4,7 +4,10 @@ use anyhow::{Context, Result, bail};
 use libloading::Library;
 use windows::Win32::{Foundation::LUID, System::Threading::GetCurrentProcess};
 use windows::{
-    Win32::Graphics::Dxgi::{IDXGIDevice, IDXGIDevice1},
+    Win32::Graphics::{
+        Direct3D11::ID3D11Device,
+        Dxgi::{IDXGIDevice, IDXGIDevice1},
+    },
     core::Interface,
 };
 #[repr(C)]
@@ -29,6 +32,12 @@ const HIGH: i32 = 4;
 const REALTIME: i32 = 5;
 /// Config key enabling opt-in realtime WDDM/D3D12/Vulkan GPU priority on AMD adapters.
 pub const AMD_REALTIME_KEY: &str = "amd_realtime_gpu_priority";
+/// Config key for the highest D3D11 GPU thread priority on the capture's device, on by default.
+pub const CAPTURE_PRIORITY_KEY: &str = "capture_gpu_priority";
+/// The highest D3D11 GPU thread priority (`IDXGIDevice::SetGPUThreadPriority`, -7 to 7).
+const HIGHEST_THREAD: i32 = 7;
+/// What a D3D11 device has when nobody asks for more.
+const NORMAL_THREAD: i32 = 0;
 /// `KMTQAITYPE_WDDM_2_7_CAPS`, whose bit 1 says hardware-accelerated GPU
 /// scheduling is on.
 const WDDM_2_7_CAPS: u32 = 70;
@@ -57,6 +66,46 @@ fn priority(vendor: u32, hags: bool, realtime_hags: bool, amd_realtime: bool) ->
         REALTIME
     } else {
         HIGH
+    }
+}
+
+/// The GPU thread priority of a D3D11 device the host creates. This is the only place that
+/// decides it.
+///
+/// `capture` is the `capture_gpu_priority` setting for the device a capture runs on, which also
+/// does the D3D11 colour conversion and RTX Video. It is on by default, so that device has the
+/// highest priority on every GPU make, NVIDIA included. Rubylight 8.0.0 said it had limited this
+/// to AMD, but only [`raise_new_device`] did (#315). Whether the priority causes the idle load
+/// and flicker reported there is not known, so the default stays and the setting turns it off.
+///
+/// Any other device (`None`) has the highest priority on AMD only, as in the virtual display
+/// driver (`rubylight-vdisplay/driver/src/direct_3d_device.rs`, #263).
+fn thread_priority(vendor: u32, capture: Option<bool>) -> i32 {
+    if capture.unwrap_or_else(|| butterpollo_media_policy::encoder_gpu::is_amd(vendor)) {
+        HIGHEST_THREAD
+    } else {
+        NORMAL_THREAD
+    }
+}
+
+/// Best effort: a driver that refuses keeps the device's priority.
+fn set_thread_priority(device: &ID3D11Device, priority: i32) {
+    let result = device.cast::<IDXGIDevice>().and_then(|dxgi| {
+        // SAFETY: `dxgi` is the live D3D11 device, and the call only affects how the GPU
+        // schedules work submitted through it.
+        unsafe { dxgi.SetGPUThreadPriority(priority) }
+    });
+    if let Err(error) = result {
+        tracing::debug!(%error, priority, "the D3D11 device keeps its GPU thread priority");
+    }
+}
+
+/// The priority of a device just created, before anything is known about its use. A capture's
+/// device gets its own from [`configure`].
+pub(crate) fn raise_new_device(device: &ID3D11Device, vendor: u32) {
+    let priority = thread_priority(vendor, None);
+    if priority != NORMAL_THREAD {
+        set_thread_priority(device, priority);
     }
 }
 
@@ -195,9 +244,10 @@ pub fn configure(
         let device = gpu.device.cast::<IDXGIDevice>()?;
         // These device settings are independent of the privileged process
         // scheduling class. Preserve them even if that later request is denied.
-        if let Err(error) = device.SetGPUThreadPriority(7) {
-            tracing::debug!(%error, "capture GPU thread priority remains at its default");
-        }
+        let thread_priority =
+            thread_priority(gpu.vendor, Some(config.boolean(CAPTURE_PRIORITY_KEY, true)));
+        // Also when it is normal: `raise_new_device` may have raised this device.
+        set_thread_priority(&gpu.device, thread_priority);
         if let Err(error) = gpu.device.cast::<IDXGIDevice1>()?.SetMaximumFrameLatency(1) {
             tracing::debug!(%error, "capture GPU frame latency remains at its default");
         }
@@ -257,6 +307,7 @@ pub fn configure(
             realtime_hags,
             wanted,
             priority,
+            thread_priority,
             "GPU process scheduling configured"
         );
         Ok(())
@@ -306,6 +357,52 @@ mod tests {
         }
     }
     #[test]
+    fn capture_devices_are_raised_on_every_gpu_unless_the_setting_is_off() {
+        use butterpollo_config::config::Config;
+        let setting = |text: &str| {
+            Some(
+                Config::parse(text)
+                    .unwrap()
+                    .boolean(CAPTURE_PRIORITY_KEY, true),
+            )
+        };
+        for vendor in [0x10de, 0x1002, 0x8086, 0] {
+            assert_eq!(thread_priority(vendor, setting("")), 7);
+            assert_eq!(
+                thread_priority(vendor, setting("capture_gpu_priority = false\n")),
+                0
+            );
+        }
+        // A device no capture runs on.
+        assert_eq!(thread_priority(0x1002, None), 7);
+        for vendor in [0x10de, 0x8086, 0] {
+            assert_eq!(thread_priority(vendor, None), 0);
+        }
+    }
+    #[test]
+    fn the_setting_reaches_the_capture_device() -> Result<()> {
+        let _com = crate::capture::ComGuard::new()?;
+        let Ok(gpu) = crate::capture::Device::new("") else {
+            // No hardware adapter here.
+            return Ok(());
+        };
+        let device = gpu.device.cast::<IDXGIDevice>()?;
+        let read = || {
+            // SAFETY: only reads the live device's own priority.
+            unsafe { device.GetGPUThreadPriority() }
+        };
+        // SAFETY: only sets the live device's own priority.
+        if unsafe { device.SetGPUThreadPriority(HIGHEST_THREAD) }.is_err() {
+            // The driver refuses, so there is nothing to compare.
+            return Ok(());
+        }
+        for (setting, wanted) in [(false, NORMAL_THREAD), (true, HIGHEST_THREAD)] {
+            set_thread_priority(&gpu.device, thread_priority(gpu.vendor, Some(setting)));
+            assert_eq!(read()?, wanted, "vendor {:#x}", gpu.vendor);
+        }
+        Ok(())
+    }
+    #[test]
     fn denied_realtime_falls_back_to_high_and_warns_once() -> Result<()> {
         const ACCESS_DENIED: i32 = 0xc000_0022_u32 as i32;
         let deny_realtime = |class| if class == REALTIME { ACCESS_DENIED } else { 0 };
@@ -352,6 +449,12 @@ mod tests {
         let gpu = crate::capture::Device::new("")?;
         let default_cfg = butterpollo_config::config::Config::default();
         configure(&gpu, &default_cfg)?;
+        let device = gpu.device.cast::<IDXGIDevice>()?;
+        let thread = || {
+            // SAFETY: only reads the live device's own priority.
+            unsafe { device.GetGPUThreadPriority() }
+        };
+        assert_eq!(thread()?, HIGHEST_THREAD);
         let default_class = PROCESS_PRIORITY.lock().unwrap().configured;
         if butterpollo_media_policy::encoder_gpu::is_amd(gpu.vendor) {
             assert_eq!(default_class, Some(HIGH));
@@ -366,6 +469,9 @@ mod tests {
                 "unexpected opted-in AMD priority class: {opted_in_class:?}"
             );
         }
+        let off = butterpollo_config::config::Config::parse("capture_gpu_priority = false\n")?;
+        configure(&gpu, &off)?;
+        assert_eq!(thread()?, NORMAL_THREAD);
         restore()?;
         Ok(())
     }

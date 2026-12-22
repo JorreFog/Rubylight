@@ -781,7 +781,9 @@
     "nvidia_virtual_display_vsync_desc": "Opcional (desativado por predefinição). Ativa temporariamente o VSync global da NVIDIA durante transmissões com ecrã virtual para corrigir fotogramas saltados (como com DLSS Frame Generation). Repõe a definição original ao terminar; os perfis por jogo permanecem intactos. Reinicie os jogos em execução.",
     "sdl_gamepad_compatibility": "Compatibilidade com a Xbox em jogos SDL",
     "sdl_gamepad_compatibility_desc": "Restabelece o funcionamento dos botões e dos manípulos em jogos SDL antigos que só detetam LT e RT. Feche e volte a abrir o jogo para aplicar as alterações.",
-    "sdl_gamepad_compatibility_details": "No modo automático, o Rubylight desativa o SDL Raw Input quando inicia um jogo com 1 a 4 comandos virtuais Xbox One ou Xbox Series. Ative esta opção para incluir os comandos ligados mais tarde ou desative-a para manter as predefinições do jogo. As definições de entrada do SDL especificadas explicitamente têm prioridade. O XInput suporta quatro comandos e pode alterar a atribuição dos botões."
+    "sdl_gamepad_compatibility_details": "No modo automático, o Rubylight desativa o SDL Raw Input quando inicia um jogo com 1 a 4 comandos virtuais Xbox One ou Xbox Series. Ative esta opção para incluir os comandos ligados mais tarde ou desative-a para manter as predefinições do jogo. As definições de entrada do SDL especificadas explicitamente têm prioridade. O XInput suporta quatro comandos e pode alterar a atribuição dos botões.",
+    "capture_gpu_priority": "Prioridade alta da GPU para a captura",
+    "capture_gpu_priority_desc": "A captura e a conversão de cor passam à frente de um jogo que ocupa toda a GPU. Desative-a se a GPU estiver muito ocupada ou se a imagem tremeluzir ao transmitir um ambiente de trabalho parado."
   },
   "index": {
     "description": "O sol é um anfitrião de jogos auto-hospedado para o Moonlight.",

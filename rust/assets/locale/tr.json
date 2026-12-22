@@ -781,7 +781,9 @@
     "nvidia_virtual_display_vsync_desc": "İsteğe bağlı (varsayılan olarak kapalı). Atlanan kareleri (ör. DLSS Frame Generation ile) düzeltmek için sanal ekran yayınları boyunca NVIDIA genel VSync'ini geçici olarak açar. Yayın bitince eski ayarı geri yükler; oyun profilleri ve özel değerler korunur. Çalışan oyunları yeniden başlatın.",
     "sdl_gamepad_compatibility": "SDL oyunlarında Xbox uyumluluğu",
     "sdl_gamepad_compatibility_desc": "Yalnızca LT ve RT’yi algılayan eski SDL oyunlarında düğmelerin ve analog çubukların yeniden çalışmasını sağlar. Değişiklikleri uygulamak için oyunu kapatıp yeniden başlatın.",
-    "sdl_gamepad_compatibility_details": "Otomatik modda Rubylight, 1–4 sanal Xbox One veya Xbox Series oyun kumandasıyla oyun başlattığında SDL Raw Input özelliğini devre dışı bırakır. Bu ayarı açarsanız daha sonra bağlanan kumandalar da kapsama girer. Kapatırsanız oyunun varsayılan ayarları korunur. Açıkça belirtilen SDL giriş ayarları önceliklidir. XInput dört kumandayı destekler ve tuş eşlemelerini değiştirebilir."
+    "sdl_gamepad_compatibility_details": "Otomatik modda Rubylight, 1–4 sanal Xbox One veya Xbox Series oyun kumandasıyla oyun başlattığında SDL Raw Input özelliğini devre dışı bırakır. Bu ayarı açarsanız daha sonra bağlanan kumandalar da kapsama girer. Kapatırsanız oyunun varsayılan ayarları korunur. Açıkça belirtilen SDL giriş ayarları önceliklidir. XInput dört kumandayı destekler ve tuş eşlemelerini değiştirebilir.",
+    "capture_gpu_priority": "Yakalama için yüksek GPU önceliği",
+    "capture_gpu_priority_desc": "Yakalama ve renk dönüştürme, GPU'yu tamamen kullanan bir oyunun önüne geçer. Hareketsiz bir masaüstü yayınlanırken GPU yoğunsa veya görüntü titriyorsa kapatın."
   },
   "index": {
     "description": "Rubylight, Moonlight için kendi kendine barındırılan bir oyun akışı sunucusudur.",

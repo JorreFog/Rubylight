@@ -781,7 +781,9 @@
     "nvidia_virtual_display_vsync_desc": "オプトイン（既定オフ）。仮想ディスプレイ配信の間だけ NVIDIA のグローバル VSync を一時的に有効にし、フレームスキップ（DLSS Frame Generation 等）を抑えます。配信終了時に元の設定へ復元され、ゲーム別プロファイルやカスタム値は変更されません。起動中のゲームは再起動してください。",
     "sdl_gamepad_compatibility": "SDL ゲームの Xbox 互換性",
     "sdl_gamepad_compatibility_desc": "LT と RT しか認識しない古い SDL ゲームで、ボタンやスティックを使えるようにします。変更を適用するには、ゲームを終了してから再起動してください。",
-    "sdl_gamepad_compatibility_details": "自動では、Rubylight が仮想 Xbox One または Xbox Series コントローラーを 1～4 台接続した状態でゲームを起動すると、SDL Raw Input を無効にします。オンにすると起動後に接続したコントローラーにも適用されます。オフではゲームの既定値を使用します。明示的に指定した SDL の入力設定が優先されます。XInput はコントローラーを最大 4 台までサポートし、ボタンの割り当てが変わる場合があります。"
+    "sdl_gamepad_compatibility_details": "自動では、Rubylight が仮想 Xbox One または Xbox Series コントローラーを 1～4 台接続した状態でゲームを起動すると、SDL Raw Input を無効にします。オンにすると起動後に接続したコントローラーにも適用されます。オフではゲームの既定値を使用します。明示的に指定した SDL の入力設定が優先されます。XInput はコントローラーを最大 4 台までサポートし、ボタンの割り当てが変わる場合があります。",
+    "capture_gpu_priority": "キャプチャの GPU 優先度を高くする",
+    "capture_gpu_priority_desc": "GPU を使い切るゲームよりも、キャプチャと色変換を先に処理します。静止したデスクトップの配信中に GPU の負荷が高い場合や画面がちらつく場合は、オフにしてください。"
   },
   "index": {
     "description": "サンシャインはムーンライトのための自己ホストゲームストリームホストです。",

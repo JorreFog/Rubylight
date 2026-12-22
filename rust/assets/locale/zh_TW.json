@@ -781,7 +781,9 @@
     "nvidia_virtual_display_vsync_desc": "選用（預設關閉）。在虛擬顯示器串流期間暫時開啟 NVIDIA 全域 VSync，以修復掉影格（例如 DLSS 影格生成）。串流結束時恢復原設定；單遊戲設定檔與自訂值保持不變。請重新啟動執行中的遊戲。",
     "sdl_gamepad_compatibility": "SDL 遊戲的 Xbox 相容性",
     "sdl_gamepad_compatibility_desc": "讓只能辨識 LT 和 RT 的舊版 SDL 遊戲恢復對按鈕和搖桿的支援。請結束並重新啟動遊戲以套用變更。",
-    "sdl_gamepad_compatibility_details": "在自動模式下，如果啟動遊戲時已連接 1–4 支虛擬 Xbox One 或 Xbox Series 控制器，Rubylight 會停用 SDL Raw Input。開啟此選項也會套用到稍後連接的控制器。關閉則保留遊戲的預設值。明確指定的 SDL 輸入設定優先。XInput 最多支援四支控制器，按鈕對應可能會改變。"
+    "sdl_gamepad_compatibility_details": "在自動模式下，如果啟動遊戲時已連接 1–4 支虛擬 Xbox One 或 Xbox Series 控制器，Rubylight 會停用 SDL Raw Input。開啟此選項也會套用到稍後連接的控制器。關閉則保留遊戲的預設值。明確指定的 SDL 輸入設定優先。XInput 最多支援四支控制器，按鈕對應可能會改變。",
+    "capture_gpu_priority": "為擷取使用高 GPU 優先順序",
+    "capture_gpu_priority_desc": "讓擷取和色彩轉換先於佔滿 GPU 的遊戲執行。如果串流靜止桌面時 GPU 使用率很高或畫面閃爍，請關閉此項。"
   },
   "index": {
     "description": "Rubylight 是 Moonlight 的自架遊戲串流主機。",

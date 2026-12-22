@@ -781,7 +781,9 @@
     "nvidia_virtual_display_vsync_desc": "Opzionale (disattivato per impostazione predefinita). Attiva temporaneamente il VSync globale NVIDIA per la durata degli streaming su display virtuale per correggere i fotogrammi saltati (es. DLSS Frame Generation). Ripristina l'impostazione originale a fine streaming; i profili per gioco restano intatti. Riavvia i giochi in esecuzione.",
     "sdl_gamepad_compatibility": "Compatibilità Xbox nei giochi SDL",
     "sdl_gamepad_compatibility_desc": "Ripristina il funzionamento dei pulsanti e delle levette nei giochi SDL meno recenti che rilevano solo LT e RT. Chiudi e riavvia il gioco per applicare le modifiche.",
-    "sdl_gamepad_compatibility_details": "In modalità automatica, Rubylight disattiva SDL Raw Input quando avvia un gioco con 1–4 controller virtuali Xbox One o Xbox Series. Attiva l’opzione per includere anche i controller collegati in seguito o disattivala per conservare le impostazioni predefinite del gioco. Le impostazioni di input SDL esplicite hanno la precedenza. XInput supporta quattro controller e può modificare la mappatura dei pulsanti."
+    "sdl_gamepad_compatibility_details": "In modalità automatica, Rubylight disattiva SDL Raw Input quando avvia un gioco con 1–4 controller virtuali Xbox One o Xbox Series. Attiva l’opzione per includere anche i controller collegati in seguito o disattivala per conservare le impostazioni predefinite del gioco. Le impostazioni di input SDL esplicite hanno la precedenza. XInput supporta quattro controller e può modificare la mappatura dei pulsanti.",
+    "capture_gpu_priority": "Priorità GPU alta per la cattura",
+    "capture_gpu_priority_desc": "La cattura e la conversione dei colori passano davanti a un gioco che satura la GPU. Disattivala se la GPU è molto occupata o l'immagine sfarfalla mentre trasmetti un desktop fermo."
   },
   "index": {
     "description": "Rubylight è una piattaforma autonoma di game stream per Moonlight.",

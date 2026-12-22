@@ -1272,6 +1272,7 @@ Every setting in the console, with its key and the default an unset key uses, in
 | Stream DVR and clips: Clips storage limit | `dvr_quota_gb` | `20` GB | Maximum disk space for saved clips. When full, the oldest replay clips are deleted while manual recordings are kept. |
 | Stream DVR and clips: Clips folder | `dvr_directory` | empty | Folder where saved clips and recordings are stored. Leave empty for the default clips folder next to Rubylight's config. |
 | Encoder: Graphics card device ID | `adapter_pnp_id` | empty | Windows device instance ID for picking between identical GPUs; takes precedence over Graphics card name. |
+| Encoder: High GPU priority for capture | `capture_gpu_priority` | `true` | Lets capture and colour conversion go ahead of a game that fills the GPU. Turn it off if the GPU is busy or the picture flickers while a still desktop is streamed. |
 | Capture: Capture target | `capture_window` | `display` (Entire display) | Stream the whole display, only the launched app's window, or the window while focused and the display in the background (`window_focus`). See [The app's window in place of a display](#the-apps-window-in-place-of-a-display). |
 | Capture: Window capture area | `capture_window_frame` | `full` (Full window) | Capture the full window including borders, or only the inner client content. |
 | Capture: When app window closes | `capture_window_closed` | `display` (Show display) | Action when a captured app window closes for more than 5 seconds. The stream always ends when the process exits. |

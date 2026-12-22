@@ -781,7 +781,9 @@
     "nvidia_virtual_display_vsync_desc": "Volitelné (výchozí vypnuto). Po dobu streamů s virtuálním displejem dočasně zapne globální VSync NVIDIA kvůli vynechaným snímkům (např. při DLSS frame generation). Po skončení streamu obnoví původní nastavení; profily jednotlivých her zůstávají beze změny. Restartujte běžící hry.",
     "sdl_gamepad_compatibility": "Kompatibilita s Xboxem ve hrách s SDL",
     "sdl_gamepad_compatibility_desc": "Zprovozní tlačítka a páčky ve starších hrách s SDL, které rozpoznávají jen LT a RT. Změny se projeví po ukončení a opětovném spuštění hry.",
-    "sdl_gamepad_compatibility_details": "V automatickém režimu Rubylight vypne SDL Raw Input, když spustí hru s 1–4 virtuálními ovladači Xbox One nebo Xbox Series. Zapnutím zahrnete i ovladače připojené později. Vypnutím zachováte výchozí nastavení hry. Výslovně zadaná nastavení vstupu SDL mají přednost. XInput podporuje čtyři ovladače a může změnit přiřazení tlačítek."
+    "sdl_gamepad_compatibility_details": "V automatickém režimu Rubylight vypne SDL Raw Input, když spustí hru s 1–4 virtuálními ovladači Xbox One nebo Xbox Series. Zapnutím zahrnete i ovladače připojené později. Vypnutím zachováte výchozí nastavení hry. Výslovně zadaná nastavení vstupu SDL mají přednost. XInput podporuje čtyři ovladače a může změnit přiřazení tlačítek.",
+    "capture_gpu_priority": "Vysoká priorita GPU pro snímání",
+    "capture_gpu_priority_desc": "Snímání a převod barev dostanou přednost před hrou, která plně vytěžuje GPU. Vypněte ji, pokud je GPU vytížené nebo obraz bliká, když se streamuje nehybná plocha."
   },
   "index": {
     "description": "Sluneční stream je hostitelem pro Měsíční světlo.",

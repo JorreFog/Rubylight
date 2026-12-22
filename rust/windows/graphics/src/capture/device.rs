@@ -393,12 +393,7 @@ impl Device {
             let multithread: ID3D11Multithread = context.cast()?;
             let _ = multithread.SetMultithreadProtected(true);
             let vendor = adapter.GetDesc1()?.VendorId;
-            // Realtime GPU thread priority stays AMD-only (0x1002), matching
-            // `rubylight-vdisplay/driver/src/direct_3d_device.rs`: priority 7
-            // can starve an NVIDIA scheduler under HAGS (#249/#263/#315).
-            if vendor == 0x1002 {
-                elevate_gpu_thread_priority(&device);
-            }
+            crate::gpu_priority::raise_new_device(&device, vendor);
             let color = output
                 .as_ref()
                 .map(|output| output::Color::open(output, &display.display_name))
@@ -427,21 +422,6 @@ fn device_create_retryable(code: HRESULT) -> bool {
     crate::device_loss::DeviceLost::from_code(code).is_some()
 }
 
-/// Raise the D3D11 device's GPU thread priority best-effort so a saturated 3D
-/// game queue does not starve capture or colour-conversion submissions.
-fn elevate_gpu_thread_priority(device: &ID3D11Device) {
-    // SAFETY: `device` is a live D3D11 device, `cast` queries `IDXGIDevice1`
-    // (which inherits `IDXGIDevice`), and `SetGPUThreadPriority` only affects
-    // scheduling of work submitted through this device.
-    let result = unsafe {
-        device
-            .cast::<IDXGIDevice1>()
-            .and_then(|dxgi| dxgi.SetGPUThreadPriority(7))
-    };
-    if let Err(error) = result {
-        tracing::debug!(%error, "capture D3D11 GPU thread priority remains at its default");
-    }
-}
 /// A capture device opened on another GPU than the one that renders its
 /// display, as the Graphics card setting can ask on a hybrid PC.
 #[derive(Debug)]

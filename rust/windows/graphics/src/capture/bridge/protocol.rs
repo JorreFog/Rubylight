@@ -129,6 +129,7 @@ pub(super) fn capture_config(config: &Config) -> Config {
         "adapter_name",
         "adapter_pnp_id",
         "amd_realtime_gpu_priority",
+        crate::gpu_priority::CAPTURE_PRIORITY_KEY,
         "nvenc_realtime_hags",
         "wgc_compute_copy",
         "wgc_high_rate_capture",

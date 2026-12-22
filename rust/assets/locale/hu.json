@@ -781,7 +781,9 @@
     "nvidia_virtual_display_vsync_desc": "Választható (alapértelmezetten kikapcsolva). Virtuális kijelzős streamek idejére átmenetileg bekapcsolja a globális NVIDIA VSync-et a kihagyott képkockák (pl. DLSS frame generation) javításához. A stream végén visszaállítja az eredeti beállítást; a játékonkénti profilok érintetlenek maradnak. Indítsa újra a futó játékokat.",
     "sdl_gamepad_compatibility": "Xbox-kompatibilitás SDL-játékokban",
     "sdl_gamepad_compatibility_desc": "Újra működnek a gombok és az analóg karok azokban a régebbi SDL-játékokban, amelyek csak az LT és RT ravaszt érzékelik. A módosítások érvényesítéséhez lépj ki a játékból, majd indítsd újra.",
-    "sdl_gamepad_compatibility_details": "Automatikus módban a Rubylight letiltja az SDL Raw Input használatát, ha 1–4 virtuális Xbox One vagy Xbox Series kontrollerrel indít játékot. Bekapcsolva a később csatlakoztatott kontrollerekre is érvényes. Kikapcsolva megmaradnak a játék alapbeállításai. A külön megadott SDL-bemeneti beállítások elsőbbséget élveznek. Az XInput négy kontrollert támogat, és megváltoztathatja a gombkiosztást."
+    "sdl_gamepad_compatibility_details": "Automatikus módban a Rubylight letiltja az SDL Raw Input használatát, ha 1–4 virtuális Xbox One vagy Xbox Series kontrollerrel indít játékot. Bekapcsolva a később csatlakoztatott kontrollerekre is érvényes. Kikapcsolva megmaradnak a játék alapbeállításai. A külön megadott SDL-bemeneti beállítások elsőbbséget élveznek. Az XInput négy kontrollert támogat, és megváltoztathatja a gombkiosztást.",
+    "capture_gpu_priority": "Magas GPU-prioritás a rögzítéshez",
+    "capture_gpu_priority_desc": "A rögzítés és a színátalakítás megelőzi a GPU-t teljesen leterhelő játékot. Kapcsolja ki, ha a GPU erősen terhelt, vagy a kép villog mozdulatlan asztal közvetítésekor."
   },
   "index": {
     "description": "A Rubylight saját üzemeltetésű játékstream-host a Moonlight-hoz.",

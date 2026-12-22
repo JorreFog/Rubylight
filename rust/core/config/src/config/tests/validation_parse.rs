@@ -294,6 +294,21 @@ fn amd_gpu_priority_setting_is_kept_and_overridable() {
     }
 }
 
+/// On by default on every GPU make, as before the setting existed (#315). One value for the
+/// host: streams share a capture and its device.
+#[test]
+fn capture_gpu_priority_setting_is_kept_and_on_by_default() {
+    let source = include_str!("../../../../../windows/graphics/src/gpu_priority.rs");
+    let key = "capture_gpu_priority";
+    assert!(source.contains(&format!("CAPTURE_PRIORITY_KEY: &str = \"{key}\"")));
+    assert!(Config::default().boolean(key, true));
+    assert!(!super::override_allowed(key));
+    assert!(!super::removed(key));
+    let (config, retired) = Config::parse_retiring(&format!("{key} = false\n")).unwrap();
+    assert!(!config.boolean(key, true));
+    assert!(retired.is_empty());
+}
+
 #[test]
 fn virtual_display_d3d12_setting_is_kept_and_overridable() {
     let key = "virtual_display_d3d12";

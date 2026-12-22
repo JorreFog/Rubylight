@@ -828,7 +828,9 @@
     "nvidia_virtual_display_vsync_desc": "Opt-in (off by default). Temporarily enables NVIDIA global VSync for the duration of virtual display streams to fix skipped frames (such as with DLSS frame generation). Restores the original setting when the stream ends; per-game profiles and custom values are left untouched. Restart running games.",
     "sdl_gamepad_compatibility": "Xbox compatibility in SDL games",
     "sdl_gamepad_compatibility_desc": "Restores buttons and sticks when older SDL games detect only LT and RT. Quit and relaunch the game to apply changes.",
-    "sdl_gamepad_compatibility_details": "Automatic disables SDL Raw Input when Rubylight launches a game with 1–4 virtual Xbox One or Xbox Series controllers. On also covers later connections. Off keeps the game’s defaults. Explicit SDL input settings take priority. XInput supports four controllers and may change button mappings."
+    "sdl_gamepad_compatibility_details": "Automatic disables SDL Raw Input when Rubylight launches a game with 1–4 virtual Xbox One or Xbox Series controllers. On also covers later connections. Off keeps the game’s defaults. Explicit SDL input settings take priority. XInput supports four controllers and may change button mappings.",
+    "capture_gpu_priority": "High GPU priority for capture",
+    "capture_gpu_priority_desc": "Lets capture and colour conversion go ahead of a game that fills the GPU. Turn it off if the GPU is busy or the picture flickers while a still desktop is streamed."
   },
   "index": {
     "description": "Rubylight is a self-hosted game stream host for Moonlight.",

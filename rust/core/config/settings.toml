@@ -311,6 +311,7 @@ keys = [
   "dvr_quota_gb",
   "dvr_directory",
   "adapter_pnp_id",
+  "capture_gpu_priority",
   "capture_window",
   "capture_window_frame",
   "capture_window_closed",
@@ -2756,6 +2757,19 @@ description = "Windows device ID to pick between two identical GPUs. Leave empty
 part_of = "adapter_name"
 control = { kind = "text", placeholder = "PCI\\VEN_1002&DEV_744C&...", mono = true }
 doc_summary = "Windows device instance ID for picking between identical GPUs; takes precedence over Graphics card name."
+
+[[setting]]
+key = "capture_gpu_priority"
+part = "video_encoders"
+type = "bool"
+default = true
+advanced = true
+category = "encoders"
+group = "Encoder"
+label = "High GPU priority for capture"
+description = "Lets capture and colour conversion go ahead of a game that fills the GPU. Turn it off if the GPU is busy or the picture flickers while a still desktop is streamed."
+details = "Applies to NVIDIA, AMD and Intel GPUs from the next stream. While it is off, capture can wait behind a demanding game, so frames can arrive late. The realtime GPU priority settings for AMD and NVIDIA are separate."
+control = { kind = "toggle" }
 
 [[setting]]
 key = "encoder_focus"
