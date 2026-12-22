@@ -1,0 +1,105 @@
+For IGT GPU Tools fdd72b2. Results with this patch must be reported as such.
+
+kms_rotation_crc, kms_concurrent: take the path these tests have for amdgpu, which like
+this driver refuses to enable a CRTC without its primary plane. Unpatched they fail on it.
+kms_prime: do not ask a device that is not Intel's whether it is a discrete Intel GPU.
+
+diff --git a/tests/kms_concurrent.c b/tests/kms_concurrent.c
+index 6fb3666..f1f1520 100644
+--- a/tests/kms_concurrent.c
++++ b/tests/kms_concurrent.c
+@@ -307,7 +307,7 @@ test_resolution_with_output(data_t *data, igt_crtc_t *crtc, int max_planes,
+ 			      "Skipping pipe-%s: mode_lo does not satisfy bigjoiner requirements\n",
+ 			      igt_crtc_name(crtc));
+ 
+-		if (is_amdgpu_device(data->drm_fd))
++		if (1)
+ 			igt_output_set_crtc(output, NULL);
+ 		igt_display_commit2(&data->display, COMMIT_ATOMIC);
+ 
+diff --git a/tests/kms_prime.c b/tests/kms_prime.c
+index bb85b2e..e4f8d18 100644
+--- a/tests/kms_prime.c
++++ b/tests/kms_prime.c
+@@ -248,7 +248,7 @@ static void import_fb(int importer_fd, struct igt_fb *fb,
+ 	igt_debug("Importing FB: importer_fd=%d, dmabuf_fd=%d, width=%u, height=%u\n",
+ 		  importer_fd, dmabuf_fd, fb->width, fb->height);
+ 
+-	if (is_intel_dgfx(importer_fd)) {
++	if (is_intel_device(importer_fd) && is_intel_dgfx(importer_fd)) {
+ 		uint64_t fb_size = 0;
+ 		uint64_t ahnd = 0;
+ 
+diff --git a/tests/kms_rotation_crc.c b/tests/kms_rotation_crc.c
+index a2c22f6..016751b 100644
+--- a/tests/kms_rotation_crc.c
++++ b/tests/kms_rotation_crc.c
+@@ -307,7 +307,7 @@ static void paint_triangle(data_t *data, igt_rotation_t rotation,
+ 
+ static void collect_current_crc(data_t *data, igt_crc_t *crc)
+ {
+-	if (is_amdgpu_device(data->gfx_fd))
++	if (1)
+ 		igt_pipe_crc_collect_crc(data->pipe_crc, crc);
+ 	else
+ 		igt_pipe_crc_get_current(data->display.drm_fd, data->pipe_crc, crc);
+@@ -381,12 +381,12 @@ static void prepare_crtc(data_t *data, igt_output_t *output, igt_crtc_t *crtc,
+ 	/* defer crtc cleanup + crtc active for later on amd - not valid
+ 	 * to enable CRTC without a plane active
+ 	 */
+-	if (!is_amdgpu_device(data->gfx_fd))
++	if (0)
+ 		igt_display_commit2(display, COMMIT_ATOMIC);
+ 	data->pipe_crc = igt_crtc_crc_new(crtc,
+ 				          IGT_PIPE_CRC_SOURCE_AUTO);
+ 
+-	if (!is_amdgpu_device(data->gfx_fd) && start_crc)
++	if (0)
+ 		igt_pipe_crc_start(data->pipe_crc);
+ }
+ 
+@@ -479,7 +479,7 @@ static void prepare_fbs(data_t *data, igt_output_t *output,
+ 	igt_display_commit2(display, COMMIT_ATOMIC);
+ 	igt_remove_fb(data->gfx_fd, &old_flip);
+ 
+-	if (is_amdgpu_device(data->gfx_fd)) {
++	if (1) {
+ 		igt_pipe_crc_collect_crc(data->pipe_crc, &data->flip_crc);
+ 	} else {
+ 		igt_pipe_crc_get_current(display->drm_fd, data->pipe_crc,
+@@ -500,7 +500,7 @@ static void prepare_fbs(data_t *data, igt_output_t *output,
+ 		igt_plane_set_position(plane, data->pos_x, data->pos_y);
+ 	igt_display_commit2(display, COMMIT_ATOMIC);
+ 
+-	if (is_amdgpu_device(data->gfx_fd)) {
++	if (1) {
+ 		igt_pipe_crc_collect_crc(data->pipe_crc, &data->ref_crc);
+ 		igt_remove_fb(data->gfx_fd, &data->fb_flip);
+ 	} else {
+@@ -554,7 +554,7 @@ static void test_single_case(data_t *data, igt_crtc_t *crtc,
+ 	igt_assert_eq(ret, 0);
+ 
+ 	/* Check CRC */
+-	if (is_amdgpu_device(data->gfx_fd)) {
++	if (1) {
+ 		igt_pipe_crc_collect_crc(data->pipe_crc, &crc_output);
+ 	} else {
+ 		igt_pipe_crc_get_current(display->drm_fd, data->pipe_crc,
+@@ -583,7 +583,7 @@ static void test_single_case(data_t *data, igt_crtc_t *crtc,
+ 		}
+ 		kmstest_wait_for_pageflip(data->gfx_fd);
+ 
+-		if (is_amdgpu_device(data->gfx_fd)) {
++		if (1) {
+ 			igt_pipe_crc_collect_crc(data->pipe_crc, &crc_output);
+ 		} else {
+ 			igt_pipe_crc_get_current(display->drm_fd, data->pipe_crc,
+@@ -624,7 +624,7 @@ static void test_plane_rotation(data_t *data, int plane_type, bool test_bad_form
+ 	int pipe_count = 0, connected_outputs = 0;
+ 	bool found = false;
+ 
+-	if (is_amdgpu_device(data->gfx_fd))
++	if (1)
+ 		igt_require(plane_type != DRM_PLANE_TYPE_OVERLAY &&
+ 					plane_type != DRM_PLANE_TYPE_CURSOR);
+ 

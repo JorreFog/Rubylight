@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+obj-m := rubylight_vdisplay.o
+rubylight_vdisplay-y := rvd_drv.o rvd_display.o rvd_kms.o rvd_vblank.o rvd_gem.o rvd_crc.o
+
+ccflags-y += -I$(src)/include/uapi
+
+# Kernel interfaces are looked up in the headers, not guessed from the version,
+# because distributions backport them.
+rvd-has = $(shell grep -qs $(1) $(srctree)/include/$(2) && echo -D$(3))
+ccflags-y += $(call rvd-has,"^struct drm_atomic_commit {",drm/drm_atomic.h,RVD_HAVE_ATOMIC_COMMIT)

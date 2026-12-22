@@ -1,0 +1,16 @@
+post_install() {
+  echo ":: Load the virtual display driver with 'modprobe rubylight_vdisplay', or restart."
+}
+
+post_upgrade() {
+  echo ":: The new virtual display driver runs after a restart, or after"
+  echo "   'modprobe -r rubylight_vdisplay && modprobe rubylight_vdisplay' without a compositor."
+}
+
+pre_remove() {
+  [ -d /sys/module/rubylight_vdisplay ] || return 0
+  # Fails while a compositor has the device open; the module then stays until the restart.
+  # Not modprobe: the DKMS hook has deleted the file it would look for.
+  rmmod rubylight_vdisplay 2>/dev/null ||
+    echo ":: The virtual display driver is in use and stays loaded until the restart."
+}

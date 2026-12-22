@@ -1,0 +1,37 @@
+#!/bin/bash
+# PID 1 of the test guest: mounts, network, the command, power off.
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/bin HOME=/root TERM=linux LANG=C.UTF-8
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+grep -qw rvd.trace /proc/cmdline && set -x
+mountpoint -q /dev || mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm
+mount -t devpts devpts /dev/pts
+for dir in /dev/shm /run /tmp; do mount -t tmpfs -o mode=1777 tmpfs $dir; done
+mount -t debugfs debugfs /sys/kernel/debug
+mount -t cgroup2 cgroup2 /sys/fs/cgroup
+modprobe -a 9pnet_virtio 9p virtio_net uinput uhid 2>/dev/null
+
+mkdir -p /mnt/run /mnt/share
+mount -t 9p -o trans=virtio,version=9p2000.L,msize=512000 run /mnt/run
+mount -t 9p -o trans=virtio,version=9p2000.L,msize=512000 share /mnt/share 2>/dev/null
+
+ip link set lo up
+ip link set eth0 up 2>/dev/null && ip addr add 10.0.2.15/24 dev eth0 && ip route add default via 10.0.2.2
+rm -f /etc/resolv.conf; echo nameserver 10.0.2.3 > /etc/resolv.conf
+echo guest > /proc/sys/kernel/hostname
+mkdir -p /run/dbus /run/user/0 /run/user/1000 /run/udev
+chmod 700 /run/user/0 /run/user/1000; chown 1000 /run/user/1000
+export XDG_RUNTIME_DIR=/run/user/0
+/usr/lib/systemd/systemd-udevd --daemon
+udevadm trigger; udevadm settle -t 30
+echo 1 > /proc/sys/kernel/sysrq
+
+cd /mnt/run
+bash ./command > output 2>&1 < /dev/null
+echo $? > status
+dmesg > dmesg
+sync
+# With -no-reboot this ends QEMU, also after an oops.
+echo b > /proc/sysrq-trigger
+sleep 60

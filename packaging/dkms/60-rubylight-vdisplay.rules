@@ -1,0 +1,4 @@
+# Who may create virtual displays: whoever sits at the machine, and members of
+# the group "rubylight" for hosts that run without a local session. It must sort
+# before 73-seat-late.rules, which acts on the uaccess tag.
+SUBSYSTEM=="misc", KERNEL=="rubylight-vdisplay", GROUP="rubylight", MODE="0660", TAG+="uaccess"
