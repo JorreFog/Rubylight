@@ -24,9 +24,15 @@ const AUDIO_RETRY_COOLDOWN: Duration = Duration::from_secs(5);
 
 /// True whenever launcher/Work SDL playback must stay muted and its SDL playback device closed
 /// (both while a stream is running and while any connection worker — active or ending after
-/// cancel/timeout — may still open or tear down streaming audio).
-pub(crate) fn launcher_audio_suppressed(streaming: bool, attempt_busy: bool) -> bool {
-    streaming || attempt_busy
+/// cancel/timeout — may still open or tear down streaming audio), and while the last stream still
+/// ends: SDL lets nobody open an output whose close hangs, so a launcher sound would freeze the
+/// window for good.
+pub(crate) fn launcher_audio_suppressed(
+    streaming: bool,
+    attempt_busy: bool,
+    teardown_pending: bool,
+) -> bool {
+    streaming || attempt_busy || teardown_pending
 }
 
 /// Pre-synthesized mono `f32` PCM waveforms for each [`Sound`] cue plus lazy SDL3 audio stream.
@@ -443,11 +449,13 @@ mod tests {
 
     #[test]
     fn launcher_audio_suppressed_covers_active_or_ending_attempts_and_streaming() {
-        assert!(!launcher_audio_suppressed(false, false));
+        assert!(!launcher_audio_suppressed(false, false, false));
         // Active connecting attempt or cancelled/timed-out ending worker (`attempts.is_busy()`).
-        assert!(launcher_audio_suppressed(false, true));
-        assert!(launcher_audio_suppressed(true, false));
-        assert!(launcher_audio_suppressed(true, true));
+        assert!(launcher_audio_suppressed(false, true, false));
+        assert!(launcher_audio_suppressed(true, false, false));
+        assert!(launcher_audio_suppressed(true, true, false));
+        // Back in the launcher while the last stream's sound output still closes.
+        assert!(launcher_audio_suppressed(false, false, true));
     }
 
     #[test]

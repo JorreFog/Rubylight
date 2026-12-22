@@ -1553,10 +1553,12 @@ impl App {
                 _ => {}
             }
         }
+        let teardown_pending = self.teardowns_busy();
         self.work.set_stream_audio_suppressed(
             ui_feedback::launcher_audio_suppressed(
                 self.streaming.is_some(),
                 self.attempts.is_busy(),
+                teardown_pending,
             ),
         );
         let work_state_changed = self.work.poll_runtime_with_launcher(&mut self.launcher);
@@ -1960,8 +1962,12 @@ impl App {
                 },
             );
         });
-        let stream_active =
-            ui_feedback::launcher_audio_suppressed(self.streaming.is_some(), self.attempts.is_busy());
+        let teardown_pending = self.teardowns_busy();
+        let stream_active = ui_feedback::launcher_audio_suppressed(
+            self.streaming.is_some(),
+            self.attempts.is_busy(),
+            teardown_pending,
+        );
         let launching_stream = commands.iter().any(|cmd| {
             matches!(
                 cmd,
