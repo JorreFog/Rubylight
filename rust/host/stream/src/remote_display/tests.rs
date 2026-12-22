@@ -84,7 +84,7 @@ fn a_monitor_asked_for_in_another_mode_makes_way_and_keeps_the_launch_that_asks(
     let other = (2560, 1440, 120_000, true);
     let mut remembered = vec![];
     make_way(h, &client.uuid, other, |ids| remembered = ids.to_vec());
-    assert_eq!(remembered, [client.uuid.clone()]);
+    assert_eq!(remembered, std::slice::from_ref(&client.uuid));
     assert!(matches!(
         reserve(h, &client.uuid, other).unwrap(),
         Reserved::Slot(_)

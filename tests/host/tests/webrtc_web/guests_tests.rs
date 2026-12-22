@@ -7,7 +7,6 @@ use axum::{
     body::{Body, to_bytes},
     http::{Request, StatusCode, header},
 };
-use butterpollo_session::config_ext::ConfigExt;
 use butterpollo_session::state::Credentials;
 use butterpollo_session::webrtc::guests::Permission;
 use butterpollo_stream::{
