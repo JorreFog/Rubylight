@@ -290,7 +290,7 @@ use linux::Source;
 
 #[cfg(windows)]
 #[derive(Default)]
-struct Source;
+struct Source {}
 
 #[cfg(windows)]
 impl Source {
@@ -347,7 +347,7 @@ fn windows_reading(present: bool, discharging: bool, full: u32, left: u32, rate:
 
 #[cfg(target_os = "macos")]
 #[derive(Default)]
-struct Source;
+struct Source {}
 
 #[cfg(target_os = "macos")]
 impl Source {
