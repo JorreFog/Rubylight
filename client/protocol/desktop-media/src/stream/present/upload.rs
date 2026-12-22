@@ -453,13 +453,13 @@ impl VideoTexture {
         // caller quantizes the peak so this key (and the texture) does not churn per frame.
         // The cache key already includes `format`, so a 4:4:4 surface never reuses a
         // 4:2:0 texture cached under the same IOSurface.
-        let headroom = hdr.headroom.or_else(|| {
-            dynamic_peak_nits
-                .filter(|peak| {
-                    self.hdr_frame && white_level > 0.0 && peak.is_finite() && *peak > 0.0
-                })
-                .map(|peak| peak / (80.0 * white_level))
-        });
+        let headroom = videotoolbox_headroom(
+            self.hdr_frame,
+            crate::sdl::hdr_available(renderer),
+            white_level,
+            metadata,
+            dynamic_peak_nits,
+        );
         let key = macos_cache::CacheKey {
             renderer: renderer as usize,
             decoder_generation: super::super::pipeline::decoder_generation(),
@@ -1919,25 +1919,22 @@ impl VideoTexture {
                 && (!hdr
                     || unsafe {
                         let properties = SDL_GetRendererProperties(renderer);
-                        let peak = self.hdr_metadata.map_or(0, |m| {
-                            if m.max_content_light_level != 0 {
-                                m.max_content_light_level
-                            } else {
-                                m.max_display_luminance
-                            }
-                        });
-                        // Keep SDL's texture path when metadata calls for tone mapping.
+                        // Keep SDL's texture path when the peak calls for tone mapping.
                         SDL_GetNumberProperty(
                             properties,
                             SDL_PROP_RENDERER_OUTPUT_COLORSPACE_NUMBER,
                             0,
                         ) == i64::from(SDL_COLORSPACE_SRGB_LINEAR.0)
-                            && f32::from(peak) / (80.0 * white_level)
-                                <= SDL_GetFloatProperty(
+                            && packed_peak_fits(
+                                crate::sdl::hdr_available(renderer),
+                                SDL_GetFloatProperty(
                                     properties,
                                     SDL_PROP_RENDERER_HDR_HEADROOM_FLOAT,
                                     1.0,
-                                )
+                                ),
+                                white_level,
+                                self.hdr_metadata,
+                            )
                     })
                 && !crate::render_device::live_renderer_pointer(
                     renderer,

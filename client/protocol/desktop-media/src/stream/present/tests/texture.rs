@@ -419,6 +419,52 @@ fn the_texture_gets_the_display_white_and_the_peak_as_headroom() {
     assert_eq!(unnamed_headroom(false, f32::NAN, None), None);
 }
 
+/// VideoToolbox pictures get textures of their own, and without any peak they had no headroom:
+/// everything above SDR white was cut off on an output without HDR.
+#[test]
+fn a_videotoolbox_picture_without_a_peak_is_tone_mapped_on_an_output_without_hdr() {
+    let named = nightjar_core::control::HdrMetadata {
+        max_display_luminance: 4000,
+        ..Default::default()
+    };
+    let headroom = |output_hdr, metadata, dynamic| {
+        videotoolbox_headroom(true, output_hdr, 2.5, metadata, dynamic)
+    };
+    assert_eq!(headroom(false, None, None), Some(5.0), "1000 nits over 200");
+    assert_eq!(headroom(true, None, None), None, "HDR output shows it");
+    // The stream's peak comes first, then the picture's own.
+    assert_eq!(headroom(false, Some(named), Some(600.0)), Some(20.0));
+    assert_eq!(headroom(false, None, Some(600.0)), Some(3.0));
+    assert_eq!(headroom(true, None, Some(600.0)), Some(3.0));
+    assert_eq!(headroom(false, None, Some(f32::NAN)), Some(5.0));
+    assert_eq!(headroom(false, None, Some(0.0)), Some(5.0));
+    // An SDR picture has nothing above white.
+    assert_eq!(videotoolbox_headroom(false, false, 2.5, None, None), None);
+    assert_eq!(
+        videotoolbox_headroom(false, false, 2.5, None, Some(600.0)),
+        None
+    );
+}
+
+/// Packed 4:4:4 is drawn straight into the window only where nothing has to be tone mapped. A
+/// stream that named no peak counted as fitting everywhere, and was cut off at SDR white.
+#[test]
+fn packed_hdr_without_a_peak_is_not_drawn_straight_into_an_output_without_hdr() {
+    let peak = |nits| {
+        Some(nightjar_core::control::HdrMetadata {
+            max_content_light_level: nits,
+            ..Default::default()
+        })
+    };
+    assert!(!packed_peak_fits(false, 1.0, 1.0, None));
+    assert!(!packed_peak_fits(false, 1.0, 1.0, peak(0)));
+    assert!(packed_peak_fits(true, 4.0, 2.5, None), "HDR output");
+    // A named peak decides alone, on either output.
+    assert!(packed_peak_fits(true, 5.0, 2.5, peak(1000)));
+    assert!(!packed_peak_fits(true, 4.0, 2.5, peak(1000)));
+    assert!(packed_peak_fits(false, 1.0, 1.0, peak(80)));
+}
+
 /// HDR turned off in the desktop, or the window moved to an SDR monitor, in an HDR stream: its
 /// plane pictures are still drawn, with the peak SDL tone maps them down from. They were refused
 /// here once, and the stream ended although the notice says that it goes on in SDR.
