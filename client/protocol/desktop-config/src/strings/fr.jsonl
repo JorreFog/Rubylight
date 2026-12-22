@@ -3028,3 +3028,4 @@
 ["{} needs the GPU renderer, which has no HDR output here.", "{} nécessite le rendu GPU, qui n’a pas de sortie HDR ici."]
 ["HDR10 is not available on this display.", "Le HDR10 n’est pas disponible sur cet écran."]
 ["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "Le rendu GPU n’a pas de sortie HDR ici. Réglez Rendu sur Automatique pour le HDR."]
+["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "Pas encore prêt : Nightjar n’essaie que l’adresse que vous avez choisie pour ce PC, et elle ne fonctionne que chez vous. Réglez « Adresse de connexion » sur « Automatique »."]

@@ -86,13 +86,16 @@ public class AwayTest {
     @Test
     public void aPcSaysWhichStepIsLeftBeforePlayingAwayFromHome() {
         int unknown = HostCapabilities.UNKNOWN.internetPlayVersion();
-        assertEquals(0, NightjarPolicyJni.awayReadiness(false, true, 1, true));
-        assertEquals(1, NightjarPolicyJni.awayReadiness(false, false, 1, true));
-        assertEquals(2, NightjarPolicyJni.awayReadiness(false, true, 0, true));
-        assertEquals(3, NightjarPolicyJni.awayReadiness(false, true, 1, false));
-        assertEquals(4, NightjarPolicyJni.awayReadiness(false, true, -1, false));
-        assertEquals(Away.NONE, NightjarPolicyJni.awayReadiness(false, true, unknown, false));
-        assertEquals("a VPN leaves no step", Away.NONE, NightjarPolicyJni.awayReadiness(true, true, 0, false));
+        assertEquals(0, NightjarPolicyJni.awayReadiness(false, true, 1, true, false));
+        assertEquals(1, NightjarPolicyJni.awayReadiness(false, false, 1, true, false));
+        assertEquals(2, NightjarPolicyJni.awayReadiness(false, true, 0, true, false));
+        assertEquals(3, NightjarPolicyJni.awayReadiness(false, true, 1, false, false));
+        assertEquals(4, NightjarPolicyJni.awayReadiness(false, true, -1, false, false));
+        assertEquals(Away.NONE, NightjarPolicyJni.awayReadiness(false, true, unknown, false, false));
+        assertEquals(5, NightjarPolicyJni.awayReadiness(false, true, 1, true, true));
+        assertEquals("a VPN's address is not the internet by itself", Away.NONE,
+                NightjarPolicyJni.awayReadiness(true, true, 1, true, true));
+        assertEquals("a VPN leaves no step", Away.NONE, NightjarPolicyJni.awayReadiness(true, true, 0, false, false));
 
         Context context = RuntimeEnvironment.getApplication();
         ComputerDetails pc = new ComputerDetails();
@@ -101,6 +104,9 @@ public class AwayTest {
         pc.serverCert = com.limelight.nativeapi.NativeApiFixtures.certificate();
         assertEquals(R.string.away_ready, Away.readinessText(context, pc));
         assertTrue(Away.isReady(context, pc));
+        pc.pinnedAddress = new ComputerDetails.AddressTuple("192.168.50.20", 47989);
+        assertEquals("only that address is tried, away too", R.string.away_ready_address_chosen, Away.readinessText(context, pc));
+        assertFalse(Away.isReady(context, pc));
         assertEquals(0, Away.readinessText(context, null));
     }
 }

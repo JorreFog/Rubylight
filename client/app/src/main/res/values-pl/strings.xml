@@ -1134,4 +1134,5 @@
     <string name="title_av1_low_latency">Flagi niskich opóźnień AV1</string>
     <string name="summary_av1_low_latency">Steruje flagami niskiego opóźnienia dla dekoderów AV1. Automatycznie pomija je, gdy dekoder się z nimi zawiesił; wybierz Wył., jeśli AV1 ma dźwięk, ale nie ma obrazu.</string>
     <string name="applist_quit_screen_left">Ekran został opuszczony, zanim komputer odpowiedział, więc gra %1$s nie została zamknięta.</string>
+    <string name="away_ready_address_chosen">Jeszcze niegotowe: Nightjar próbuje tylko adresu wybranego dla tego komputera, a ten działa wyłącznie w domu. Ustaw „Adres połączenia” na „Automatycznie”.</string>
 </resources>

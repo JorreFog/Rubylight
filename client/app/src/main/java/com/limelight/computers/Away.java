@@ -63,6 +63,7 @@ public final class Away {
             case 2: return R.string.away_ready_turn_on_pc;
             case 3: return R.string.away_ready_connect_at_home;
             case 4: return R.string.away_ready_not_offered;
+            case 5: return R.string.away_ready_address_chosen;
             default: return 0;
         }
     }
@@ -78,6 +79,6 @@ public final class Away {
             return NONE;
         }
         return NightjarPolicyJni.awayReadiness(computer.ownWay, onHere(context),
-                computer.caps.internetPlayVersion(), computer.internetKey);
+                computer.caps.internetPlayVersion(), computer.internetKey, computer.pinnedAddress != null);
     }
 }

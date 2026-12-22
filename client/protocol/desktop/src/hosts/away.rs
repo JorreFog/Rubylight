@@ -5,9 +5,9 @@
 use nightjar_core::http::ServerInfo;
 use nightjar_policy::away::{self, Advice, Readiness, Setup};
 
-use super::ANOTHER_PC_ANSWERS;
 use super::poll::{internet_enabled_for, internet_reply};
 use super::wake_relay::{Subnet, on_pc_network_in, pc_local_addresses};
+use super::{ANOTHER_PC_ANSWERS, Host, Reach};
 use crate::config::HostRecord;
 
 /// How far Play over the internet is set up for the PC, `info` being its last answer.
@@ -19,6 +19,7 @@ fn setup(record: &HostRecord, info: Option<&ServerInfo>) -> Setup {
             .filter(|info| info.paired)
             .and_then(|info| info.capabilities.internet_play_version()),
         key: internet_reply(record).is_some_and(|reply| reply.enabled && reply.secret.is_some()),
+        pinned: record.pinned_address.is_some(),
     }
 }
 
@@ -28,6 +29,9 @@ pub(super) fn readiness(record: &HostRecord, info: Option<&ServerInfo>) -> Optio
 }
 
 fn has_own_way(record: &HostRecord) -> bool {
+    if let Some(chosen) = &record.pinned_address {
+        return away::has_own_way(Some(chosen), &[]);
+    }
     let typed = record.manual_endpoint.as_ref().map(|e| e.address.as_str());
     away::has_own_way(
         typed.or(record.manual.then_some(record.address.as_str())),
@@ -68,6 +72,15 @@ pub(super) fn advice(
         setup(record, info),
         nightjar_core::internet::path_failure(error),
     )
+}
+
+/// Notes that no address of `host` was reached, `error` being the poll's words for it, from a
+/// device on the subnets `own`. The advice is worked out every time: a device that moved to
+/// another network can get the same words there.
+pub(super) fn unreached(host: &mut Host, error: String, own: &[Subnet]) {
+    host.away_advice = advice(&host.record, host.info.as_ref(), &error, own);
+    host.reach = Reach::Offline;
+    host.error = Some(error);
 }
 
 #[cfg(test)]
@@ -143,5 +156,31 @@ mod tests {
         };
         assert_eq!(setup(&pc, Some(&says(1))).host_version, Some(1));
         assert_eq!(readiness(&pc, Some(&says(0))), Some(Readiness::TurnOnPc));
+
+        // Nothing but the chosen address is tried, wherever this device is.
+        assert_eq!(readiness(&pc, Some(&says(1))), Some(Readiness::Ready));
+        pc.pinned_address = Some(pc.address.clone());
+        assert_eq!(
+            readiness(&pc, Some(&says(1))),
+            Some(Readiness::AddressChosen)
+        );
+        pc.pinned_address = Some("100.101.102.103".into());
+        assert_eq!(readiness(&pc, Some(&says(1))), None, "a VPN's address");
+    }
+
+    /// The poll says the same words on both networks, and only the network tells them apart.
+    #[test]
+    fn a_failed_poll_goes_by_the_network_of_that_moment() {
+        let mut hosts =
+            super::super::Hosts::without_discovery(vec![paired()], std::sync::Arc::new(|| {}));
+        let host = &mut hosts.list[0];
+        let mut poll = |own: [u8; 4]| {
+            unreached(host, "The PC did not answer.".into(), &on(own));
+            assert_eq!(host.reach, Reach::Offline);
+            host.away_advice
+        };
+        assert_eq!(poll([10, 20, 30, 5]), Some(Advice::SetUpAtHome));
+        assert_eq!(poll([192, 168, 50, 37]), None, "back home");
+        assert_eq!(poll([10, 20, 30, 5]), Some(Advice::SetUpAtHome));
     }
 }

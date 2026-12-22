@@ -826,6 +826,10 @@ fn a_pcs_page_says_before_leaving_home_whether_it_is_ready_for_playing_away() {
         (Readiness::TurnOnPc, "All settings › Network"),
         (Readiness::ConnectAtHome, "once on your home network"),
         (Readiness::NotOffered, "such as Tailscale"),
+        (
+            Readiness::AddressChosen,
+            "Set Connection address to Automatic",
+        ),
     ] {
         f.hosts.list[0].away_readiness = Some(readiness);
         f.settle();

@@ -180,7 +180,8 @@ public final class NightjarPolicyJni {
     public static native int classifyInviteError(String msg);
 
     // Playing away from home (nightjar-policy away.rs, protocol/android/src/internet.rs)
-    public static native int awayReadiness(boolean ownWay, boolean onHere, int hostVersion, boolean key);
+    public static native int awayReadiness(boolean ownWay, boolean onHere, int hostVersion, boolean key,
+                                           boolean pinned);
     public static native int awayAdvice(boolean away, boolean ownWay, boolean onHere, int hostVersion, boolean key,
                                         String words);
     public static native boolean isTunnelAddress(String ip);

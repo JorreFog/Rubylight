@@ -3028,3 +3028,4 @@
 ["{} needs the GPU renderer, which has no HDR output here.", "{} cần trình kết xuất GPU, vốn không có đầu ra HDR ở đây."]
 ["HDR10 is not available on this display.", "HDR10 không khả dụng trên màn hình này."]
 ["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "Trình kết xuất GPU không có đầu ra HDR ở đây. Đặt Trình kết xuất thành Tự động để dùng HDR."]
+["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "Chưa sẵn sàng: Nightjar chỉ thử địa chỉ bạn đã chọn cho PC này, và địa chỉ đó chỉ hoạt động ở nhà. Hãy đặt “Địa chỉ kết nối” thành “Tự động”."]

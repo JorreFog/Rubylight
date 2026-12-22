@@ -3028,3 +3028,4 @@
 ["{} needs the GPU renderer, which has no HDR output here.", "{} için GPU oluşturucusu gerekir ve onun burada HDR çıkışı yok."]
 ["HDR10 is not available on this display.", "HDR10 bu ekranda kullanılamıyor."]
 ["The GPU renderer has no HDR output here. Set Renderer to Automatic for HDR.", "GPU oluşturucusunun burada HDR çıkışı yok. HDR için Oluşturucu ayarını Otomatik yapın."]
+["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "Henüz hazır değil: Nightjar yalnızca bu bilgisayar için seçtiğiniz adresi dener ve o adres yalnızca evde çalışır. “Bağlantı adresi” ayarını “Otomatik” yapın."]

@@ -240,6 +240,9 @@ pub(super) fn away_readiness_words(readiness: Readiness) -> &'static str {
         Readiness::NotOffered => tr(
             "This PC’s streaming app doesn’t offer Play over the internet. To play away from home, use a VPN such as Tailscale on the PC and on this device.",
         ),
+        Readiness::AddressChosen => tr(
+            "Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.",
+        ),
     }
 }
 

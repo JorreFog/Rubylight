@@ -1128,4 +1128,5 @@
     <string name="title_av1_low_latency">AV1 저지연 플래그</string>
     <string name="summary_av1_low_latency">AV1 디코더의 저지연 플래그를 제어합니다. 자동은 플래그 때문에 멈춘 디코더에는 더 이상 사용하지 않습니다. AV1에서 소리만 나고 화면이 나오지 않으면 끄기를 선택하세요.</string>
     <string name="applist_quit_screen_left">PC가 응답하기 전에 화면을 벗어나서 %1$s을(를) 종료하지 않았습니다.</string>
+    <string name="away_ready_address_chosen">아직 준비되지 않았습니다. Nightjar는 이 PC에 대해 선택한 주소만 시도하는데, 그 주소는 집에서만 작동합니다. ‘연결 주소’를 ‘자동’으로 설정하세요.</string>
 </resources>

@@ -1130,4 +1130,5 @@
     <string name="title_av1_low_latency">AV1-Latenzflags</string>
     <string name="summary_av1_low_latency">Steuert Niedriglatenz-Flags für AV1-Decoder. Auto lässt sie weg, sobald ein Decoder damit hängen blieb; wähle Aus, wenn AV1 Ton, aber kein Bild hat.</string>
     <string name="applist_quit_screen_left">Du hast den Bildschirm verlassen, bevor der PC geantwortet hat. %1$s wurde deshalb nicht beendet.</string>
+    <string name="away_ready_address_chosen">Noch nicht bereit: Nightjar versucht nur die Adresse, die du für diesen PC ausgewählt hast, und die funktioniert nur zu Hause. Stelle „Verbindungsadresse“ auf „Automatisch“.</string>
 </resources>

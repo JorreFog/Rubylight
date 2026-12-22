@@ -1128,4 +1128,5 @@
     <string name="title_av1_low_latency">AV1 の低遅延フラグ</string>
     <string name="summary_av1_low_latency">AV1 デコーダーの低遅延フラグを制御します。自動は、フラグで停止したデコーダーには以後使用しません。AV1 で音は出るのに映像が出ない場合はオフにしてください。</string>
     <string name="applist_quit_screen_left">PC が応答する前に画面を離れたため、%1$s は終了されませんでした。</string>
+    <string name="away_ready_address_chosen">まだ準備ができていません。Nightjar はこの PC 用に選んだアドレスだけを試しますが、それは自宅でしか使えません。「接続先アドレス」を「自動」にしてください。</string>
 </resources>

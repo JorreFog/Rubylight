@@ -1130,4 +1130,5 @@
     <string name="title_av1_low_latency">AV1 düşük gecikme bayrakları</string>
     <string name="summary_av1_low_latency">AV1 kod çözücüler için düşük gecikme bayraklarını denetler. Otomatik, bir kod çözücü bunlarla takıldıysa bunları kullanmaz; AV1\'de ses var ama görüntü yoksa Kapalı seçin.</string>
     <string name="applist_quit_screen_left">Bilgisayar yanıt vermeden ekrandan ayrıldın, bu yüzden %1$s oyunundan çıkılmadı.</string>
+    <string name="away_ready_address_chosen">Henüz hazır değil: Nightjar yalnızca bu bilgisayar için seçtiğiniz adresi dener ve o adres yalnızca evde çalışır. “Bağlantı adresi” ayarını “Otomatik” yapın.</string>
 </resources>

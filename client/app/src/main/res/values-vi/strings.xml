@@ -1128,4 +1128,5 @@
     <string name="title_av1_low_latency">Cờ độ trễ thấp AV1</string>
     <string name="summary_av1_low_latency">Điều khiển cờ độ trễ thấp cho bộ giải mã AV1. Tự động bỏ cờ khi bộ giải mã đã bị treo vì chúng; chọn Tắt nếu AV1 có tiếng nhưng không có hình.</string>
     <string name="applist_quit_screen_left">Bạn đã rời màn hình trước khi PC trả lời nên %1$s chưa được thoát.</string>
+    <string name="away_ready_address_chosen">Chưa sẵn sàng: Nightjar chỉ thử địa chỉ bạn đã chọn cho PC này, và địa chỉ đó chỉ hoạt động ở nhà. Hãy đặt “Địa chỉ kết nối” thành “Tự động”.</string>
 </resources>

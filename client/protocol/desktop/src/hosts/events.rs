@@ -1275,17 +1275,7 @@ impl Hosts {
                 host.info = Some(info);
             }
             Err(e) => {
-                // Read again only with news: this runs for every poll of a PC that is off.
-                if host.reach != Reach::Offline || host.error.as_deref() != Some(e.as_str()) {
-                    host.away_advice = super::away::advice(
-                        &host.record,
-                        host.info.as_ref(),
-                        &e,
-                        &super::wake_relay::own_subnets(),
-                    );
-                }
-                host.reach = Reach::Offline;
-                host.error = Some(e);
+                super::away::unreached(host, e, &super::wake_relay::own_subnets());
             }
         }
         let disconnected = host.reach != Reach::Online || !host.paired() || !host.native_api();

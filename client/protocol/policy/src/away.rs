@@ -20,6 +20,8 @@ pub enum Readiness {
     ConnectAtHome = 3,
     /// The PC's streaming app has no such thing: a VPN is the way.
     NotOffered = 4,
+    /// The player chose one address for the PC, which leads nowhere from outside: only that is tried.
+    AddressChosen = 5,
 }
 
 /// What is known of Play over the internet for one PC.
@@ -32,17 +34,22 @@ pub struct Setup {
     pub host_version: Option<i32>,
     /// The PC gave this device its key.
     pub key: bool,
+    /// The player chose the one address this PC is tried at, so Play over the internet is not.
+    pub pinned: bool,
 }
 
-/// How far `setup` is, or None while nothing is known of the PC. `own_way` is [`has_own_way`]: a
-/// player with a VPN has no step left, so none is named.
+/// How far `setup` is, or None while nothing is known of the PC. `own_way` is [`has_own_way`], of
+/// the chosen address alone where there is one: a player with a VPN has no step left, so none is
+/// named.
 pub fn readiness(own_way: bool, setup: Setup) -> Option<Readiness> {
     let readiness = match setup.host_version {
         Some(0) => Readiness::TurnOnPc,
         None if !setup.key => return None,
-        Some(version) if version < 0 && !setup.key => Readiness::NotOffered,
+        // A key it gave before it went back to such a version opens nothing.
+        Some(version) if version < 0 => Readiness::NotOffered,
         _ if !setup.on_here => Readiness::TurnOnHere,
         _ if !setup.key => Readiness::ConnectAtHome,
+        _ if setup.pinned => Readiness::AddressChosen,
         _ => Readiness::Ready,
     };
     (readiness == Readiness::Ready || !own_way).then_some(readiness)
@@ -83,7 +90,7 @@ pub fn advice(away: bool, own_way: bool, setup: Setup, failure: PathFailure) -> 
     if !away {
         return None;
     }
-    if !setup.key || setup.host_version == Some(0) {
+    if !setup.key || setup.host_version.is_some_and(|version| version <= 0) {
         return Some(if own_way {
             Advice::CheckVpn
         } else {
@@ -125,7 +132,27 @@ mod tests {
             on_here,
             host_version,
             key,
+            pinned: false,
         }
+    }
+
+    #[test]
+    fn a_chosen_address_that_leads_nowhere_from_outside_is_the_last_step() {
+        let chosen = |version, key| Setup {
+            pinned: true,
+            ..setup(true, version, key)
+        };
+        assert_eq!(
+            readiness(false, chosen(Some(1), true)),
+            Some(Readiness::AddressChosen)
+        );
+        assert_eq!(
+            readiness(false, chosen(Some(0), true)),
+            Some(Readiness::TurnOnPc),
+            "on the PC first"
+        );
+        // A VPN's address reaches the PC, but not over the internet by itself.
+        assert_eq!(readiness(true, chosen(Some(1), true)), None);
     }
 
     #[test]
@@ -138,6 +165,7 @@ mod tests {
         assert_eq!(of(true, Some(0), true), Some(Readiness::TurnOnPc));
         assert_eq!(of(false, Some(0), false), Some(Readiness::TurnOnPc));
         assert_eq!(of(true, Some(-1), false), Some(Readiness::NotOffered));
+        assert_eq!(of(true, Some(-1), true), Some(Readiness::NotOffered));
         // The PC did not answer since the app started: its key is what is known.
         assert_eq!(of(true, None, true), Some(Readiness::Ready));
         assert_eq!(of(true, None, false), None);

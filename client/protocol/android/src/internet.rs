@@ -32,11 +32,13 @@ pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarJni_nativeInterne
 /// Java's number for a PC whose capabilities are not known.
 const VERSION_UNKNOWN: jint = jint::MIN;
 
+/// `pinned` is left out: a PC with a chosen address gets no advice, and `awayReadiness` sets it.
 fn setup(on_here: jboolean, host_version: jint, key: jboolean) -> Setup {
     Setup {
         on_here: on_here != 0,
         host_version: (host_version != VERSION_UNKNOWN).then_some(host_version),
         key: key != 0,
+        pinned: false,
     }
 }
 
@@ -49,9 +51,13 @@ pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarPolicyJni_awayRea
     on_here: jboolean,
     host_version: jint,
     key: jboolean,
+    pinned: jboolean,
 ) -> jint {
-    away::readiness(own_way != 0, setup(on_here, host_version, key))
-        .map_or(-1, |readiness| readiness as jint)
+    let setup = Setup {
+        pinned: pinned != 0,
+        ..setup(on_here, host_version, key)
+    };
+    away::readiness(own_way != 0, setup).map_or(-1, |readiness| readiness as jint)
 }
 
 /// The ordinal of `away::Advice` for a PC that was not reached, or -1 for none. `words` are the

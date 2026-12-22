@@ -1130,4 +1130,5 @@
     <string name="title_av1_low_latency">Opciones de baja latencia AV1</string>
     <string name="summary_av1_low_latency">Controla los indicadores de baja latencia para decodificadores AV1. Automático los omite cuando un decodificador se ha bloqueado con ellos; elige Desactivado si AV1 tiene sonido pero no imagen.</string>
     <string name="applist_quit_screen_left">Saliste de la pantalla antes de que el PC respondiera, así que %1$s no se cerró.</string>
+    <string name="away_ready_address_chosen">Aún no está listo: Nightjar solo prueba la dirección que elegiste para este PC, y esa solo funciona en casa. Pon «Dirección de conexión» en «Automática».</string>
 </resources>
