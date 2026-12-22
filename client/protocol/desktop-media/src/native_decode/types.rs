@@ -954,6 +954,44 @@ pub struct Av1GlobalMotionInfo {
     pub gm_params: [[i32; 6]; 8],
 }
 
+impl Av1GlobalMotionInfo {
+    /// Whether the warp filter can follow `matrix`, the AV1 specification's `warpValid` (7.11.3.6):
+    /// it warps in two shears, each too weak for a strong turn or stretch. The predictor falls back
+    /// to plain motion for the others, and the driver has to be told which those are. Pure.
+    pub fn warp_valid(matrix: &[i32; 6]) -> bool {
+        const ONE: i128 = 1 << 16;
+        fn round_signed(value: i128, bits: u32) -> i128 {
+            let half = (1 << bits) >> 1;
+            if value < 0 {
+                -((half - value) >> bits)
+            } else {
+                (value + half) >> bits
+            }
+        }
+        let reduce = |value: i128| round_signed(value.clamp(-32768, 32767), 6) << 6;
+        let m = matrix.map(i128::from);
+        if m[2] <= 0 {
+            return false;
+        }
+        // The specification's `resolveDivisor`: 2^shift / divisor, by the top 8 bits after the first.
+        let log2 = matrix[2].ilog2();
+        let rest = m[2] - (1 << log2);
+        let fraction = if log2 > 8 {
+            round_signed(rest, log2 - 8)
+        } else {
+            rest << (8 - log2)
+        };
+        // `Div_Lut`: 2^14 * 256 / (256 + fraction), rounded.
+        let factor = ((1 << 22) + (256 + fraction) / 2) / (256 + fraction);
+        let shift = log2 + 14;
+        let alpha = reduce(m[2] - ONE);
+        let beta = reduce(m[3]);
+        let gamma = reduce(round_signed(m[4] * ONE * factor, shift));
+        let delta = reduce(m[5] - round_signed(m[3] * m[4] * factor, shift) - ONE);
+        4 * alpha.abs() + 7 * beta.abs() < ONE && 4 * gamma.abs() + 4 * delta.abs() < ONE
+    }
+}
+
 /// AV1 film grain for one frame (`StdVideoAV1FilmGrain` mirror; point/coeff
 /// arrays keep the parser's widths — the builder copies the std widths and
 /// refuses counts beyond them).

@@ -1528,6 +1528,44 @@ fn av1_pic_params_mirror_the_clip_sequence_and_frame() {
     let _ = info1;
 }
 
+/// The expected values are FFmpeg's `get_shear_params_valid` for the same matrices.
+#[test]
+fn av1_global_motion_the_warp_filter_cannot_follow_is_marked_invalid() {
+    const ONE: i32 = 1 << 16;
+    for (matrix, valid) in [
+        ([0, 0, ONE, 0, 0, ONE], true),
+        ([0, 0, 66_000, 500, -500, 66_000], true),
+        ([0, 0, ONE, 9_280, 0, ONE], true),
+        ([0, 0, ONE, 9_408, 0, ONE], false),
+        ([0, 0, ONE, 0, 16_000, ONE], true),
+        ([0, 0, ONE, 0, 16_384, ONE], false),
+        ([0, 0, ONE, 8_000, -8_191, ONE], true),
+        ([0, 0, 81_920, 0, 0, ONE], false),
+        ([0, 0, 0, 0, 0, ONE], false),
+        ([0, 0, i32::MAX, i32::MIN, i32::MIN, i32::MAX], false),
+    ] {
+        assert_eq!(
+            Av1GlobalMotionInfo::warp_valid(&matrix),
+            valid,
+            "{matrix:?}"
+        );
+    }
+
+    let (_, mut info) = av1_clip_pictures().swap_remove(1);
+    let last = 1;
+    let mut flags = |gm_type, matrix| {
+        info.frame.global_motion.gm_type[last] = gm_type;
+        info.frame.global_motion.gm_params[last] = matrix;
+        let mirror = Av1SlotMirror::new(9);
+        let pp = build_av1_pic_params(&info, &mirror, &[(0, 0); 9], 0).unwrap();
+        pp.frame_refs[0].global_motion_flags
+    };
+    let turn = |sine| [0, 0, ONE, sine, -sine, ONE];
+    assert_eq!(flags(2, turn(500)), 0b100);
+    assert_eq!(flags(2, turn(9_408)), 0b101, "too strong a turn");
+    assert_eq!(flags(0, turn(0)), 1, "no motion");
+}
+
 /// The `RefFrameMapTextureIndex` table for the mirror's current state.
 fn mirror_refreshed_slots(mirror: &Av1SlotMirror) -> [u8; 8] {
     std::array::from_fn(|slot| mirror.dpb_of(slot).map_or(0xFF, |dpb| dpb as u8))

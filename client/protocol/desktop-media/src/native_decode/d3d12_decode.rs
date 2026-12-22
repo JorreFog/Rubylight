@@ -64,8 +64,8 @@ use super::hevc::{hevc_default_scaling_lists, long_term_used};
 #[cfg(any(windows, test))]
 use super::types::Av1SeqParams;
 use super::types::{
-    Av1FilmGrainInfo, Av1FrameType, Av1PictureInfo, Codec, CodecParams, HevcParams,
-    HevcPictureInfo, ParseError, PictureInfo, SliceKind,
+    Av1FilmGrainInfo, Av1FrameType, Av1GlobalMotionInfo, Av1PictureInfo, Codec, CodecParams,
+    HevcParams, HevcPictureInfo, ParseError, PictureInfo, SliceKind,
 };
 use super::vk_decode_av1::Av1SlotMirror;
 #[cfg(windows)]
@@ -1076,8 +1076,8 @@ pub fn build_hevc_qmatrix(params: &HevcParams) -> Result<QmatrixHevc> {
 /// One `DXVA_PicEntry_AV1` (SDK `dxva.h`, packed-1, 36 bytes): the surface index of
 /// one reference name (`Index`, 0xFF when that AV1 slot holds no picture), the
 /// referenced picture's extent, and the current picture's global-motion parameters for
-/// that name. `GlobalMotionFlags` packs bit 0 `wminvalid` (identity/absent motion, as
-/// FFmpeg's `gm_invalid`) and bits 1..2 `wmtype`.
+/// that name. `GlobalMotionFlags` packs bit 0 `wminvalid` (no motion, or one the warp filter
+/// cannot follow, [`Av1GlobalMotionInfo::warp_valid`]) and bits 1..2 `wmtype`.
 #[repr(C, packed(1))]
 #[derive(Clone, Copy, Default)]
 pub struct PicEntryAv1 {
@@ -1427,7 +1427,8 @@ fn build_av1_film_grain(grain: &Av1FilmGrainInfo, matrix_coefficients: u8) -> Re
 /// image this picture decodes into. Surface indices are 0xFF when an AV1 slot has
 /// never been refreshed. Global motion is the current frame's per-reference-name
 /// `gm_type`/`gm_params` (the parser's mirror of FFmpeg's `cur_frame.gm_*`);
-/// `wminvalid` is set for the identity entry, matching FFmpeg's `gm_invalid`.
+/// `wminvalid` is set for a motion the warp filter cannot follow, as FFmpeg's `gm_invalid`,
+/// and for the identity entry, which has no motion to follow.
 /// `StatusReportFeedbackNumber` stays 0: FFmpeg leaves it 0 too (a non-zero value is
 /// documented to break decoding on some drivers).
 pub fn build_av1_pic_params(
@@ -1540,11 +1541,13 @@ pub fn build_av1_pic_params(
                 "AV1 global-motion type exceeds the DXVA 2-bit field",
             ));
         }
+        let wmmat = frame.global_motion.gm_params[gm_index];
         *entry = PicEntryAv1 {
             width,
             height,
-            wmmat: frame.global_motion.gm_params[gm_index],
-            global_motion_flags: u8::from(gm_type == 0) | ((gm_type as u8) << 1),
+            wmmat,
+            global_motion_flags: u8::from(gm_type == 0 || !Av1GlobalMotionInfo::warp_valid(&wmmat))
+                | ((gm_type as u8) << 1),
             index,
             reserved16_bits: 0,
         };
