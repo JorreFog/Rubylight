@@ -230,17 +230,6 @@ fn verify_pair(snapshot: &Inventory, pair: ChildSessions) -> Result<()> {
 
 type ProviderResult<T> = Result<T, ProviderError>;
 
-/// Construct the installed host's private desktop provider. No process runs
-/// until connect. This is intentionally absent from the public start paths.
-pub fn supervised_desktop(
-    sign_in: super::desktop::SignIn,
-) -> SupervisedDesktop<impl VideoLauncher<Media = WorkstationMedia> + Send> {
-    SupervisedDesktop::new(
-        Installed(Vec::new(), None, false, false),
-        matches!(sign_in, super::desktop::SignIn::LocalWindowsPrompt),
-    )
-}
-
 /// An executable pinned by trusted local policy. No caller-supplied path,
 /// command, environment or remote configuration enters the helper channel.
 #[derive(Clone)]
@@ -268,26 +257,10 @@ impl ApprovedApplication {
     }
 }
 
-/// Validate the full local catalog before opening a desktop. The worker
-/// must independently reopen and verify each image before startup succeeds.
-pub fn supervised_desktop_with_apps(
-    sign_in: super::desktop::SignIn,
-    apps: Vec<ApprovedApplication>,
-) -> Result<SupervisedDesktop<impl VideoLauncher<Media = WorkstationMedia, Handle: Send> + Send>> {
-    ensure!(
-        apps.len() <= MAX_APPLICATIONS
-            && apps.iter().enumerate().all(|(index, app)| apps[..index]
-                .iter()
-                .all(|other| other.id != app.id && !other.image.same_file(&app.image))),
-        "ambiguous workstation applications"
-    );
-    Ok(SupervisedDesktop::new(
-        Installed(apps, None, false, false),
-        matches!(sign_in, super::desktop::SignIn::LocalWindowsPrompt),
-    ))
-}
-
-/// Only locally provisioned Windows services can supply the private side channel.
+/// The installed host's private desktop provider. No process runs until connect, and
+/// only locally provisioned Windows services can supply the private side channel. The
+/// full local catalog is validated before a desktop opens; the worker must independently
+/// reopen and verify each image before startup succeeds.
 pub fn provisioned_desktop(
     sign_in: super::desktop::SignIn,
     apps: Vec<ApprovedApplication>,
@@ -304,12 +277,12 @@ pub fn provisioned_desktop(
     );
     ensure!((!playback && !microphone) || matches!(sign_in, super::desktop::SignIn::Automatic));
     Ok(SupervisedDesktop::new(
-        Installed(apps, Some(link), playback, microphone),
+        Installed(apps, link, playback, microphone),
         matches!(sign_in, super::desktop::SignIn::LocalWindowsPrompt),
     ))
 }
 
-struct Installed(Vec<ApprovedApplication>, Option<WorkerLink>, bool, bool);
+struct Installed(Vec<ApprovedApplication>, WorkerLink, bool, bool);
 
 struct Helper {
     // Drop confirmation authority before releasing the process job.
@@ -320,7 +293,7 @@ struct Helper {
     created: u64,
     opened: Option<u64>,
     may_have_apps: bool,
-    link: Option<WorkerLink>,
+    link: WorkerLink,
     channels: Option<(WorkstationMedia, WorkstationMedia, WorkstationMedia)>,
     display: Option<(WorkstationMedia, WorkstationMedia)>,
     microphone: Option<WorkstationMedia>,
@@ -344,7 +317,7 @@ pub(super) fn wait_for_pipe(delay: Duration) {
 impl Helper {
     fn launch(
         target: LaunchTarget,
-        link: Option<WorkerLink>,
+        link: WorkerLink,
         playback: bool,
         microphone_enabled: bool,
     ) -> Result<Self> {
@@ -383,7 +356,7 @@ impl Helper {
         if let Some(server) = confirmation {
             helper.confirmation = Some(confirmation::Console::start(server, &helper)?);
         }
-        let pipes = if helper.target.is_worker() && helper.link.is_some() {
+        let pipes = if helper.target.is_worker() {
             let (rpc, id) = WorkstationMedia::server()?;
             let (fence, stop) = WorkstationMedia::server()?;
             let (playback, playback_id) = WorkstationMedia::server()?;
@@ -392,7 +365,7 @@ impl Helper {
         } else {
             None
         };
-        let display = if !helper.target.is_worker() && helper.link.is_some() {
+        let display = if !helper.target.is_worker() {
             let (pipe, id) = WorkstationMedia::server()?;
             let (keys, channel) = WorkstationMedia::server()?;
             helper.display = Some((pipe, keys));
@@ -401,16 +374,15 @@ impl Helper {
         } else {
             None
         };
-        let microphone =
-            if !helper.target.is_worker() && helper.link.is_some() && microphone_enabled {
-                let (pipe, id) = WorkstationMedia::server()?;
-                helper.microphone = Some(pipe);
-                Some(id)
-            } else {
-                None
-            };
+        let microphone = if !helper.target.is_worker() && microphone_enabled {
+            let (pipe, id) = WorkstationMedia::server()?;
+            helper.microphone = Some(pipe);
+            Some(id)
+        } else {
+            None
+        };
         helper.pipe.send(&Setup {
-            video: helper.link.as_ref().and_then(|l| l.2.clone()),
+            video: helper.link.2.clone(),
             playback,
             microphone_enabled,
             pipes,
@@ -499,22 +471,14 @@ impl Helper {
                 {
                     let microphone = self.microphone.take();
                     self.link
-                        .as_ref()
-                        .context("missing display link")?
                         .display_owner(self, generation, display, microphone)?;
                 }
                 if matches!(command, Command::Enter { .. })
                     && let Some((rpc, fence, playback)) = self.channels.take()
                 {
-                    self.link
-                        .as_ref()
-                        .context("missing service pipe")?
-                        .connect(self, generation, rpc, fence, playback)?;
+                    self.link.connect(self, generation, rpc, fence, playback)?;
                 }
-                if matches!(command, Command::ProvisionApplication { .. })
-                    && self.link.is_some()
-                    && !self.may_have_apps
-                {
+                if matches!(command, Command::ProvisionApplication { .. }) && !self.may_have_apps {
                     self.process.preserve_workstation_applications()?;
                     self.may_have_apps = true;
                 }
@@ -561,9 +525,7 @@ fn command_stage(command: &Command) -> &'static str {
 
 impl Drop for Helper {
     fn drop(&mut self) {
-        if let Some(link) = &self.link {
-            link.forget(self.process.pid)
-        }
+        self.link.forget(self.process.pid)
     }
 }
 impl Channel for Helper {
@@ -752,13 +714,9 @@ impl Launcher for Installed {
         Provision::new(id, handle, fingerprint, app.video.clone())
     }
 
-    fn finish_applications(&mut self) {
-        // An installed policy owns the source images, never a worker handle.
-        // Each new worker independently checks and receives a fresh handle.
-        if self.1.is_none() {
-            self.0.clear();
-        }
-    }
+    /// The installed policy owns the source images, never a worker handle, so it
+    /// keeps them: each new worker independently checks and receives a fresh handle.
+    fn finish_applications(&mut self) {}
     fn forget_application(&mut self, id: u64) {
         self.0.retain(|app| app.id != id);
     }
