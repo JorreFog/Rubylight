@@ -178,7 +178,7 @@ fn add(result: Result<Option<Game>>, games: &mut Vec<Game>, errors: &mut Vec<Str
 }
 
 /// How many files and folders the scan looks at in one game folder.
-const GAME_FOLDER_ENTRIES: usize = 2000;
+const GAME_FOLDER_ENTRIES: usize = if cfg!(test) { 100 } else { 2000 };
 /// The programs in a game folder and up to two folders below it, the top first, leaving
 /// out the folders that never hold the game's own program, and not following links.
 /// Whether the scan stopped at [`GAME_FOLDER_ENTRIES`] before it read them all.
