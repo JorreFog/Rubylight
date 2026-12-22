@@ -176,8 +176,12 @@ class Report:
 # Windows.
 
 def run(command, timeout=300, ok=(0,), **options):
-    done = subprocess.run(command, timeout=timeout, capture_output=True, text=True, encoding='utf-8',
-                          errors='replace', stdin=subprocess.DEVNULL, **options)
+    # Files, not pipes: a program left running, such as the host, keeps a pipe open and the caller waiting.
+    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
+        done = subprocess.run(command, timeout=timeout, stdout=out, stderr=err, stdin=subprocess.DEVNULL, **options)
+        for name, file in (('stdout', out), ('stderr', err)):
+            file.seek(0)
+            setattr(done, name, file.read().decode('utf-8', 'replace').replace('\r\n', '\n'))
     if ok is not None and done.returncode not in ok:
         raise RuntimeError(f'{command} ended with {done.returncode}: {(done.stderr or done.stdout).strip()[-800:]}')
     return done
@@ -339,12 +343,14 @@ def snapshot():
 
 class Console:
     """Signed in to the web console, as protocol.py does."""
-    def __init__(self, user, password):
+    def __init__(self, user, password, create=False):
         import requests, urllib3
         urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
         self.session = requests.Session()
         self.session.verify, self.session.trust_env = False, False
         self.session.headers['X-CSRF-Token'] = self.get('/api/csrf-token')['csrf_token']
+        if create:
+            self.post('/api/password', {'newUsername': user, 'newPassword': password, 'confirmNewPassword': password})
         login = self.post('/api/auth/login', {'username': user, 'password': password})
         self.session.headers['X-CSRF-Token'] = login['csrf_token']
 
@@ -601,18 +607,12 @@ def update(test, old):
         check(f'both {OLD_VERSION} devices are started', all(d['status'] == 'OK' for d in before.values()), before.values())
         driver_signers(test.report.folder, 'old')
     with step('Settings, a pairing and a gamepad choice', needed=True):
-        run([str(INSTALL / 'butterpollo.exe'), '--creds', user, password], cwd=INSTALL)
-        # The running host looks at the sign-in file every few seconds only.
-        console, tries = None, 0
-        while not console:
-            tries += 1
-            try:
-                console = Console(user, password)
-            except Exception as error:
-                if tries == 5 or getattr(getattr(error, 'response', None), 'status_code', None) != 401:
-                    raise
-                time.sleep(5)
-        print(f'signed in at try {tries}')
+        # Where --creds saves on an installation without a sunshine.conf: said here, not judged.
+        fresh = not (PROFILE / 'sunshine.conf').is_file()
+        said = run([str(INSTALL / 'butterpollo.exe'), '--creds', user, password], cwd=INSTALL).stdout.strip()
+        print(f'::notice::--creds on {OLD_VERSION}, no sunshine.conf {fresh}: {said}')
+        # The first account, as a person creates it in the browser.
+        console = Console(user, password, create=str(PROFILE).lower() not in said.lower())
         device = Device(test.report.folder.parent)
         console.post('/api/config', SETTINGS)
         device.pair(console, 'Update test phone')
