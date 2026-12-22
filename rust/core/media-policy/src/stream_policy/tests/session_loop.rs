@@ -324,6 +324,158 @@ fn a_source_faster_than_the_stream_goes_out_on_an_even_clock() {
     }
 }
 
+/// The pictures sent from `from` ms on, and when.
+fn sent_from(encodes: &[(f64, Option<usize>)], from: f64) -> Vec<(f64, usize)> {
+    encodes
+        .iter()
+        .filter_map(|(at, picture)| picture.map(|picture| (*at, picture)))
+        .filter(|(at, _)| *at > from)
+        .collect()
+}
+
+#[test]
+fn a_vrr_display_gets_the_pictures_of_a_faster_source_as_they_arrive() {
+    // Sent whenever credit allowed, they were up to a source interval old, each
+    // by a different amount, which such a display shows as uneven motion.
+    for (source, fps) in [
+        (62., 60),
+        (66., 60),
+        (75., 60),
+        (90., 60),
+        (100., 60),
+        (144., 60),
+        (240., 60),
+        (130., 120),
+        (165., 120),
+        (240., 120),
+    ] {
+        let ready: Vec<f64> = (0..(12. * source) as usize)
+            .map(|i| i as f64 * 1000. / source + 0.4 * noise(i, 5))
+            .collect();
+        let encodes = session(&vrr(fps), Pacing::Arrival, "", &ready, 11_900.);
+        let steady = sent_from(&encodes, 2_000.);
+        let oldest = steady
+            .iter()
+            .map(|(at, i)| at - ready[*i])
+            .fold(0., f64::max);
+        assert!(oldest < 0.5, "{source} on {fps}: {oldest:.2} ms old");
+        // As many pictures as the stream has frames, as evenly as they go.
+        let span = steady.last().unwrap().0 - steady[0].0;
+        let rate = (steady.len() - 1) as f64 * 1000. / span;
+        assert!(
+            (rate / f64::from(fps) - 1.).abs() < 0.01,
+            "{source} on {fps}: {rate:.2}/s"
+        );
+        let steps = steady.windows(2).map(|pair| pair[1].1 - pair[0].1);
+        let (least, most) = (steps.clone().min().unwrap(), steps.max().unwrap());
+        assert!(most - least <= 1, "{source} on {fps}: {least} to {most}");
+    }
+}
+
+#[test]
+fn a_game_at_twice_the_stream_rate_settles_on_every_second_picture() {
+    // A menu at another rate leaves the slots anywhere between the pictures of
+    // the game that follows, also right in the middle or at one of them.
+    for stream in [stream(60), vrr(60)] {
+        for offset in 0..16 {
+            let menu = (0..200).map(|i| f64::from(i) * 9.7);
+            let game = (0..1_000).map(|i| {
+                1_950.
+                    + f64::from(offset) / 16. * 1000. / 120.
+                    + i as f64 * 1000. / 120.
+                    + 0.5 * noise(i, 5)
+            });
+            let ready: Vec<f64> = menu.chain(game).collect();
+            let end = *ready.last().unwrap();
+            let encodes = session(&stream, Pacing::Arrival, "", &ready, end);
+            let settled = sent_from(&encodes, 5_000.);
+            let uneven = settled.windows(2).filter(|pair| pair[1].1 - pair[0].1 != 2);
+            assert_eq!(uneven.count(), 0, "{stream:?}, offset {offset}");
+        }
+    }
+}
+
+#[test]
+fn the_slots_start_over_from_the_picture_that_ends_a_hitch() {
+    // A 120 fps game at 60 fps. Every 60th frame takes 30 ms, after which the
+    // game goes on at another beat. Left where they were, the slots found
+    // pictures up to 7 ms old for the next half second.
+    let ready: Vec<f64> = (0..3_600)
+        .map(|i| i as f64 * 1000. / 120. + (i / 60) as f64 * 21.7 + 0.3 * noise(i, 5))
+        .collect();
+    let end = *ready.last().unwrap();
+    let encodes = session(&stream(60), Pacing::Arrival, "", &ready, end);
+    let steady = sent_from(&encodes, 2_000.);
+    let hitches = (3_600 - steady[0].1) / 60;
+    let old = steady.iter().filter(|(at, i)| at - ready[*i] > 2.);
+    let old = old.count();
+    // The one before a hitch, as nobody knows it is coming.
+    assert!(
+        old <= hitches,
+        "{old} of {}, {hitches} hitches",
+        steady.len()
+    );
+}
+
+#[test]
+fn the_last_picture_of_a_faster_game_goes_out_when_no_other_follows() {
+    for stream in [stream(60), vrr(60)] {
+        for count in 300..320 {
+            let interval = 1000. / 90.;
+            let ready: Vec<f64> = (0..count).map(|i| f64::from(i) * interval).collect();
+            let last = *ready.last().unwrap();
+            let encodes = session(&stream, Pacing::Arrival, "", &ready, last + 100.);
+            let (at, picture) = *sent_from(&encodes, 0.).last().unwrap();
+            assert_eq!(picture, ready.len() - 1, "{stream:?}, {count}");
+            let wait = at - last;
+            assert!(
+                wait < 2. * interval + 0.5,
+                "{stream:?}, {count}: {wait:.2} ms"
+            );
+        }
+    }
+}
+
+#[test]
+fn the_slots_of_a_faster_game_settle_right_after_a_refresh_of_its_display() {
+    // Between two refreshes nothing new comes: slots that stayed where the
+    // stream or a menu had left them took pictures up to a refresh older.
+    for (game, display, fps) in [
+        (90., 240., 60),
+        (100., 240., 60),
+        (75., 120., 60),
+        (165., 240., 120),
+    ] {
+        let refresh = 1000. / display;
+        for offset in 0..8 {
+            let mut ready: Vec<f64> = (0..180)
+                .map(|i| 1_500. - f64::from(offset) / 8. * refresh - f64::from(180 - i) * 8.1)
+                .collect();
+            let mut shown = 0;
+            for tick in (1_500. / refresh) as usize..(8_000. / refresh) as usize {
+                let at = tick as f64 * refresh;
+                let newest = (at * game / 1000.) as usize;
+                if newest > shown {
+                    shown = newest;
+                    ready.push(at + 0.3 * noise(tick, 5));
+                }
+            }
+            let end = *ready.last().unwrap();
+            let encodes = session(&stream(fps), Pacing::Arrival, "", &ready, end);
+            let mut after: Vec<f64> = sent_from(&encodes, 5_000.)
+                .iter()
+                .map(|(at, _)| at % refresh)
+                .collect();
+            after.sort_by(f64::total_cmp);
+            let late = percentile(&after, 0.95);
+            assert!(
+                late < 1.5,
+                "{game} fps on {display} Hz at {fps}, offset {offset}: {late:.2} ms"
+            );
+        }
+    }
+}
+
 #[test]
 fn a_game_at_the_stream_rate_stays_off_the_clock() {
     // Two seconds in and every four after that a 40 ms hitch, after which the

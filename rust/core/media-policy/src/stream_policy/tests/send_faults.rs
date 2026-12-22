@@ -520,10 +520,10 @@ fn a_faster_source_repays_a_startup_deficit_instead_of_lagging_every_claim() {
     // The 2x virtual display at 60 fps. A slow start left the credit short;
     // refilling at exactly the stream rate, every later claim then waited the
     // same 2-3 ms for credit beside a frame already in hand (October 15,
-    // idd-push at 60 fps). A bounded grace now repays it.
+    // idd-push at 60 fps). On the clock no credit is needed.
     let period = 1000. / 60.;
     for burst in [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0] {
-        let claims = simulate_with(
+        let claims = simulate_captures(
             period,
             &source(period / 2., 30., |i| 0.05 * ((i * 7919) % 5) as f64),
             |_| 0.1,

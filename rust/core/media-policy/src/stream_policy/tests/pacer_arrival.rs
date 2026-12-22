@@ -252,23 +252,25 @@ fn a_claim_after_a_missed_slot_keeps_its_distance_to_the_next() {
     let mut pacer = on_the_clock(start, period, interval);
     assert_eq!(pacer.decide(start, start, Some(interval)), Pace::Claim);
     pacer.claimed_at(start, start);
-    // The source paused: its next picture comes 5 ms after the slot.
+    // The source paused: its next picture comes 5 ms after the slot. The clock
+    // starts over from it, with the margin a slot counts on.
     let late = start + period + Duration::from_millis(5);
     assert_eq!(pacer.decide(late, late, Some(interval)), Pace::Claim);
     pacer.claimed_at(late, late);
+    let margin = Duration::from_micros(200);
     let next = late + Duration::from_micros(500);
     assert_eq!(
         pacer.decide(next, next, Some(interval)),
-        Pace::WaitUntil(late + period.mul_f64(0.75))
+        Pace::WaitUntil(late + period + margin)
     );
-    // Two periods later, the clock starts over from the picture that ended the pause.
+    // So it does from the picture that ends a longer pause.
     let resumed = late + period * 3;
     assert_eq!(pacer.decide(resumed, resumed, Some(interval)), Pace::Claim);
     pacer.claimed_at(resumed, resumed);
     let next = resumed + Duration::from_micros(500);
     assert_eq!(
         pacer.decide(next, next, Some(interval)),
-        Pace::WaitUntil(resumed + period)
+        Pace::WaitUntil(resumed + period + margin)
     );
 }
 #[test]
@@ -329,12 +331,12 @@ fn the_clock_runs_only_while_the_source_keeps_presenting_faster_than_the_stream(
     assert_eq!(next(&mut plain, 0.5), start + period);
     plain.observe_source_rate(Some(period));
     assert_eq!(next(&mut plain, 0.5), on_arrival);
-    // A source phase takes over once it is learned; VRR has a beat of its own.
-    let mut phase = pacer(|pacer| pacer.with_source_phase(true));
-    assert_eq!(next(&mut phase, 0.5), start + period);
+    // With VRR, the picture closest to the slot goes out as it arrives: at the
+    // earliest half the source's interval before the slot.
     let mut vrr = pacer(|pacer| pacer.with_fixed_refresh(false).with_spacing(0.5));
-    assert_eq!(next(&mut vrr, 0.5), start + period / 2);
-    // So does Phase Lock; released, the clock starts from the latest claim.
+    assert_eq!(next(&mut vrr, 0.5), start + period.mul_f64(0.75));
+    assert_eq!(next(&mut vrr, 1.), on_arrival);
+    // Phase Lock has its own beat; released, the clock starts from the latest claim.
     let mut locked = pacer(|pacer| pacer);
     assert_eq!(next(&mut locked, 0.5), start + period);
     locked.set_phase_locked(start, true);

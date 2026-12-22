@@ -2,10 +2,18 @@
 
 use super::*;
 
-/// Claims of a fixed-rate stream from `captures` (ms), each published on the
+/// A pacer whose claims follow the learned source phase, with the client's
+/// Phase Lock steering: without it, a source faster than the stream is claimed
+/// on its clock.
+fn phase_locked(pacer: Pacer) -> Pacer {
+    let mut pacer = pacer.with_source_phase(true).with_spacing(0.75);
+    pacer.set_phase_locked(Instant::now(), true);
+    pacer
+}
+/// Claims of such a stream from `captures` (ms), each published on the
 /// capture worker's 0.5 ms poll: (claim, presented, published).
 fn simulate_polled(period: f64, captures: &[f64]) -> Vec<(f64, f64, f64)> {
-    simulate_noticed(period, captures, |_| 0.08)
+    simulate_noticed(period, captures, |_| 0.08, phase_locked)
 }
 /// As `simulate_polled`, each capture reaching the poll `notice(index)` ms
 /// after its present.
@@ -13,14 +21,13 @@ fn simulate_noticed(
     period: f64,
     captures: &[f64],
     notice: impl Fn(usize) -> f64,
+    configure: impl Fn(Pacer) -> Pacer,
 ) -> Vec<(f64, f64, f64)> {
     let start = Instant::now();
     let ns = |ms: f64| (ms * 1e6).round() as u64;
     let at = |ms: f64| start + Duration::from_nanos(ns(ms));
     let ms = |instant: Instant| instant.duration_since(start).as_secs_f64() * 1000.;
-    let mut pacer = Pacer::new(start, Duration::from_secs_f64(period / 1000.))
-        .with_source_phase(true)
-        .with_spacing(0.75);
+    let mut pacer = configure(Pacer::new(start, Duration::from_secs_f64(period / 1000.)));
     let mut cadence = crate::capture_policy::Freshness::default();
     let mut claims = vec![];
     let mut newest: Option<(f64, f64)> = None;
@@ -187,7 +194,17 @@ fn a_missed_refresh_on_a_120_hz_display_costs_one_stale_claim() {
         for late_every in [7, 13] {
             for seed in 0..3 {
                 let (compositions, frames) = missed_refreshes(120., per, late_every, seed);
-                let claims = simulate_polled(period, &compositions);
+                // At the stream's rate it goes out as it arrives without the lock.
+                let claims = if game == 60 {
+                    simulate_noticed(
+                        period,
+                        &compositions,
+                        |_| 0.08,
+                        |pacer| pacer.with_source_phase(true).with_fixed_refresh(true),
+                    )
+                } else {
+                    simulate_polled(period, &compositions)
+                };
                 let (rate, _, p95) = polled_rate_and_age(&claims, &frames);
                 let held = polled_held(&claims);
                 let case = format!(
@@ -346,9 +363,12 @@ fn an_in_phase_frame_noticed_late_is_claimed_once_allowed() {
                 .map(|frame| frame as f64 * game + 2.5 + 0.3 * noise(frame, seed))
                 .collect();
             let (captures, frames) = with_second_compositions(&times, seed);
-            let claims = simulate_noticed(period, &captures, |index| {
-                notice.start + (notice.end - notice.start) * noise(index, seed + 7)
-            });
+            let claims = simulate_noticed(
+                period,
+                &captures,
+                |index| notice.start + (notice.end - notice.start) * noise(index, seed + 7),
+                phase_locked,
+            );
             let (rate, _, p95) = polled_rate_and_age(&claims, &frames);
             let case = format!(
                 "{:.0} fps, a {:.0} Hz game noticed {notice:?} ms late, seed {seed}",
@@ -376,9 +396,12 @@ fn a_jittery_double_rate_game_noticed_late_is_waited_for_as_long_as_its_notice()
             .map(|frame| frame as f64 * game + 2.5 + 2. * (noise(frame, seed + 5) - 0.5))
             .collect();
         let (captures, frames) = with_second_compositions(&times, seed);
-        let claims = simulate_noticed(period, &captures, |index| {
-            0.5 + 2. * noise(index, seed + 99)
-        });
+        let claims = simulate_noticed(
+            period,
+            &captures,
+            |index| 0.5 + 2. * noise(index, seed + 99),
+            phase_locked,
+        );
         let (rate, _, p95) = polled_rate_and_age(&claims, &frames);
         let case = format!("seed {seed}");
         assert!((rate - 60.).abs() < 0.1, "{case}: {rate:.2} claims/s");
@@ -479,9 +502,7 @@ fn double_rate_wgc_with_capture_jitter_never_claims_stale_mid_interval_frame() {
             .map(|frame| frame as f64 * source_interval + 0.15 * (noise(frame, seed) - 0.5))
             .collect();
         let detect = |i: usize| 1.0 + 0.8 * noise(i, seed + 77);
-        let claims = simulate_captures(period, &frames, detect, |pacer| {
-            pacer.with_source_phase(true).with_spacing(0.75)
-        });
+        let claims = simulate_captures(period, &frames, detect, phase_locked);
         let steady = &claims[claims.len() / 10..];
         let stale_claims = steady
             .iter()
@@ -525,9 +546,7 @@ fn missed_f16_on_120hz_source_at_60fps_keeps_claim_cadence_within_4ms_budget() {
         frames.push(slot as f64 * source_interval);
     }
     let detect = |i: usize| 0.5 + 0.3 * noise(i, 42);
-    let claims = simulate_captures(period, &frames, detect, |pacer| {
-        pacer.with_source_phase(true).with_spacing(0.75)
-    });
+    let claims = simulate_captures(period, &frames, detect, phase_locked);
     let steady = &claims[claims.len() / 5..];
     for (idx, w) in steady.windows(2).enumerate() {
         let dc = w[1].0 - w[0].0;
@@ -1583,9 +1602,7 @@ fn learned_two_picture_phase_must_not_waive_the_three_picture_step() {
     let period = 11_111_111u64; // 90 fps
     let cycle = period / 3;
     let delay = ns(300_000);
-    let mut pacer = Pacer::new(start, ns(period))
-        .with_source_phase(true)
-        .with_spacing(0.75);
+    let mut pacer = phase_locked(Pacer::new(start, ns(period)));
     let mut sync = PhaseSync::default();
     let mut freshness = Freshness::default();
 

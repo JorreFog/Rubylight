@@ -430,7 +430,10 @@ fn strip_shown(claims: &[(f64, f64)], frames: &[f64], long: f64) -> (usize, usiz
 /// A desktop's name and how the host configures the pacer for it.
 type Desktop = (&'static str, fn(Pacer) -> Pacer);
 fn fixed_desktop(pacer: Pacer) -> Pacer {
-    pacer.with_source_phase(true).with_spacing(0.75)
+    pacer
+        .with_source_phase(true)
+        .with_fixed_refresh(true)
+        .with_spacing(0.75)
 }
 #[test]
 fn a_window_repainting_in_bursts_in_front_does_not_hold_the_picture_behind_it() {
