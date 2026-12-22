@@ -329,7 +329,7 @@ From a [Rubylight repository](https://github.com/RamazanKara/Rubylight) checkout
 
 ### Easy to miss
 
-Paths are for Android. On Windows, Linux and macOS, **Clipboard sync** is under **Settings → Controls**.
+Paths are for Android. On Windows, Linux and macOS, **Touch &amp; keyboard** is called **Mouse &amp; keyboard**.
 
 - **The PC takes your screen's shape.** Nightjar asks for this screen's own resolution by default. A PC with virtual displays (Rubylight on Windows 11 23H2 or later, Apollo, Vibepollo) makes one to match, ultrawide too.
 - **Copy on one side, paste on the other.** **Settings → Touch &amp; keyboard → More settings → Clipboard sync**, off by default. The PC must offer it and allow it for this device.
