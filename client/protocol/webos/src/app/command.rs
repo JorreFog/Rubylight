@@ -753,6 +753,7 @@ impl<'a> App<'a> {
             .hosts
             .save_and_reload(|| self.store.save_hosts(&records));
         if let Err(e) = saved {
+            self.hosts.keep_unsaved(&records);
             self.save_failed("the PCs", &e);
         }
     }

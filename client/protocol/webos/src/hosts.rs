@@ -14,6 +14,7 @@ use nightjar_core::hosts::manager::{HostManager, HostSnapshot, LinkAddOutcome};
 use nightjar_core::hosts::pairing::{PairSecret, execute_pair_for_entry};
 use nightjar_core::hosts::{EndpointSlot, HostEntry};
 use nightjar_core::http::{Error as HttpError, HostClient};
+use nightjar_desktop_config::config::HostRecord;
 use nightjar_desktop_config::failure_text;
 use nightjar_desktop_config::strings::{en, tr};
 use nightjar_desktop_ui::hosts as words;
@@ -473,6 +474,15 @@ impl Hosts {
         save: impl FnOnce() -> std::io::Result<()>,
     ) -> std::io::Result<()> {
         self.manager.save_and_reload(save)
+    }
+
+    /// Keeps the interface's change for this run when it could not be saved: the next poll would
+    /// bring back what the engine knew before.
+    pub fn keep_unsaved(&self, records: &[HostRecord]) {
+        for pc in records {
+            self.manager
+                .keep_unsaved(&pc.unique_id, &pc.quit_on_leave, &pc.own_wake_macs);
+        }
     }
 
     pub fn rename(&self, uuid: &str, alias: &str) {
@@ -1106,6 +1116,51 @@ mod tests {
         assert_eq!(toasts, [NAME_KEPT, ADDRESS_KEPT, NAME_KEPT, ADDRESS_KEPT]);
         let pc = hosts.manager.get_snapshot("pc").expect("known");
         assert_eq!((pc.alias, pc.pinned_endpoint), (None, None));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_choice_that_could_not_be_saved_outlives_the_next_poll() {
+        let dir =
+            std::env::temp_dir().join(format!("nightjar-webos-unsaved-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("create dir");
+        let hosts = Hosts {
+            manager: HostManager::open(&dir, None).expect("open"),
+            events: std::sync::mpsc::channel().0,
+            search: Search::default(),
+            adding: Arc::default(),
+            refreshing: Arc::default(),
+            covers: std::sync::mpsc::channel().0,
+        };
+        let mut entry = HostEntry::default();
+        entry.shared.unique_id = "pc".into();
+        entry.local_endpoint = EndpointSlot::new("192.0.2.5", 47989);
+        entry.sync_shared_from_slots();
+        hosts.manager.upsert_tuple(entry.clone());
+
+        // The interface takes the PC from the engine after each poll (`App::sync_model`).
+        let shown = |mut pc: HostRecord| {
+            pc.apply_shared_fields(&hosts.snapshots()[0].entry.shared);
+            pc
+        };
+        let mut pc = shown(HostRecord::default());
+        for on in [true, false] {
+            pc.set_quit_on_leave("game", 7, on);
+            pc.own_wake_macs = if on {
+                vec!["aa:bb:cc:dd:ee:ff".into()]
+            } else {
+                Vec::new()
+            };
+            let full = || Err(std::io::Error::from_raw_os_error(libc::ENOSPC));
+            assert!(hosts.save_and_reload(full).is_err());
+            hosts.keep_unsaved(std::slice::from_ref(&pc));
+            // Finding the PC again changes neither.
+            hosts.manager.upsert_tuple(entry.clone());
+            let later = shown(pc.clone());
+            assert_eq!(later.quits_on_leave("game", 7), on);
+            assert_eq!(later.own_wake_macs, pc.own_wake_macs);
+        }
         let _ = std::fs::remove_dir_all(&dir);
     }
 

@@ -1,6 +1,6 @@
 ## desktop
 - On LG TVs, when the connection drops, Nightjar goes back into the running game by itself, with up to five attempts within a minute. **Settings → Streaming → Auto-reconnect** turns it off.
-- On LG TVs, Nightjar says when a change could not be saved, for example because the TV's storage is full.
+- On LG TVs, Nightjar says when a change could not be saved, for example because the TV's storage is full. The change still holds until you close Nightjar.
 - On LG TVs, with a damaged pairing key Nightjar says so and offers to pair again. Before, it closed at every start.
 - On LG TVs, **Play** right after a cancelled start no longer sends the PC two starts at once.
 - On LG TVs, a controller's long rumble no longer stops after five seconds.

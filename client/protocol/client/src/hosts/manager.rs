@@ -1,7 +1,7 @@
 //! Unified host registry, polling lifecycle, address pinning, add/invite/remove flows,
 //! and change-detecting persistence shared across Android `ComputerManagerService` and Desktop.
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::io;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -543,6 +543,17 @@ impl HostManager {
         save()?;
         self.reload_locked();
         Ok(())
+    }
+
+    /// Takes in what only the player sets on a known PC when `hosts.json` could not be written:
+    /// it holds for this run, and a poll that can write the file again keeps it there.
+    pub fn keep_unsaved(&self, uuid: &str, quit_on_leave: &BTreeSet<String>, wake_macs: &[String]) {
+        if let Some(tuple) = self.get_tuple(uuid) {
+            let mut tuple = tuple.lock().unwrap_or_else(|e| e.into_inner());
+            let known = &mut tuple.snapshot.entry.shared;
+            known.quit_on_leave = quit_on_leave.clone();
+            known.own_wake_macs = wake_macs.to_vec();
+        }
     }
 
     /// [`Self::reload_from_store`] for a caller that holds `removal_lock`.
