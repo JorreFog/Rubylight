@@ -787,7 +787,7 @@ fn planar_pictures_get_the_plane_shader_flags_of_their_colour_description() {
     assert!(
         planar_hlg(&hdr, true, 2.5, 4.0).is_none() && planar_hlg(&hlg, false, 1.0, 1.0).is_none()
     );
-    // So an HLG picture keeps the stream going when the output loses HDR; a PQ one ends it.
+    // An HLG picture follows an output that loses HDR; a PQ one is tone mapped there.
     let texture = VideoTexture {
         hlg_frame: true,
         hdr_mode: Some(true),

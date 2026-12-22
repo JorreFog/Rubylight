@@ -650,8 +650,8 @@ impl VideoTexture {
     #[cfg(not(windows))]
     pub fn set_direct_packed(&mut self, _direct_packed: bool) {}
 
-    /// The picture can only be shown on an HDR output. An HLG picture can be shown on an SDR one
-    /// too: the draw pass and the plane shader draw it for HLG's reference display, tone mapped.
+    /// The picture is made for an HDR output: on an SDR one SDL tone maps it. An HLG picture is
+    /// not: the draw pass and the plane shader draw it for the output there is.
     #[cfg(test)]
     pub fn needs_hdr_output(&self) -> bool {
         self.is_hdr() && !self.hlg_frame
