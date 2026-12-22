@@ -8,8 +8,8 @@ A USB device plugged into the client, such as a flash drive, a USB gamepad or a 
 
 1. **On the host:** install usbip-win2, either with the installer's optional **Install USB audio and haptics support** or from its own release. Turn on **Settings → Sound & controls → USB devices → USB forwarding** (`usb_forwarding`, off by default). **Max USB devices** (`usb_max_devices`, 1 to 16, default 4) limits how many devices this PC takes from all clients at the same time.
 2. **For each client:** on **Devices** in the console, select **Settings** beside the device, open **Custom permissions**, tick **USB devices** and select **Save**. Taking the permission away disconnects a streaming device, which detaches its USB devices.
-3. **On Nightjar for Windows or Linux:** turn on **Settings → Controls → USB → Forward USB devices**. During a stream, **USB devices** on the **Controller** page of the Control Center lists the USB devices plugged in here (hubs left out), each with Attach or the reason it can't be forwarded.
-4. **On Nightjar for Android:** turn on **Settings → Controls → USB → Forward USB devices**. During a stream, **USB devices** is on the **Controller** page of the Control Center: picking a device asks Android for access and attaches it, and picking it again detaches it. Hubs and the controllers Nightjar's own USB drivers use are not listed.
+3. **On Nightjar for Windows or Linux:** turn on **Settings → Controller → USB → Forward USB devices**. During a stream, **USB devices** on the **Controller** page of the Control Center lists the USB devices plugged in here (hubs left out), each with Attach or the reason it can't be forwarded.
+4. **On Nightjar for Android:** turn on **Settings → Controller → USB → Forward USB devices**. During a stream, **USB devices** is on the **Controller** page of the Control Center: picking a device asks Android for access and attaches it, and picking it again detaches it. Hubs and the controllers Nightjar's own USB drivers use are not listed.
 
 Nightjar's [USB devices](../client/docs/sharing.md#usb-devices) page covers the client side.
 
