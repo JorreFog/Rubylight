@@ -170,8 +170,16 @@ impl H264Parser {
                             chroma_offset_l1: table.chroma_offset_l1,
                         }
                     });
+                    let slice_type = match header.slice_type {
+                        CrosSliceType::P => SliceKind::P,
+                        CrosSliceType::B => SliceKind::B,
+                        CrosSliceType::I => SliceKind::I,
+                        CrosSliceType::Sp => SliceKind::Sp,
+                        CrosSliceType::Si => SliceKind::Si,
+                    };
                     slices.push(SliceInfo {
                         nal_range,
+                        slice_type,
                         first_mb_in_slice: header.first_mb_in_slice,
                         header_bit_size: header.header_bit_size,
                         header_emulation_prevention_bytes: header.n_emulation_prevention_bytes,
@@ -204,13 +212,7 @@ impl H264Parser {
                     };
                     if replace {
                         first = Some(FirstSlice {
-                            slice_type: match header.slice_type {
-                                CrosSliceType::P => SliceKind::P,
-                                CrosSliceType::B => SliceKind::B,
-                                CrosSliceType::I => SliceKind::I,
-                                CrosSliceType::Sp => SliceKind::Sp,
-                                CrosSliceType::Si => SliceKind::Si,
-                            },
+                            slice_type,
                             frame_num: u32::from(header.frame_num),
                             pic_order_cnt_lsb: header.pic_order_cnt_lsb,
                             delta_pic_order_cnt_bottom: header.delta_pic_order_cnt_bottom,

@@ -426,11 +426,14 @@ pub fn build_h264_pic_params(
     // MinLumaBipredSize8x8Flag: level-derived (level >= 3.1, level_idc >= 31), as the
     // reference implementations set it — not derived from weighted_bipred_idc.
     bits = set_bit(bits, 14, info.params.level_idc >= 31);
+    // IntraPicFlag: every slice is intra, as FFmpeg clears it at the first other one.
     bits = set_bit(
         bits,
         15,
-        matches!(info.slice_type, SliceKind::I | SliceKind::Si),
-    ); // IntraPicFlag
+        info.slices
+            .iter()
+            .all(|slice| matches!(slice.slice_type, SliceKind::I | SliceKind::Si)),
+    );
     // num_ref_frames is the SPS max_num_ref_frames (not the populated-entry count),
     // clamped to the DPB capacity the surfaces are indexed by. The reference-list
     // arrays are filled by the loop below; every other field is set here.
@@ -456,8 +459,10 @@ pub fn build_h264_pic_params(
         // ContinuationFlag must be set, or the driver ignores every field after it.
         continuation_flag: 1,
         pic_init_qp_minus26: h264.pic_init_qp_minus26,
-        num_ref_idx_l0_active_minus1: info.num_ref_idx_l0_active.saturating_sub(1),
-        num_ref_idx_l1_active_minus1: info.num_ref_idx_l1_active.saturating_sub(1),
+        // The PPS defaults, as FFmpeg passes them: the driver reads each slice's own override
+        // from its header, and a slice without one falls back to these.
+        num_ref_idx_l0_active_minus1: h264.num_ref_idx_l0_default_active_minus1,
+        num_ref_idx_l1_active_minus1: h264.num_ref_idx_l1_default_active_minus1,
         frame_num: u16::try_from(info.frame_num).map_err(|_| D3d12DecodeError::Overflow)?,
         log2_max_frame_num_minus4: h264.log2_max_frame_num_minus4,
         pic_order_cnt_type: h264.pic_order_cnt_type,

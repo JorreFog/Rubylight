@@ -510,6 +510,53 @@ fn pic_params_core_dxva_fields_match_the_sdk_conventions() {
     assert_eq!(pp_31.w_bit_fields & (1 << 14), 1 << 14);
 }
 
+/// Slices of one picture may have different types and reference counts, so the picture
+/// parameters describe none of them in particular.
+#[test]
+fn h264_pic_params_describe_every_slice_of_the_picture() {
+    let clip = crate::mp4::read(H264_CLIP).unwrap();
+    let mut parser = Parser::new();
+    let mut parse = |au: &[u8]| parser.parse_access_unit(Codec::H264, au).unwrap();
+    let intra_flag = |info: &PictureInfo| {
+        let pp = build_h264_pic_params(info, &[], 0, 4, &[], 1).unwrap();
+        pp.w_bit_fields & (1 << 15) != 0
+    };
+    let intra = parse(&clip.samples[0]);
+    assert!(
+        intra
+            .slices
+            .iter()
+            .all(|slice| slice.slice_type == SliceKind::I)
+    );
+    assert!(intra_flag(&intra));
+    let mut mixed = parse(&clip.samples[1]);
+    assert!(
+        mixed
+            .slices
+            .iter()
+            .all(|slice| slice.slice_type == SliceKind::P)
+    );
+    assert!(!intra_flag(&mixed));
+
+    // An intra slice first, then the picture's own P slices.
+    mixed.slice_type = SliceKind::I;
+    mixed.slices.insert(0, intra.slices[0].clone());
+    assert!(!intra_flag(&mixed), "the P slices predict from a reference");
+
+    // The first slice's own counts are not the picture's.
+    mixed.num_ref_idx_l0_active = 1;
+    mixed.num_ref_idx_l1_active = 1;
+    let params = mixed.params.h264.as_mut().unwrap();
+    params.num_ref_idx_l0_default_active_minus1 = 3;
+    params.num_ref_idx_l1_default_active_minus1 = 2;
+    let pp = build_h264_pic_params(&mixed, &[], 0, 4, &[], 1).unwrap();
+    let counts = (
+        pp.num_ref_idx_l0_active_minus1,
+        pp.num_ref_idx_l1_active_minus1,
+    );
+    assert_eq!(counts, (3, 2));
+}
+
 /// A synthetic reference picture cloned from the clip's shape for the DPB
 /// eviction tests (identity and marking overridden; params are the clip's).
 fn synthetic_picture(frame_num: u32, poc: i32) -> PictureInfo {

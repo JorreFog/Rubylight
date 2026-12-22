@@ -1213,6 +1213,8 @@ pub struct SliceInfo {
     /// The slice NAL payload range (NAL header byte included) in the access unit. Phase 2
     /// feeds hardware decoders from exactly this range.
     pub nal_range: Range<usize>,
+    /// This slice's own type. Slices of one picture may mix them.
+    pub slice_type: SliceKind,
     /// `first_mb_in_slice` from the slice header; 0 marks a picture's first slice.
     pub first_mb_in_slice: u32,
     /// Slice header size in RBSP bits, behind the NAL header byte (cros-codecs accounting).
