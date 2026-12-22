@@ -446,16 +446,15 @@ impl Launcher {
         job.halign = Align::Center;
         let head = ui.painter().layout_job(job);
         let head_h = head.size().y;
-        // On iOS the heading of an empty search says it all.
-        let hint = (self.identity_ready
-            && self.identity_error.is_none()
-            && (searching || !cfg!(target_os = "ios")))
-        .then(|| {
+        // On a Mac, iPhone or iPad the heading of an empty search asks for the permission. What the PC
+        // needs stays under it: the permission may be there and the PC's streaming app not.
+        let asks_permission = cfg!(any(target_os = "macos", target_os = "ios"));
+        let hint = (self.identity_ready && self.identity_error.is_none()).then(|| {
             let mut job = egui::text::LayoutJob::simple(
-                if searching {
+                if searching || (view.hosts.discovering && asks_permission) {
                     tr(PAIRING_STEPS[0].1)
-                } else if view.hosts.discovering && !cfg!(target_os = "macos") {
-                    tr("Still looking for PCs. Check that the PC is on, on the same network, and its streaming app is running.")
+                } else if view.hosts.discovering {
+                    tr("No PC found yet. The PC needs a free streaming app, such as Apollo, Rubylight, Sunshine or Vibepollo. Check that it is running and that both devices are on the same network.")
                 } else {
                     tr("Not seen on this network? Check both devices are on the same network, or add the PC by address.")
                 }.to_owned(),

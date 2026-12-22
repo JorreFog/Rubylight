@@ -409,6 +409,22 @@ fn the_first_run_is_one_line_and_add_pc_from_home_too() {
     }
 }
 
+/// Nightjar alone shows nothing: whoever finds no PC learns what the PC needs, in every language,
+/// and not in the words of another program.
+#[test]
+fn the_first_step_names_the_apps_a_pc_can_run() {
+    use crate::strings::{Lang, with_lang};
+    for lang in Lang::all() {
+        with_lang(lang, || {
+            let step = tr(PAIRING_STEPS[0].1);
+            for name in ["Apollo", "Rubylight", "Sunshine", "Vibepollo"] {
+                assert!(step.contains(name), "{lang:?}: {step}");
+            }
+            assert!(!step.contains("Moonlight"), "{lang:?}: {step}");
+        });
+    }
+}
+
 #[test]
 fn live_discovery_offers_guidance_and_another_search_after_ten_seconds() {
     let mut f = first_run_frames(Vec::new());
@@ -424,7 +440,7 @@ fn live_discovery_offers_guidance_and_another_search_after_ten_seconds() {
         assert!(shows(&f, "Connect to your PC"));
         assert!(shows(
             &f,
-            "Still looking for PCs. Check that the PC is on, on the same network, and its streaming app is running."
+            "No PC found yet. The PC needs a free streaming app, such as Apollo, Rubylight, Sunshine or Vibepollo. Check that it is running and that both devices are on the same network."
         ));
     }
     assert!(shows(&f, "Add PC") && shows(&f, "How to connect"));

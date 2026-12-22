@@ -10,7 +10,7 @@ pub(super) const PAIRING_STEPS: [(&str, &str); 3] = [
     (
         en("Find your PC"),
         en(
-            "Start a Moonlight-compatible streaming app on a PC on the same network. If it doesn’t show under PCs, add it by its address.",
+            "Install a free streaming app on the PC, such as Apollo, Rubylight, Sunshine or Vibepollo, and start it. If the PC doesn’t show under PCs, add it by its address.",
         ),
     ),
     (
