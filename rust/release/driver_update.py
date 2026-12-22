@@ -1,14 +1,15 @@
 """Proves the update from the published 8.0.1 with its drivers, on a GitHub runner.
 
-usage: driver_update.py update --candidate DIR --old rubylight-setup-8.0.1.exe
-       driver_update.py fresh --candidate DIR
+usage: driver_update.py update --candidate DIR --old rubylight-setup-8.0.1.exe [--signed]
+       driver_update.py fresh --candidate DIR [--signed]
        driver_update.py needed
 
 It installs drivers, certificates and an account, so it refuses to run anywhere but on a
 GitHub-hosted runner, which is thrown away afterwards. `--candidate` holds what the windows job
 of rust-windows.yml uploads: butterpollo-setup-<version>.exe, butterpollo-rust-release.zip and
-installed_driver_probe.exe. The candidate's drivers are unsigned; setup signs them on the PC, as
-it does for every unsigned build.
+installed_driver_probe.exe. Those drivers are unsigned; setup signs them on the PC, as it does for
+every unsigned build. With `--signed` it holds a release's setup and zip instead: their signatures
+must be valid, the drivers must keep the publisher 8.0.1's have, and nothing is signed on the PC.
 
 update: installs 8.0.1 quietly, saves settings, a pairing and a gamepad choice, then runs the
     candidate's setup as the host does for an update from the console (as SYSTEM, `--quiet
@@ -79,6 +80,21 @@ def inf_version(data):
     """The version in an INF's DriverVer line, whatever encoding stampinf left it in."""
     text = data.decode('utf-16' if data[:2] in (b'\xff\xfe', b'\xfe\xff') else 'utf-8-sig', errors='replace')
     return re.search(r'(?im)^\s*DriverVer\s*=\s*[\d/]+\s*,\s*([\d.]+)', text).group(1)
+
+
+def locked_version(text):
+    """The version the host was built as, from the package's Cargo.lock."""
+    return re.search(r'(?m)^name = "butterpollo"\r?\nversion = "([^"]+)"', text).group(1)
+
+
+def driver_publishers(text):
+    """Who signed each installed Rubylight driver package, from `pnputil /enum-drivers`."""
+    found = {}
+    for block in re.split(r'\n\s*\n', text):
+        name = re.search(r'Original Name:\s*rubylight_v(gamepad|display)\.inf', block)
+        if name:
+            found.setdefault(name[1], set()).add(re.search(r'Signer Name:[ \t]*(.*)', block)[1].strip())
+    return found
 
 
 def setup_problems(text, expected=EXPECTED_SETUP_LOG):
@@ -277,6 +293,21 @@ def driver_signers(folder, label):
     print(re.sub(r'\n\s*\n+', '\n', text), flush=True)
 
 
+def publishers():
+    return driver_publishers(run(['pnputil', '/enum-drivers']).stdout)
+
+
+def signature_problems(files):
+    """The files Windows finds no valid signature on."""
+    listed = ', '.join(f"'{path}'" for path in files)
+    found = json.loads(powershell(f'''
+        ConvertTo-Json -Compress -InputObject @(foreach ($file in {listed}) {{
+            $signature = Get-AuthenticodeSignature -LiteralPath $file
+            "$(Split-Path -Leaf $file): $($signature.Status) $($signature.SignerCertificate.Subject)" }})'''))
+    print('\n'.join(found), flush=True)
+    return [line for line in found if ': Valid ' not in line]
+
+
 def tree(folder):
     """The files under a folder, with their SHA-256."""
     return {str(path.relative_to(folder)): sha256(path) for path in folder.rglob('*') if path.is_file()}
@@ -450,13 +481,14 @@ class Device:
 # What an installation must be.
 
 class Test:
-    def __init__(self, report, candidate):
-        self.report, self.check, self.step = report, report.check, report.step
-        [self.setup] = candidate.glob('butterpollo-setup-*.exe')
-        self.version = self.setup.stem.removeprefix('butterpollo-setup-')
-        with zipfile.ZipFile(candidate / 'butterpollo-rust-release.zip') as archive:
+    def __init__(self, report, candidate, signed=False):
+        self.report, self.check, self.step, self.signed = report, report.check, report.step, signed
+        [self.setup], [package] = candidate.glob('*setup-*.exe'), candidate.glob('*.zip')
+        with zipfile.ZipFile(package) as archive:
             archive.extractall(report.folder.parent / 'package')
         [self.package] = (report.folder.parent / 'package').iterdir()
+        # Not from the file's name: a pre-release's says -rc.N, its programs may not.
+        self.version = locked_version((self.package / 'licenses' / 'Cargo.lock').read_text(encoding='utf-8'))
         # Beside the package's DLLs, which it needs as the host does.
         self.probe = self.package / 'installed_driver_probe.exe'
         if (candidate / self.probe.name).is_file():
@@ -616,6 +648,7 @@ def update(test, old):
         before = wait_until('both drivers', lambda: (d := devices()).keys() == DEVICES.keys() and d, 60, 2)
         check(f'both {OLD_VERSION} devices are started', all(d['status'] == 'OK' for d in before.values()), before.values())
         driver_signers(test.report.folder, 'old')
+        old_publishers = publishers()
     with step('Settings, a pairing and a gamepad choice', needed=True):
         # Where --creds saves on an installation without a sunshine.conf: said here, not judged.
         fresh = not (PROFILE / 'sunshine.conf').is_file()
@@ -650,6 +683,8 @@ def update(test, old):
         for name in DEVICES:
             old_version, new_version = before[name]['version'], after[name]['version']
             check(f'the {name} driver rose', version(new_version) > version(old_version), f'{old_version} to {new_version}')
+        if test.signed:
+            check("both drivers keep 8.0.1's publisher", publishers() == old_publishers, f'{old_publishers} to {publishers()}')
     with step('What 8.0.1 saved is kept'):
         console = Console(user, password)
         config = console.get('/api/config')
@@ -675,7 +710,7 @@ def update(test, old):
         second = state()
         # An unsigned package is signed on the PC with a new certificate at each run, so for these builds the
         # certificates and the package's own number may change. A release's drivers are signed already.
-        resigned = ('certificates', 'packages')
+        resigned = () if test.signed else ('certificates', 'packages')
         kinds = {kind: [f'-{item}' for item in sorted(set(first[0][kind]) - set(second[0][kind]))]
                  + [f'+{item}' for item in sorted(set(second[0][kind]) - set(first[0][kind]))] for kind in first[0]}
         for kind in resigned:
@@ -833,6 +868,7 @@ def main():
     parser.add_argument('what', choices=['update', 'fresh', 'needed'])
     parser.add_argument('--candidate', type=pathlib.Path)
     parser.add_argument('--old', type=pathlib.Path)
+    parser.add_argument('--signed', action='store_true')
     args = parser.parse_args()
     # A runner's pipe is not UTF-8, and a driver's or Windows' text must not end the run.
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -852,8 +888,12 @@ def main():
     try:
         with report.step('This runner', needed=True):
             print(run(['cmd', '/c', 'ver']).stdout, run(['query', 'session'], ok=None).stdout)
-            test = Test(report, args.candidate.resolve())
-            print(f'candidate {test.version}, drivers {test.driver_versions}')
+            test = Test(report, args.candidate.resolve(), args.signed)
+            print(f'candidate {test.version} in {test.setup.name}, drivers {test.driver_versions}')
+            if args.signed:
+                catalogs = [(test.package / inf).with_suffix('.cat') for inf in INFS.values()]
+                unsigned = signature_problems([test.setup, *catalogs])
+                report.check('setup and both drivers of this release are signed', not unsigned, unsigned)
         update(test, args.old.resolve()) if args.what == 'update' else fresh(test)
     except Stop as stopped:
         report.check(f'the rest of the run after "{stopped}"', False, 'not run')

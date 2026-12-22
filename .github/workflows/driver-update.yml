@@ -5,8 +5,8 @@
 # that Rubylight Windows has built. It holds no secrets and can write nothing.
 name: Driver update test
 on:
-  # Only on this test branch, where every other workflow is switched off: the package comes from
-  # an earlier run of Rubylight Windows (PACKAGE_RUN), the probe from `probe` below or PROBE_RUN.
+  # Only on this test branch, where every other workflow is switched off. Set PACKAGE_TAG or
+  # PACKAGE_RUN below and push; with both empty nothing is tested.
   push:
     branches: [wip/802-lane-update]
   workflow_call:
@@ -21,20 +21,29 @@ on:
         description: The commit to test, which Rubylight Windows has built. Empty means this branch's latest.
         type: string
         default: ''
+      tag:
+        description: Or a published release or pre-release with signed drivers, such as v8.0.2-rc.90
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
 env:
-  PACKAGE_RUN: '50998161238'
+  # A published release or pre-release with signed drivers. One without them is refused, as the
+  # pre-releases main publishes by itself are: test those by the number of main's run.
+  PACKAGE_TAG: ''
+  # Or a run of Rubylight Windows, whose drivers are unsigned: setup signs them on the PC.
+  PACKAGE_RUN: ''
   # A run's number; empty builds the probe; any other word goes without it.
   PROBE_RUN: '51001084474'
 jobs:
   find:
-    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       run: ${{ steps.find.outputs.run }}
+      tag: ${{ steps.find.outputs.tag }}
+      probe: ${{ steps.find.outputs.probe }}
       needed: ${{ steps.find.outputs.needed }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -47,9 +56,36 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ inputs.run }}
           COMMIT: ${{ inputs.commit }}
+          TAG: ${{ inputs.tag }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -z "$RUN" ]; then
+            if [ -n "$PACKAGE_TAG" ] && [ -n "$PACKAGE_RUN" ]; then
+              echo "::error::set PACKAGE_TAG or PACKAGE_RUN, not both"
+              exit 1
+            fi
+            if [ -n "$PACKAGE_RUN" ]; then
+              echo "::notice::testing the build of $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$PACKAGE_RUN"
+              printf '%s\n' "run=$PACKAGE_RUN" "probe=$PROBE_RUN" needed=true >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            TAG=$PACKAGE_TAG
+            if [ -z "$TAG" ]; then
+              echo "::notice::nothing to test: PACKAGE_TAG and PACKAGE_RUN are empty"
+              echo "needed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          if [ -n "$TAG" ]; then
+            if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
+              echo "::error::the tag must look like v8.0.2-rc.90"
+              exit 1
+            fi
+            gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json url --jq '"::notice::testing \(.url)"'
+            printf '%s\n' "tag=$TAG" "probe=$PROBE_RUN" needed=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ -n "$RUN" ]; then
-            echo "run=$RUN" >> "$GITHUB_OUTPUT"
+            printf '%s\n' "run=$RUN" "probe=$RUN" >> "$GITHUB_OUTPUT"
             if [ "$GITHUB_EVENT_NAME" = push ]; then
               python3 rust/release/driver_update.py needed
             else
@@ -69,8 +105,7 @@ jobs:
               --jq '.artifacts[] | select(.expired == false) | .name')
             if grep -qx butterpollo-rust-windows-x64 <<< "$names" && grep -qx butterpollo-driver-probe <<< "$names"; then
               echo "::notice::testing the build of $sha in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run"
-              echo "run=$run" >> "$GITHUB_OUTPUT"
-              echo "needed=true" >> "$GITHUB_OUTPUT"
+              printf '%s\n' "run=$run" "probe=$run" needed=true >> "$GITHUB_OUTPUT"
               exit 0
             fi
           done
@@ -78,7 +113,7 @@ jobs:
           exit 1
   test:
     needs: find
-    if: ${{ !cancelled() && (github.event_name == 'push' || (needs.find.result == 'success' && needs.find.outputs.needed == 'true')) }}
+    if: ${{ !cancelled() && needs.find.result == 'success' && needs.find.outputs.needed == 'true' }}
     name: ${{ matrix.part }}
     strategy:
       fail-fast: false
@@ -98,14 +133,26 @@ jobs:
       - name: Get the candidate
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN: ${{ needs.find.outputs.run || env.PACKAGE_RUN }}
+          RUN: ${{ needs.find.outputs.run }}
+          TAG: ${{ needs.find.outputs.tag }}
+          PROBE: ${{ needs.find.outputs.probe }}
         run: |
-          gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN" --jq '"package from run \(.id), \(.head_branch) \(.head_sha)"'
-          gh run download $env:RUN -R $env:GITHUB_REPOSITORY -n butterpollo-rust-windows-x64 -D candidate
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $probe = if ($env:GITHUB_EVENT_NAME -eq 'push') { $env:PROBE_RUN } else { $env:RUN }
-          if ($probe -match '^\d+$') {
-            gh run download $probe -R $env:GITHUB_REPOSITORY -n butterpollo-driver-probe -D candidate
+          if ($env:TAG) {
+            gh release download $env:TAG -R $env:GITHUB_REPOSITORY -p '*setup-*.exe' -p '*x64.zip' -p SHA256SUMS -D candidate
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $sums = Get-Content candidate\SHA256SUMS | Where-Object { $_ }
+            foreach ($file in Get-ChildItem candidate\*.exe, candidate\*.zip) {
+              $line = "$((Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant())  $($file.Name)"
+              if ($sums -cnotcontains $line) { throw "$($file.Name) is not what SHA256SUMS says" }
+              $line
+            }
+          } else {
+            gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN" --jq '"package from run \(.id), \(.head_branch) \(.head_sha)"'
+            gh run download $env:RUN -R $env:GITHUB_REPOSITORY -n butterpollo-rust-windows-x64 -D candidate
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          if ($env:PROBE -match '^\d+$') {
+            gh run download $env:PROBE -R $env:GITHUB_REPOSITORY -n butterpollo-driver-probe -D candidate
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
       - name: Get the published 8.0.1
@@ -118,10 +165,10 @@ jobs:
         run: python -m pip install --quiet 'requests>=2.32,<3.0' 'cryptography>=42.0,<48.0'
       - name: Update from 8.0.1
         if: matrix.part == 'update'
-        run: python rust/release/driver_update.py update --candidate candidate --old old/rubylight-setup-8.0.1.exe
+        run: python rust/release/driver_update.py update --candidate candidate --old old/rubylight-setup-8.0.1.exe ${{ needs.find.outputs.tag && '--signed' || '' }}
       - name: Portable package and fresh installation
         if: matrix.part == 'fresh'
-        run: python rust/release/driver_update.py fresh --candidate candidate
+        run: python rust/release/driver_update.py fresh --candidate candidate ${{ needs.find.outputs.tag && '--signed' || '' }}
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always()
         with:
@@ -130,7 +177,8 @@ jobs:
           retention-days: 14
   # The probe alone. It is named as rust-windows.yml's job, whose cached dependencies it reads.
   windows:
-    if: github.event_name == 'push'
+    needs: find
+    if: ${{ needs.find.outputs.needed == 'true' && !needs.find.outputs.probe }}
     runs-on: windows-2022
     timeout-minutes: 60
     env:
@@ -139,39 +187,29 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - name: Whether it is there already
-        id: have
-        run: if ($env:PROBE_RUN) { 'skip=true' >> $env:GITHUB_OUTPUT }
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        if: ${{ !steps.have.outputs.skip }}
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-windows-rust
-        if: ${{ !steps.have.outputs.skip }}
         id: msys
         with:
           components: rustfmt clippy
           msvc_drivers: 'true'
       - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
-        if: ${{ !steps.have.outputs.skip }}
         with:
           path: |
             ~/AppData/Local/ButterpolloRust/sdk/pyrowave-a32b05e0
             ~/AppData/Local/ButterpolloRust/sdk/ffmpeg-8.1.3
           key: rust-sdk-v8-pyro-a32b05e0-patched-${{ hashFiles('rust/codec-patches/pyrowave/*.patch', 'rust/tools/build_pyrowave.sh', 'rust/tools/build_ffmpeg.sh') }}-ffmpeg-8.1.3
       - id: shaders
-        if: ${{ !steps.have.outputs.skip }}
         run: python .github/actions/setup-windows-rust/cache_keys.py shaders
       - id: rust
-        if: ${{ !steps.have.outputs.skip }}
         run: python .github/actions/setup-windows-rust/cache_keys.py rust
       - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
-        if: ${{ !steps.have.outputs.skip }}
         with:
           path: ~/AppData/Local/ButterpolloRust/shader-cache
           key: rust-shaders-v2-${{ steps.shaders.outputs.key }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
-        if: ${{ !steps.have.outputs.skip }}
         with:
           workspaces: |
             . -> ../../_temp/butterpollo-rust-target
@@ -180,7 +218,6 @@ jobs:
           key: profile-${{ steps.rust.outputs.key }}-${{ hashFiles('rust/drivers/rubylight-*/Cargo.toml', 'rust/drivers/rubylight-*/rust-toolchain.toml', 'rust/drivers/rubylight-*/.cargo/config.toml', 'rust/drivers/rubylight-vdisplay/fetch-iddcx.ps1') }}
           save-if: false
       - name: Build the probe
-        if: ${{ !steps.have.outputs.skip }}
         run: |
           $msys = '${{ steps.msys.outputs.msys2-location }}'
           $sdk = "$env:LOCALAPPDATA\ButterpolloRust\sdk"
@@ -193,7 +230,6 @@ jobs:
           cargo +1.98.1-x86_64-pc-windows-gnu build -p butterpollo-probes --bin installed_driver_probe --release --locked --config profile.release.lto=false --config profile.release.codegen-units=16
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        if: ${{ !steps.have.outputs.skip }}
         with:
           name: butterpollo-driver-probe
           path: ${{ runner.temp }}/butterpollo-rust-target/release/installed_driver_probe.exe

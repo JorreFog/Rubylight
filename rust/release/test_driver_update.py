@@ -19,6 +19,15 @@ class Reading(unittest.TestCase):
         for encoding in ('utf-8', 'utf-8-sig', 'utf-16'):
             self.assertEqual(du.inf_version(inf.encode(encoding)), '8.0.1.8523', encoding)
 
+    def test_the_version_is_the_hosts_and_the_publishers_are_the_drivers_own(self):
+        lock = '[[package]]\nname = "butterpollo-audio"\nversion = "1.0.0"\n\n[[package]]\nname = "butterpollo"\nversion = "8.0.2"\n'
+        self.assertEqual(du.locked_version(lock), '8.0.2')
+        self.assertEqual(du.locked_version(lock.replace('\n', '\r\n')), '8.0.2')
+        listed = ('Microsoft PnP Utility\n\nPublished Name:     oem9.inf\nOriginal Name:      other.inf\nSigner Name:        Microsoft\n\n'
+                  'Published Name:     oem12.inf\nOriginal Name:      rubylight_vgamepad.inf\nSigner Name:        Somebody\n\n'
+                  'Published Name:     oem14.inf\nOriginal Name:      rubylight_vdisplay.inf\nSigner Name:        \nAttributes:         Legacy\n')
+        self.assertEqual(du.driver_publishers(listed), {'gamepad': {'Somebody'}, 'display': {''}})
+
     def test_setup_log_problems_are_its_warnings_errors_and_notes(self):
         log = ('[   0.001] Rubylight setup 8.0.1 (unix time 1)\n[   0.410] warning: a device was skipped\n'
                '[  12.000] note: The service name could not be updated\n[  13.250] exit code 3010\n'
