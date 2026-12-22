@@ -560,6 +560,15 @@ impl App {
                     self.shortcut_file = Some((export, sdl::choose_json_file(self.window, export)));
                 }
             }
+            Command::ShowFolder(dir) => {
+                #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
+                if let Err(e) = logfile::show_folder(&dir) {
+                    self.launcher.message(tr("Could not open the folder"), e);
+                }
+                // An iPhone or Apple TV has no file manager to open one in; the button is not there.
+                #[cfg(any(target_os = "ios", target_os = "tvos"))]
+                drop(dir);
+            }
             Command::OpenLogs => {
                 if let Err(e) = logfile::open_folder() {
                     self.launcher

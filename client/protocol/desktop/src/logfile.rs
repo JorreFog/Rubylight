@@ -70,24 +70,28 @@ pub fn open_folder() -> Result<(), String> {
         ));
     }
     #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
-    {
-        let opener = match std::env::consts::OS {
-            "windows" => "explorer",
-            "macos" => "/usr/bin/open",
-            _ => "xdg-open",
-        };
-        // Explorer exits with 1 even when it worked, so the child is not waited for. It must not
-        // inherit our stderr, which is the log pipe: its output would land in the log and the pipe
-        // would stay open after we leave.
-        crate::amd_decode::for_child(&mut std::process::Command::new(opener))
-            .arg(&dir)
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn()
-            .map(drop)
-            .map_err(|e| format!("{opener}: {e}"))
-    }
+    show_folder(&dir)
+}
+
+/// Shows `dir` in the system's file manager.
+#[cfg(not(any(target_os = "ios", target_os = "tvos")))]
+pub fn show_folder(dir: &Path) -> Result<(), String> {
+    let opener = match std::env::consts::OS {
+        "windows" => "explorer",
+        "macos" => "/usr/bin/open",
+        _ => "xdg-open",
+    };
+    // Explorer exits with 1 even when it worked, so the child is not waited for. It must not
+    // inherit our stderr, which is the log pipe: its output would land in the log and the pipe
+    // would stay open after we leave.
+    crate::amd_decode::for_child(&mut std::process::Command::new(opener))
+        .arg(dir)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .map(drop)
+        .map_err(|e| format!("{opener}: {e}"))
 }
 
 /// Settings → App → Report a problem's file, beside the logs (Android's `ProblemReport`).

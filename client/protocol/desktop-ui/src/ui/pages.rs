@@ -1158,6 +1158,13 @@ impl Launcher {
         }
         if let Some(done) = &open.done {
             ui.label(RichText::new(done).color(ON_SURFACE));
+            // Neither a TV nor an iPhone has a file manager to show it in.
+            let folder = open.saved.as_deref().and_then(std::path::Path::parent);
+            if let Some(dir) = folder.filter(|_| !self.tv && !self.ios)
+                && text_button(ui, "Open folder").clicked()
+            {
+                commands.push(Command::ShowFolder(dir.to_path_buf()));
+            }
         }
         // iPhone and iPad: on to Photos, a message or another app.
         if let Some(saved) = open.saved.as_ref().filter(|_| self.ios)

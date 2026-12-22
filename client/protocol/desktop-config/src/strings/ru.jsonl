@@ -3021,3 +3021,5 @@
 ["The camera could not start. Type the PC’s address instead.", "Камера не смогла запуститься. Введите вместо этого адрес ПК."]
 ["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "«Продолжить здесь» переносит игру на это устройство и завершает трансляцию на {0}. «Присоединиться» показывает её на обоих устройствах; возможно, сначала вас должны впустить на {0}."]
 ["Share", "Поделиться"]
+["Open folder", "Открыть папку"]
+["Could not open the folder", "Не удалось открыть папку"]

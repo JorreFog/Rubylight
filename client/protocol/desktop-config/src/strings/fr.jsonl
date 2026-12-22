@@ -3021,3 +3021,5 @@
 ["The camera could not start. Type the PC’s address instead.", "L’appareil photo n’a pas pu démarrer. Saisissez plutôt l’adresse du PC."]
 ["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "« Continuer ici » transfère le jeu sur cet appareil et arrête le stream sur {0}. « Rejoindre » l’affiche sur les deux appareils ; il faudra peut-être d’abord vous accepter sur {0}."]
 ["Share", "Partager"]
+["Open folder", "Ouvrir le dossier"]
+["Could not open the folder", "Impossible d’ouvrir le dossier"]

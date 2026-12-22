@@ -3021,3 +3021,5 @@
 ["The camera could not start. Type the PC’s address instead.", "카메라를 시작할 수 없었습니다. 대신 PC 주소를 입력하세요."]
 ["Continue here moves the game to this device and ends the stream on {0}. Join shows it on both devices, and you may have to be let in on {0} first.", "‘여기서 계속’을 선택하면 게임이 이 기기로 옮겨지고 {0}의 스트림은 종료됩니다. ‘참여’를 선택하면 두 기기에 모두 표시되며, 먼저 {0}에서 허용해야 할 수도 있습니다."]
 ["Share", "공유"]
+["Open folder", "폴더 열기"]
+["Could not open the folder", "폴더를 열 수 없습니다"]

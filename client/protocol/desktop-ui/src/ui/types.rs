@@ -191,6 +191,8 @@ pub enum Command {
     SaveHotkeys,
     ImportShortcuts,
     ExportShortcuts,
+    /// Show the folder a saved clip went to in the file manager.
+    ShowFolder(std::path::PathBuf),
     /// Show the folder with Nightjar's log files in the file manager.
     OpenLogs,
     /// Settings → App → Check for updates now: GitHub's latest release, asked once, now.
