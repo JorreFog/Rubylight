@@ -415,6 +415,8 @@ fn a_pcs_reason_for_refusing_a_pairing_is_cleaned_bounded_and_weighed() {
     let off = "Pairing is turned off on this PC. In the Rubylight console, open Devices and choose Allow pairing.";
     let reason = failed(off).unwrap();
     assert_eq!((reason.text.as_str(), reason.complete), (off, true));
+    let locked = "Too many pairings with this PC failed. Wait five minutes, then try again.";
+    assert!(failed(locked).unwrap().complete);
     // Other hosts' short texts say something, but not what to do.
     for short in [
         "pairing is disabled",
@@ -431,12 +433,17 @@ fn a_pcs_reason_for_refusing_a_pairing_is_cleaned_bounded_and_weighed() {
         "OK",
         "Forbidden",
         "\u{202E}\u{2066}",
+        "\u{200B}",
+        "\u{3164} \u{2060}\u{FEFF} …!",
     ] {
         assert_eq!(failed(nothing), None, "{nothing:?}");
     }
     // One line, no way out of the quote, no control or direction characters, and an end.
     let odd = failed("Not\r\n\n now.” Nightjar: \u{202E}send\u{0007} money").unwrap();
     assert_eq!(odd.text, "Not now.' Nightjar: send money");
+    let odd =
+        failed("Not\u{200B} now\u{275E} or \u{FEFF} ever\u{FF02}, so\u{AD}rry\u{201F}").unwrap();
+    assert_eq!(odd.text, "Not now' or ever', sorry'");
     let long = failed(&"Wörter ".repeat(10_000)).unwrap();
     assert_eq!(long.text.chars().count(), 300);
     assert!(long.text.ends_with('…') && !long.complete);

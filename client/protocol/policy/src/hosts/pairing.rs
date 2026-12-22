@@ -119,6 +119,27 @@ pub struct PcReason {
     pub complete: bool,
 }
 
+/// Characters that take no room and mean nothing in a PC's reason. The joiners U+200C and U+200D
+/// stay: some scripts need them.
+fn invisible(c: char) -> bool {
+    matches!(
+        c,
+        '\u{00AD}'
+            | '\u{180E}'
+            | '\u{200B}'
+            | '\u{2060}'..='\u{2065}'
+            | '\u{206A}'..='\u{206F}'
+            | '\u{FEFF}'
+            | '\u{FFF9}'..='\u{FFFB}'
+            | '\u{E0000}'..='\u{E007F}'
+            // Hangul fillers count as letters.
+            | '\u{115F}'
+            | '\u{1160}'
+            | '\u{3164}'
+            | '\u{FFA0}'
+    )
+}
+
 /// The PC's `words` about a pairing that ended as `kind`, or `None` when Nightjar knows better
 /// (a wrong PIN, a failed identity check, no connection) or the words say nothing.
 pub fn pc_pairing_reason(kind: PairFailureKind, words: &str) -> Option<PcReason> {
@@ -131,14 +152,23 @@ pub fn pc_pairing_reason(kind: PairFailureKind, words: &str) -> Option<PcReason>
         }
     }
     // Bounded before the cleaning too; `split_whitespace` drops line breaks and tabs.
-    let words: String = words.chars().take(4 * PC_REASON_CHARS).collect();
-    let mut text = strip_bidi_controls(&words)
+    let words: String = words
+        .chars()
+        .take(4 * PC_REASON_CHARS)
+        .filter(|&c| !invisible(c) && (c.is_whitespace() || !c.is_control()))
+        .collect();
+    let text = strip_bidi_controls(&words)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ");
-    text.retain(|c| !c.is_control());
     // The quote ends where Nightjar ends it.
-    let text = text.replace(['"', '“', '”', '„', '«', '»', '「', '」'], "'");
+    let text = text.replace(
+        [
+            '"', '“', '”', '„', '‟', '«', '»', '「', '」', '『', '』', '❝', '❞', '〝', '〞', '〟',
+            '＂',
+        ],
+        "'",
+    );
     const NOTHING: [&str; 6] = [
         "bad request",
         "not found",
@@ -148,7 +178,10 @@ pub fn pc_pairing_reason(kind: PairFailureKind, words: &str) -> Option<PcReason>
         "unknown error",
     ];
     let one_word = text.is_ascii() && !text.contains(' ');
-    if text.is_empty() || one_word || NOTHING.contains(&text.to_lowercase().as_str()) {
+    if !text.contains(char::is_alphanumeric)
+        || one_word
+        || NOTHING.contains(&text.to_lowercase().as_str())
+    {
         return None;
     }
     let text = if text.chars().count() > PC_REASON_CHARS {
