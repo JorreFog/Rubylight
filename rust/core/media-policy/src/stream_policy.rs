@@ -1,10 +1,12 @@
 //! Wire budget and encoder cadence used by the previous Moonlight host.
 
+mod bitrate_share;
 mod pacer;
 mod send_faults;
 mod source_phase;
 mod still_refresh;
 
+pub use bitrate_share::BitrateShare;
 pub use pacer::{Cadence, Pace, Pacer, Pacing, reencode_at, source_phase};
 pub use send_faults::{
     AdapterStall, JitterLine, SendDrop, SendJitter, SendLoss, SendLossRecovery, SendOutage,

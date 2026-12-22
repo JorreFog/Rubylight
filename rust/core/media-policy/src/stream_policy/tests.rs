@@ -268,6 +268,7 @@ fn artemis_announce(max_fps: u32) -> Negotiated {
     .unwrap()
 }
 
+mod bitrate_share;
 mod cadence_and_bitrate;
 mod color;
 mod fixed_grid;

@@ -52,6 +52,8 @@ const HITCHING: [u16; 240] = [
     169, 173, 163, 173, 154, 166, 167, 167, 176, 162, 172, 159, 177, 156, 164, 171, 176, 159, 169,
     164, 161, 169, 169, 167, 169, 160, 166, 171, 164, 169, 165,
 ];
+/// Those of all three hosts.
+pub(super) const RECORDED: [&[u16]; 3] = [&EVEN, &CATCHING_UP, &HITCHING];
 
 fn stream(fps: u32) -> Negotiated {
     Negotiated {

@@ -872,6 +872,13 @@ pub fn two_frames(bitrate_kbps: u32, period: Duration) -> u64 {
     (f64::from(bitrate_kbps) * 125. * period.as_secs_f64() * 2.).ceil() as u64
 }
 
+/// The bitrate at which two nominal frames are `bytes`, [`two_frames`] the
+/// other way round. A stream's ordinary frames keep to a frame cap up to it:
+/// they vary by up to twice their mean.
+pub fn two_frame_kbps(bytes: u64, period: Duration) -> u32 {
+    (bytes as f64 / (250. * period.as_secs_f64().max(1e-6))) as u32
+}
+
 /// The send buffer every video socket starts with (Vibepollo's 1 MiB), and
 /// the least [`paced_send_buffer`] gives.
 pub const SEND_BUFFER_FLOOR: usize = 1 << 20;

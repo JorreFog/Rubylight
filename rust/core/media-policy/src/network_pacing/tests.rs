@@ -68,6 +68,9 @@ fn two_frames_is_the_recovery_cap_floor() {
         fec_whole_frame_limit(857_422, 219_500, period),
         Some(857_422)
     );
+    // And back: the bitrate whose two frames these bytes are.
+    assert!((219_499..=219_500).contains(&two_frame_kbps(857_422, period)));
+    assert_eq!(two_frame_kbps(0, period), 0);
 }
 #[test]
 fn unmeasured_and_wireless_pyrowave_routes_do_not_burst_at_the_host_link() {
