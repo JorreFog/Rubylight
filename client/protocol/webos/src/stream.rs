@@ -15,7 +15,7 @@ use nightjar_core::connect::launch::{
 };
 use nightjar_core::control::{ConnectionStatus, ControlEvent};
 use nightjar_core::http::{Error as HttpError, HostClient, LaunchRequest, StreamMove};
-use nightjar_core::route::{RouteWaitOutcome, route_problem, stream_started, wait_for_route};
+use nightjar_core::route::{RouteWaitOutcome, route_problem, wait_for_route};
 use nightjar_core::sdp::*;
 use nightjar_core::session::{
     HostInfo, Interrupt, Listener, Location, Session, SessionConfig, Stage,
@@ -797,9 +797,7 @@ fn connect_or_recover(
     interrupt: &Interrupt,
 ) -> Result<Running, ConnectError> {
     let Some(backoff) = &request.recovery else {
-        let running = connect(client, request, events, interrupt)?;
-        stream_started(&request.address, request.http_port, true);
-        return Ok(running);
+        return connect(client, request, events, interrupt);
     };
     let (mut running, backoff) = recover(
         backoff.clone(),
@@ -834,7 +832,6 @@ fn connect_or_recover(
             connect(client, request, events, interrupt)
         },
     )?;
-    stream_started(&request.address, request.http_port, false);
     running.recovery = Some(backoff);
     Ok(running)
 }

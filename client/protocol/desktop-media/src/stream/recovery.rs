@@ -1,7 +1,7 @@
 //! Which failures reconnect automatically. The retry budget is nightjar-policy's [`Backoff`] on the
 //! session clock: it outlives each stream, so a stream's own start cannot be its time base.
 
-pub use nightjar_core::route::{RouteWaitOutcome, route_problem, stream_started, wait_for_route};
+pub use nightjar_core::route::{RouteWaitOutcome, route_problem, wait_for_route};
 use nightjar_core::session::{self, Stage};
 #[cfg(test)]
 use nightjar_policy::recovery::PEER_TIMEOUT_MS;

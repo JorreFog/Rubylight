@@ -386,12 +386,6 @@ final class GameRecovery {
     void onStreamConnected(long now) {
         connectedAt = now - connectedBeforeTrip;
         game.bitrateHandler.removeCallbacks(game.recoveryTimeout);
-        String host = game.getIntent().getStringExtra(Game.EXTRA_HOST);
-        if (host == null) return;
-        // Whether the PC answers a route check in time here, which decides if a recovery waits for a silent one.
-        NightjarJni.ensureLibraryLoaded();
-        NightjarJni.routeStreamStarted(host, game.getIntent().getIntExtra(Game.EXTRA_PORT, NvHTTP.DEFAULT_HTTP_PORT),
-                !isRecoveryAttempt());
     }
 
     // Without stream recovery, leaving the stream (Home, closing PiP) ends it, as it always did.
@@ -763,26 +757,19 @@ final class GameRecovery {
         if (host == null) return;
         NightjarJni.ensureLibraryLoaded();
         NightjarJni.routeWait(host, port, deadline, new NightjarJni.RouteWaitCallback() {
-            private int shown;
+            private boolean waiting;
             @Override public long nowMs() { return SystemClock.elapsedRealtime(); }
             @Override public String probe(String h, int p) {
                 String problem = routeProbe.problem(h, p);
-                if (problem != null) {
-                    show(NightjarJni.ROUTE_SILENT.equals(problem)
-                            ? R.string.party_audio_waiting : R.string.open_play_waiting_network);
+                if (!waiting && problem != null) {
+                    waiting = true;
+                    game.runOnUiThread(() -> {
+                        if (!isCancelled() && game.recoveryHandoffInProgress && game.spinner != null) {
+                            game.spinner.setWord(game.getString(R.string.open_play_waiting_network));
+                        }
+                    });
                 }
                 return problem;
-            }
-            // A missing route after silence changes the word, silence after a missing route does not: a PC
-            // that is off alternates between the two.
-            private void show(int word) {
-                if (shown == word || shown == R.string.open_play_waiting_network) return;
-                shown = word;
-                game.runOnUiThread(() -> {
-                    if (!isCancelled() && game.recoveryHandoffInProgress && game.spinner != null) {
-                        game.spinner.setWord(game.getString(word));
-                    }
-                });
             }
             @Override public boolean isCancelled() {
                 return recovery != recoveryGeneration || game.isFinishing() || game.isDestroyed();
