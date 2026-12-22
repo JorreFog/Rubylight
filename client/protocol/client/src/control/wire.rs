@@ -25,6 +25,9 @@ pub mod ptype {
     pub const STEAM_HAPTIC: u16 = rubylight_protocol::steam_controller::STEAM_HAPTIC_MESSAGE_TYPE;
     pub const STEAM_SETTINGS: u16 =
         rubylight_protocol::steam_controller::STEAM_SETTINGS_MESSAGE_TYPE;
+    /// Length of the player lights Sunshine sends under [`STEAM_HAPTIC`]'s number (controller,
+    /// lit mask, flashing mask). A Steam haptic report is always longer.
+    pub const PLAYER_LEDS_BYTES: usize = 4;
     /// Sunshine's per-frame FEC report (client to host). Shares its id with
     /// [`SET_RGB_LED`], which goes the other way.
     pub const FRAME_FEC_STATUS: u16 = 0x5502;

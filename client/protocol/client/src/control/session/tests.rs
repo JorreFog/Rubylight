@@ -282,6 +282,35 @@ fn steam_controller_messages_become_events_only_from_sunshine_hosts() {
 }
 
 #[test]
+fn sunshine_player_lights_are_no_broken_steam_haptics() {
+    use rubylight_protocol::steam_controller::{SteamError, SteamHaptic};
+    let t0 = Instant::now();
+    let mut s = session(SessionOptions::default());
+    s.start(t0);
+    // Sunshine's `control_set_player_leds_t`: controller 1, light 1 on, light 2 flashing.
+    s.handle_datagram(t0, &from_host(1, 0x5504, &[1, 0, 0b0001, 0b0010]))
+        .unwrap();
+    assert!(s.take_events().is_empty());
+
+    // Vibepollo's report under the same number still arrives, and a cut one is still named.
+    let haptic = SteamHaptic::new(1, &[0x80, 0x10]).unwrap();
+    s.handle_datagram(t0, &from_host(2, 0x5504, &haptic.encode()))
+        .unwrap();
+    s.handle_datagram(t0, &from_host(3, 0x5504, &haptic.encode()[..5]))
+        .unwrap();
+    assert_eq!(
+        s.take_events(),
+        [
+            ControlEvent::SteamHaptic(haptic),
+            ControlEvent::SteamRejected {
+                message_type: 0x5504,
+                error: SteamError::Short { len: 5 }
+            }
+        ]
+    );
+}
+
+#[test]
 fn extended_host_timing_reports_keep_their_extension() {
     let mut s = session(SessionOptions::default());
     let t0 = Instant::now();

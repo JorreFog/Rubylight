@@ -53,7 +53,7 @@ pub const CONTROL_IDS: &[(u16, &str)] = &[
     ),
     (
         steam_controller::STEAM_HAPTIC_MESSAGE_TYPE,
-        "Steam Controller haptics",
+        "Steam Controller haptics (15 B, Vibepollo) or player lights (4 B, Sunshine)",
     ),
     (
         steam_controller::STEAM_SETTINGS_MESSAGE_TYPE,

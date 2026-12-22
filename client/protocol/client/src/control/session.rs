@@ -548,7 +548,9 @@ impl ControlSession {
             ptype::SET_MOTION_EVENT => events::motion_event(p),
             ptype::SET_RGB_LED => events::controller_led(p),
             ptype::ADAPTIVE_TRIGGERS => events::adaptive_triggers(p),
-            ptype::STEAM_HAPTIC if extensions => Some(events::steam_haptic(p)),
+            ptype::STEAM_HAPTIC if extensions && p.len() != ptype::PLAYER_LEDS_BYTES => {
+                Some(events::steam_haptic(p))
+            }
             ptype::STEAM_SETTINGS if extensions => Some(events::steam_settings(p)),
             ptype::CONTROLLER_HAPTICS if extensions => events::controller_haptics(p),
             ptype::CONTROLLER_SPEAKER if extensions => events::controller_speaker(p),
