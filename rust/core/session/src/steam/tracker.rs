@@ -72,6 +72,16 @@ const STEAM_PROCESSES: &[&str] = &[
     "gameoverlayui.exe",
     "gameoverlayui64.exe",
 ];
+/// Folders of a game with the installers Steam runs before the game's first start. Taken for the
+/// game, their end ended the stream before the game was there.
+const INSTALLERS: &[&str] = &[
+    "_commonredist",
+    "_redist",
+    "commonredist",
+    "redist",
+    "redistributables",
+    "redists",
+];
 impl Tracker {
     /// `before` is the process list taken just before the launch.
     pub fn new(before: &[Process], install_dir: &str, wait: std::time::Duration) -> Self {
@@ -168,6 +178,9 @@ impl Tracker {
                         !self.install_dir.is_empty()
                             && path.starts_with(&self.install_dir)
                             && path[self.install_dir.len()..].starts_with('\\')
+                            && !path[self.install_dir.len()..]
+                                .split('\\')
+                                .any(|folder| INSTALLERS.contains(&folder))
                     })
                 };
                 if child || inside {

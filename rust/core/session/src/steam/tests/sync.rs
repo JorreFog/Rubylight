@@ -627,3 +627,29 @@ fn tracker_ignores_zero_start_time_and_older_children_from_pid_reuse() {
         [10, 13]
     );
 }
+#[test]
+fn the_installers_in_a_games_folder_are_not_the_game() {
+    let process = |pid, name: &str| Process {
+        pid,
+        parent: 1,
+        started: u64::from(pid),
+        name: name.into(),
+    };
+    let folder = "/steam/common/Fallout New Vegas";
+    let mut tracker = Tracker::new(&[], folder, std::time::Duration::from_secs(60))
+        .with_exit_grace(std::time::Duration::ZERO);
+    let setup = process(10, "DXSETUP.exe");
+    let path = |file: &str| Some(format!("{folder}/{file}"));
+    assert_eq!(
+        tracker.update(&[setup], |_| path("Redists/directx/DXSETUP.exe")),
+        Tracked::Waiting
+    );
+    // Its end is not the game's.
+    assert_eq!(tracker.update(&[], |_| None), Tracked::Waiting);
+    let game = process(20, "FalloutNV.exe");
+    assert_eq!(
+        tracker.update(&[game], |_| path("FalloutNV.exe")),
+        Tracked::Running
+    );
+    assert_eq!(tracker.update(&[], |_| None), Tracked::Exited);
+}
