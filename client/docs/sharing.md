@@ -10,7 +10,7 @@ Everything on this page applies to Android and to Nightjar for Windows and Linux
 
 ### Clipboard sync
 
-**Settings → Controls → Clipboard sync** (off by default) shares copied text both ways while you stream, without opening the Control Center: text copied on this device goes on the PC's clipboard, and text copied on the PC comes here.
+**Settings → Touch & keyboard → Clipboard sync** (**Mouse & keyboard** on Windows, Linux and macOS; off by default) shares copied text both ways while you stream, without opening the Control Center: text copied on this device goes on the PC's clipboard, and text copied on the PC comes here.
 
 - The PC must offer clipboard sync and let this device read and write its clipboard. If it doesn't, the stream says so once.
 - Android lets an app read the clipboard only while it is in front, so a copy made in another app goes to the PC once you are back in the stream.
