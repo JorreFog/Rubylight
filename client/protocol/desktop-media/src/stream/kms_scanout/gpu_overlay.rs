@@ -453,7 +453,7 @@ impl GpuOverlayTargets {
                         return Err(e);
                     }
                 };
-                match card.add_overlay_fb(&layout, &unique_fds) {
+                match card.add_dmabuf_fb(&layout, &unique_fds) {
                     Ok(fb) => exported.push((fb, layout.format, layout.modifier)),
                     Err(e) => {
                         for (fb, ..) in exported {

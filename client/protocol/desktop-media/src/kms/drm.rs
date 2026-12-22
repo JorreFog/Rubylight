@@ -3,7 +3,6 @@
 //! commits, property blobs, framebuffers of DMA-BUFs and dumb buffers. Everything works on a file
 //! descriptor the caller owns (SDL's, which holds DRM master on the KMSDRM video driver).
 
-use std::cell::Cell;
 use std::collections::HashMap;
 use std::os::fd::{AsRawFd, RawFd};
 
@@ -476,10 +475,9 @@ pub struct Card {
     /// importer: importing through SDL's descriptor (whose handle namespace Mesa/VA-API share)
     /// and closing the imported handle deletes Mesa's own handle for that buffer, so the next
     /// submission aborts with a rejected CS (nightjar#260). On this private descriptor our
-    /// handles are ours alone to close. `None` when no second open was possible.
+    /// handles are ours alone to close. `None` when no second open was possible: nothing is
+    /// imported then, and the video planes give up.
     prime_fd: Option<std::fs::File>,
-    /// Set once importing on `prime_fd` has failed, so later pictures use `fd` directly.
-    prime_disabled: Cell<bool>,
     /// Property definitions by id, read once.
     infos: std::cell::RefCell<HashMap<u32, PropInfo>>,
 }
@@ -488,9 +486,8 @@ pub struct Card {
 /// handles of its buffers.
 pub struct Framebuffer {
     pub id: u32,
+    /// On the card's private import descriptor (`Card::prime_fd`), where removal closes them.
     handles: Vec<u32>,
-    /// The handles live on the card's private import descriptor, so removal closes them there.
-    on_prime: bool,
 }
 
 #[cfg(test)]
@@ -499,7 +496,6 @@ impl Framebuffer {
         Self {
             id,
             handles: Vec::new(),
-            on_prime: false,
         }
     }
 }
@@ -526,7 +522,7 @@ impl DumbBuffer {
 /// importing DMA-BUFs (see [`Card::prime_fd`]). The node is matched by device number, so SDL's
 /// descriptor and this one are different open file descriptions of the same card. Opening a card
 /// no one masters would make this descriptor master, so master is dropped at once, as in
-/// `stream::drm_vrr`. `None` when the node cannot be reopened; the caller then imports on `fd`.
+/// `stream::drm_vrr`. `None` when the node cannot be reopened.
 fn open_prime_fd(fd: RawFd) -> Option<std::fs::File> {
     use std::os::unix::fs::OpenOptionsExt;
     // SAFETY: `fd` is the caller's live card descriptor; `stat` addresses a stack struct.
@@ -597,7 +593,6 @@ pub fn connected_displays(index: Option<u32>) -> Option<usize> {
         let card = Card {
             fd: file.as_raw_fd(),
             prime_fd: None,
-            prime_disabled: Cell::new(false),
             infos: Default::default(),
         };
         let Ok((_, connectors)) = card.resources() else {
@@ -622,7 +617,6 @@ impl Card {
         let card = Self {
             fd,
             prime_fd: open_prime_fd(fd),
-            prime_disabled: Cell::new(false),
             infos: Default::default(),
         };
         card.set_client_cap(CLIENT_CAP_UNIVERSAL_PLANES, 1)
@@ -893,53 +887,23 @@ impl Card {
     }
 
     /// A framebuffer of DMA-BUFs (`fds` the objects of `layout`): each object becomes a GEM handle
-    /// of this card, closed with the framebuffer. Imported on the private descriptor when one is
-    /// open (see [`Card::prime_fd`]), so closing our handles can never delete a handle Mesa or
-    /// VA-API owns on SDL's descriptor (nightjar#260); a driver that refuses framebuffer creation
-    /// across the non-master descriptor falls back to importing on `fd` itself. Per-frame
-    /// parameter errors (`EINVAL`, etc.) propagate instead of disabling `prime_fd`.
+    /// of this card, closed with the framebuffer. Imported on the private descriptor only (see
+    /// [`Card::prime_fd`]): on SDL's, closing our handles would delete the ones Mesa or VA-API
+    /// has there for the same buffers, and even a failed import could (nightjar#260). Where the
+    /// private descriptor is missing or refused there is no framebuffer: the picture planes give
+    /// up, which the log and a notice say, and the overlay is copied instead.
     pub fn add_dmabuf_fb(
         &self,
         layout: &plan::FbLayout,
         fds: &[i32],
     ) -> std::io::Result<Framebuffer> {
-        if !self.prime_disabled.get()
-            && let Some(prime) = self.prime_fd.as_ref()
-        {
-            match self.add_fb_on(prime.as_raw_fd(), layout, fds, true) {
-                Ok(fb) => return Ok(fb),
-                Err(error) if should_disable_prime_fd(&error) => {
-                    // Importing on SDL's descriptor reopens the #260 handle-aliasing
-                    // hazard, so say so once instead of failing silently forever.
-                    eprintln!(
-                        "nightjar: kms: importing pictures on the private descriptor failed ({error}); falling back to SDL's descriptor for this session"
-                    );
-                    self.prime_disabled.set(true);
-                }
-                Err(error) => return Err(error),
-            }
-        }
-        self.add_fb_on(self.fd, layout, fds, false)
-    }
-
-    /// SDL's GL textures already have GEM handles on the shared descriptor.
-    /// Even a failed import could close Mesa's handle there (nightjar#260).
-    pub(crate) fn add_overlay_fb(
-        &self,
-        layout: &plan::FbLayout,
-        fds: &[i32],
-    ) -> std::io::Result<Framebuffer> {
-        let prime = self
-            .prime_fd
-            .as_ref()
-            .filter(|_| !self.prime_disabled.get())
-            .ok_or_else(|| {
-                std::io::Error::new(
-                    std::io::ErrorKind::Unsupported,
-                    "private DRM import unavailable",
-                )
-            })?;
-        self.add_fb_on(prime.as_raw_fd(), layout, fds, true)
+        let prime = self.prime_fd.as_ref().ok_or_else(|| {
+            std::io::Error::new(
+                std::io::ErrorKind::Unsupported,
+                "the card cannot be opened a second time to import on",
+            )
+        })?;
+        self.add_fb_on(prime.as_raw_fd(), layout, fds)
     }
 
     fn add_fb_on(
@@ -947,7 +911,6 @@ impl Card {
         card_fd: RawFd,
         layout: &plan::FbLayout,
         fds: &[i32],
-        on_prime: bool,
     ) -> std::io::Result<Framebuffer> {
         let mut handles: Vec<u32> = Vec::new();
         let mut object_handles = Vec::new();
@@ -994,7 +957,6 @@ impl Card {
         Ok(Framebuffer {
             id: cmd.fb_id,
             handles,
-            on_prime,
         })
     }
 
@@ -1006,13 +968,9 @@ impl Card {
     }
 
     pub fn remove_fb(&self, fb: Framebuffer) {
-        // The framebuffer (and its handles) were created on one descriptor; remove them there.
-        let card_fd = if fb.on_prime {
-            self.prime_fd
-                .as_ref()
-                .map_or(self.fd, |prime| prime.as_raw_fd())
-        } else {
-            self.fd
+        // The framebuffer and its handles were made on the private descriptor.
+        let Some(card_fd) = self.prime_fd.as_ref().map(AsRawFd::as_raw_fd) else {
+            return;
         };
         let mut id = fb.id;
         let _ = ioctl(card_fd, RMFB, &mut id);
@@ -1217,20 +1175,15 @@ impl Card {
     }
 }
 
-fn should_disable_prime_fd(error: &std::io::Error) -> bool {
-    error.kind() == std::io::ErrorKind::PermissionDenied
-        || matches!(
-            error.raw_os_error(),
-            Some(libc::EACCES | libc::EPERM | libc::ENODEV)
-        )
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    /// Importing on SDL's descriptor lets our close delete Mesa's handle: every stream end then
+    /// aborted on amdgpu (Rubylight #260). A private descriptor that is missing or refuses was
+    /// once a reason to go back to SDL's.
     #[test]
-    fn overlay_import_never_uses_the_shared_descriptor() {
+    fn pictures_and_the_overlay_are_imported_on_the_private_descriptor_or_not_at_all() {
         let layout = plan::FbLayout {
             width: 1,
             height: 1,
@@ -1238,41 +1191,20 @@ mod tests {
             planes: vec![],
             modifier: plan::MOD_LINEAR,
         };
-        for prime_fd in [None, Some(std::fs::File::open("/dev/null").unwrap())] {
+        let import = |prime_fd| {
             let card = Card {
                 fd: -1,
-                prime_disabled: Cell::new(prime_fd.is_some()),
                 prime_fd,
                 infos: Default::default(),
             };
-            // Any ioctl on either descriptor would instead fail with EBADF or ENOTTY.
-            assert!(
-                matches!(card.add_overlay_fb(&layout, &[-1]), Err(e) if e.kind() == std::io::ErrorKind::Unsupported)
-            );
-        }
-    }
-
-    /// Importing on SDL's descriptor lets our close delete Mesa's handle: every stream end then
-    /// aborted on amdgpu (Rubylight #260).
-    #[test]
-    fn pictures_are_imported_on_the_private_descriptor() {
-        let layout = plan::FbLayout {
-            width: 1,
-            height: 1,
-            format: plan::XRGB8888,
-            planes: vec![],
-            modifier: plan::MOD_LINEAR,
+            // Twice: a refusal must not send the next picture to SDL's descriptor.
+            let _ = card.add_dmabuf_fb(&layout, &[-1]);
+            card.add_dmabuf_fb(&layout, &[-1]).err().unwrap()
         };
-        let card = Card {
-            fd: -1,
-            prime_disabled: Cell::new(false),
-            prime_fd: Some(std::fs::File::open("/dev/null").unwrap()),
-            infos: Default::default(),
-        };
-        // /dev/null answers ENOTTY; SDL's descriptor (-1 here) would answer EBADF.
-        let error = card.add_dmabuf_fb(&layout, &[-1]).err().unwrap();
-        assert_eq!(error.raw_os_error(), Some(libc::ENOTTY));
-        assert!(!card.prime_disabled.get());
+        // SDL's descriptor (-1 here) would answer EBADF.
+        assert_eq!(import(None).kind(), std::io::ErrorKind::Unsupported);
+        let refused = import(Some(std::fs::File::open("/dev/null").unwrap()));
+        assert_eq!(refused.raw_os_error(), Some(libc::ENOTTY));
     }
 
     #[test]
@@ -1300,28 +1232,5 @@ mod tests {
             ATOMIC_ALLOW_MODESET
         );
         assert_eq!(effective_atomic_flags(0), 0);
-    }
-
-    #[test]
-    fn prime_fd_fallback_only_disables_for_permission_or_device_errors() {
-        for errno in [libc::EACCES, libc::EPERM, libc::ENODEV] {
-            let err = std::io::Error::from_raw_os_error(errno);
-            assert!(
-                should_disable_prime_fd(&err),
-                "errno {errno} should fall back off prime_fd"
-            );
-        }
-        let perm = std::io::Error::new(std::io::ErrorKind::PermissionDenied, "denied");
-        assert!(should_disable_prime_fd(&perm));
-
-        for errno in [libc::EINVAL, libc::ENOMEM, libc::ENOENT, libc::EBADF] {
-            let err = std::io::Error::from_raw_os_error(errno);
-            assert!(
-                !should_disable_prime_fd(&err),
-                "transient/format error {errno} must not permanently disable prime_fd"
-            );
-        }
-        let other = std::io::Error::other("bad object");
-        assert!(!should_disable_prime_fd(&other));
     }
 }
