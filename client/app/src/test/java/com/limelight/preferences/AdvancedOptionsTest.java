@@ -141,11 +141,12 @@ public class AdvancedOptionsTest {
         try (ActivityController<StreamSettings> controller = Robolectric.buildActivity(StreamSettings.class).setup()) {
             StreamSettings screen = controller.get();
             StreamSettings.SettingsFragment advanced = open(screen, "advanced");
-            assertNull(advanced.findPreference("list_av1_low_latency_mode"));
+            // The fragment finds hidden rows too; the screen has only those that show.
+            assertNull(advanced.getPreferenceScreen().findPreference("list_av1_low_latency_mode"));
             screen.hasAv1Decoder = true;
             assertTrue(StreamSettingsRowBindings.showKnownPcRows(advanced));
             advanced.placeRows();
-            ListPreference av1 = (ListPreference) advanced.findPreference("list_av1_low_latency_mode");
+            ListPreference av1 = (ListPreference) advanced.getPreferenceScreen().findPreference("list_av1_low_latency_mode");
             ListPreference hevc = (ListPreference) advanced.findPreference("list_hevc_low_latency_mode");
             assertNotNull(av1);
             assertArrayEquals(hevc.getEntryValues(), av1.getEntryValues());
