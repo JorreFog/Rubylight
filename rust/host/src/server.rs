@@ -325,6 +325,13 @@ pub(crate) async fn run(args: crate::cli::Args, assets: PathBuf) -> Result<()> {
     // reporter process is blocked.
     let crash_reporting = butterpollo_win_io::crash::initialize(&h.directory).err();
     win_bridge::install_hooks();
+    #[cfg(target_os = "linux")]
+    if let Err(error) = butterpollo_win_io::limiter::publish(&h.directory) {
+        tracing::warn!(
+            error = format!("{error:#}"),
+            "games that the host does not start itself have no frame limit"
+        );
+    }
     let display_recovery = match butterpollo_win_display::display_recovery::initialize_with(
         &h.directory,
         win_bridge::recovery_hooks(),

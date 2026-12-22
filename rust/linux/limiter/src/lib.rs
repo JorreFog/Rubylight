@@ -1,9 +1,11 @@
 //! Vulkan layer that holds a game to the host's frame limit.
 //!
-//! The host starts its games with this layer switched on ([`file`] has the limit). After each
-//! `vkQueuePresentKHR` the game's thread waits until the frame's time is over ([`grid`]). Every
-//! other call goes to the next layer unchanged. A limiter that reads a settings file anew for each
-//! change cannot be steered while a game draws; here a change is one number in shared memory.
+//! The loader puts it into every Vulkan program, as a Steam that runs already starts games without
+//! anything the host could give them. It does nothing but in games ([`program`]), and nothing there
+//! while the host sets no limit ([`file`]). After each `vkQueuePresentKHR` the game's thread waits
+//! until the frame's time is over ([`grid`]). Every other call goes to the next layer unchanged. A
+//! limiter that reads a settings file anew for each change cannot be steered while a game draws;
+//! here a change is one number in shared memory.
 //!
 //! All entry points are called by the Vulkan loader, which keeps to the rules of `vk_layer.h` for
 //! its pointers; each `unsafe` block relies on that.
@@ -11,6 +13,7 @@
 #![warn(clippy::undocumented_unsafe_blocks, clippy::missing_safety_doc)]
 mod file;
 mod grid;
+mod program;
 
 use std::{
     ffi::{CStr, c_char, c_void},
@@ -318,12 +321,20 @@ fn now() -> u64 {
     unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut time) };
     time.tv_sec as u64 * 1_000_000_000 + time.tv_nsec as u64
 }
+fn is_game() -> bool {
+    static GAME: OnceLock<bool> = OnceLock::new();
+    *GAME.get_or_init(program::is_game)
+}
+
 /// The period in the host's file, mapped once for the life of the process.
 fn limit() -> Option<&'static AtomicU64> {
     static LIMIT: OnceLock<Option<&'static AtomicU64>> = OnceLock::new();
-    *LIMIT.get_or_init(|| map(&std::env::var_os("RUBYLIGHT_LIMITER_FILE")?))
+    *LIMIT.get_or_init(|| {
+        let told = std::env::var_os("RUBYLIGHT_LIMITER_FILE").map(std::path::PathBuf::from);
+        map(&told.or_else(file::link)?)
+    })
 }
-fn map(path: &std::ffi::OsStr) -> Option<&'static AtomicU64> {
+fn map(path: &std::path::Path) -> Option<&'static AtomicU64> {
     let file = std::fs::File::open(path).ok()?;
     if file.metadata().ok()?.len() < file::LENGTH as u64 {
         return None;
@@ -362,7 +373,7 @@ fn ours_of_a_device(name: &CStr) -> Function {
     let function: *const () = match name.to_bytes() {
         b"vkGetDeviceProcAddr" => get_device_proc as *const (),
         b"vkDestroyDevice" => destroy_device as *const (),
-        b"vkQueuePresentKHR" => present as *const (),
+        b"vkQueuePresentKHR" if is_game() => present as *const (),
         _ => return None,
     };
     // SAFETY: as in `ours`.

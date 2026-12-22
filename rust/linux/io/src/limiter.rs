@@ -1,6 +1,6 @@
 //! The frame limiter. RTSS, which caps games from outside on Windows, has no counterpart: a
-//! game takes a cap only from something inside it. The host starts its games with its own Vulkan
-//! layer (`rust/linux/limiter`) and a file they both have mapped, so the cap follows the stream
+//! game takes a cap only from something inside it. That is a Vulkan layer of our own
+//! (`rust/linux/limiter`), and a file that it and the host have mapped, so the cap follows the stream
 //! from one frame to the next. Without a stream the file sets no cap.
 //!
 //! MangoHud did this before. It builds its limiter anew when its settings change, while the game's
@@ -92,6 +92,26 @@ pub fn recover(directory: &Path) -> Result<()> {
         write(&file, None)?;
     }
     Ok(())
+}
+/// Lets games find this host's file which it does not start itself: those of a Steam that runs
+/// already. The host that started last has them.
+pub fn publish(directory: &Path) -> Result<()> {
+    let link = shared::link().context("no home folder")?;
+    publish_at(directory, &link)
+}
+fn publish_at(directory: &Path, link: &Path) -> Result<()> {
+    let file = std::path::absolute(directory.join(FILE))?;
+    write(&file, None)?;
+    if std::fs::read_link(link).is_ok_and(|now| now == file) {
+        return Ok(());
+    }
+    let folder = link.parent().context("no folder for the link")?;
+    std::fs::create_dir_all(folder)?;
+    // Replaced in one step: a game may look for it at any time.
+    let new = folder.join(format!("frame-limit.{}", std::process::id()));
+    let _ = std::fs::remove_file(&new);
+    std::os::unix::fs::symlink(&file, &new)?;
+    std::fs::rename(&new, link).with_context(|| format!("could not write {}", link.display()))
 }
 /// Whether the configured limiter can apply a cap now.
 pub fn provider_usable(_config: &Config) -> bool {
@@ -199,7 +219,7 @@ pub fn status(config: &Config) -> Json {
         "active_provider":"none","rtss_available":false,"configured_path":"","path_configured":false,
         "resolved_path":"","path_exists":false,"hooks_found":false,"rtss_version":null,
         "profile_found":false,"can_bootstrap_profile":false,"process_running":false,
-        "message":if installed {"Rubylight limits the games the host starts."} else {MISSING}})
+        "message":if installed {"Rubylight limits Vulkan games while a device streams."} else {MISSING}})
 }
 pub fn follow_display(_display: Option<Rate>) {}
 pub fn following() -> bool {
@@ -227,6 +247,24 @@ pub fn try_apply_pending_sign_in() -> SignInApply {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn games_find_the_file_of_the_host_that_started_last() {
+        let folder = tempfile::tempdir().unwrap();
+        let link = folder.path().join("state/rubylight/frame-limit");
+        for host in ["first", "second", "second"] {
+            let directory = folder.path().join(host);
+            std::fs::create_dir_all(&directory).unwrap();
+            publish_at(&directory, &link).unwrap();
+            write(&directory.join(FILE), Some(Rate(119_730))).unwrap();
+            assert_eq!(std::fs::read(&link).unwrap(), shared::contents(119_730));
+        }
+        // Nothing but the link is left in its folder.
+        assert_eq!(
+            std::fs::read_dir(link.parent().unwrap()).unwrap().count(),
+            1
+        );
+    }
 
     /// One test: the cap is the process's.
     #[test]

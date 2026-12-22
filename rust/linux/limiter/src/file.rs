@@ -1,8 +1,13 @@
-//! The file through which the host tells the games it started how fast they may draw. Both sides
+//! The file through which the host tells games how fast they may draw. Both sides
 //! map the same 16 bytes, so a new limit counts from the next frame.
 //!
 //! The host writes it in place and never makes it shorter: a game that has it mapped would crash.
 pub const LENGTH: usize = 16;
+/// Where a game finds the file that was not told it: a link in the home folder, which the host
+/// points at its own file. The container Steam runs games in has the same home folder.
+pub fn link() -> Option<std::path::PathBuf> {
+    Some(std::env::home_dir()?.join(".local/state/rubylight/frame-limit"))
+}
 /// The last digit is the layout's version.
 const MAGIC: [u8; 8] = *b"RLLIMIT1";
 

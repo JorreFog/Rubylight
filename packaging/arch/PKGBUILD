@@ -48,7 +48,7 @@ package() {
   cd "rubylight-$pkgver"
   install -Dm755 target/release/butterpollo "$pkgdir/usr/bin/butterpollo"
   ln -s butterpollo "$pkgdir/usr/bin/rubylight"
-  # The frame limiter that the host switches on in the games it starts.
+  # The frame limiter, which the Vulkan loader puts into games.
   install -Dm755 target/release/librubylight_linux_limiter.so "$pkgdir/usr/lib/librubylight_linux_limiter.so"
   install -Dm644 rust/linux/limiter/VkLayer_rubylight_limiter.json "$pkgdir/usr/share/vulkan/implicit_layer.d/VkLayer_rubylight_limiter.json"
   # The host finds its console at <executable>/../share/rubylight/assets/web.

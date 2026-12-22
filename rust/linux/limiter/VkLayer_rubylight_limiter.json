@@ -7,7 +7,6 @@
     "api_version": "1.4.0",
     "implementation_version": "1",
     "description": "Rubylight frame limiter",
-    "enable_environment": { "RUBYLIGHT_LIMITER": "1" },
     "disable_environment": { "DISABLE_RUBYLIGHT_LIMITER": "1" }
   }
 }
