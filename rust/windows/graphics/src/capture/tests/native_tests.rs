@@ -418,9 +418,16 @@ impl Drop for TestWindow {
 fn open_error(name: &str, kind: &str) -> String {
     let store = std::sync::Arc::new(RecordedWarnings::default());
     let sink: std::sync::Arc<dyn butterpollo_media_policy::WarningSink> = store.clone();
-    let error = Capture::open_for_stream_reported(name, kind, false, &Default::default(), sink)
-        .err()
-        .expect("the window target opened");
+    let error = Capture::open_for_stream_with_env(
+        name,
+        kind,
+        false,
+        &Default::default(),
+        sink,
+        &CaptureEnv::default(),
+    )
+    .err()
+    .expect("the window target opened");
     // Nothing else was tried in its place.
     let msgs: Vec<_> = store.snapshot().into_iter().map(|w| w.message).collect();
     assert!(msgs.is_empty(), "{msgs:?}");

@@ -61,7 +61,7 @@ use adapters::{
 };
 #[cfg(test)]
 use adapters::{headless_gpu, next_switch, orders_by_luid, pinned_choice};
-pub use amd_direct::{Presented, UnsupportedSurfaceFormat};
+pub use amd_direct::UnsupportedSurfaceFormat;
 pub(crate) use app_window::Crop;
 #[cfg(test)]
 pub(crate) use app_window::client_box;
@@ -121,7 +121,7 @@ pub enum Capture {
 pub struct Pointer(crate::cursor::Carried);
 
 /// Whether an in-process WGC capture of display `current` can change to a target on `next`
-/// (a window there when `window`) on its own device ([`Capture::switch_on_device`]): the same
+/// (a window there when `window`) on its own device ([`Capture::switch_on_device_with_vdd`]): the same
 /// display, outside the WGC helper, and a target that opens with WGC (a window always does; the
 /// display does unless `kind` names another backend or the display driver pushes its frames).
 fn switches_in_place(
@@ -236,14 +236,6 @@ impl Capture {
             session.set_hardware_cursor(enabled);
         }
     }
-    /// AMD Direct Capture's last present (index and flip time) and the
-    /// presents it skipped; `None` for other captures.
-    pub fn amd_presented(&self) -> Option<(Option<Presented>, u64)> {
-        match self {
-            Self::AmdDirect(session) => Some((session.last, session.skipped)),
-            _ => None,
-        }
-    }
     pub fn backend(&self) -> &'static str {
         match self {
             Self::Wgc(_) | Self::WgcWorker(_) => "wgc",
@@ -296,38 +288,9 @@ impl Capture {
             _ => poll,
         }
     }
-    /// Opt in to local WGC notifications for capture probes (idempotent when
-    /// already enabled). Local WGC uses hybrid notifications with short active
-    /// polls because pure event waits measured slower detection under GPU load.
-    pub fn enable_frame_notifications(&mut self) -> Result<()> {
-        match self {
-            Self::Wgc(wgc) => wgc.enable_notifications(),
-            _ => bail!("frame notifications require Windows Graphics Capture"),
-        }
-    }
-    /// Wait on an enabled WGC notification or the probe's deadline.
-    pub fn wait_until(&self, timer: &crate::timing::Timer, deadline: Instant) -> Result<()> {
-        if let Self::Wgc(wgc) = self
-            && let Some((arrived, _)) = &wgc.notifications
-        {
-            timer.until_or_signal(deadline, arrived)?;
-        } else {
-            timer.until(deadline);
-        }
-        Ok(())
-    }
     /// Keep a stream usable when WGC cannot open. Explicit capture probes use
     /// `new_options` instead, so a WGC benchmark cannot silently measure DDX.
-    pub fn open_for_stream_reported(
-        name: &str,
-        kind: &str,
-        hdr: bool,
-        config: &butterpollo_config::config::Config,
-        warnings: std::sync::Arc<dyn butterpollo_media_policy::WarningSink>,
-    ) -> Result<Self> {
-        Self::open_for_stream_with_env(name, kind, hdr, config, warnings, &CaptureEnv::default())
-    }
-    /// [`Self::open_for_stream_reported`] with host-supplied VDD and user-session launcher bridges.
+    /// `env` holds the host's VDD and user-session launcher bridges.
     pub fn open_for_stream_with_env(
         name: &str,
         kind: &str,
@@ -354,16 +317,6 @@ impl Capture {
         open_stream_capture(kind, &*warnings, |backend| {
             Self::new_options_with_env(name, backend, hdr, config, warnings.clone(), env)
         })
-    }
-    pub fn switch_on_device(
-        &mut self,
-        name: &str,
-        kind: &str,
-        hdr: bool,
-        config: &butterpollo_config::config::Config,
-        warnings: std::sync::Arc<dyn butterpollo_media_policy::WarningSink>,
-    ) -> Option<Result<Self>> {
-        self.switch_on_device_with_vdd(name, kind, hdr, config, warnings, None)
     }
     pub fn switch_on_device_with_vdd(
         &mut self,
