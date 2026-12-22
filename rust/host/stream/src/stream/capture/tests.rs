@@ -468,10 +468,11 @@ fn reset_wakes_each_waiter_and_skips_waiting_until_resources_are_released() -> R
 
 #[test]
 fn high_refresh_captures_still_advance_picture_counts_while_preserving_wgc_pairing() -> Result<()> {
-    let start = Instant::now();
     // 1000 Hz capture (1 ms spacing): pictures advance every 2 ms instead of
-    // sticking at 1, while pacing still sees no picture cadence.
+    // sticking at 1, while pacing still sees no picture cadence. The start comes after each
+    // `Latest`: times before its origin all count as the origin.
     let fast = Latest::<u8>::new();
+    let start = Instant::now();
     for tick in 0..100u64 {
         fast.publish_captured(Arc::new(tick as u8), start + Duration::from_millis(tick))?;
     }
@@ -481,6 +482,7 @@ fn high_refresh_captures_still_advance_picture_counts_while_preserving_wgc_pairi
 
     // WGC 60 Hz with 0.5 ms second compositions still counts 1 picture per pair.
     let paired = Latest::<u8>::new();
+    let start = Instant::now();
     for frame in 0..30u64 {
         let base = start + Duration::from_micros(frame * 16_667);
         paired.publish_captured(Arc::new(1), base)?;

@@ -233,7 +233,9 @@ async fn a_resume_naming_another_game_is_refused_for_a_non_owner_and_gets_the_ga
     let joins_the_game = |reply: String, client: usize| {
         assert!(reply.contains("status_code=\"200\""), "{reply}");
         let launch = pending_of(&h, client).expect("a launch");
-        assert_eq!(launch.app_id, running_id);
+        // The id the game started with, also after its app got a new one.
+        let playing = h.h.current_app.lock().unwrap().as_ref().unwrap().id;
+        assert_eq!(launch.app_id, playing);
         let queued = h.h.sessions.lock().unwrap().pending.remove(&launch.id);
         drop((queued, launch));
     };
