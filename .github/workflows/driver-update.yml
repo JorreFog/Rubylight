@@ -26,7 +26,8 @@ permissions:
   actions: read
 env:
   PACKAGE_RUN: '50992356604'
-  PROBE_RUN: ''
+  # A run's number; empty builds the probe; any other word goes without it.
+  PROBE_RUN: 'later'
 jobs:
   find:
     if: github.event_name != 'push'
@@ -103,7 +104,7 @@ jobs:
           gh run download $env:RUN -R $env:GITHUB_REPOSITORY -n butterpollo-rust-windows-x64 -D candidate
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $probe = if ($env:GITHUB_EVENT_NAME -eq 'push') { $env:PROBE_RUN } else { $env:RUN }
-          if ($probe) {
+          if ($probe -match '^\d+$') {
             gh run download $probe -R $env:GITHUB_REPOSITORY -n butterpollo-driver-probe -D candidate
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
