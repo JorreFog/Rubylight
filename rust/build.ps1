@@ -322,7 +322,8 @@ try {
         if ($testsFailed) { throw 'Rust tests failed (see the nextest summary above)' }
     }
     if ($runLint) {
-        & cargo $toolchain clippy --workspace --all-targets --locked -- -D warnings
+        # --keep-going: one broken crate does not hide the findings of the others.
+        & cargo $toolchain clippy --workspace --all-targets --keep-going --locked -- -D warnings
         Assert-NativeExit 'Rust lint'
         & cargo $toolchain clippy --manifest-path $serviceManifest --all-targets --locked -- -D warnings
         Assert-NativeExit 'Service lint'

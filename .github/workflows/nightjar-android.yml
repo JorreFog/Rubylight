@@ -149,7 +149,7 @@ jobs:
       - name: Lint the workspace
         run: |
           cd protocol
-          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo clippy --workspace --all-targets --keep-going --locked -- -D warnings
   # The APKs, lint, the JVM unit tests and the native sanitizer runs are four jobs that run side
   # by side; together they took 26-32 minutes as one job.
   build:

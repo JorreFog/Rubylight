@@ -90,7 +90,7 @@ jobs:
           NIGHTJAR_REQUIRE_GLSLANG: '1'
         run: |
           cd protocol
-          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo clippy --workspace --all-targets --keep-going --locked -- -D warnings
           # Linux skips the CPU screenshot suite. Level 1 speeds up the large UI test build.
           cargo nextest run --config profile.dev.package.nightjar-desktop-ui.opt-level=1 -p nightjar-desktop -p nightjar-desktop-config -p nightjar-desktop-ui -p nightjar-desktop-media -p nightjar-desktop-usb -p nightjar-webos --locked
       # The non-ignored glslang 15 check runs in the step above with NIGHTJAR_REQUIRE_GLSLANG=1.

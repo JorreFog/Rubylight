@@ -106,7 +106,7 @@ jobs:
         run: |
           native_prefix=$(desktop-media/macos-deps.sh "$PWD/target/macos-native")
           export NIGHTJAR_FFMPEG_DIR="$native_prefix" PKG_CONFIG_PATH="$native_prefix/lib/pkgconfig" PKG_CONFIG_LIBDIR="$native_prefix/lib/pkgconfig"
-          cargo clippy --workspace --all-targets --features nightjar-desktop/demo-library --locked -- -D warnings
+          cargo clippy --workspace --all-targets --features nightjar-desktop/demo-library --keep-going --locked -- -D warnings
           # OS-independent crates (nightjar-core, nightjar-policy, rubylight-protocol) are already
           # tested on Linux in android.yml; run desktop/Apple crate tests here.
           # The mouse-pace loopback test measures wall-clock gaps for an idle machine; the shared
