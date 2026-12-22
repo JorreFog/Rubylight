@@ -289,6 +289,7 @@ try {
     Assert-NativeExit 'Virtual gamepad driver formatting'
     if ($runTests) {
         & (Join-Path $repo 'rust\drivers\usbip\test_usbip.ps1')
+        $testsFailed = $false
         $useNextest = ($env:RUBYLIGHT_NO_NEXTEST -ne '1') -and (Get-Command cargo-nextest -ErrorAction SilentlyContinue)
         $nextestConfig = Join-Path $repo '.config\nextest.toml'
         if ($useNextest) {
@@ -298,7 +299,9 @@ try {
             }
             $nextestArgs = @('nextest', 'run') + $nextestCommon + @('--workspace', '--locked')
             & cargo $toolchain @nextestArgs
-            Assert-NativeExit 'Rust tests'
+            # 100: everything was built and a test failed. The short suites below still report then.
+            $testsFailed = $LASTEXITCODE -eq 100
+            if (!$testsFailed) { Assert-NativeExit 'Rust tests' }
             & cargo $toolchain test --workspace --doc --locked
             Assert-NativeExit 'Rust doctests'
             $serviceNextestArgs = @('nextest', 'run') + $nextestCommon + @('--manifest-path', $serviceManifest, '--locked')
@@ -316,6 +319,7 @@ try {
         # libopus and is run by hand.
         & cargo $toolchain test --workspace --locked -- --ignored ffmpeg:: audio_encoder::tests::ffmpeg_ --skip passthrough_encode_cost
         Assert-NativeExit 'FFmpeg tests'
+        if ($testsFailed) { throw 'Rust tests failed (see the nextest summary above)' }
     }
     if ($runLint) {
         & cargo $toolchain clippy --workspace --all-targets --locked -- -D warnings
