@@ -203,6 +203,7 @@ final class ControllerContextLifecycle {
         handler.backgroundThreadHandler.removeCallbacksAndMessages(null);
         handler.sceManager.stop();
         handler.quitBackgroundThread();
+        handler.hostOutputs.quit();
         handler.motionSensorThread.quit();
         if (handler.slotStateHandle != 0L) {
             NightjarInputJni.slotStateDestroy(handler.slotStateHandle);

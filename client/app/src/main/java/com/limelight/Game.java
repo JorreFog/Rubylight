@@ -808,7 +808,7 @@ public class Game extends Activity implements SurfaceHolder.Callback, TextureVie
         if (rumbleLogFilter.shouldLogMotor(controllerNumber, lowFreqMotor, highFreqMotor)) {
             LimeLog.info(String.format((Locale)null, "Rumble on gamepad %d: %04x %04x", controllerNumber, lowFreqMotor, highFreqMotor));
         }
-        controllerHandler.handleRumble(controllerNumber, lowFreqMotor, highFreqMotor);
+        controllerHandler.hostRumble(controllerNumber, lowFreqMotor, highFreqMotor);
     }
 
     @Override
@@ -816,7 +816,7 @@ public class Game extends Activity implements SurfaceHolder.Callback, TextureVie
         if (rumbleLogFilter.shouldLogTriggers(controllerNumber, leftTrigger, rightTrigger)) {
             LimeLog.info(String.format((Locale)null, "Rumble on gamepad triggers %d: %04x %04x", controllerNumber, leftTrigger, rightTrigger));
         }
-        controllerHandler.handleRumbleTriggers(controllerNumber, leftTrigger, rightTrigger);
+        controllerHandler.hostRumbleTriggers(controllerNumber, leftTrigger, rightTrigger);
     }
 
     @Override
@@ -833,7 +833,7 @@ public class Game extends Activity implements SurfaceHolder.Callback, TextureVie
     }
 
     @Override public void setMotionEventState(short controllerNumber, byte motionType, short reportRateHz) { controllerHandler.handleSetMotionEventState(controllerNumber, motionType, reportRateHz); }
-    @Override public void setControllerLED(short controllerNumber, byte r, byte g, byte b) { controllerHandler.handleSetControllerLED(controllerNumber, r, g, b); }
+    @Override public void setControllerLED(short controllerNumber, byte r, byte g, byte b) { controllerHandler.hostControllerLED(controllerNumber, r, g, b); }
 
     @Override
     public void linkNotice(int state, int ceilingKbps, int currentKbps) {
@@ -934,12 +934,12 @@ public class Game extends Activity implements SurfaceHolder.Callback, TextureVie
     @Override
     public void setAdaptiveTriggers(short controllerNumber, byte eventFlags, byte typeLeft,
                                     byte typeRight, byte[] left, byte[] right) {
-        controllerHandler.handleSetAdaptiveTriggers(controllerNumber, eventFlags, typeLeft, typeRight, left, right);
+        controllerHandler.hostAdaptiveTriggers(controllerNumber, eventFlags, typeLeft, typeRight, left, right);
     }
 
     @Override
     public void steamHaptic(short controllerNumber, byte[] report) {
-        controllerHandler.handleSteamHaptic(controllerNumber, report);
+        controllerHandler.hostSteamHaptic(controllerNumber, report);
     }
 
     @Override

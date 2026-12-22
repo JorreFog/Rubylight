@@ -184,6 +184,30 @@ public class ControllerSlowSystemCallTest {
         assertFalse("the motor stops with the stream", org.robolectric.Shadows.shadowOf(vibrator).isVibrating());
     }
 
+    // HDR, cursor and bitrate messages come on the same thread as the PC's rumble.
+    @Test
+    public void aBlockedRumbleDoesNotHoldUpTheThreadThatReceivesThePcsMessages() throws InterruptedException {
+        android.app.Activity activity = Robolectric.buildActivity(android.app.Activity.class).create().get();
+        context.controllerNumber = 0;
+        ReflectionHelpers.setField(handler, "sceManager", new SlowSce(activity));
+        java.util.Map<Integer, ControllerHandler.InputDeviceContext> pads = ReflectionHelpers.getField(handler, "inputDeviceContexts");
+        pads.put(1, context);
+
+        Thread receive = new Thread(() -> {
+            handler.hostRumble((short) 0, (short) 0x8000, (short) 0x8000);
+            handler.hostControllerLED((short) 0, (byte) 1, (byte) 2, (byte) 3);
+            handler.hostRumble((short) 0, (short) 0, (short) 0);
+        });
+        receive.start();
+        assertTrue("the call was reached", SlowDevice.entered.await(10, TimeUnit.SECONDS));
+        receive.join(5000);
+        boolean waited = receive.isAlive();
+
+        SlowDevice.released.countDown();
+        receive.join(5000);
+        assertFalse("the receive thread waited for a blocked rumble", waited);
+    }
+
     // Since nightjar#436 every key press asks whether it is a TV remote's.
     @Test
     public void aKeyPressDoesNotWaitForASystemCallUnderTheHandlersLock() throws InterruptedException {

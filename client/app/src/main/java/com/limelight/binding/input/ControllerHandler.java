@@ -162,6 +162,21 @@ public class ControllerHandler implements InputManager.InputDeviceListener, UsbD
     private final HandlerThread backgroundHandlerThread;
     final Handler backgroundThreadHandler;
     final MotionSensorThread motionSensorThread = new MotionSensorThread();
+    final ControllerHostOutputs hostOutputs = new ControllerHostOutputs(new ControllerHostOutputs.Sink() {
+        @Override public void stopAllRumble() {
+            rumble.clearSecondaryState();
+            for (short slot = 0; slot < 16; slot++) {
+                handleRumble(slot, (short) 0, (short) 0);
+                handleRumbleTriggers(slot, (short) 0, (short) 0);
+            }
+        }
+        @Override public void rumble(short controllerNumber, short low, short high) { handleRumble(controllerNumber, low, high); }
+        @Override public void rumbleTriggers(short controllerNumber, short left, short right) { handleRumbleTriggers(controllerNumber, left, right); }
+        @Override public void adaptiveTriggers(short controllerNumber, byte eventFlags, byte typeLeft, byte typeRight, byte[] left, byte[] right) {
+            handleSetAdaptiveTriggers(controllerNumber, eventFlags, typeLeft, typeRight, left, right);
+        }
+        @Override public void led(short controllerNumber, byte r, byte g, byte b) { handleSetControllerLED(controllerNumber, r, g, b); }
+    });
     final Object motionSendLock = new Object();
     boolean hasGameController, connectionStarted;
     volatile boolean stopped = false;
@@ -371,15 +386,16 @@ public class ControllerHandler implements InputManager.InputDeviceListener, UsbD
     public void releaseInput() { gamepad.releaseInput(true); }
 
     /** Clears active and focus-cached rumble across all slots (e.g. when Quick Suspend pauses the game). */
-    public void stopAllRumble() {
-        backgroundThreadHandler.post(() -> {
-            rumble.clearSecondaryState();
-            for (short slot = 0; slot < 16; slot++) {
-                rumble.handleRumble(slot, (short) 0, (short) 0);
-                rumble.handleRumbleTriggers(slot, (short) 0, (short) 0);
-            }
-        });
+    public void stopAllRumble() { hostOutputs.stopAllRumble(); }
+
+    /** The PC's outputs for a controller, on the thread that receives them: {@link #hostOutputs} runs them. */
+    public void hostRumble(short controllerNumber, short lowFreqMotor, short highFreqMotor) { hostOutputs.rumble(controllerNumber, lowFreqMotor, highFreqMotor); }
+    public void hostRumbleTriggers(short controllerNumber, short leftTrigger, short rightTrigger) { hostOutputs.rumbleTriggers(controllerNumber, leftTrigger, rightTrigger); }
+    public void hostControllerLED(short controllerNumber, byte r, byte g, byte b) { hostOutputs.led(controllerNumber, r, g, b); }
+    public void hostAdaptiveTriggers(short controllerNumber, byte eventFlags, byte typeLeft, byte typeRight, byte[] left, byte[] right) {
+        hostOutputs.adaptiveTriggers(controllerNumber, eventFlags, typeLeft, typeRight, left, right);
     }
+    public void hostSteamHaptic(short controllerNumber, byte[] report) { hostOutputs.post(() -> handleSteamHaptic(controllerNumber, report)); }
 
     public void submitAudioHapticsRumble(short low, short high) {
         rumble.submitAudioHapticsRumble(low, high, SystemClock.uptimeMillis());

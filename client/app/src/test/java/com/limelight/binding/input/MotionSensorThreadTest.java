@@ -230,6 +230,38 @@ public class MotionSensorThreadTest {
         }
     }
 
+    // The PC's requests come on the control thread and wait for the main thread together.
+    @Test
+    public void requestsThatWaitForTheMainThreadRegisterOnlyTheNewestRateOfEachSensor() throws Exception {
+        Pad pad = new Pad();
+        try {
+            Thread control = new Thread(() -> {
+                for (short rate : new short[] {100, 0, 200, 50}) {
+                    pad.handler.handleSetMotionEventState((short) 0, MoonBridge.LI_MOTION_TYPE_GYRO, rate);
+                }
+                pad.handler.handleSetMotionEventState((short) 0, MoonBridge.LI_MOTION_TYPE_ACCEL, (short) 100);
+            });
+            control.start();
+            control.join(WAIT_MS);
+            assertTrue("nothing is registered on the control thread", pad.recorded.handlers.isEmpty());
+
+            org.robolectric.Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertEquals("one registration per sensor", 2, pad.recorded.handlers.size());
+            assertEquals(20_000, (int) pad.recorded.periodsUs.get(pad.context.gyroListener));
+            assertEquals(10_000, (int) pad.recorded.periodsUs.get(pad.context.accelListener));
+
+            // A later request is a new one.
+            Thread stop = new Thread(() -> pad.handler.handleSetMotionEventState(
+                    (short) 0, MoonBridge.LI_MOTION_TYPE_GYRO, (short) 0));
+            stop.start();
+            stop.join(WAIT_MS);
+            org.robolectric.Shadows.shadowOf(Looper.getMainLooper()).idle();
+            assertNull(pad.context.gyroListener);
+        } finally {
+            pad.handler.destroy();
+        }
+    }
+
     // A sample the sensor thread was already handed when motion ends must not turn the camera
     // again after the report that the pad is at rest.
     @Test

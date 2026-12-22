@@ -17,6 +17,8 @@ import com.limelight.nvstream.jni.HandleReaper;
 import com.limelight.nvstream.jni.MoonBridge;
 import com.limelight.nvstream.jni.NightjarInputJni;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 /**
  * Manages controller and fallback-device motion sensors, display orientation tracking, gyro
  * liveness checks, and host motion state updates for {@link ControllerHandler}.
@@ -32,6 +34,7 @@ public final class ControllerMotionBridge {
     private boolean onscreenPadReplaced;
     private MotionListener onscreenAccelListener;
     private MotionListener onscreenGyroListener;
+    private final ConcurrentHashMap<Integer, Short> waitingMotionRates = new ConcurrentHashMap<>();
 
     // Count successful device gyro registrations across on-screen, fallback and USB routes.
     // Motion requests and context teardown can arrive on different threads.
@@ -368,8 +371,13 @@ public final class ControllerMotionBridge {
 
     void handleSetMotionEventState(final short controllerNumber, final byte motionType, short reportRateHz) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            final short rate = reportRateHz;
-            handler.mainThreadHandler.post(() -> handleSetMotionEventState(controllerNumber, motionType, rate));
+            // Only the newest rate per sensor waits for the main thread: a game that turns motion off and on
+            // while that is busy costs one registration there, not one per request.
+            int sensor = controllerNumber << 8 | (motionType & 0xFF);
+            if (waitingMotionRates.put(sensor, reportRateHz) == null) {
+                handler.mainThreadHandler.post(() ->
+                        handleSetMotionEventState(controllerNumber, motionType, waitingMotionRates.remove(sensor)));
+            }
             return;
         }
         if (handler.stopped) {
