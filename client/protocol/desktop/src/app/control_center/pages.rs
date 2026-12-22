@@ -13,7 +13,7 @@ use super::*;
 
 /// Reconnect, on Power and under a problem a reconnect solves.
 fn reconnect_row(ui: &mut egui::Ui, s: &mut Streaming) {
-    if menu_style::action(ui, Icon::Reconnect, tr("Reconnect"), None).clicked() {
+    if menu_style::action(ui, glyphs::Icon::Reconnect, tr("Reconnect"), None).clicked() {
         s.exit = Some(Exit::Reconnect);
     }
 }
