@@ -605,6 +605,8 @@ public class HomeDestinationsTest extends HomeShellCase {
             try (ActivityController<HomeShellTest.Home> controller = home()) {
                 HomeDestinations pages = workPages(controller.get(), new ArrayList<>(), WORKSTATION_WITH_MICROPHONE);
                 WorkSessionController session = attachedSession(controller.get(), pc, pages);
+                HostFeed feed = ReflectionHelpers.getField(controller.get(), "feed");
+                ReflectionHelpers.setField(feed, "binder", binder(renamed, removed, pc));
                 session.state().setPeripheralClassEnabled("microphone", false);
                 WorkSubViews controls = pages.workView().workSubViews();
                 controls.selectTab(WorkSubViews.TAB_DEVICES);

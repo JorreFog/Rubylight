@@ -85,8 +85,14 @@ abstract class HomeShellCase {
         return Robolectric.buildActivity(HomeShellTest.Home.class).setup().visible();
     }
 
-    protected static ComputerManagerService.ComputerManagerBinder binder(List<String> renamed, List<ComputerDetails> removed) {
+    /** A PC service that knows the {@code saved} PCs only: Home drops every other one when it comes back to the front. */
+    protected static ComputerManagerService.ComputerManagerBinder binder(List<String> renamed, List<ComputerDetails> removed,
+                                                                         ComputerDetails... saved) {
         return new ComputerManagerService().new ComputerManagerBinder() {
+            @Override public ComputerDetails getComputer(String uuid) {
+                for (ComputerDetails pc : saved) if (pc.uuid.equals(uuid)) return pc;
+                return super.getComputer(uuid);
+            }
             @Override public boolean isPersistent() { return false; }
             @Override public void startPolling(ComputerManagerListener listener) { }
             @Override public void stopPolling() { }
