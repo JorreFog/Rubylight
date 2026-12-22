@@ -1,0 +1,46 @@
+[package]
+name = "rubylight-linux-graphics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Linux capture, conversion and encoding behind the API of butterpollo-win-graphics"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+butterpollo-config = { path = "../../core/config" }
+butterpollo-media-policy = { path = "../../core/media-policy" }
+butterpollo-crypto = { path = "../../core/crypto" }
+rubylight-protocol = { path = "../../../client/protocol/core" }
+rubylight-vdisplay-proto = { path = "../../drivers/rubylight-vdisplay-proto" }
+libloading = "0.8"
+half = "2.7"
+rayon = "=1.11.0"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp", "gif", "ico", "tiff"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+rubylight-linux-desktop = { path = "../desktop" }
+rubylight-linux-io = { path = "../io" }
+rubylight-linux-display = { path = "../display" }
+rubylight-linux-vdisplay = { path = "../vdisplay" }
+rubylight-linux-wlcapture = { path = "../wlcapture" }
+rubylight-linux-screencast = { path = "../screencast" }
+rubylight-linux-convert = { path = "../convert" }
+rubylight-linux-encode = { path = "../encode" }
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.build-dependencies]
+cc = "1"
+pkg-config = "0.3"
+
+[dev-dependencies]
+butterpollo-media-policy = { path = "../../core/media-policy", features = ["test-internals"] }
+tempfile = "3.23"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[lints]
+workspace = true

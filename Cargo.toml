@@ -1,5 +1,6 @@
 [workspace]
-members = ["rust/core/crypto", "rust/core/config", "rust/core/media-policy", "rust/core/input-policy", "rust/core/session", "rust/windows/abi", "rust/windows/pnp", "rust/windows/graphics", "rust/windows/display", "rust/windows/io", "rust/host", "rust/host/stream", "rust/host/webrtc", "rust/host/web", "rust/vulkan-layer", "rust/setup", "rust/drivers/rubylight-vdisplay-proto", "rust/drivers/rubylight-vgamepad-proto", "rust/probes", "rust/mcp", "tests/host", "tests/interop"]
+members = ["rust/core/crypto", "rust/core/config", "rust/core/media-policy", "rust/core/input-policy", "rust/core/session", "rust/windows/abi", "rust/windows/pnp", "rust/windows/graphics", "rust/windows/display", "rust/windows/io", "rust/linux/winsock",
+    "rust/linux/desktop", "rust/linux/io", "rust/linux/limiter", "rust/linux/display", "rust/linux/graphics", "rust/linux/vdisplay", "rust/linux/convert", "rust/linux/wlcapture", "rust/linux/screencast", "rust/linux/encode", "rust/host", "rust/host/stream", "rust/host/webrtc", "rust/host/web", "rust/vulkan-layer", "rust/setup", "rust/drivers/rubylight-vdisplay-proto", "rust/drivers/rubylight-vgamepad-proto", "rust/probes", "rust/mcp", "tests/host", "tests/interop"]
 # The virtual display and gamepad drivers build alone under the WDK toolchain: see
 # rust/drivers/rubylight-vdisplay and rust/drivers/rubylight-vgamepad.
 # The Windows service is a workspace of its own, so that its executable stays the same across
@@ -82,6 +83,9 @@ opt-level = 3
 # SPAKE2 curve25519 scalar multiplies in proptests.
 [profile.dev.package.curve25519-dalek]
 opt-level = 2
+# Every pixel of a software-encoded picture goes through it.
+[profile.dev.package.rubylight-linux-convert]
+opt-level = 3
 
 [profile.release]
 lto = "thin"

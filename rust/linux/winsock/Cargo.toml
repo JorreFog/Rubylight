@@ -1,0 +1,13 @@
+[package]
+name = "rubylight-linux-winsock"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The few Winsock names Rubylight's UDP send path uses, over Linux sockets"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[lints]
+workspace = true

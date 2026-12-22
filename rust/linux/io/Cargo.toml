@@ -1,0 +1,48 @@
+[package]
+name = "rubylight-linux-io"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Linux audio, input, process, launcher, network and system I/O behind the API of butterpollo-win-io"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+butterpollo-config = { path = "../../core/config" }
+butterpollo-media-policy = { path = "../../core/media-policy" }
+butterpollo-input-policy = { path = "../../core/input-policy" }
+butterpollo-session = { path = "../../core/session" }
+rubylight-protocol = { path = "../../../client/protocol/core" }
+rubylight-vgamepad-proto = { path = "../../drivers/rubylight-vgamepad-proto" }
+rubylight-vdisplay-proto = { path = "../../drivers/rubylight-vdisplay-proto" }
+sha2 = "0.10"
+zeroize = "1"
+socket2 = "0.6"
+libloading = "0.8"
+png = "0.18"
+rubylight-linux-desktop = { path = "../desktop" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+windows = { path = "../winsock", package = "rubylight-linux-winsock" }
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
+[features]
+# `UserFolder::unimpersonated`, for the host's file transfer tests only.
+test-folder = []
+# `Route::detached`, for the host's audio route lifetime tests only.
+test-route = []
+
+[target.'cfg(target_os = "linux")'.build-dependencies]
+cc = "1"
+pkg-config = "0.3"
+
+[dev-dependencies]
+tempfile = "3.23"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[lints]
+workspace = true

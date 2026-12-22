@@ -1,0 +1,35 @@
+#version 450
+// RGB to the encoder's planes, one invocation for each chroma sample.
+// Build: glslangValidator -V --target-env vulkan1.1 --vn rl_convert_code -o convert.spv.h convert.comp
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(constant_id = 0) const bool FULL_CHROMA = false;
+layout(binding = 0) uniform sampler2D source;
+layout(binding = 1) writeonly uniform image2D planes[3];
+layout(push_constant) uniform Parameters {
+	vec4 luma, cb, cr;  // rows of the matrix, then what is added, in codes
+	vec2 texel;         // one pixel of the target in the source's coordinates
+	float code;         // one code as the plane stores it
+} p;
+
+vec3 rgb(vec2 at) { return textureLod(source, at * p.texel, 0.).rgb; }
+float coded(vec4 row, vec3 colour) { return floor(dot(row.rgb, colour) + row.a + .5) * p.code; }
+
+void main()
+{
+	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+	if (FULL_CHROMA) {
+		vec3 colour = rgb(vec2(at) + .5);
+		imageStore(planes[0], at, vec4(coded(p.luma, colour)));
+		imageStore(planes[1], at, vec4(coded(p.cb, colour)));
+		imageStore(planes[2], at, vec4(coded(p.cr, colour)));
+		return;
+	}
+	ivec2 corner = at * 2;
+	for (int i = 0; i < 4; i++) {
+		ivec2 pixel = corner + ivec2(i & 1, i >> 1);
+		imageStore(planes[0], pixel, vec4(coded(p.luma, rgb(vec2(pixel) + .5))));
+	}
+	// The sample lies on the left column, between the rows: 1 2 1 across, 1 1 down.
+	vec3 colour = (rgb(vec2(corner) + vec2(0, 1)) + rgb(vec2(corner) + vec2(1, 1))) * .5;
+	imageStore(planes[1], at, vec4(coded(p.cb, colour), coded(p.cr, colour), 0, 0));
+}

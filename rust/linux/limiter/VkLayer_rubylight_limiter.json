@@ -1,0 +1,13 @@
+{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_RUBYLIGHT_limiter",
+    "type": "GLOBAL",
+    "library_path": "librubylight_linux_limiter.so",
+    "api_version": "1.4.0",
+    "implementation_version": "1",
+    "description": "Rubylight frame limiter",
+    "enable_environment": { "RUBYLIGHT_LIMITER": "1" },
+    "disable_environment": { "DISABLE_RUBYLIGHT_LIMITER": "1" }
+  }
+}

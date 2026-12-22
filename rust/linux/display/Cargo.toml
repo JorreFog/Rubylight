@@ -1,0 +1,31 @@
+[package]
+name = "rubylight-linux-display"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Linux display topology, virtual displays and recovery behind the API of butterpollo-win-display"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+butterpollo-config = { path = "../../core/config" }
+butterpollo-media-policy = { path = "../../core/media-policy" }
+butterpollo-crypto = { path = "../../core/crypto" }
+butterpollo-session = { path = "../../core/session" }
+rubylight-vdisplay-proto = { path = "../../drivers/rubylight-vdisplay-proto" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+rubylight-linux-desktop = { path = "../desktop" }
+rubylight-linux-vdisplay = { path = "../vdisplay" }
+rubylight-linux-screencast = { path = "../screencast" }
+
+[dev-dependencies]
+tempfile = "3.23"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[lints]
+workspace = true
