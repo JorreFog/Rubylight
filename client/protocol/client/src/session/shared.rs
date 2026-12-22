@@ -40,6 +40,9 @@ pub(crate) struct Shared {
     /// deadline (including during partial `VideoStream::start` rollback in `Drop`), so callers
     /// know a live worker may still borrow the decoder / GPU device.
     pub(super) video_abandoned: AtomicBool,
+    /// Latched true if an audio thread was abandoned with a renderer that must not be
+    /// [left behind](AudioRenderer::can_be_left_behind).
+    pub(super) audio_abandoned: AtomicBool,
 }
 
 /// Where [`super::Session::watch_host`] looks for the PC.
@@ -72,6 +75,7 @@ impl Shared {
             host_watch: Mutex::new(None),
             raise_outcomes: Mutex::new(Vec::new()),
             video_abandoned: AtomicBool::new(false),
+            audio_abandoned: AtomicBool::new(false),
         }
     }
 
@@ -442,8 +446,9 @@ impl Parts {
     /// audio/video decoder cleanup so the host hears the disconnect even if media cleanup stalls,
     /// while still joining every thread within the teardown deadline.
     ///
-    /// Returns `true` when video threads stopped cleanly, or `false` if a video thread was
-    /// abandoned past the teardown deadline and may still borrow a GPU device.
+    /// Returns `true` when the media threads stopped cleanly, or `false` if a video thread was
+    /// abandoned past the teardown deadline and may still borrow a GPU device, or an audio thread
+    /// was with an output the next stream needs.
     pub(super) fn teardown(&mut self) -> bool {
         // Marked dead first, so no thread reports a termination or takes new work while the
         // joins below run (and an abandoned thread stays abandoned).
@@ -503,6 +508,7 @@ impl Parts {
             drop(watch);
         }
         !self.shared.video_abandoned.load(Ordering::Acquire)
+            && !self.shared.audio_abandoned.load(Ordering::Acquire)
     }
 }
 

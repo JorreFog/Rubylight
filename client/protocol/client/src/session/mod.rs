@@ -857,9 +857,9 @@ impl Session {
         let _ = self.parts.teardown();
     }
 
-    /// Like [`Self::stop`], returning `true` when video threads stopped cleanly or `false` if a
-    /// wedged video thread was abandoned past the teardown deadline and may still hold the
-    /// decoder / GPU device.
+    /// Like [`Self::stop`], returning `true` when the media threads stopped cleanly or `false` if a
+    /// wedged one was abandoned past the teardown deadline and may still hold the decoder / GPU
+    /// device or the sound output.
     pub fn stop_checked(mut self) -> bool {
         self.parts.teardown()
     }

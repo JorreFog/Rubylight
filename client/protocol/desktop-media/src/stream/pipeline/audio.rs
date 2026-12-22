@@ -1302,8 +1302,17 @@ impl AudioRenderer for Audio {
     }
 
     fn can_be_left_behind(&self) -> bool {
-        // The output, its queue and its callback's state are this stream's own.
-        true
+        // SDL has one device object per output for the whole process: opening that output again and
+        // SDL_Quit both wait for a close that hangs. Without an output now, one plugged in later
+        // opens through SDL too. Only the WASAPI output is this stream's own.
+        #[cfg(windows)]
+        {
+            self.wasapi.is_some()
+        }
+        #[cfg(not(windows))]
+        {
+            false
+        }
     }
 
     fn cleanup(&mut self) {
@@ -1358,6 +1367,21 @@ mod drop_tests {
             0,
             "Drop must release callback Arc::into_raw"
         );
+    }
+
+    /// A hung SDL output left behind would hang the next start and the end of the app with it.
+    #[test]
+    fn an_open_sdl_output_is_never_left_behind() {
+        let shared = Shared::new(Arc::new(|| {}), 4);
+        let mut audio = Audio::new(shared, 0, String::new());
+        assert!(
+            !audio.can_be_left_behind(),
+            "an output plugged in later opens through SDL"
+        );
+        audio.stream = std::ptr::NonNull::dangling().as_ptr();
+        assert!(!audio.can_be_left_behind());
+        // Never a real stream: nothing for the drop to close.
+        audio.stream = std::ptr::null_mut();
     }
 
     #[test]
