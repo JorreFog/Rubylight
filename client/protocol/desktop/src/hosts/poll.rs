@@ -750,6 +750,14 @@ impl Hosts {
         #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
         if let Some(daemon) = self._mdns.clone() {
             self.ask_network(&daemon);
+            // Where multicast is blocked only the sweep finds a PC, one started since included.
+            if sweep_again_due(
+                MDNS_FOUND.load(std::sync::atomic::Ordering::Acquire),
+                self.swept_at,
+                now,
+            ) {
+                self.sweep(now);
+            }
         }
         self.searched_at = Some(now);
     }
@@ -878,10 +886,19 @@ impl Hosts {
     fn browse(&mut self, daemon: &mdns_sd::ServiceDaemon) -> Option<()> {
         MDNS_FOUND.store(false, std::sync::atomic::Ordering::Release);
         self.ask_network(daemon)?;
+        self.sweep(Instant::now());
+        Some(())
+    }
+
+    /// Tries this device's own subnets address by address once multicast had its time to answer.
+    /// A sweep still running gives way to the new one.
+    #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
+    fn sweep(&mut self, now: Instant) {
+        self.swept_at = Some(now);
         let generation = MDNS_PROBE_GEN.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
         // Multicast-blocked networks lose new hosts silently: when this
         // browse found nothing in its settle window, sweep our own IPv4
-        // subnets once, unicast, for a serverinfo answer (bounded in
+        // subnets, unicast, for a serverinfo answer (bounded in
         // `subnet_probe_addresses`: /24 or smaller, first success per
         // subnet, batches of 32). Nothing is probed while mDNS works.
         // If `Hosts::new` runs before `set_identity`, `maybe_start_unicast_probe`
@@ -892,7 +909,6 @@ impl Hosts {
             self.mdns_probe_spawned_gen = Some(generation);
             self.spawn_unicast_probe(generation);
         }
-        Some(())
     }
 
     /// Asks the network for its PCs now. A browse for the same service takes the place of the one
@@ -1445,6 +1461,18 @@ pub(super) fn search_again_due(
     running
         && empty
         && searched_at.is_some_and(|at| now.saturating_duration_since(at) >= SEARCH_AGAIN_AFTER)
+}
+
+/// How often the subnets are swept again while no PC is known. A sweep is one connection attempt to
+/// each of at most 254 addresses: every two minutes that is two a second on average, and only while
+/// the player looks at an empty list.
+#[cfg(not(any(target_os = "ios", target_os = "tvos")))]
+pub(super) const SWEEP_AGAIN_AFTER: std::time::Duration = std::time::Duration::from_secs(120);
+
+/// Whether a search that is due sweeps the subnets too: not while multicast finds PCs.
+#[cfg(not(any(target_os = "ios", target_os = "tvos")))]
+pub(super) fn sweep_again_due(mdns_found: bool, swept_at: Option<Instant>, now: Instant) -> bool {
+    !mdns_found && swept_at.is_none_or(|at| now.saturating_duration_since(at) >= SWEEP_AGAIN_AFTER)
 }
 
 /// Whether `set_identity` should launch the unicast fallback probe for the current discovery

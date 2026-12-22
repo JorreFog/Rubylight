@@ -1717,6 +1717,23 @@ fn an_empty_search_asks_the_network_again() {
     assert!(!poll::search_again_due(true, true, None, due));
 }
 
+/// Where multicast is blocked, a streaming app started after the first sweep is found by a later
+/// one, without "Search again". Multicast that works needs none, and most searches do without.
+#[cfg(not(any(target_os = "ios", target_os = "tvos")))]
+#[test]
+fn an_empty_search_sweeps_the_subnet_again_now_and_then() {
+    let start = Instant::now();
+    let due = start + poll::SWEEP_AGAIN_AFTER;
+    assert!(poll::sweep_again_due(false, Some(start), due));
+    assert!(poll::sweep_again_due(false, None, start));
+    assert!(!poll::sweep_again_due(true, Some(start), due));
+    assert!(!poll::sweep_again_due(
+        false,
+        Some(start),
+        start + poll::SEARCH_AGAIN_AFTER
+    ));
+}
+
 #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
 #[test]
 fn set_identity_launches_unicast_probe_once_per_generation_and_probe_batch_joins_all_workers() {

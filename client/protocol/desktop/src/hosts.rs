@@ -165,6 +165,9 @@ pub struct Hosts {
     /// When this network was last asked for its PCs without one answering yet
     /// (`Hosts::keep_searching`).
     searched_at: Option<Instant>,
+    /// When the addresses of this device's subnets were last tried one by one (`Hosts::sweep`).
+    #[cfg_attr(any(target_os = "ios", target_os = "tvos"), allow(dead_code))]
+    swept_at: Option<Instant>,
     /// Whether this network is being searched for PCs: the first run's orbit runs on it.
     pub(crate) discovering: bool,
     /// Each PC's workers, one per [`Lane`]: a thread that lives as long as the PC is listed runs
@@ -346,6 +349,7 @@ impl Hosts {
             mdns_discovery_gen: None,
             mdns_probe_spawned_gen: None,
             searched_at: None,
+            swept_at: None,
             discovering: false,
             pc_workers: HashMap::new(),
             workstation_agent_action_tx: Mutex::new(None),
