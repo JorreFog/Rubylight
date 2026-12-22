@@ -630,6 +630,39 @@ public class HomeDestinationsTest extends HomeShellCase {
         }
     }
 
+    /** The phone unfolds under Android's question: the new screen is in front for a moment, then waits under it too. */
+    @Test public void aHomeRecreatedUnderTheMicrophoneQuestionKeepsTheWorkstationSession() throws Exception {
+        String[] asked = {Manifest.permission.RECORD_AUDIO};
+        shadowOf((Application) context).denyPermissions(asked);
+        ComputerDetails pc = nativeHost("work-pc", "Work PC", true);
+        agentCapabilities(pc, false, true, true);
+        List<WorkSessionController> opened = new ArrayList<>();
+        try (ActivityController<HomeShellTest.Home> controller = home()) {
+            HomeDestinations pages = workPages(controller.get(), opened, WORKSTATION_WITH_MICROPHONE);
+            WorkSessionController session = attachedSession(controller.get(), pc, pages);
+            session.state().setPeripheralClassEnabled("microphone", false);
+            WorkSubViews controls = pages.workView().workSubViews();
+            controls.selectTab(WorkSubViews.TAB_DEVICES);
+            controls.peripheralSwitch("microphone").performClick();
+            controller.pause();
+            controller.recreate();
+            controller.pause();
+            assertTrue("the session waits for the answer", session.isConnected());
+
+            controller.get().onRequestPermissionsResult(WorkSubViews.REQUEST_MICROPHONE_PERMISSION, asked,
+                    new int[] {PackageManager.PERMISSION_DENIED});
+            controller.resume();
+            pages = workPages(controller.get(), opened, WORKSTATION_WITH_MICROPHONE);
+            show(controller.get(), pc);
+            assertSame(session, pages.sessionController());
+            assertFalse(session.isPaused());
+
+            controller.pause();
+            assertFalse("leaving Home still ends it", session.isConnected());
+            controller.resume();
+        }
+    }
+
     /** Dark mode, another font or language and a phone that unfolds recreate Home. */
     @Test public void aWorkstationSessionGoesOnOverARecreatedHome() throws Exception {
         ComputerDetails pc = nativeHost("work-pc", "Work PC", true);

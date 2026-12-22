@@ -36,14 +36,25 @@ public final class KeptWorkSession extends ViewModel {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable end = this::end;
     @Nullable private Held held;
+    /** Android's question for a permission was in front of the screen that went; its answer comes to the new one. */
+    private boolean answerDue;
 
     static KeptWorkSession of(@NonNull Activity activity) {
         return new ViewModelProvider((ViewModelStoreOwner) activity).get(KeptWorkSession.class);
     }
 
-    void keep(@NonNull Held session) {
+    void keep(@NonNull Held session, boolean askingForPermission) {
         end();
         held = session;
+        answerDue = askingForPermission;
+    }
+
+    boolean isAnswerDue() {
+        return answerDue;
+    }
+
+    void answered() {
+        answerDue = false;
     }
 
     /** The new screen is in front: from now on the time counts. */
@@ -75,6 +86,7 @@ public final class KeptWorkSession extends ViewModel {
         handler.removeCallbacks(end);
         Held session = held;
         held = null;
+        answerDue = false;
         if (session != null) session.controller.release();
     }
 

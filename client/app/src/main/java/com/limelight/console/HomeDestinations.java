@@ -186,9 +186,7 @@ public final class HomeDestinations {
         listening = false;
         KnownCapabilities.removeObserver(observer);
         WorkFilePickerFragment picker = WorkFilePickerFragment.find(activity);
-        WorkSubViews subViews = workView.workSubViews();
-        boolean answerDue = picker != null && picker.isPickInFlight()
-                || subViews != null && subViews.isAskingForPermission();
+        boolean answerDue = picker != null && picker.isPickInFlight() || askingForPermission();
         if (activity.isChangingConfigurations()) {
             if (keepSession()) return;
         } else if (answerDue) {
@@ -207,6 +205,12 @@ public final class HomeDestinations {
         clearPanel();
         releaseSessionController();
         if (workView.hostState() != null) workView.bindHostState(null);
+    }
+
+    /** Whether Android's question for a permission is in front, also one that the screen before this one asked. */
+    private boolean askingForPermission() {
+        WorkSubViews subViews = workView.workSubViews();
+        return kept.isAnswerDue() || subViews != null && subViews.isAskingForPermission();
     }
 
     /** Releases every retained Work resource when the host Activity is destroyed. */
@@ -391,10 +395,11 @@ public final class HomeDestinations {
      */
     private boolean keepSession() {
         if (controller == null || !controller.state().hasAttachment()) return false;
+        boolean askingForPermission = askingForPermission();
         clearPanel();
         if (!controller.isPaused()) controller.onPause();
         controller.bindPrimarySurfaceHost(null);
-        kept.keep(new KeptWorkSession.Held(controller, controllerUuid, sessionHost));
+        kept.keep(new KeptWorkSession.Held(controller, controllerUuid, sessionHost), askingForPermission);
         sessionHost.screen = null;
         controller = null;
         controllerUuid = null;
@@ -542,6 +547,7 @@ public final class HomeDestinations {
     /** Forwards runtime permission results (such as Work microphone access) to the active Work sub-views. */
     public boolean onRequestPermissionsResult(int requestCode, String[] permissions,
                                               int[] grantResults) {
+        if (requestCode == WorkSubViews.REQUEST_MICROPHONE_PERMISSION) kept.answered();
         WorkSubViews subViews = workView.workSubViews();
         return subViews != null
                 && subViews.onRequestPermissionsResult(requestCode, permissions, grantResults);
