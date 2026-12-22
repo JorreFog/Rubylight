@@ -529,6 +529,7 @@ dependencies = [
  "anyhow",
  "butterpollo-config",
  "butterpollo-crypto",
+ "butterpollo-input-policy",
  "butterpollo-media-policy",
  "butterpollo-session",
  "butterpollo-win-display",

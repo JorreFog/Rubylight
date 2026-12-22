@@ -23,6 +23,9 @@ param(
     [switch]$DebugBuild,
     # Parallel host codegen for disposable CI packages only.
     [switch]$ValidationBuild,
+    # Also build installed_driver_probe.exe, which rust/release/driver_update.py runs
+    # beside the package. It is never part of the package.
+    [switch]$DriverProbe,
     [switch]$SkipTests,
     [switch]$Package,
     # CI runs the stages in parallel jobs: Test (tests), Lint (clippy) and
@@ -342,6 +345,7 @@ try {
         '--bin', 'butterpollo-video-packet-performance',
         '--bin', 'rubylight-mcp',
         '--locked')
+    if ($DriverProbe) { $buildArgs += '--bin', 'installed_driver_probe' }
     $profile = 'debug'
     if (!$DebugBuild) { $buildArgs += '--release'; $profile = 'release' }
     if ($ValidationBuild) {

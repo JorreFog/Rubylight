@@ -20,6 +20,7 @@ fn main() {
     }
     let mut bins = vec![
         "input_latency_probe",
+        "installed_driver_probe",
         "look_probe",
         "motion_probe",
         "system_launch",
