@@ -2103,6 +2103,15 @@ class NightjarAutomationScripts(unittest.TestCase):
                           and s['uses'].startswith('actions/upload-artifact@'))
             self.assertIs(upload['with'].get('overwrite'), True, artifact)
 
+    def test_the_decky_plugin_is_built_before_release_day(self):
+        def commands(path):
+            steps = yaml.safe_load((ci.ROOT / path).read_text(encoding='utf-8'))['jobs']['decky']['steps']
+            runs = '\n'.join(s.get('run', '') for s in steps)
+            node = next(s['with']['node-version'] for s in steps if s.get('uses', '').startswith('actions/setup-node@'))
+            return node, [c for c in runs.splitlines() if c.startswith('npm ')]
+
+        self.assertEqual(commands('.github/workflows/developer-tools.yml'), commands('client/.github/workflows/release.yml'))
+
     def test_release_extracts_full_release_notes_with_play_fallback(self):
         release = yaml.safe_load((ci.ROOT / 'client/.github/workflows/release.yml').read_text(encoding='utf-8'))
         steps = release['jobs']['release']['steps']
