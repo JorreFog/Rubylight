@@ -52,6 +52,20 @@ public class GameConnectionNoticeTest {
     }
 
     @Test
+    public void loweringTheBitrateIsOnlyAdvisedWhileThePlayerSetsIt() {
+        Game game = streamingGame();
+        game.prefConfig.disableWarnings = false;
+        game.prefConfig.bitrate = 20000;
+        TextView notice = game.findViewById(R.id.notificationOverlay);
+        game.prefConfig.automaticBitrate = false;
+        game.connectionStatusUpdate(MoonBridge.CONN_STATUS_POOR);
+        assertEquals(game.getString(R.string.slow_connection_msg), notice.getText().toString());
+        game.prefConfig.automaticBitrate = true;
+        game.connectionStatusUpdate(MoonBridge.CONN_STATUS_POOR);
+        assertEquals(game.getString(R.string.poor_connection_msg), notice.getText().toString());
+    }
+
+    @Test
     public void aPoorConnectionShowsTheWordWithTheWarnTriangleOnTheStreamScrim() {
         Game game = streamingGame();
         game.prefConfig.disableWarnings = false;

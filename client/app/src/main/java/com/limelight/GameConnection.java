@@ -516,6 +516,12 @@ final class GameConnection {
         GameTerminationFlow.connectionTerminated(game, this, reportedErrorCode);
     }
 
+    /** Whether the PC or this device already steers the bitrate, so lowering it by hand is no advice. */
+    private boolean bitrateIsAutomatic() {
+        return game.prefConfig.automaticBitrate || game.adaptiveQuality != null
+                || game.adaptation.isAdaptiveBitrateEnabled() || game.adaptation.isRateChangeBitrateOn();
+    }
+
     void connectionStatusUpdate(final int connectionStatus) {
         game.runOnUiThread(() -> {
             if (!game.connected || game.isFinishing() || game.isDestroyed()) return;
@@ -523,7 +529,7 @@ final class GameConnection {
             if (game.prefConfig.disableWarnings || streamNetworkLost) return;
             if (connectionStatus == MoonBridge.CONN_STATUS_POOR) {
                 game.notificationOverlayView.setText(game.getResources().getString(
-                        game.prefConfig.bitrate > 5000 ? R.string.slow_connection_msg : R.string.poor_connection_msg));
+                        game.prefConfig.bitrate > 5000 && !bitrateIsAutomatic() ? R.string.slow_connection_msg : R.string.poor_connection_msg));
                 game.requestedNotificationOverlayVisibility = View.VISIBLE;
             } else if (connectionStatus == MoonBridge.CONN_STATUS_OKAY) {
                 game.requestedNotificationOverlayVisibility = View.GONE;
