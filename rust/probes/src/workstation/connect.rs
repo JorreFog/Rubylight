@@ -20,10 +20,6 @@ use std::time::{Duration, Instant};
 
 const GENERATION: u64 = 1;
 
-#[cfg(test)]
-#[path = "webauthn_dvc.rs"]
-mod webauthn_dvc;
-
 fn diagnostic(error: ProviderError) -> anyhow::Error {
     match error {
         ProviderError::Failed(reason) => anyhow::anyhow!("{reason}"),

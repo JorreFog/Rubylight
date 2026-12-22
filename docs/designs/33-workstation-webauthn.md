@@ -80,7 +80,7 @@ Follow `docs/designs/32-workstation-mode.md` §4 strictly: snapshot grants → w
 ## 6. Disjoint Implementation Slices & Verification Plan
 
 ### Gate 0 — Live `[MS-RDPEWA]` Child-Session Proof (PASSED on Windows 11 Pro)
-1. Live probe in `rust/probes/src/workstation/` hosted an in-process `IWTSPlugin` on the loopback child session (`MsRdpClient9`) and measured:
+1. A live fixture (`rust/probes/src/workstation/webauthn_dvc.rs` and `.cpp`, last in tag `v8.0.1`; the plugin in `rust/windows/io/src/workstation/webauthn/plugin.rs` took its place) hosted an in-process `IWTSPlugin` on the loopback child session (`MsRdpClient9`) and measured:
    - Actual Windows `[MS-RDPEWA]` DVC name is **`"WebAuthN_Channel"`** (not `"webauthn"`), opened exclusively for the child session with zero WebAuthn prompt or HID access in console session 1.
    - Windows embeds an **`HWND`** inside the `[MS-RDPEWA]` request payload; the host MUST scrub/strip it before serializing `RWWA` records so no `HWND`, PID, username, or host path ever leaves the host.
    - Cancellation matches `webAuthNPara.cancellationId` (distinct from `transactionId`) and cleanly aborts `webauthn.dll` with `0x80090036` (`NTE_USER_CANCELLED`): **2.36 ms** cancel latency and **6.93 ms** channel close latency, with zero hang.
