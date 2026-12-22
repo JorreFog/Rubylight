@@ -30,7 +30,7 @@ use crate::update_net::{Response, Transport, Url};
 pub use nightjar_core::update::net::{api_host, download_host};
 pub use nightjar_policy::update::DesktopAsset as Asset;
 
-mod mac_app;
+pub(crate) mod mac_app;
 
 const PART_PREFIX: &str = ".nightjar-update-";
 /// A leftover younger than this may belong to another running Nightjar.

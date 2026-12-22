@@ -1,6 +1,7 @@
 //! "Start Nightjar when I sign in": the HKCU Run value on Windows, an XDG autostart entry on Linux,
 //! and the Background portal in a Flatpak, whose sandbox has neither the host's autostart folder nor
-//! a command the host could run directly. [`Writer`] keeps tests off the real key and home folder.
+//! a command the host could run directly; a launch agent on a Mac. [`Writer`] keeps tests off the real
+//! key and home folder.
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -11,6 +12,10 @@ use crate::strings::tr;
 /// The app id, as the Flatpak and the `.desktop` file name it.
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const APP_ID: &str = "io.github.ramazankara.nightjar";
+
+/// The Mac app's bundle id (`package-macos.py`), which its launch agent carries too.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+const MAC_ID: &str = "io.github.ramazankara.nightjar.macos";
 
 /// On the command the system starts at sign-in: the network may still be on its way.
 const SIGN_IN_ARG: &str = "--autostart";
@@ -83,7 +88,16 @@ fn linux_exe(
     valid_linux_exe(&chosen).then_some(chosen)
 }
 
-#[cfg(not(any(windows, target_os = "linux")))]
+#[cfg(target_os = "macos")]
+pub fn system(_config_dir: &Path) -> Option<Arc<dyn Writer>> {
+    let exe = std::env::current_exe().ok()?;
+    mac_writer(
+        std::env::var_os("HOME").map(PathBuf::from),
+        &crate::startup::app_bundle_for(&exe)?,
+    )
+}
+
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
 pub fn system(_config_dir: &Path) -> Option<Arc<dyn Writer>> {
     None
 }
@@ -109,10 +123,7 @@ fn within<T: Send + 'static>(
 
 /// What the saved entry is to this copy.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(
-    any(target_os = "macos", target_os = "ios", target_os = "tvos"),
-    allow(dead_code)
-)]
+#[cfg_attr(any(target_os = "ios", target_os = "tvos"), allow(dead_code))]
 enum Saved {
     Off,
     Current,
@@ -123,10 +134,7 @@ enum Saved {
     Others,
 }
 
-#[cfg_attr(
-    any(target_os = "macos", target_os = "ios", target_os = "tvos"),
-    allow(dead_code)
-)]
+#[cfg_attr(any(target_os = "ios", target_os = "tvos"), allow(dead_code))]
 fn compare(saved: Option<&str>, command: &str, program_of: fn(&str) -> Option<String>) -> Saved {
     let Some(saved) = saved else {
         return Saved::Off;
@@ -148,10 +156,7 @@ fn compare(saved: Option<&str>, command: &str, program_of: fn(&str) -> Option<St
 }
 
 /// `is_on`'s answer. A failed refresh leaves the entry on as it was, which the log says.
-#[cfg_attr(
-    any(target_os = "macos", target_os = "ios", target_os = "tvos"),
-    allow(dead_code)
-)]
+#[cfg_attr(any(target_os = "ios", target_os = "tvos"), allow(dead_code))]
 fn settle(saved: Saved, refresh: impl FnOnce() -> Result<(), String>) -> bool {
     match saved {
         Saved::Off | Saved::Others => false,
@@ -316,11 +321,7 @@ struct XdgFile {
 
 impl Writer for XdgFile {
     fn is_on(&self) -> Result<bool, String> {
-        let text = match std::fs::read_to_string(&self.path) {
-            Ok(text) => Some(text),
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
-            Err(e) => return Err(format!("{}: {e}", self.path.display())),
-        };
+        let text = read_entry(&self.path)?;
         let saved = text.as_ref().map(|text| {
             text.lines()
                 .find_map(|l| l.strip_prefix("Exec="))
@@ -331,19 +332,122 @@ impl Writer for XdgFile {
     }
 
     fn set(&self, on: bool) -> Result<(), String> {
-        let failed = |e: std::io::Error| format!("{}: {e}", self.path.display());
-        if on {
-            if let Some(dir) = self.path.parent() {
-                std::fs::create_dir_all(dir).map_err(failed)?;
-            }
-            std::fs::write(&self.path, desktop_entry(&self.exec, &self.try_exec)).map_err(failed)
-        } else {
-            match std::fs::remove_file(&self.path) {
-                Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(failed(e)),
-                _ => Ok(()),
-            }
-        }
+        set_entry(
+            &self.path,
+            on.then(|| desktop_entry(&self.exec, &self.try_exec)),
+        )
     }
+}
+
+/// The entry's text, `None` when there is none.
+#[cfg_attr(not(any(target_os = "linux", target_os = "macos")), allow(dead_code))]
+fn read_entry(path: &Path) -> Result<Option<String>, String> {
+    match std::fs::read_to_string(path) {
+        Ok(text) => Ok(Some(text)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(format!("{}: {e}", path.display())),
+    }
+}
+
+/// Writes the entry, or takes it away without a text.
+#[cfg_attr(not(any(target_os = "linux", target_os = "macos")), allow(dead_code))]
+fn set_entry(path: &Path, text: Option<String>) -> Result<(), String> {
+    let failed = |e: std::io::Error| format!("{}: {e}", path.display());
+    let Some(text) = text else {
+        return match std::fs::remove_file(path) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(failed(e)),
+            _ => Ok(()),
+        };
+    };
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir).map_err(failed)?;
+    }
+    std::fs::write(path, text).map_err(failed)
+}
+
+/// The writer for a Mac's `bundle`: a launch agent of this user. None for a copy that macOS runs
+/// from a hidden, random place (App Translocation, a download nobody moved): it is gone by the next
+/// sign-in.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn mac_writer(home: Option<PathBuf>, bundle: &Path) -> Option<Arc<dyn Writer>> {
+    if crate::self_update::mac_app::translocated(bundle) {
+        return None;
+    }
+    let bundle = bundle.to_str().filter(|p| !p.contains(char::is_control))?;
+    Some(Arc::new(LaunchAgent {
+        path: home?
+            .join("Library/LaunchAgents")
+            .join(format!("{MAC_ID}.plist")),
+        text: agent_plist(bundle),
+    }))
+}
+
+/// `~/Library/LaunchAgents/<bundle id>.plist`, which macOS reads at the next sign-in.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+struct LaunchAgent {
+    path: PathBuf,
+    text: String,
+}
+
+impl Writer for LaunchAgent {
+    fn is_on(&self) -> Result<bool, String> {
+        let saved = read_entry(&self.path)?;
+        let state = compare(saved.as_deref(), &self.text, agent_bundle);
+        Ok(settle(state, || self.set(true)))
+    }
+
+    fn set(&self, on: bool) -> Result<(), String> {
+        set_entry(&self.path, on.then(|| self.text.clone()))
+    }
+}
+
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+const AGENT_OPEN: &str = "<string>/usr/bin/open</string>";
+
+/// Opens `bundle` as the Finder does, so that macOS sees the app with its permissions, and a
+/// Nightjar that is already open only comes to the front.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn agent_plist(bundle: &str) -> String {
+    let bundle = bundle
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;");
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>{MAC_ID}</string>
+    <key>AssociatedBundleIdentifiers</key>
+    <string>{MAC_ID}</string>
+    <key>ProgramArguments</key>
+    <array>
+        {AGENT_OPEN}
+        <string>{bundle}</string>
+        <string>--args</string>
+        <string>{SIGN_IN_ARG}</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+</dict>
+</plist>
+"#
+    )
+}
+
+/// The app an agent of [`agent_plist`] opens.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn agent_bundle(plist: &str) -> Option<String> {
+    let (_, rest) = plist.split_once(AGENT_OPEN)?;
+    let (_, rest) = rest.split_once("<string>")?;
+    let (bundle, _) = rest.split_once("</string>")?;
+    Some(
+        bundle
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .replace("&amp;", "&"),
+    )
 }
 
 /// What the Background portal's answer means. A desktop without autostart answers 0 too, with
@@ -621,6 +725,45 @@ mod tests {
         }));
         assert!(wrote);
         assert!(settle(Saved::Stale, || Err("no".into())));
+    }
+
+    #[test]
+    fn a_macs_launch_agent_opens_this_app_until_it_is_turned_off() {
+        let home = folder("mac");
+        let agent = home.join("Library/LaunchAgents/io.github.ramazankara.nightjar.macos.plist");
+        let app = Path::new("/Applications/Games & <more>/Nightjar.app");
+        let writer = mac_writer(Some(home.clone()), app).unwrap();
+        assert_eq!(writer.is_on(), Ok(false));
+        writer.set(true).unwrap();
+        assert_eq!(writer.is_on(), Ok(true));
+        let text = std::fs::read_to_string(&agent).unwrap();
+        assert!(
+            text.contains("<string>/Applications/Games &amp; &lt;more&gt;/Nightjar.app</string>")
+        );
+        assert!(text.contains("<string>--autostart</string>"));
+        assert_eq!(agent_bundle(&text).as_deref(), app.to_str());
+
+        // An older version's words are brought up to date, another copy's are not touched.
+        let older = text.replace("<string>--autostart</string>", "<string>--old</string>");
+        std::fs::write(&agent, &older).unwrap();
+        assert_eq!(writer.is_on(), Ok(true));
+        assert_eq!(std::fs::read_to_string(&agent).unwrap(), text);
+        let other = mac_writer(Some(home.clone()), Path::new("/Users/u/Nightjar.app")).unwrap();
+        assert_eq!(other.is_on(), Ok(false));
+        assert_eq!(std::fs::read_to_string(&agent).unwrap(), text);
+
+        writer.set(false).unwrap();
+        assert!(!agent.exists());
+        writer.set(false).unwrap();
+        std::fs::remove_dir_all(&home).unwrap();
+    }
+
+    #[test]
+    fn a_mac_copy_that_will_not_be_there_again_is_not_started_at_sign_in() {
+        let translocated =
+            Path::new("/private/var/folders/x/T/AppTranslocation/0A1B/d/Nightjar.app");
+        assert!(mac_writer(Some("/Users/u".into()), translocated).is_none());
+        assert!(mac_writer(None, Path::new("/Applications/Nightjar.app")).is_none());
     }
 
     #[test]

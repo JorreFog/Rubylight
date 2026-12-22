@@ -99,7 +99,7 @@ fn bundle_of(exe: &Path) -> Option<&Path> {
 
 /// Gatekeeper runs a downloaded app that was never moved by hand from a read-only copy at a random
 /// path: that path is not where the app is.
-fn translocated(bundle: &Path) -> bool {
+pub(crate) fn translocated(bundle: &Path) -> bool {
     bundle
         .components()
         .any(|part| part.as_os_str() == "AppTranslocation")
