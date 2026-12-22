@@ -977,6 +977,39 @@ pub fn force_vsync<'a>(
 }
 
 #[cfg(test)]
+mod launch_failure_text_tests {
+    use super::*;
+
+    /// Nightjar compares these word for word (`nightjar_policy::continue_here::resume_refusal`,
+    /// `recovery::host_still_closing`), older versions included, so no help text may join them.
+    #[test]
+    fn the_refusals_clients_compare_stay_word_for_word() {
+        for text in [
+            NOTHING_TO_RESUME,
+            RESUME_GAME_CHANGED,
+            WEBRTC_HELD_BY_OTHER,
+            STILL_CLOSING,
+        ] {
+            assert_eq!(launch_failure_text(&anyhow::anyhow!(text)), text);
+            assert_eq!(launch_failure_text(&LaunchFailure(503, text).into()), text);
+        }
+        assert_eq!(
+            NOTHING_TO_RESUME,
+            "no application or remote monitor to resume"
+        );
+        assert_eq!(RESUME_GAME_CHANGED, "The game running on this PC changed");
+        assert_eq!(
+            WEBRTC_HELD_BY_OTHER,
+            "Another device is streaming over WebRTC"
+        );
+        assert_eq!(
+            STILL_CLOSING,
+            "The previous stream is still closing. Try again in a few seconds."
+        );
+    }
+}
+
+#[cfg(test)]
 mod launch_mode_rate_tests {
     use super::parse_launch_mode_rate;
     use butterpollo_media_policy::framegen::Rate;
