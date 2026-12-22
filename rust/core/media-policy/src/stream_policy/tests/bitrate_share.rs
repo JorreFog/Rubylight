@@ -201,11 +201,11 @@ fn a_jump_to_the_stream_rate_gets_two_raised_pictures_at_most() {
         let extra: f64 = jump.clone().map(|picture| picture.1 - 1.).sum();
         assert!(extra <= 2., "{slow} on {stream_fps}: {extra}");
         assert!(jump.clone().skip(12).all(|picture| picture.1 == 1.));
-        // Back at the lower rate the whole bitrate returns.
-        assert!(
-            used(stream_fps, &sent, 15_000.) > 0.79,
-            "{slow} on {stream_fps}"
-        );
+        // Back at the lower rate the whole bitrate returns, or as much of it as
+        // pictures of twice the size take.
+        let most = (2. * slow / fast).min(1.);
+        let used = used(stream_fps, &sent, 15_000.);
+        assert!(used > most * 0.9, "{slow} on {stream_fps}: {used}");
     }
 }
 
@@ -294,4 +294,75 @@ fn a_link_with_less_room_and_a_repair_end_a_raise_at_once() {
     share.end(at(42));
     share.sent(at(42));
     assert_eq!(share.new_picture(at(43), recent, KBPS, ROOM), KBPS);
+}
+
+/// The wire rate a stream of `kbps` needs with 20% FEC, and the bitrate a
+/// picture may take at `pace` (0 for Wi-Fi's own).
+fn paced(kbps: u32, fps: u32, pace: u64) -> (u64, u64, u32) {
+    use crate::network_pacing::{raised_kbps, rate_bps, video_wire_rate_bps};
+    let packetizer = crate::packet::VideoPacketizer {
+        sequence: 0,
+        iv_counter: 0,
+        frame: 1,
+        packet_size: 1392,
+        fec_percent: 20,
+        min_fec: 2,
+        key: Some([0; 16]),
+    };
+    let period = Duration::from_secs(1) / fps;
+    let needed = video_wire_rate_bps(&packetizer, kbps, period, false);
+    let pace = if pace == 0 {
+        rate_bps(0, kbps, 0, true, needed)
+    } else {
+        pace
+    };
+    (needed, pace, raised_kbps(kbps, needed, pace, period))
+}
+
+#[test]
+fn a_raise_costs_a_paced_link_a_millisecond_and_a_half_at_most() {
+    const WIRED: u64 = 800_000_000;
+    for (fps, pace, factor) in [
+        (60, WIRED, 2.),
+        (120, WIRED, 2.),
+        (60, 0, 1.125),
+        (120, 0, 1.375),
+    ] {
+        let kbps = 40_000;
+        let (needed, pace, most) = paced(kbps, fps, pace);
+        // The same game: half the stream's rate.
+        let sent = run(fps, &steady(f64::from(fps) / 2., 5000.), kbps, most);
+        bounded(fps, &sent);
+        let highest = sent.iter().map(|picture| picture.1).fold(1., f64::max);
+        assert_eq!(highest, factor, "{fps} fps at {pace}");
+        assert_eq!(sent[sent.len() - 1].1, factor);
+        let share = needed as f64 / f64::from(fps) / pace as f64 * 1000.;
+        assert!((highest - 1.) * share <= 1.5, "{fps} fps at {pace}");
+    }
+}
+
+#[test]
+fn a_pace_that_drops_lowers_a_raise_with_the_next_picture() {
+    for fps in [60, 120] {
+        let kbps = 40_000;
+        let interval = Duration::from_secs(2) / fps;
+        let mut share = BitrateShare::new(Duration::from_secs(1) / fps);
+        let mut now = Instant::now();
+        let mut picture = |pace| {
+            now += interval;
+            let given = share.new_picture(now, Some(interval), kbps, paced(kbps, fps, pace).2);
+            share.sent(now);
+            f64::from(given) / f64::from(kbps)
+        };
+        for _ in 0..fps {
+            picture(800_000_000);
+        }
+        assert_eq!(picture(800_000_000), 2.);
+        // The sender goes down to Wi-Fi's pace, then to just above the stream's demand.
+        assert_eq!(picture(0), if fps == 60 { 1.125 } else { 1.375 });
+        let slowest = paced(kbps, fps, 0).0 * 21 / 20;
+        assert_eq!(picture(slowest), if fps == 60 { 1. } else { 1.125 });
+        // A pace that comes back raises nothing before a second has passed.
+        assert!(picture(800_000_000) < 1.2);
+    }
 }

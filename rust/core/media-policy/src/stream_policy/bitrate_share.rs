@@ -22,12 +22,10 @@ use std::time::{Duration, Instant};
 /// three more, one of which a stream at its full rate takes as well (a stretch
 /// can start and end with a picture).
 ///
-/// A raised picture takes longer to send where the sender paces to the
-/// bitrate. At Wi-Fi's three times the bitrate, with 20% FEC and headers, one
-/// share takes about 0.42 periods: raised to twice, 30 fps on a 60 fps stream
-/// arrives 7 ms later, 60 on 120 3.5 ms. That is what a stream at the game's
-/// own rate and the same bitrate takes. The caller's `most` keeps every raised
-/// picture within one period at the pace.
+/// A bigger picture takes longer to send. The caller's `most` keeps that within
+/// [`crate::network_pacing::RAISE_DELAY`] at the pace in force, so a paced link
+/// gets a smaller raise: at Wi-Fi's three times the bitrate, with 20% FEC and
+/// headers, 1.125 at 60 fps and 1.375 at 120.
 #[derive(Clone, Debug)]
 pub struct BitrateShare {
     period: Duration,

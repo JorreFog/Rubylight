@@ -468,6 +468,75 @@ fn the_wireless_hint_sets_the_route_pace_only_when_no_controller_owns_the_stream
     assert!(!pyrowave.client_wireless_sets_route_pacing());
 }
 
+/// A game below the stream's rate gets bigger pictures only as far as the pace
+/// the sender really uses sends them within `RAISE_DELAY`.
+#[test]
+fn bigger_pictures_follow_the_pace_the_sender_uses() {
+    let fixture = crate::state::test_support::Fixture::new();
+    let mut packetizer = VideoPacketizer {
+        sequence: 0,
+        iv_counter: 0,
+        frame: 1,
+        packet_size: 1392,
+        fec_percent: 20,
+        min_fec: 2,
+        key: Some([0; 16]),
+    };
+    let period = Duration::from_secs_f64(1. / 60.);
+    let peer = "192.0.2.9:12345".parse().unwrap();
+    let route = Link {
+        bps: 1_000_000_000,
+        wireless: false,
+        ..Default::default()
+    };
+    let mut raised = |session: &Session, config: &Config| {
+        packetizer.fec_percent = session.fec_percent();
+        let sent = pace(session, config, &packetizer, period, peer, route);
+        // The encoder's packetizer has the parity of recovery pictures.
+        packetizer.fec_percent = 80;
+        let kbps = raised_kbps(
+            session,
+            PacingConfig::from_config(config, false),
+            &packetizer,
+            40_000,
+            period,
+            peer,
+            route,
+        );
+        let expected = network_pacing::raised_kbps(40_000, sent.needed, sent.bps, period);
+        assert_eq!(kbps, expected, "at {} bps", sent.bps);
+        kbps
+    };
+    let plain = "wireless_adaptive_pacing=false";
+    let (wired, config, _) = wireless_hint_stream(&fixture, plain, 1, false);
+    assert!(raised(&wired, &config) >= 80_000);
+    let (wifi, config, _) = wireless_hint_stream(&fixture, plain, 1, true);
+    let on_wifi = raised(&wifi, &config);
+    assert!((45_000..52_000).contains(&on_wifi), "{on_wifi}");
+    // The controller of a Wi-Fi client starts at a slower pace yet.
+    let (adaptive, config, _) = wireless_hint_stream(&fixture, "", 1, true);
+    assert!(raised(&adaptive, &config) < on_wifi);
+    // A rate the user set, on a wired link too.
+    let (manual, config, _) =
+        wireless_hint_stream(&fixture, "pacing_max_bitrate_kbps=60000", 1, false);
+    assert!(raised(&manual, &config) < on_wifi);
+    // A client with a small receive buffer.
+    let small = Session::new(
+        fixture.launch(fixture.client(0), Role::Stream),
+        butterpollo_media_policy::rtsp::Negotiated {
+            codec: 1,
+            client_recv_buf_kib: 256,
+            ..Default::default()
+        },
+    );
+    small
+        .bitrate
+        .store(40_000, std::sync::atomic::Ordering::Release);
+    let config = Config::parse(plain).unwrap();
+    small.configure_keyframe_loss(configure(&small, &config));
+    assert!(raised(&small, &config) < on_wifi);
+}
+
 #[test]
 fn the_first_picture_and_live_loss_use_the_same_pace_as_sending() {
     let fixture = crate::state::test_support::Fixture::new();

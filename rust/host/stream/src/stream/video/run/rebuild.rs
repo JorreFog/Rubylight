@@ -579,7 +579,8 @@ pub(super) fn resolve_frame_cap(
 
 /// Computes and sets the recovery frame cap and scene-cut limit on `active` for non-PyroWave
 /// streams, updating `frame_checks` with the route lookup cost. Returns the bitrate, in Kbps,
-/// up to which ordinary frames keep to the cap and to the size that has its full parity.
+/// up to which ordinary frames keep to the cap, to the size that has its full parity and to
+/// the time one more bit may cost (`raised_kbps`).
 #[allow(clippy::too_many_arguments)]
 pub(super) fn apply_frame_cap(
     s: &Session,
@@ -695,7 +696,16 @@ pub(super) fn apply_frame_cap(
     } else {
         cap.min(fec_whole.1 as u64)
     };
-    butterpollo_media_policy::network_pacing::two_frame_kbps(whole, period)
+    let quick = crate::video_send::recovery::raised_kbps(
+        s,
+        pacing_config,
+        recovery_packetizer,
+        bitrate,
+        period,
+        peer,
+        encode_route,
+    );
+    butterpollo_media_policy::network_pacing::two_frame_kbps(whole, period).min(quick)
 }
 
 #[cfg(test)]

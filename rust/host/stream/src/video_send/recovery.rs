@@ -310,6 +310,27 @@ pub(crate) fn preview_pace_with(
     )
 }
 
+/// The bitrate up to which an ordinary picture takes at most
+/// [`network_pacing::RAISE_DELAY`] longer to send than one at `bitrate`, at the
+/// pace the sender gives it now: a manual or adapted one, one after loss or for
+/// a small receive buffer included.
+pub(crate) fn raised_kbps(
+    session: &Session,
+    pacing: PacingConfig,
+    packetizer: &VideoPacketizer,
+    bitrate: u32,
+    period: Duration,
+    peer: SocketAddr,
+    route: Link,
+) -> u32 {
+    let mut ordinary = packetizer.clone();
+    ordinary.fec_percent = session.fec_percent();
+    let pace = preview_pace_with(session, pacing, &ordinary, period, peer, route);
+    // `needed` is for the session's bitrate, which a client's own FEC share
+    // keeps above the encoder's: the longer time of the two.
+    network_pacing::raised_kbps(bitrate, pace.needed, pace.bps, period)
+}
+
 #[cfg(test)]
 pub(crate) fn preview_pace(
     session: &Session,

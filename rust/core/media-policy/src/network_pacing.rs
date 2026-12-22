@@ -879,6 +879,20 @@ pub fn two_frame_kbps(bytes: u64, period: Duration) -> u32 {
     (bytes as f64 / (250. * period.as_secs_f64().max(1e-6))) as u32
 }
 
+/// How much longer than an ordinary picture one may take to send that gets more
+/// than the stream's bits ([`crate::stream_policy::BitrateShare`]). Sharper
+/// pictures are no reason for a default that adds noticeable delay.
+pub const RAISE_DELAY: Duration = Duration::from_micros(1500);
+
+/// The bitrate at which a picture takes [`RAISE_DELAY`] longer to send at
+/// `pace_bps` than one at `bitrate_kbps`, whose stream needs `needed_bps` on
+/// the wire with FEC and headers.
+pub fn raised_kbps(bitrate_kbps: u32, needed_bps: u64, pace_bps: u64, period: Duration) -> u32 {
+    let picture = needed_bps.max(1) as f64 * period.as_secs_f64().max(1e-6);
+    let more = pace_bps as f64 * RAISE_DELAY.as_secs_f64();
+    (f64::from(bitrate_kbps) * (1. + more / picture)) as u32
+}
+
 /// The send buffer every video socket starts with (Vibepollo's 1 MiB), and
 /// the least [`paced_send_buffer`] gives.
 pub const SEND_BUFFER_FLOOR: usize = 1 << 20;
