@@ -156,13 +156,18 @@ fn a_pc_that_comes_on_behind_the_failure_starts_nothing() {
     }
 }
 
-/// Retry after a wake that timed out still leads into the game. OK does not.
+/// Retry after a wake that timed out, or that ended before it was on screen, still leads into the
+/// game. OK does not.
 #[test]
 fn retry_after_a_failed_wake_still_starts_the_game() {
-    for retry in [true, false] {
+    for (retry, at_once) in [(true, false), (false, false), (true, true), (false, true)] {
         let (mut f, pc) = asleep(false);
-        wake(&mut f, pc);
-        f.waking = None;
+        if at_once {
+            f.press(Key::Enter);
+        } else {
+            wake(&mut f, pc);
+            f.waking = None;
+        }
         f.l.ask(Dialog::WakeFailed {
             host: pc,
             title: "The PC did not wake up".into(),
@@ -183,7 +188,7 @@ fn retry_after_a_failed_wake_still_starts_the_game() {
         f.hosts.list[0].info = Some(answer(true, 0));
         f.hosts.list[0].apps = listed("Game 00", 1000);
         let started: usize = (0..4).map(|_| launches(&f.frame(Vec::new()))).sum();
-        assert_eq!(started, usize::from(retry));
+        assert_eq!(started, usize::from(retry), "at once {at_once}");
     }
 }
 

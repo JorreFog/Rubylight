@@ -3030,3 +3030,5 @@
 ["Your mouse and keyboard control the PC. {} frees them.", "Fareniz ve klavyeniz bilgisayarı kontrol ediyor. {} onları serbest bırakır."]
 ["Your mouse and keyboard are free. Click the stream to control the PC again.", "Fareniz ve klavyeniz serbest. Bilgisayarı yeniden kontrol etmek için yayına tıklayın."]
 ["Free or capture the mouse", "Fareyi serbest bırakma veya yakalama"]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Leave the PC on before you go, or ask someone at home to turn it on.", "Bu cihaz {} ile aynı ağda değil ve uyandırma sinyali dışarıdan genellikle oraya ulaşmaz. Çıkmadan önce bilgisayarı açık bırakın veya evdeki birinden açmasını isteyin."]
+["Retry sends the signal anyway. That can work if your router passes it on.", "“Yeniden dene” sinyali yine de gönderir. Yönlendiriciniz iletirse işe yarayabilir."]

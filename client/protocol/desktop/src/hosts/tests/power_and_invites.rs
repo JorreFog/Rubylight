@@ -1313,6 +1313,60 @@ fn away_wake_keys_follow_native_offerings_unpair_and_remove() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The network of a device at `address`.
+fn subnet(address: [u8; 4]) -> Vec<crate::hosts::wake_relay::Subnet> {
+    vec![crate::hosts::wake_relay::Subnet {
+        address: u32::from(std::net::Ipv4Addr::from(address)),
+        prefix: 24,
+    }]
+}
+
+/// From another network the signal rarely reaches the PC: the player hears that at once, with what
+/// works, instead of after a minute. Retry still sends it, as a routed home network needs.
+#[test]
+fn a_wake_from_another_network_says_what_works_before_it_sends_anything() {
+    let mut rec = paired_record("uid-away");
+    rec.mac = Some("02:00:00:00:00:01".into());
+    rec.address = "192.168.178.20".into();
+    let mut hosts = Hosts::without_discovery(vec![rec], Arc::new(|| {}));
+    let id = hosts.list[0].id;
+    hosts.list[0].reach = Reach::Offline;
+    let hotel = subnet([10, 20, 30, 5]);
+    let away = |start: WakeStart| match start {
+        WakeStart::Away { body } => Some(body),
+        _ => None,
+    };
+
+    let body = away(hosts.start_wake_on(id, 1, &hotel)).expect("told first");
+    assert!(body.contains("isn’t on the network of"), "{body}");
+    assert!(body.contains("Retry"), "{body}");
+    assert!(matches!(hosts.start_wake_on(id, 2, &hotel), WakeStart::Lan));
+
+    // With a streaming app that has the relay, the words lead to it.
+    hosts.wake_anyway = None;
+    hosts.wake_relay_keys.apply(
+        "uid-away",
+        crate::hosts::wake_relay::WakeRelaySync::Offered(None),
+    );
+    let body = away(hosts.start_wake_on(id, 3, &hotel)).expect("told first");
+    assert!(body.contains("Remote wake relay"), "{body}");
+
+    // Nobody presses Retry on an automatic start.
+    hosts.wake_anyway = None;
+    hosts.wake_from_anywhere(id);
+    assert!(matches!(hosts.start_wake_on(id, 4, &hotel), WakeStart::Lan));
+
+    // At home, without a network, and where the player's router forwards it: sent at once.
+    hosts.wake_anyway = None;
+    for own in [subnet([192, 168, 178, 37]), Vec::new()] {
+        assert!(matches!(hosts.start_wake_on(id, 5, &own), WakeStart::Lan));
+    }
+    hosts.list[0].record.manual = true;
+    hosts.list[0].record.address = "home.example.org".into();
+    hosts.list[0].record.other_addresses = vec!["192.168.178.20".into()];
+    assert!(matches!(hosts.start_wake_on(id, 6, &hotel), WakeStart::Lan));
+}
+
 #[test]
 fn wake_on_lan_disabled_globally_or_per_pc_blocks_start_wake_and_wake() {
     let mut rec = paired_record("uid-wol-gate");
@@ -1334,7 +1388,8 @@ fn wake_on_lan_disabled_globally_or_per_pc_blocks_start_wake_and_wake() {
     hosts.list[0].reach = Reach::Offline;
 
     // Default (global true, no per-PC override): start_wake proceeds.
-    assert!(matches!(hosts.start_wake(id, 1), WakeStart::Lan));
+    let home = subnet([192, 168, 178, 37]);
+    assert!(matches!(hosts.start_wake_on(id, 1, &home), WakeStart::Lan));
 
     // Global wake_on_lan = false blocks start_wake, away-wake fallback, and direct wake().
     hosts.set_wake_on_lan(false);
@@ -1356,7 +1411,7 @@ fn wake_on_lan_disabled_globally_or_per_pc_blocks_start_wake_and_wake() {
     };
     enable_pc.capture(&s_on, &["wake_on_lan"]);
     hosts.list[0].record.settings = Some(enable_pc);
-    assert!(matches!(hosts.start_wake(id, 3), WakeStart::Lan));
+    assert!(matches!(hosts.start_wake_on(id, 3, &home), WakeStart::Lan));
 
     // Per-PC override `wake_on_lan: false` blocks waking this PC even when global is true.
     hosts.set_wake_on_lan(true);

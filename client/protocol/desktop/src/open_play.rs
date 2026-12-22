@@ -882,6 +882,7 @@ impl crate::App {
             }
             Step::Wake => {
                 self.close_countdown();
+                self.hosts.wake_from_anywhere(host);
                 self.command(Command::Wake(host));
             }
             Step::LoadApps => self.hosts.load_apps(host),

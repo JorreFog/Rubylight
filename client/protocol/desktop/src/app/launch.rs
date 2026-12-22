@@ -281,7 +281,10 @@ impl App {
             cli::Step::Wait => {}
             cli::Step::OpenApps(id) => self.command(Command::OpenApps(id)),
             cli::Step::LoadApps(id) => self.hosts.load_apps(id),
-            cli::Step::Wake(id) => self.command(Command::Wake(id)),
+            cli::Step::Wake(id) => {
+                self.hosts.wake_from_anywhere(id);
+                self.command(Command::Wake(id));
+            }
             cli::Step::Launch(host, app, resume) => {
                 let kind = if cli.launch.join == Some(app) {
                     LaunchKind::JoinRunning

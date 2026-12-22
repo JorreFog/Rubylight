@@ -222,11 +222,18 @@ pub enum WakeStart {
     Relay { initial_status: String },
     /// Host offers away wake relay, but has no enrolled relay for this device.
     NoRelay { name: String },
+    /// This device is on another network, where a wake signal rarely gets out to the PC, and
+    /// nothing was sent: `body` says what works. The next start within [`WAKE_ANYWAY`] sends it.
+    Away { body: String },
     /// Wake-on-LAN is turned off globally or for this PC.
     Disabled,
     /// Host is no longer listed.
     Missing,
 }
+
+/// How long after the words of [`WakeStart::Away`], or after a signal sent in spite of them, another
+/// start counts as "send it anyway".
+const WAKE_ANYWAY: std::time::Duration = std::time::Duration::from_secs(180);
 
 impl Hosts {
     /// Whether Wake-on-LAN is allowed for `record`, honoring per-PC `wake_on_lan` overrides on top
@@ -239,7 +246,25 @@ impl Hosts {
         record.settings(&base).wake_on_lan
     }
 
+    /// Lets the next start for PC `id` send its signal from another network without the words
+    /// first: an automatic start has nobody to press Retry, and a routed home network looks like
+    /// another one.
+    pub fn wake_from_anywhere(&mut self, id: u64) {
+        self.wake_anyway = Some((id, Instant::now()));
+    }
+
     pub fn start_wake(&mut self, id: u64, run: u64) -> WakeStart {
+        self.start_wake_on(id, run, &super::wake_relay::own_subnets())
+    }
+
+    /// [`Self::start_wake`] for a device on the subnets `own`.
+    pub(super) fn start_wake_on(
+        &mut self,
+        id: u64,
+        run: u64,
+        own: &[super::wake_relay::Subnet],
+    ) -> WakeStart {
+        use super::wake_relay::{self, WakePath};
         let Some(host) = self.get(id) else {
             return WakeStart::Missing;
         };
@@ -247,17 +272,37 @@ impl Hosts {
             return WakeStart::Disabled;
         }
         let offline = host.reach != Reach::Online;
-        let on_network = super::wake_relay::on_pc_network(&host.record);
+        let on_network = wake_relay::on_pc_network_in(
+            own,
+            &wake_relay::pc_local_addresses(&host.record),
+            &host.record.wake_broadcasts,
+        );
         let kept = self.wake_relay_keys.get(&host.record.unique_id);
-        match super::wake_relay::choose_wake_path(offline, on_network, kept.as_ref()) {
-            super::wake_relay::WakePath::Lan => WakeStart::Lan,
-            // A routed LAN or a missing subnet hint can look like an away network.
+        let path = wake_relay::choose_wake_path(offline, on_network, kept.as_ref());
+        if offline
+            && host.record.can_wake()
+            && matches!(path, WakePath::Lan | WakePath::NoRelay)
+            && !super::away::wake_arrives(&host.record, own)
+        {
+            // A routed LAN looks like another network too, so the player can still have it sent.
+            let now = Instant::now();
+            let anyway = self.wake_anyway.is_some_and(|(pc, at)| {
+                pc == id && now.saturating_duration_since(at) < WAKE_ANYWAY
+            });
+            let body = (!anyway)
+                .then(|| wake_relay::away_message(host.display_name(), path == WakePath::NoRelay));
+            self.wake_anyway = Some((id, now));
+            return body.map_or(WakeStart::Lan, |body| WakeStart::Away { body });
+        }
+        match path {
+            WakePath::Lan => WakeStart::Lan,
+            // A missing subnet hint can look like an away network.
             // As on Android, try the magic packets and show the relay hint on timeout.
-            super::wake_relay::WakePath::NoRelay if host.record.can_wake() => WakeStart::Lan,
-            super::wake_relay::WakePath::NoRelay => WakeStart::NoRelay {
+            WakePath::NoRelay if host.record.can_wake() => WakeStart::Lan,
+            WakePath::NoRelay => WakeStart::NoRelay {
                 name: host.display_name().to_owned(),
             },
-            super::wake_relay::WakePath::Relay(bundle) => {
+            WakePath::Relay(bundle) => {
                 if host.record.can_wake() {
                     let record = host.record.clone();
                     let _ = std::thread::Builder::new()

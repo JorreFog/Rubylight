@@ -3030,3 +3030,5 @@
 ["Your mouse and keyboard control the PC. {} frees them.", "滑鼠和鍵盤正在控制電腦。{} 釋放它們。"]
 ["Your mouse and keyboard are free. Click the stream to control the PC again.", "滑鼠和鍵盤已釋放。按一下串流畫面即可再次控制電腦。"]
 ["Free or capture the mouse", "釋放或擷取滑鼠"]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Leave the PC on before you go, or ask someone at home to turn it on.", "此裝置不在 {} 的網路中，從外面傳送的喚醒訊號通常到不了那裡。請在出門前讓電腦保持開機，或請家裡的人開啟它。"]
+["Retry sends the signal anyway. That can work if your router passes it on.", "「重試」仍會傳送訊號。如果你的路由器會轉送，就可能成功。"]

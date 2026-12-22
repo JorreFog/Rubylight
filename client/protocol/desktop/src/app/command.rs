@@ -296,6 +296,15 @@ impl App {
                                 hosts::wake_relay::no_relay_message(&name),
                             );
                         }
+                        hosts::WakeStart::Away { body } => {
+                            self.waking.end();
+                            self.away_wake.clear();
+                            self.launcher.ask(Dialog::WakeFailed {
+                                host,
+                                title: tr("Could not wake the PC").to_owned(),
+                                body,
+                            });
+                        }
                         hosts::WakeStart::Disabled => {
                             self.waking.end();
                             self.away_wake.clear();

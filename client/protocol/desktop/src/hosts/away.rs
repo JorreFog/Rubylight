@@ -28,15 +28,22 @@ pub(super) fn readiness(record: &HostRecord, info: Option<&ServerInfo>) -> Optio
     away::readiness(has_own_way(record), setup(record, info))
 }
 
+/// The address the player typed for the PC, if any.
+fn typed(record: &HostRecord) -> Option<&str> {
+    let typed = record.manual_endpoint.as_ref().map(|e| e.address.as_str());
+    typed.or(record.manual.then_some(record.address.as_str()))
+}
+
 fn has_own_way(record: &HostRecord) -> bool {
     if let Some(chosen) = &record.pinned_address {
         return away::has_own_way(Some(chosen), &[]);
     }
-    let typed = record.manual_endpoint.as_ref().map(|e| e.address.as_str());
-    away::has_own_way(
-        typed.or(record.manual.then_some(record.address.as_str())),
-        &record.other_addresses,
-    )
+    away::has_own_way(typed(record), &record.other_addresses)
+}
+
+/// Whether a wake signal from a device on the subnets `own` usually finds the PC.
+pub(super) fn wake_arrives(record: &HostRecord, own: &[Subnet]) -> bool {
+    away::wake_arrives(is_away(record, own), typed(record))
 }
 
 /// Whether a device on the subnets `own` is on another network than the PC's home network. False

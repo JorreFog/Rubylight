@@ -115,12 +115,20 @@ pub fn advice(away: bool, own_way: bool, setup: Setup, failure: PathFailure) -> 
 /// public or a public name, or a VPN address among the PC's `others`. Addresses the app found
 /// out itself (the router's public one, global IPv6) say nothing of that.
 pub fn has_own_way(typed: Option<&str>, others: &[String]) -> bool {
-    let vpn = |address: &str| {
-        address.parse::<IpAddr>().is_ok_and(is_overlay_ip)
-            || address.trim_end_matches('.').ends_with(".ts.net")
-    };
-    typed.is_some_and(|address| vpn(address) || is_wan_address(address))
-        || others.iter().any(|address| vpn(address))
+    typed.is_some_and(|address| is_vpn(address) || is_wan_address(address))
+        || others.iter().any(|address| is_vpn(address))
+}
+
+fn is_vpn(address: &str) -> bool {
+    address.parse::<IpAddr>().is_ok_and(is_overlay_ip)
+        || address.trim_end_matches('.').ends_with(".ts.net")
+}
+
+/// Whether a wake signal sent from here usually finds the PC. It goes to the PC's own network; from
+/// another one only the router can let it in, at a public address or name the player typed. A VPN
+/// on the PC sleeps with it.
+pub fn wake_arrives(away: bool, typed: Option<&str>) -> bool {
+    !away || typed.is_some_and(|address| is_wan_address(address) && !is_vpn(address))
 }
 
 #[cfg(test)]
@@ -232,6 +240,23 @@ mod tests {
         );
         // Not tried yet: the next poll says more.
         assert_eq!(of(false, ready, PathFailure::Unknown), None);
+    }
+
+    #[test]
+    fn a_wake_signal_leaves_the_network_only_for_a_router_that_lets_it_in() {
+        assert!(wake_arrives(false, None));
+        assert!(wake_arrives(false, Some("192.168.1.20")));
+        assert!(wake_arrives(true, Some("home.example.org")));
+        assert!(wake_arrives(true, Some("9.9.9.9")));
+        // The PC's own VPN client sleeps with the PC.
+        for typed in [
+            None,
+            Some("192.168.1.20"),
+            Some("100.101.102.103"),
+            Some("pc.tail1234.ts.net"),
+        ] {
+            assert!(!wake_arrives(true, typed), "{typed:?}");
+        }
     }
 
     #[test]

@@ -1,6 +1,6 @@
 //! Away wake relay for desktop Nightjar (`docs/designs/15-away-wake-relay.md`): per-host
 //! away wake bundles (`wake-relay-keys.json`, owner-only and redacted from logs), local subnet
-//! detection (`on_pc_network`), and the `rubylight-traverse` requester runner when a PC is offline
+//! detection (`on_pc_network_in`), and the `rubylight-traverse` requester runner when a PC is offline
 //! away from home.
 
 use std::collections::BTreeMap;
@@ -297,15 +297,6 @@ pub fn on_pc_network_in(own: &[Subnet], addresses: &[String], broadcasts: &[Stri
     false
 }
 
-/// Whether this device appears to be on the PC's local network right now.
-pub fn on_pc_network(record: &HostRecord) -> bool {
-    on_pc_network_in(
-        &own_subnets(),
-        &pc_local_addresses(record),
-        &record.wake_broadcasts,
-    )
-}
-
 /// Wake path chosen for a PC when the user selects Wake.
 #[derive(Clone, PartialEq, Eq)]
 pub enum WakePath {
@@ -407,6 +398,23 @@ pub fn no_relay_message(pc: &str) -> String {
     trf(
         "{} can’t be woken from outside your home network yet. To wake it from away, open Nightjar on an always-on computer at home and turn on “Remote wake relay” in Settings › Streaming.",
         &[&pc],
+    )
+}
+
+/// Waking `pc` from another network without a relay: what works. `offered`: its streaming app has
+/// the relay, and none is set up.
+pub fn away_message(pc: &str, offered: bool) -> String {
+    let works = if offered {
+        no_relay_message(pc)
+    } else {
+        trf(
+            "This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Leave the PC on before you go, or ask someone at home to turn it on.",
+            &[&pc],
+        )
+    };
+    format!(
+        "{works}\n\n{}",
+        tr("Retry sends the signal anyway. That can work if your router passes it on.")
     )
 }
 

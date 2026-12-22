@@ -3030,3 +3030,5 @@
 ["Your mouse and keyboard control the PC. {} frees them.", "Chuột và bàn phím đang điều khiển PC. {} để thả chúng."]
 ["Your mouse and keyboard are free. Click the stream to control the PC again.", "Chuột và bàn phím đã được thả. Nhấp vào luồng để điều khiển lại PC."]
 ["Free or capture the mouse", "Thả hoặc giữ chuột"]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Leave the PC on before you go, or ask someone at home to turn it on.", "Thiết bị này không ở trong mạng của {} và tín hiệu đánh thức từ bên ngoài thường không tới được đó. Hãy để PC bật trước khi đi hoặc nhờ ai đó ở nhà bật lên."]
+["Retry sends the signal anyway. That can work if your router passes it on.", "“Thử lại” vẫn gửi tín hiệu. Cách này có thể được nếu bộ định tuyến chuyển tiếp nó."]

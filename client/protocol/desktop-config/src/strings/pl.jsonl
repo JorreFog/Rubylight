@@ -3030,3 +3030,5 @@
 ["Your mouse and keyboard control the PC. {} frees them.", "Mysz i klawiatura sterują komputerem. {} je zwalnia."]
 ["Your mouse and keyboard are free. Click the stream to control the PC again.", "Mysz i klawiatura są wolne. Kliknij transmisję, aby znowu sterować komputerem."]
 ["Free or capture the mouse", "Zwalnianie lub przechwytywanie myszy"]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Leave the PC on before you go, or ask someone at home to turn it on.", "To urządzenie nie jest w sieci komputera {}, a sygnał wybudzenia z zewnątrz zwykle tam nie dociera. Zostaw komputer włączony przed wyjściem albo poproś kogoś w domu o jego włączenie."]
+["Retry sends the signal anyway. That can work if your router passes it on.", "„Ponów” mimo to wyśle sygnał. Może się udać, jeśli router go przekazuje."]

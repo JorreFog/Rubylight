@@ -199,6 +199,8 @@ pub struct Hosts {
     wake_on_lan: bool,
     /// Active away-wake request cancel flag (`(host_id, run, cancel)`).
     wake_cancel: Option<(u64, u64, Arc<std::sync::atomic::AtomicBool>)>,
+    /// The PC whose next wake is sent from another network without asking, and since when.
+    wake_anyway: Option<(u64, Instant)>,
     /// Optional test override for `run_away_wake` so unit tests never bind `0.0.0.0:0` or send live STUN/DHT packets.
     #[cfg(test)]
     away_wake_runner: Option<AwayWakeRunner>,
@@ -363,6 +365,7 @@ impl Hosts {
             wake_relay_keys: wake_relay::KeysStore::default(),
             wake_on_lan: true,
             wake_cancel: None,
+            wake_anyway: None,
             #[cfg(test)]
             away_wake_runner: None,
             #[cfg(feature = "demo-library")]
