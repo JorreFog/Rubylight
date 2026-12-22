@@ -638,6 +638,36 @@ fn foundation_fec_control_is_picked_from_the_host() {
     plain(outcome);
 }
 
+/// Sunshine's builds since December 2026: a new feature flag (0x04, controller models), and MPEG-2
+/// and H.263+ offered with two of PyroWave's codec bits. The answer is written after its
+/// `cmd_describe`, which ends lines with a bare line feed except for the codecs.
+#[test]
+fn a_sunshine_with_mpeg2_and_h263_streams_the_usual_codecs() {
+    const SUNSHINE: &str = "a=x-ss-general.featureFlags:7\na=x-ss-general.encryptionSupported:7\n\
+        a=x-ss-general.encryptionRequested:1\na=x-nv-video[0].refPicInvalidation:1\n\
+        sprop-parameter-sets=AAAAAU\r\na=rtpmap:98 AV1/90000\r\na=rtpmap:98 MPV/90000\r\n\
+        a=rtpmap:98 H263-1998/90000\r\na=fmtp:97 surround-params=21101\n\
+        a=fmtp:97 surround-params=642012453\na=fmtp:97 surround-params=660012345\n";
+    let mut p = params(None);
+    p.config.encryption_flags = 0;
+    p.config.supported_video_formats |= VIDEO_FORMAT_MASK_AV1 | VIDEO_FORMAT_MASK_PYROWAVE;
+    // The raw bits, as if nobody had masked them: the answer alone rules PyroWave out.
+    p.server_codec_mode_support |=
+        SCM_AV1_MAIN8 | SCM_AV1_MAIN10 | SCM_PYROWAVE | SCM_PYROWAVE_MAIN10;
+    let outcome = handshake_with(p.clone(), SUNSHINE.into());
+    assert_eq!(outcome.negotiated_video_format, VIDEO_FORMAT_AV1_MAIN10);
+    assert!(outcome.sdp.contains("a=x-nv-vqos[0].bitStreamFormat:2 \r\n"));
+    assert!(!outcome.sdp.contains("pyrowave"), "{}", outcome.sdp);
+    assert_eq!(outcome.sunshine_feature_flags, 7);
+    // Nothing of Rubylight's own goes to a host that offered none of it.
+    assert!(!outcome.sdp.contains("a=x-rl-"), "{}", outcome.sdp);
+
+    p.config.supported_video_formats &= !VIDEO_FORMAT_MASK_AV1;
+    let outcome = handshake_with(p, SUNSHINE.into());
+    assert_eq!(outcome.negotiated_video_format, VIDEO_FORMAT_H265_MAIN10);
+    assert!(outcome.sdp.contains("a=x-nv-vqos[0].bitStreamFormat:1 \r\n"));
+}
+
 #[test]
 fn configuration_checks() {
     let mut p = params(None);

@@ -66,6 +66,36 @@ fn unknown_hosts_rule_nothing_out() {
     assert_eq!(caps.trusted_codec_mode_support(0x0180_0101), 0x0000_0101);
 }
 
+/// Sunshine's builds since December 2026 mark MPEG-2 (0x0080_0000) and H.263+ (0x0200_0000) with
+/// two of the bits PyroWave hosts use. The reply is written after its `serverinfo` handler.
+#[test]
+fn sunshines_mpeg2_and_h263_bits_are_not_pyrowave() {
+    let sunshine = |more: &str| {
+        crate::http::ServerInfo::parse(
+            &format!(
+                "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root status_code=\"200\">\
+                 <hostname>Sunshine</hostname><appversion>7.1.431.-1</appversion>\
+                 <GfeVersion>3.23.0.74</GfeVersion><uniqueid>5C6D7E8F</uniqueid>\
+                 <HttpsPort>47984</HttpsPort><ExternalPort>47989</ExternalPort>\
+                 <MaxLumaPixelsHEVC>1869449984</MaxLumaPixelsHEVC><mac>00:00:00:00:00:00</mac>\
+                 <LocalIP>127.0.0.1</LocalIP><ServerCodecModeSupport>{}</ServerCodecModeSupport>\
+                 <PairStatus>1</PairStatus><currentgame>0</currentgame>\
+                 <state>SUNSHINE_SERVER_FREE</state>{more}</root>",
+                0x0283_0301
+            ),
+            47989,
+        )
+        .unwrap()
+    };
+    let info = sunshine("");
+    assert_eq!(info.server_codec_mode_support, 0x0283_0301);
+    assert_eq!(info.trusted_codec_mode_support(), 0x0003_0301);
+    assert!(!info.capabilities.may_have(Feature::PyroWave));
+    // Vibepollo says it has PyroWave beside the bits: there they keep their meaning.
+    let vibepollo = sunshine("<PyroWaveHostLinkMbps>2500</PyroWaveHostLinkMbps>");
+    assert_eq!(vibepollo.trusted_codec_mode_support(), 0x0283_0301);
+}
+
 #[test]
 fn file_transfer_follows_the_native_features_and_permissions() {
     let cases = include_str!("../../../client/tests/fixtures/files/files-capabilities.txt");
