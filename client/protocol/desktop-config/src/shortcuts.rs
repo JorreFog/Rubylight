@@ -154,7 +154,7 @@ impl Action {
             Self::StreamControls => en("Control Center"),
             Self::StreamShortcuts => en("Shortcuts & help"),
             Self::Disconnect => en("Disconnect"),
-            Self::Capture => en("Release or capture input"),
+            Self::Capture => en("Free or capture the mouse"),
             Self::MouseMode => en("Switch mouse mode"),
             Self::MouseModeLock => en("Lock or unlock the mouse mode"),
             Self::Overlay => en("Performance overlay"),

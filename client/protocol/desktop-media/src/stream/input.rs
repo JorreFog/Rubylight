@@ -1206,10 +1206,10 @@ impl Streaming {
                     let release = crate::shortcuts::chord_for(Scope::Stream, Action::Capture)
                         .map(crate::shortcuts::Chord::text);
                     self.show_toast(match (on, release) {
-                        (true, Some(keys)) => trf("Input captured. {} releases it.", &[&keys]),
-                        (true, None) => tr("Input captured.").to_owned(),
+                        (true, Some(keys)) => trf("Your mouse and keyboard control the PC. {} frees them.", &[&keys]),
+                        (true, None) => tr("Your mouse and keyboard control the PC.").to_owned(),
                         (false, _) => {
-                            tr("Input released. Click the stream to capture it.").to_owned()
+                            tr("Your mouse and keyboard are free. Click the stream to control the PC again.").to_owned()
                         }
                     });
                     return;

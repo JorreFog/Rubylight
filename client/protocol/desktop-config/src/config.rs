@@ -381,7 +381,7 @@ pub struct Settings {
     /// keeping background features like the LAN wake relay running. Off by default.
     pub minimize_to_tray: bool,
     /// Desktop-only: confine the mouse cursor to the stream video rectangle while focused in
-    /// windowed or multi-monitor play. Releases on Alt+Tab, Control Center, or input release.
+    /// windowed or multi-monitor play. Releases on Alt+Tab, Control Center, or when the mouse is freed.
     pub pointer_region_lock: bool,
     /// Desktop-only: disable controller navigation of the launcher UI while preserving full
     /// in-stream gamepad passthrough. Off by default.

@@ -185,11 +185,11 @@ pub(super) fn draw_controls_sections(
         "Lock pointer to stream window",
         if cfg!(target_os = "macos") {
             en(
-                "Confines the mouse cursor inside the stream video area in windowed or multi-monitor play. Releases automatically on Command+Tab, Control Center, or input release.",
+                "Confines the mouse cursor inside the stream video area in windowed or multi-monitor play. Releases automatically on Command+Tab, when the Control Center opens, or when you free the mouse.",
             )
         } else {
             en(
-                "Confines the mouse cursor inside the stream video area in windowed or multi-monitor play. Releases automatically on Alt+Tab, Control Center, or input release.",
+                "Confines the mouse cursor inside the stream video area in windowed or multi-monitor play. Releases automatically on Alt+Tab, when the Control Center opens, or when you free the mouse.",
             )
         },
         |ui, s| toggle(ui, &mut s.pointer_region_lock),
@@ -307,7 +307,7 @@ pub(super) fn draw_controls_sections(
         en("Send system keys"),
         if cfg!(target_os = "macos") {
             en(
-                "Command+Q, Command+W and the Command key—and, where macOS allows, Command+Tab, Command+Space and Mission Control—go to the PC while it has your input. They work on this Mac again once you release input or open the Control Center; In full screen sends them only in full screen.",
+                "Command+Q, Command+W and the Command key—and, where macOS allows, Command+Tab, Command+Space and Mission Control—go to the PC while it has your input. They work on this Mac again once you free the mouse or open the Control Center; In full screen sends them only in full screen.",
             )
         } else if cfg!(any(target_os = "ios", target_os = "tvos")) {
             en(

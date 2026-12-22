@@ -570,7 +570,7 @@ fn a_stream_starts_with_what_became_of_4_4_4_and_10_bit_next_to_the_warning() {
     };
     assert_eq!(
         start_toast(None, None, None, true),
-        format!("{prefix}+Tab opens controls, {prefix}+Q disconnects, {prefix}+Z releases input")
+        format!("{prefix}+Tab opens controls, {prefix}+Q disconnects, {prefix}+Z frees the mouse")
     );
     // It names the key the layout has there: the key labelled Y on QWERTZ.
     crate::shortcuts_runtime::use_layout(&[(
@@ -579,7 +579,7 @@ fn a_stream_starts_with_what_became_of_4_4_4_and_10_bit_next_to_the_warning() {
     )]);
     assert_eq!(
         start_toast(None, None, None, true),
-        format!("{prefix}+Tab opens controls, {prefix}+Q disconnects, {prefix}+Y releases input")
+        format!("{prefix}+Tab opens controls, {prefix}+Q disconnects, {prefix}+Y frees the mouse")
     );
     crate::shortcuts_runtime::use_layout(&[]);
     // The hint follows the hotkeys as bound.

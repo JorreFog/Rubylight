@@ -4335,7 +4335,7 @@ fn controls_hint() -> String {
     let parts = [
         controls_key_hint(),
         keys(Action::Disconnect).map(|k| trf("{} disconnects", &[&k])),
-        keys(Action::Capture).map(|k| trf("{} releases input", &[&k])),
+        keys(Action::Capture).map(|k| trf("{} frees the mouse", &[&k])),
     ];
     parts.into_iter().flatten().collect::<Vec<_>>().join(", ")
 }

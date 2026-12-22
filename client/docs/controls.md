@@ -463,7 +463,7 @@ Both clients take the same stream hotkeys, as Moonlight's desktop client does. *
 | --- | --- | --- |
 | Ctrl+Alt+Shift+Tab | Open the Control Center. | Both |
 | Ctrl+Alt+Shift+Q | Disconnect; the PC app stays running unless it is set to quit when you leave. | Both |
-| Ctrl+Alt+Shift+Z | Release or capture input. | Both |
+| Ctrl+Alt+Shift+Z | Free or capture the mouse. | Both |
 | Ctrl+Alt+Shift+S | Show or hide the performance overlay. | Both |
 | Ctrl+Alt+Shift+H | Show the stream's keyboard and controller shortcuts; again, or Esc, closes them. | Desktop |
 | Ctrl+Alt+Shift+M | Switch between **Captured** and **Desktop pointer** mouse modes; in **Automatic**, switch to the other mode and lock it. | Both |
