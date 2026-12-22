@@ -279,17 +279,3 @@ pub fn show(ui: &mut Ui, view: &View<'_>) -> Option<Action> {
 
 #[cfg(test)]
 mod tests;
-
-#[cfg(test)]
-mod recovery_copy_tests {
-    use super::*;
-
-    #[test]
-    fn new_recovery_remedies_have_clear_user_facing_labels() {
-        assert!(!copy::remedy(&Remedy::FallbackToHevc).is_empty());
-        assert!(!copy::remedy(&Remedy::RetryHardwareDecode).is_empty());
-        assert!(!copy::remedy(&Remedy::ResetVirtualDisplay).is_empty());
-        assert!(!copy::remedy(&Remedy::RetryConnection).is_empty());
-        assert!(copy::remedy(&Remedy::FallbackToHevc).contains("HEVC"));
-    }
-}

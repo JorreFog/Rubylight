@@ -243,12 +243,6 @@ impl DoctorV2 {
                     fps_millihz: mode.fps_millihz,
                 }))
             }
-            Pick::Apply(
-                Remedy::FallbackToHevc
-                | Remedy::RetryHardwareDecode
-                | Remedy::ResetVirtualDisplay
-                | Remedy::RetryConnection,
-            ) => None,
             Pick::UndoBitrate => match self.host_trial() {
                 Some(id) => Some(Step::HostUndo(RemedyId::BitrateStepdown, id.to_owned())),
                 None => (trial == TrialOffer::Undo).then_some(Step::Trial(TrialOffer::Undo)),

@@ -181,38 +181,6 @@ pub enum Remedy {
         height: u32,
         upscaler: RecommendedUpscaler,
     },
-    /// Fall back from a struggling or software-decoded codec to HEVC on the next stream.
-    FallbackToHevc,
-    /// Re-try hardware video decoding after a software fallback on the next stream.
-    RetryHardwareDecode,
-    /// Reset the host's virtual display after a mode or capture stall.
-    ResetVirtualDisplay,
-    /// Retry the stream connection after transport loss or repeated stalls.
-    RetryConnection,
-}
-
-/// Returns actionable recovery remedies for explicit fallback or transport states without
-/// altering the core bottleneck diagnosis.
-pub fn recovery_remedies(
-    software_decode_fallback: bool,
-    pyrowave: bool,
-    virtual_display_issue: bool,
-    connection_degraded: bool,
-) -> Vec<Remedy> {
-    let mut remedies = Vec::new();
-    if software_decode_fallback {
-        remedies.push(Remedy::RetryHardwareDecode);
-    }
-    if software_decode_fallback || pyrowave {
-        remedies.push(Remedy::FallbackToHevc);
-    }
-    if virtual_display_issue {
-        remedies.push(Remedy::ResetVirtualDisplay);
-    }
-    if connection_degraded {
-        remedies.push(Remedy::RetryConnection);
-    }
-    remedies
 }
 
 /// Advice the player follows on their own: a setting for the next stream, or a change outside
@@ -647,25 +615,3 @@ pub fn diagnose(
 
 #[cfg(test)]
 mod tests;
-
-#[cfg(test)]
-mod recovery_tests {
-    use super::*;
-
-    #[test]
-    fn recovery_remedies_emit_actionable_variants_in_priority_order() {
-        assert_eq!(recovery_remedies(false, false, false, false), vec![]);
-        assert_eq!(
-            recovery_remedies(true, false, false, false),
-            vec![Remedy::RetryHardwareDecode, Remedy::FallbackToHevc]
-        );
-        assert_eq!(
-            recovery_remedies(false, true, true, true),
-            vec![
-                Remedy::FallbackToHevc,
-                Remedy::ResetVirtualDisplay,
-                Remedy::RetryConnection
-            ]
-        );
-    }
-}

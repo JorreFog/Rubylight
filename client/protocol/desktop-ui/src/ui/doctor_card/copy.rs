@@ -202,10 +202,6 @@ pub fn remedy(remedy: &Remedy) -> String {
             "Lower resolution to {}×{} (this stream)",
             &[&width, &height],
         ),
-        Remedy::FallbackToHevc => tr("Fallback to HEVC (next stream)").to_owned(),
-        Remedy::RetryHardwareDecode => tr("Retry hardware decode (next stream)").to_owned(),
-        Remedy::ResetVirtualDisplay => tr("Reset virtual display").to_owned(),
-        Remedy::RetryConnection => tr("Retry connection").to_owned(),
     }
 }
 
