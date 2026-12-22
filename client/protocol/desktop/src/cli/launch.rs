@@ -397,6 +397,18 @@ impl CliLaunch {
         }
     }
 
+    /// The start is under way and has no stream yet, whatever it waits for.
+    pub fn waits(&self) -> bool {
+        matches!(self.phase, Phase::Starting | Phase::Launched)
+            && !self.cancelled
+            && self.failed.is_none()
+    }
+
+    /// Stops a start that [`waits`](Self::waits), however early: Nightjar closes.
+    pub fn give_up(&mut self) {
+        self.cancelled |= self.waits();
+    }
+
     /// The stream is over (no reconnect follows). True when Nightjar should close now;
     /// `message` is the error the launcher shows for it, if any.
     pub fn stream_ended(&mut self, message: Option<String>) -> bool {

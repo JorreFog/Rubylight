@@ -334,6 +334,15 @@ impl PinLock {
         self.gate.forget_grant();
     }
 
+    /// Takes the question of [`Self::ask_for_stream`] away: the start behind it was given up. The app
+    /// lock's screen stays.
+    pub fn drop_stream_question(&mut self) {
+        let purpose = self.pad.as_ref().map(|pad| &pad.purpose);
+        if matches!(purpose, Some(Purpose::Stream { .. })) {
+            self.pad = None;
+        }
+    }
+
     /// Asks for the PIN to start a stream under `key` (`pc` names the PC). Under the app lock its
     /// screen asks already, and unlocking the app lets the start go on.
     pub fn ask_for_stream(&mut self, key: &str, pc: &str) {

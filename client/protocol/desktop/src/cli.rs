@@ -62,7 +62,7 @@ stream options, as moonlight-qt's: --resolution <W>x<H>, --720, --1080, --1440, 
   --mcp-socket <path>: override the MCP IPC socket/pipe path
   --kms, --no-kms: on Linux, draw straight to the display (DRM/KMS) or through the desktop, whatever Display output says
 json: print one JSON object for other programs: hosts, games <host> [--covers], wake <host>, state [--watch], disconnect,
-  quit [<host>], settings [--resolution <W>x<H>|native] [--fps <n>|display] [--bitrate <Kbps>|auto] [--hdr|--no-hdr]
+  quit [<host> [<game>]], settings [--resolution <W>x<H>|native] [--fps <n>|display] [--bitrate <Kbps>|auto] [--hdr|--no-hdr]
 wake-relay: wake the paired PCs that offer Away wake relay for their devices that are away, until stopped (Ctrl-C); --name names
   this relay on the PCs, --enroll enrolls again with PCs that refused it, --leave leaves every PC and deletes the saved keys";
 

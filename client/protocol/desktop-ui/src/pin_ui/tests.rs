@@ -90,6 +90,9 @@ fn a_stream_prompt_grants_one_start_or_cancels_it() {
     lock.cancel(&mut commands);
     assert!(matches!(commands[..], [Command::PinCancelled]) && lock.pad.is_none());
     lock.ask_for_stream("pc-1", "Desk");
+    lock.drop_stream_question();
+    assert!(lock.pad.is_none());
+    lock.ask_for_stream("pc-1", "Desk");
     type_pin(&mut lock, "1357");
     assert!(matches!(finish(&mut lock)[..], [Command::PinPassed]));
     assert!(!lock.needs_pin_for_stream("pc-1"), "granted once");

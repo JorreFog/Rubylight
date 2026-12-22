@@ -1,8 +1,8 @@
-//! Answers what `nightjar json` asks this window (`control_channel`): its stream, the stream
+//! Answers what `nightjar json` asks this window (`control_channel`): its stream, changed stream
 //! settings, and leaving a stream.
 
 use super::*;
-use crate::control_channel::{Answer, Live, Question, SettingsChange, StreamSettings, StreamState};
+use crate::control_channel::{Answer, Live, Question, SettingsChange, StreamState};
 
 impl SettingsChange {
     /// Changes `settings` as the settings page does: a chosen size is taken whole.
@@ -23,18 +23,6 @@ impl SettingsChange {
     }
 }
 
-impl StreamSettings {
-    pub(crate) fn of(settings: &config::Settings) -> Self {
-        Self {
-            width: settings.width,
-            height: settings.height,
-            fps: settings.fps,
-            bitrate_kbps: settings.bitrate_kbps,
-            hdr: settings.hdr,
-        }
-    }
-}
-
 fn size(value: i32) -> u32 {
     u32::try_from(value).unwrap_or(0)
 }
@@ -49,45 +37,84 @@ impl App {
     }
 
     fn control_answer(&mut self, question: &Question) -> Answer {
-        let locked = self
-            .launcher
-            .pin
-            .as_ref()
-            .is_some_and(|pin| pin.app_locked());
+        let pin = self.launcher.pin.as_ref();
+        let locked = pin.is_some_and(|pin| pin.app_locked());
         match question {
             Question::State => Answer::State {
-                starting: self.streaming.is_none() && self.launch_pending(),
+                starting: self.streaming.is_none() && self.start_under_way(),
                 stream: self
                     .streaming
                     .as_ref()
                     .map(|(streaming, _)| Box::new(self.stream_state(streaming))),
             },
-            Question::Settings(_) | Question::Quit if locked => Answer::Locked,
+            Question::Settings(_) | Question::Quit { .. } if locked => Answer::Locked,
             Question::Settings(change) => {
-                if *change != SettingsChange::default() {
-                    change.apply(&mut self.launcher.settings);
-                    self.command(Command::SaveSettings);
-                    // An open settings page shows the change.
-                    self.window_changed = true;
-                }
-                Answer::Settings(StreamSettings::of(&self.launcher.settings))
+                // Only what this window holds. The asker writes the file, which this thread must
+                // not do while it shows frames, and a stream's controllers keep the settings the
+                // stream has: Command::SaveSettings would do both.
+                change.apply(&mut self.launcher.settings);
+                // An open settings page shows the change.
+                self.window_changed = true;
+                Answer::Done
             }
-            Question::Disconnect | Question::Quit => {
+            Question::Disconnect => {
                 if let Some((streaming, _)) = self.streaming.as_mut() {
-                    if *question == Question::Quit {
-                        streaming.quit_app_and_leave();
-                    } else {
-                        streaming.exit = Some(Exit::User);
-                    }
+                    streaming.exit = Some(Exit::User);
                     Answer::Done
-                } else if self.launch_pending() {
-                    self.command(Command::CancelConnect);
+                } else if self.start_under_way() {
+                    self.give_up_start();
                     Answer::Done
                 } else {
                     Answer::NoStream
                 }
             }
+            Question::Quit { host, game } => {
+                let Some((streaming, _)) = self.streaming.as_ref() else {
+                    return Answer::NoStream;
+                };
+                let answer = self.stream_state(streaming).on_quit(host, game.as_deref());
+                if answer == Answer::Done
+                    && let Some((streaming, _)) = self.streaming.as_mut()
+                {
+                    streaming.quit_app_and_leave();
+                }
+                answer
+            }
         }
+    }
+
+    /// Whether a stream is on its way, whatever it waits for: the PC, a PIN, a question, or another
+    /// game to close.
+    fn start_under_way(&self) -> bool {
+        self.start_waits()
+            || self.pending_replace.is_some()
+            || self.cli.as_ref().is_some_and(cli::CliLaunch::waits)
+    }
+
+    /// Gives up what [`Self::start_under_way`] sees, as its own Cancel does.
+    fn give_up_start(&mut self) {
+        if self.launch_pending() {
+            self.command(Command::CancelConnect);
+        }
+        // A game that already closes for it closes; nothing starts afterwards.
+        self.pending_launch = None;
+        if self.pin_pending.is_some() {
+            if let Some(pin) = self.launcher.pin.as_mut() {
+                pin.drop_stream_question();
+            }
+            self.command(Command::PinCancelled);
+        }
+        if self.pending_replace.is_some() {
+            self.launcher.dialog = Dialog::None;
+            self.replace_step();
+        }
+        if let Some(cli) = self.cli.as_mut().filter(|cli| cli.waits()) {
+            cli.give_up();
+            if self.waking.host() == Some(cli.host) {
+                self.command(Command::CancelWake);
+            }
+        }
+        self.window_changed = true;
     }
 
     fn stream_state(&self, streaming: &Streaming) -> StreamState {
@@ -103,6 +130,7 @@ impl App {
                 .unwrap_or_default(),
             host_name: facts.host_name.clone(),
             game: app.uuid.clone(),
+            game_id: app.id,
             game_name: facts.app_name.clone(),
             width: size(facts.width),
             height: size(facts.height),
@@ -150,15 +178,15 @@ mod tests {
         }
         .apply(&mut settings);
         assert_eq!(
-            StreamSettings::of(&settings),
-            StreamSettings {
+            settings,
+            config::Settings {
                 width: 0,
                 height: 0,
-                fps: 60,
+                native_scale: 100,
                 bitrate_kbps: 0,
-                hdr: true
-            }
+                ..before
+            },
+            "the display's own size, whole"
         );
-        assert_eq!(settings.native_scale, 100, "the display's own size, whole");
     }
 }

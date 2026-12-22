@@ -2,10 +2,10 @@
 //! settings for other programs, one JSON object a line on stdout. `client/docs/json-interface.md`
 //! is what those programs are promised: fields are added, never renamed or given another meaning.
 //!
-//! It opens no window and pairs with nothing. PCs and games come from Nightjar's own files and the
-//! PCs themselves; the stream and the settings come from the windows that are open
-//! (`control_channel`), and the settings from their file when none is. The app lock's PIN closes
-//! all of it except the stream's state and leaving the stream.
+//! It opens no window and pairs with nothing. PCs, games and settings come from Nightjar's own files
+//! and the PCs themselves, the stream from the windows that are open (`control_channel`). A changed
+//! setting goes into the file from here, and the open windows take it into what they hold. The app
+//! lock's PIN closes all of it except the stream's state, leaving the stream and quitting its game.
 
 use std::ffi::OsString;
 use std::io::Write;
@@ -21,7 +21,7 @@ use serde_json::{Map, Value, json};
 use super::{find_record, saved_identity, saved_pcs};
 use crate::config::{HostRecord, Store};
 use crate::control_channel::{
-    Answer, Heard, Question, SettingsChange, StreamSettings, StreamState, ask_all,
+    Answer, Heard, Question, SettingsChange, StreamState, ask_all, is_game,
 };
 
 /// Grows only when a program written for an older number could go wrong.
@@ -34,17 +34,28 @@ const COVERS_LIMIT: Duration = Duration::from_secs(15);
 /// Covers loaded at once, as few as the launcher's.
 const COVER_WORKERS: usize = 4;
 
-const USAGE: &str = "json needs one of: hosts, games <host> [--covers], wake <host>, state [--watch], settings, disconnect, quit [<host>]";
+const USAGE: &str = "json needs one of: hosts, games <host> [--covers], wake <host>, state [--watch], settings, disconnect, quit [<host> [<game>]]";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Request {
     Hosts,
-    Games { host: String, covers: bool },
+    Games {
+        host: String,
+        covers: bool,
+    },
     Wake(String),
-    State { watch: bool },
+    State {
+        watch: bool,
+    },
     Settings(SettingsChange),
     Disconnect,
-    Quit(Option<String>),
+    /// The one stream's game.
+    Quit,
+    /// The game a PC runs, if it is `game`.
+    QuitOn {
+        host: String,
+        game: Option<String>,
+    },
 }
 
 /// A request that could not be done: a word for programs, and one line for people.
@@ -115,8 +126,12 @@ pub(super) fn parse(args: impl Iterator<Item = OsString>) -> Result<Request, Str
             &["--resolution", "--fps", "--bitrate", "--hdr", "--no-hdr"],
         ),
         ["disconnect"] => (Request::Disconnect, &[]),
-        ["quit"] => (Request::Quit(None), &[]),
-        ["quit", host] if !host.is_empty() => (Request::Quit(Some((*host).to_owned())), &[]),
+        ["quit"] => (Request::Quit, &[]),
+        ["quit", host, game @ ..] if game.len() <= 1 && !host.is_empty() && !game.contains(&"") => {
+            let game = game.first().map(|game| (*game).to_owned());
+            let host = (*host).to_owned();
+            (Request::QuitOn { host, game }, &[])
+        }
         _ => return Err(USAGE.into()),
     };
     match flags.iter().find(|flag| !own.contains(&flag.as_str())) {
@@ -151,10 +166,18 @@ fn set_value(change: &mut SettingsChange, flag: &str, value: &str) -> Option<()>
 pub fn run(request: &Request) -> i32 {
     if *request == (Request::State { watch: true }) {
         // Until the reader is gone.
-        while print(&reply(Ok(state(ask_all(&Question::State))))) {
+        loop {
+            let seen = ask(&Question::State).map(state);
+            let failed = seen.is_err();
+            if !print(&reply(seen)) {
+                return 0;
+            }
+            if failed {
+                // No channel now is none in a second.
+                return 1;
+            }
             std::thread::sleep(Duration::from_secs(1));
         }
-        return 0;
     }
     let result = answer(request);
     let failed = result.is_err();
@@ -183,18 +206,37 @@ fn reply(result: Result<Value, Refusal>) -> Value {
     Value::Object(object)
 }
 
+/// Asks the open windows.
+fn ask(question: &Question) -> Result<Vec<Heard>, Refusal> {
+    ask_all(question).map_or_else(
+        || {
+            refuse(
+                "no_channel",
+                "Nightjar's windows cannot be asked from here; on Linux that needs XDG_RUNTIME_DIR",
+            )
+        },
+        Ok,
+    )
+}
+
 fn answer(request: &Request) -> Result<Value, Refusal> {
     // What works without Nightjar's files.
     match request {
-        Request::State { .. } => return Ok(state(ask_all(&Question::State))),
-        Request::Disconnect => return left(ask_all(&Question::Disconnect)),
-        Request::Quit(None) => return left(ask_all(&Question::Quit)),
+        Request::State { .. } => return ask(&Question::State).map(state),
+        Request::Disconnect => return left(ask(&Question::Disconnect)?),
+        Request::Quit => {
+            let stream = only_stream(ask(&Question::State)?)?;
+            return left(ask(&quit_of(&stream))?);
+        }
         _ => {}
     }
     let store = match Store::open() {
         Ok(store) => store,
         Err(e) => return refuse("no_config", format!("no config directory: {e}")),
     };
+    if let Request::QuitOn { host, game } = request {
+        return quit(&store, host, game.as_deref());
+    }
     if app_locked(&store) {
         return locked();
     }
@@ -232,18 +274,19 @@ fn answer(request: &Request) -> Result<Value, Refusal> {
                 Err(why) => refuse("failed", why),
             }
         }
-        Request::Quit(Some(host)) => quit(&store, host),
         Request::Settings(change) => {
-            settings(&store, change, ask_all(&Question::Settings(change.clone())))
+            settings(&store, change, || ask(&Question::Settings(change.clone())))
         }
-        Request::State { .. } | Request::Disconnect | Request::Quit(None) => Ok(json!({})),
+        Request::State { .. } | Request::Disconnect | Request::Quit | Request::QuitOn { .. } => {
+            Ok(json!({}))
+        }
     }
 }
 
 fn locked<T>() -> Result<T, Refusal> {
     refuse(
         "locked",
-        "Nightjar is locked with a PIN; unlock it in its window",
+        "not available while the PIN locks the whole of Nightjar (Settings, PIN lock)",
     )
 }
 
@@ -383,6 +426,14 @@ fn name_of(record: &HostRecord) -> &str {
         .unwrap_or_default()
 }
 
+/// The UUID of the game a PC runs: the PC's word, else that of the list it sent.
+fn running_uuid<'a>(info: &'a ServerInfo, games: &'a [Game]) -> &'a str {
+    let said = info.current_game_uuid.as_deref();
+    let game = games.iter().find(|game| game.is(info.current_game, said));
+    said.or(game.map(|game| game.uuid.as_str()))
+        .unwrap_or_default()
+}
+
 fn host_json(record: &HostRecord, seen: Option<&Seen>, games: &[Game]) -> Value {
     let paired = record.server_certificate.is_some() && seen.and_then(|s| s.paired).unwrap_or(true);
     let running = seen.map(|s| &s.info).filter(|info| info.current_game != 0);
@@ -402,7 +453,7 @@ fn host_json(record: &HostRecord, seen: Option<&Seen>, games: &[Game]) -> Value 
             let game = games.iter().find(|game| game.is(info.current_game, uuid));
             json!({
                 "id": info.current_game,
-                "uuid": uuid.or(game.map(|game| game.uuid.as_str())).unwrap_or_default(),
+                "uuid": running_uuid(info, games),
                 "name": game.map(|game| game.name.as_str()),
             })
         }),
@@ -580,15 +631,74 @@ fn fetch_covers(
     });
 }
 
-/// Quits the PC's game: through the window that streams it, else by asking the PC.
-fn quit(store: &Store, host: &str) -> Result<Value, Refusal> {
-    let records = saved_pcs(store);
-    let record = named(&records, host)?;
-    let streams_it = ask_all(&Question::State).iter().any(|heard| {
-        matches!(heard, Heard::Answer(Answer::State { stream: Some(stream), .. }) if stream.host == record.unique_id)
+/// The one stream of all windows, for a request that names none.
+fn only_stream(windows: Vec<Heard>) -> Result<Box<StreamState>, Refusal> {
+    if windows.contains(&Heard::Silent) {
+        return busy();
+    }
+    let mut streams = windows.into_iter().filter_map(|heard| match heard {
+        Heard::Answer(Answer::State { stream, .. }) => stream,
+        _ => None,
     });
-    if streams_it {
-        return left(ask_all(&Question::Quit));
+    match (streams.next(), streams.next()) {
+        (Some(stream), None) => Ok(stream),
+        (None, _) => refuse("no_stream", "Nightjar is not streaming"),
+        _ => refuse(
+            "several_streams",
+            "more than one Nightjar window streams; name the PC and its game",
+        ),
+    }
+}
+
+/// Quits exactly this stream's game.
+fn quit_of(stream: &StreamState) -> Question {
+    Question::Quit {
+        host: stream.host.clone(),
+        game: Some(stream.game_id.to_string()),
+    }
+}
+
+/// Whether the game a PC runs may be quit: it runs one, and it is the one named.
+fn may_quit(
+    record: &HostRecord,
+    info: &ServerInfo,
+    games: &[Game],
+    named: Option<&str>,
+) -> Result<(), Refusal> {
+    if info.current_game == 0 {
+        return refuse("not_running", format!("{} runs no game", name_of(record)));
+    }
+    match named {
+        Some(named) if !is_game(named, info.current_game, running_uuid(info, games)) => {
+            other_game()
+        }
+        _ => Ok(()),
+    }
+}
+
+fn other_game<T>() -> Result<T, Refusal> {
+    refuse("other_game", "another game runs now; nothing was quit")
+}
+
+/// Quits the PC's game, if it is `game`: through the window that streams it, else by asking the PC.
+fn quit(store: &Store, host: &str, game: Option<&str>) -> Result<Value, Refusal> {
+    let records = saved_pcs(store);
+    let locked_app = app_locked(store);
+    let record = match named(&records, host) {
+        Err(_) if locked_app => return locked(),
+        found => found?,
+    };
+    let windows = ask(&Question::Quit {
+        host: record.unique_id.clone(),
+        game: game.map(ToOwned::to_owned),
+    })?;
+    match left(windows) {
+        // No window streams from it.
+        Err(refusal) if refusal.code == "no_stream" => {}
+        come_to => return come_to,
+    }
+    if locked_app {
+        return locked();
     }
     let identity = saved_identity(store).or_else(|why| refuse("no_identity", why))?;
     let asking = identity.clone();
@@ -600,9 +710,7 @@ fn quit(store: &Store, host: &str) -> Result<Value, Refusal> {
     let Some(Some(seen)) = seen.first() else {
         return refuse("away", format!("{} does not answer", name_of(record)));
     };
-    if seen.info.current_game == 0 {
-        return refuse("not_running", format!("{} runs no game", name_of(record)));
-    }
+    may_quit(record, &seen.info, &saved_games(store, record), game)?;
     let quit = crate::hosts::client_for(&identity, record, &seen.address)
         .or_else(|why| refuse("failed", why))?
         .cancel();
@@ -642,8 +750,10 @@ fn left(windows: Vec<Heard>) -> Result<Value, Refusal> {
     };
     if any(&Answer::Done) {
         Ok(json!({}))
+    } else if any(&Answer::OtherGame) {
+        other_game()
     } else if any(&Answer::Locked) {
-        locked()
+        window_locked()
     } else if windows.contains(&Heard::Silent) {
         busy()
     } else {
@@ -655,34 +765,47 @@ fn busy<T>() -> Result<T, Refusal> {
     refuse("busy", "Nightjar's window did not answer; try again")
 }
 
-/// The settings as the open windows hold them, else as their file does. A window writes the file
-/// whole, so a change goes past it only when none is open.
-fn settings(store: &Store, change: &SettingsChange, windows: Vec<Heard>) -> Result<Value, Refusal> {
-    let mut held = None;
-    let mut silent = false;
-    for heard in windows {
-        match heard {
-            Heard::Answer(Answer::Settings(settings)) => held = Some(settings),
-            Heard::Answer(Answer::Locked) => return locked(),
-            _ => silent = true,
-        }
-    }
+/// Nightjar's window asks for its PIN right now.
+fn window_locked<T>() -> Result<T, Refusal> {
+    refuse(
+        "locked",
+        "Nightjar asks for its PIN; unlock it in its window",
+    )
+}
+
+/// The settings as their file has them, after the change. The windows take the change into what they
+/// hold first: one that did not would undo it with its next save. The file is read just before it is
+/// written, so only the change is new in it.
+fn settings(
+    store: &Store,
+    change: &SettingsChange,
+    tell_windows: impl FnOnce() -> Result<Vec<Heard>, Refusal>,
+) -> Result<Value, Refusal> {
     let changes = *change != SettingsChange::default();
-    if silent && changes {
-        return busy();
-    }
-    let held = match held {
-        Some(held) => held,
-        None => {
-            let mut settings = store.settings();
-            change.apply(&mut settings);
-            if changes && let Err(e) = store.save_settings(&settings) {
-                return refuse("failed", format!("the settings could not be saved: {e}"));
+    if changes {
+        for heard in tell_windows()? {
+            match heard {
+                Heard::Answer(Answer::Done) => {}
+                Heard::Answer(Answer::Locked) => return window_locked(),
+                _ => return busy(),
             }
-            StreamSettings::of(&settings)
         }
-    };
-    Ok(json!({ "settings": held }))
+    }
+    let mut settings = store.settings();
+    if changes {
+        change.apply(&mut settings);
+        if let Err(e) = store.save_settings(&settings) {
+            return refuse("failed", format!("the settings could not be saved: {e}"));
+        }
+    }
+    Ok(json!({ "settings": {
+        "width": settings.width,
+        "height": settings.height,
+        "native_scale": settings.native_scale,
+        "fps": settings.fps,
+        "bitrate_kbps": settings.bitrate_kbps,
+        "hdr": settings.hdr,
+    } }))
 }
 
 #[cfg(test)]

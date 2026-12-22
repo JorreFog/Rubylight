@@ -82,11 +82,14 @@ fn every_request_reads_from_the_command_line() {
         Ok(Request::State { watch: true })
     );
     assert_eq!(args(&["json", "disconnect"]), Ok(Request::Disconnect));
-    assert_eq!(args(&["json", "quit"]), Ok(Request::Quit(None)));
-    assert_eq!(
-        args(&["json", "quit", "u1"]),
-        Ok(Request::Quit(Some("u1".into())))
-    );
+    assert_eq!(args(&["json", "quit"]), Ok(Request::Quit));
+    for (line, game) in [
+        (&["json", "quit", "u1"][..], None),
+        (&["json", "quit", "u1", "app-7"], Some("app-7".to_owned())),
+    ] {
+        let host = "u1".to_owned();
+        assert_eq!(args(line), Ok(Request::QuitOn { host, game }));
+    }
     assert_eq!(
         args(&["json", "settings"]),
         Ok(Request::Settings(SettingsChange::default()))
@@ -142,6 +145,9 @@ fn a_wrong_request_is_an_error_and_never_a_window() {
         &["json", "settings", "--bitrate", "1"],
         &["json", "state", "--hdr"],
         &["json", "hosts", "--kiosk"],
+        // A program whose game has no name must not quit whatever runs.
+        &["json", "quit", "u1", ""],
+        &["json", "quit", "u1", "7", "8"],
     ] {
         assert!(args(line).is_err(), "{line:?}");
         assert!(!crate::cli::shows_usage_box(false, line), "{line:?}");
@@ -382,34 +388,121 @@ fn the_window_that_streams_speaks_for_all_of_them() {
 }
 
 #[test]
-fn settings_go_to_the_window_that_is_open_and_to_the_file_when_none_is() {
+fn a_quit_without_a_name_needs_exactly_one_stream() {
+    let window = |host: Option<&str>| {
+        Heard::Answer(Answer::State {
+            starting: false,
+            stream: host.map(|host| {
+                Box::new(StreamState {
+                    host: host.into(),
+                    game_id: 7,
+                    ..Default::default()
+                })
+            }),
+        })
+    };
+    let one = only_stream(vec![window(None), window(Some("u1"))]).unwrap();
+    assert_eq!(
+        quit_of(&one),
+        Question::Quit {
+            host: "u1".into(),
+            game: Some("7".into())
+        }
+    );
+    for (windows, code) in [
+        (vec![], "no_stream"),
+        (vec![window(None)], "no_stream"),
+        (
+            vec![window(Some("u1")), window(Some("u2"))],
+            "several_streams",
+        ),
+        (vec![window(Some("u1")), Heard::Silent], "busy"),
+    ] {
+        assert_eq!(only_stream(windows).unwrap_err().code, code);
+    }
+}
+
+#[test]
+fn a_pc_that_runs_another_game_by_now_keeps_it() {
+    let games = [game(7, "app-7", "Seven", ""), game(8, "app-8", "Eight", "")];
+    let eight = seen(
+        Some(true),
+        "<state>SUNSHINE_SERVER_BUSY</state><currentgame>8</currentgame>",
+    );
+    let quit = |seen: &Seen, named| {
+        may_quit(&pc("u1"), &seen.info, &games, named).map_err(|refusal| refusal.code)
+    };
+    for named in [Some("7"), Some("app-7"), Some("unknown")] {
+        assert_eq!(quit(&eight, named), Err("other_game"), "{named:?}");
+    }
+    // Its UUID comes from the saved list, where `hosts` has it from too.
+    for named in [None, Some("8"), Some("app-8")] {
+        assert_eq!(quit(&eight, named), Ok(()), "{named:?}");
+    }
+    let free = seen(Some(true), "<state>SUNSHINE_SERVER_FREE</state>");
+    assert_eq!(quit(&free, Some("8")), Err("not_running"));
+    assert_eq!(
+        left(vec![Heard::Answer(Answer::OtherGame)])
+            .unwrap_err()
+            .code,
+        "other_game"
+    );
+}
+
+#[test]
+fn a_changed_setting_is_all_that_changes_in_the_file() {
     let folder = Folder::new("settings");
+    let store = &folder.1;
+    // What a stream window holds since its start; the launcher saved another choice meanwhile.
+    let mut held = store.settings();
+    store
+        .save_settings(&crate::config::Settings {
+            fps: 90,
+            ..held.clone()
+        })
+        .unwrap();
+    let no_hdr = SettingsChange {
+        hdr: Some(false),
+        ..Default::default()
+    };
+    let shown = settings(store, &no_hdr, || {
+        no_hdr.apply(&mut held);
+        Ok(vec![Heard::Answer(Answer::Done)])
+    });
+    let shown = shown.unwrap();
+    assert_eq!(
+        (&shown["settings"]["fps"], &shown["settings"]["hdr"]),
+        (&json!(90), &json!(false))
+    );
+    let saved = store.settings();
+    assert_eq!((saved.fps, saved.hdr), (90, false));
+}
+
+#[test]
+fn settings_are_not_written_under_a_window_that_did_not_take_them() {
+    let folder = Folder::new("under");
     let store = &folder.1;
     let change = SettingsChange {
         fps: Some(90),
         ..Default::default()
     };
     let before = store.settings().fps;
+    assert_ne!(before, 90);
+    let done = || Heard::Answer(Answer::Done);
+    for (windows, code) in [
+        (Ok(vec![done(), Heard::Silent]), "busy"),
+        (Ok(vec![Heard::Answer(Answer::Locked), done()]), "locked"),
+        (refuse("no_channel", ""), "no_channel"),
+    ] {
+        let refused = settings(store, &change, || windows).unwrap_err();
+        assert_eq!(refused.code, code);
+        assert_eq!(store.settings().fps, before, "{code}");
+    }
+    let read = settings(store, &SettingsChange::default(), || {
+        panic!("reading them asks no window")
+    });
+    assert_eq!(read.unwrap()["settings"]["fps"], before);
 
-    let held = StreamSettings {
-        fps: 90,
-        ..Default::default()
-    };
-    let window = vec![Heard::Answer(Answer::Settings(held))];
-    assert_eq!(
-        settings(store, &change, window).unwrap()["settings"]["fps"],
-        90
-    );
-    assert_eq!(store.settings().fps, before, "the window writes the file");
-
-    let refused = settings(store, &change, vec![Heard::Silent]).unwrap_err();
-    assert_eq!(
-        refused.code, "busy",
-        "a window that is open would write over it"
-    );
-    assert_eq!(store.settings().fps, before);
-
-    let changed = settings(store, &change, Vec::new()).unwrap();
-    assert_eq!(changed["settings"]["fps"], 90);
+    assert!(settings(store, &change, || Ok(Vec::new())).is_ok());
     assert_eq!(store.settings().fps, 90);
 }

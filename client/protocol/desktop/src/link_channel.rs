@@ -129,6 +129,15 @@ pub(crate) fn slot_address(slot: usize) -> Option<os::Address> {
     os::address().map(|link| os::beside(link, slot))
 }
 
+/// Why there is no connection to a window.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Missed {
+    /// No window of this user listens there.
+    Nobody,
+    /// Something is there, and it let nobody in for as long as this waited.
+    Busy,
+}
+
 fn thread(run: impl FnOnce() + Send + 'static) -> Result<(), String> {
     std::thread::Builder::new()
         .name("link-channel".into())
@@ -327,28 +336,36 @@ pub(crate) mod os {
         peer == Some(me)
     }
 
-    fn connect_with(path: &Path, require_private_dir: bool) -> Option<UnixStream> {
+    fn connect_with(path: &Path, require_private_dir: bool) -> Result<UnixStream, Missed> {
         if require_private_dir
             && !path
                 .parent()
                 .is_some_and(|parent| verify_private_dir(parent, current_euid()).is_ok())
         {
-            return None;
+            return Err(Missed::Nobody);
         }
-        let conn = UnixStream::connect(path).ok()?;
-        (with_this_user(&conn)
-            && conn.set_read_timeout(Some(PATIENCE)).is_ok()
-            && conn.set_write_timeout(Some(PATIENCE)).is_ok())
-        .then_some(conn)
+        let conn = UnixStream::connect(path).map_err(|e| match e.kind() {
+            // No socket, or one left by a Nightjar that ended.
+            io::ErrorKind::NotFound | io::ErrorKind::ConnectionRefused => Missed::Nobody,
+            _ => Missed::Busy,
+        })?;
+        if !with_this_user(&conn) {
+            return Err(Missed::Nobody);
+        }
+        conn.set_read_timeout(Some(PATIENCE))
+            .and_then(|()| conn.set_write_timeout(Some(PATIENCE)))
+            .map_err(|_| Missed::Busy)?;
+        Ok(conn)
     }
 
-    /// A connection to this user's window at `path`; None when none listens there.
-    pub fn connect(path: &Path) -> Option<UnixStream> {
+    /// A connection to this user's window at `path`. One that talks to somebody else still takes
+    /// it, and answers in turn.
+    pub fn connect(path: &Path) -> Result<UnixStream, Missed> {
         connect_with(path, require_private_parent())
     }
 
     fn send_with(path: &Path, link: &str, require_private_dir: bool) -> bool {
-        connect_with(path, require_private_dir).is_some_and(|mut conn| hand_over(&mut conn, link))
+        connect_with(path, require_private_dir).is_ok_and(|mut conn| hand_over(&mut conn, link))
     }
 
     pub fn send_to(path: &Path, link: &str) -> bool {
@@ -534,7 +551,7 @@ pub(crate) mod os {
 #[cfg(windows)]
 pub(crate) mod os {
     use super::*;
-    use std::time::Duration;
+    use std::time::{Duration, Instant};
     use windows::Win32::Foundation::{
         CloseHandle, ERROR_IO_PENDING, ERROR_NO_DATA, ERROR_PIPE_BUSY, ERROR_PIPE_CONNECTED,
         GENERIC_READ, GENERIC_WRITE, HANDLE, HLOCAL, LocalFree, WAIT_OBJECT_0,
@@ -564,6 +581,9 @@ pub(crate) mod os {
 
     /// How long a busy pipe (the window is reading another start's link) is waited for.
     const BUSY_PATIENCE: Duration = Duration::from_millis(500);
+    /// How long `nightjar json` waits for its turn: a window may take two seconds for the one
+    /// before it, and a few can stand in line.
+    const TURN_PATIENCE: Duration = Duration::from_secs(4);
     /// How long one read or write may take: a suspended window cannot hang a new start, which
     /// then opens its own window, and a stuck start cannot hold the window's channel.
     const PATIENCE: Duration = Duration::from_secs(2);
@@ -764,11 +784,13 @@ pub(crate) mod os {
         }
     }
 
-    fn open(name: &[u16]) -> Option<Owned> {
+    /// Opens the pipe, waiting up to `patience` while it serves another start.
+    fn open(name: &[u16], patience: Duration) -> Result<Owned, Missed> {
         let flags = FILE_FLAGS_AND_ATTRIBUTES(
             FILE_FLAG_OVERLAPPED.0 | SECURITY_SQOS_PRESENT.0 | SECURITY_IDENTIFICATION.0,
         );
-        for _ in 0..2 {
+        let began = Instant::now();
+        loop {
             // SAFETY: a NUL-terminated name; the handle goes to the caller. The flags keep the
             // pipe's creator from acting as this user.
             let opened = unsafe {
@@ -783,30 +805,37 @@ pub(crate) mod os {
                 )
             };
             match opened {
-                Ok(pipe) => return Some(Owned(pipe)),
-                // SAFETY: a NUL-terminated name.
+                Ok(pipe) => return Ok(Owned(pipe)),
                 Err(e) if e.code() == ERROR_PIPE_BUSY.to_hresult() => {
-                    let _ = unsafe {
-                        WaitNamedPipeW(PCWSTR(name.as_ptr()), BUSY_PATIENCE.as_millis() as u32)
-                    };
+                    let left = patience.saturating_sub(began.elapsed()).as_millis() as u32;
+                    // 0 would mean the pipe's own default wait.
+                    if left == 0 {
+                        return Err(Missed::Busy);
+                    }
+                    // Free again is not ours yet: another start can be faster.
+                    // SAFETY: a NUL-terminated name.
+                    let _ = unsafe { WaitNamedPipeW(PCWSTR(name.as_ptr()), left) };
                 }
-                Err(_) => return None,
+                Err(_) => return Err(Missed::Nobody),
             }
         }
-        None
     }
 
-    /// A connection to this user's window at `name`; None when none listens there.
-    pub fn connect(name: &str) -> Option<Conn> {
-        let pipe = open(&wide(name))?;
-        User::current()
-            .is_some_and(|user| user.owns(pipe.0))
-            .then(|| Conn::new(pipe).ok())
-            .flatten()
+    fn connect_within(name: &str, patience: Duration) -> Result<Conn, Missed> {
+        let pipe = open(&wide(name), patience)?;
+        if !User::current().is_some_and(|user| user.owns(pipe.0)) {
+            return Err(Missed::Nobody);
+        }
+        Conn::new(pipe).map_err(|_| Missed::Busy)
+    }
+
+    /// A connection to this user's window at `name`, once it is this start's turn.
+    pub fn connect(name: &str) -> Result<Conn, Missed> {
+        connect_within(name, TURN_PATIENCE)
     }
 
     pub fn send_to(name: &str, link: &str) -> bool {
-        connect(name).is_some_and(|mut conn| hand_over(&mut conn, link))
+        connect_within(name, BUSY_PATIENCE).is_ok_and(|mut conn| hand_over(&mut conn, link))
     }
 
     /// The pipe, open to this user alone: under the default rules any local account can open it
@@ -900,7 +929,6 @@ pub(crate) mod os {
     #[cfg(test)]
     mod tests {
         use super::*;
-        use std::time::Instant;
         use windows::Win32::Security::Authorization::ConvertSecurityDescriptorToStringSecurityDescriptorW;
         use windows::Win32::Security::DACL_SECURITY_INFORMATION;
 
@@ -968,12 +996,22 @@ pub(crate) mod os {
         }
 
         #[test]
+        fn a_window_that_serves_somebody_else_is_not_a_window_that_is_not_there() {
+            let name = address("taken");
+            let missed = || connect_within(&name, Duration::from_millis(50)).err();
+            assert_eq!(missed(), Some(Missed::Nobody));
+            let _pipe = create(&name).unwrap();
+            let _other = open(&wide(&name), BUSY_PATIENCE).unwrap();
+            assert_eq!(missed(), Some(Missed::Busy));
+        }
+
+        #[test]
         fn a_start_that_came_and_went_between_two_links_does_not_end_the_channel() {
             let name = address("gone");
             let pipe = create(&name).unwrap();
             // The pipe waits, as it does right after a disconnect: open and closed before the
             // window asks for the next start, which then gets error 232 until a disconnect.
-            drop(open(&wide(&name)).unwrap());
+            drop(open(&wide(&name), BUSY_PATIENCE).unwrap());
             let inbox = Arc::new(Inbox::default());
             let wake: Waker = Arc::new(|| {});
             let links = inbox.clone();
@@ -993,7 +1031,7 @@ pub(crate) mod os {
             let inbox = Arc::new(Inbox::default());
             let wake: Waker = Arc::new(|| {});
             listen_at(&name, inbox.clone(), wake).unwrap();
-            let mut conn = Conn::new(open(&wide(&name)).unwrap()).unwrap();
+            let mut conn = Conn::new(open(&wide(&name), BUSY_PATIENCE).unwrap()).unwrap();
             conn.write_all(b"rubylight://pair?v=1\n").unwrap();
             while inbox.take().is_none() {
                 std::thread::yield_now();
@@ -1011,7 +1049,7 @@ pub(crate) mod os {
             let inbox = Arc::new(Inbox::default());
             let wake: Waker = Arc::new(|| {});
             listen_at(&name, inbox.clone(), wake).unwrap();
-            let _mute = open(&wide(&name)).unwrap();
+            let _mute = open(&wide(&name), BUSY_PATIENCE).unwrap();
             let began = Instant::now();
             let mut sent = false;
             while !sent && began.elapsed() < PATIENCE * 3 {

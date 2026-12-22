@@ -782,6 +782,25 @@ fn a_wake_that_fails_or_is_cancelled_ends_the_start() {
 }
 
 #[test]
+fn a_start_can_be_given_up_before_anything_was_asked_for() {
+    let mut c = cli(Some("Steam"), true);
+    assert!(c.waits(), "from its first moment");
+    c.cancel();
+    assert!(c.waits(), "the launcher has nothing to cancel yet");
+    c.give_up();
+    assert!(!c.waits());
+    assert_eq!(c.next(&seen(false, AppsSeen::NotLoaded)), Step::Close);
+
+    let mut c = cli(Some("Steam"), false);
+    let loaded = AppsSeen::Loaded(vec![app(1, "", "Steam")]);
+    assert_eq!(c.next(&seen(true, loaded)), Step::Launch(7, 1, false));
+    assert!(c.waits());
+    c.streaming_began();
+    c.give_up();
+    assert!(!c.waits() && !c.stream_ended(None));
+}
+
+#[test]
 fn a_second_screen_never_wakes_the_pc_of_the_stream_it_joins() {
     let mut c = cli(Some("Running game"), true);
     c.launch.join = Some(9);
