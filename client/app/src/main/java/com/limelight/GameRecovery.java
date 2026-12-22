@@ -625,9 +625,13 @@ final class GameRecovery {
                 || game.getIntent().getBooleanExtra(EXTRA_RECOVERY_VIDEO, false);
     }
 
-    /** Whether the player still waits for this game's first picture: a start that lost the PC says so and stays. */
+    /**
+     * Whether the player still waits for this connection's first picture, also after a return or a reconnect:
+     * one that lost the PC says so and stays.
+     */
     boolean waitsForFirstPicture() {
-        return !videoStarted() && game.app != null && game.app.getRole() == NvApp.Role.STREAM && !game.app.isControlAction();
+        return (game.decoderRenderer == null || !game.decoderRenderer.hasReceivedVideo())
+                && game.app != null && game.app.getRole() == NvApp.Role.STREAM && !game.app.isControlAction();
     }
 
     /**

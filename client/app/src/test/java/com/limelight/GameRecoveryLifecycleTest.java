@@ -313,6 +313,36 @@ public class GameRecoveryLifecycleTest {
         }
     }
 
+    /**
+     * The device slept with Reconnect automatically off, and Automatic Quick Suspend kept the stream: a return
+     * that loses the PC before its first picture has no recovery, but stays with its reason and the button.
+     */
+    @Test
+    @Config(shadows = RecoveryBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
+    public void aReturnFromSleepWithRecoveryOffStaysWithItsReconnectButton() throws Exception {
+        Game slept = establishedGame();
+        ReflectionHelpers.<PreferenceConfiguration>getField(slept, "prefConfig").autoReconnect = false;
+        slept.autoSuspendedForSleep = true;
+        Game resumed = leaveAndReturn(slept, 6000);
+        ReflectionHelpers.<PreferenceConfiguration>getField(resumed, "prefConfig").autoReconnect = false;
+        assertTrue(resumed.getIntent().getBooleanExtra("RecoveryVideoShown", false));
+        ReflectionHelpers.setField(ReflectionHelpers.getField(resumed, "decoderRenderer"), "lastVideoFrameTimeMs", 0L);
+        ReflectionHelpers.setField(resumed, "conn", new MuteConnection() {
+            @Override public boolean hasEndedSession(boolean recoveryFollows) { return false; }
+        });
+        try {
+            resumed.connectionTerminated(-1);
+            assertFalse(resumed.isFinishing());
+            assertNull(ReflectionHelpers.getField(resumed, "pendingRecovery"));
+            android.app.Dialog dialog = ReflectionHelpers.getField(resumed, "streamMenu");
+            assertNotNull(dialog);
+            assertEquals(resumed.getString(R.string.stream_reconnect),
+                    dialog.<android.widget.Button>findViewById(R.id.conn_retry).getText().toString());
+        } finally {
+            cleanupRecovery(resumed);
+        }
+    }
+
     /** A session without a picture has none to wait for: a lost PC closes it with a message, as before. */
     @Test
     @Config(shadows = RecoveryBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
