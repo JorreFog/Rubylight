@@ -438,6 +438,40 @@ fn select_with_outer(
     }
 }
 
+/// The rate of one picture, for the sender thread and the inline sender alike. An ordinary one
+/// of `wire_bytes` that fits the client's small receive buffer leaves at `burst_bps`, the steady
+/// [`Pace::burst_bps`]; any other waits out the bursts before it. Returns the rate and, for a
+/// burst, the capped rate it skipped.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn picture_pace(
+    session: &Session,
+    pace: Pace,
+    burst_bps: Option<u64>,
+    wire_bytes: Option<u64>,
+    (wire_frame, idr): (u32, bool),
+    now: Instant,
+    recv_burst: &mut network_pacing::RecvBurst,
+    pacer: &mut network_pacing::Pacer,
+) -> (u64, Option<u64>) {
+    let burst_bps =
+        burst_bps.filter(|_| wire_bytes.is_some_and(|wire| recv_burst.admit(now, pacer, wire)));
+    if burst_bps.is_none() {
+        recv_burst.hold(pacer);
+    }
+    // The loss guard judges the rate this picture really leaves at. If a loss slowed the
+    // stream in between, the cap applies as well.
+    let bps = match session.keyframe_loss_bps(
+        burst_bps.unwrap_or(pace.bps),
+        pace.safe,
+        wire_frame,
+        idr,
+    ) {
+        slowed if burst_bps.is_some_and(|burst| slowed < burst) => slowed.min(pace.bps),
+        chosen => chosen,
+    };
+    (bps, burst_bps.map(|_| pace.bps))
+}
+
 /// Report and log a newly selected pacing rate for the current stream route.
 pub(crate) fn report_selected_pacing(
     session: &Session,

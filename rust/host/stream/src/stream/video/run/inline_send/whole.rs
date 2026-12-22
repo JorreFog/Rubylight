@@ -84,12 +84,26 @@ impl InlineSender {
         });
         let packet_bytes =
             self.packetizer.packet_size + 16 + if self.packetizer.key.is_some() { 32 } else { 0 };
-        let (bps, link_time) = self.select_route_and_pace(
+        // Only the small-buffer rule asks for the picture's size.
+        let wire_bytes = butterpollo_media_policy::network_pacing::recv_burst_limit_bytes(
+            ctx.s.config.client_recv_buf_kib,
+        )
+        .map(|_| {
+            butterpollo_media_policy::network_pacing::frame_wire_bytes(
+                &self.packetizer,
+                payload_bytes,
+                super::peer_wire_overhead(peer),
+                ctx.s.config.fec_gf16,
+                header_bytes,
+            )
+        });
+        let (bps, capped_bps, link_time) = self.select_route_and_pace(
             ctx,
             peer,
             wire_frame,
             frame.idr,
             frame.idr || frame.after_invalidation,
+            wire_bytes,
             precomputed_pace,
         );
         // A frame beyond Moonlight's packet limit (very high
@@ -270,10 +284,11 @@ impl InlineSender {
                 super::record_inline_sent(
                     ctx.s,
                     &mut self.network_pacer,
+                    &mut self.recv_burst,
                     (chunk, stride),
                     (bytes, sent_count, sent_mask),
                     peer,
-                    bps,
+                    (bps, capped_bps),
                     send_started,
                     finished,
                 );

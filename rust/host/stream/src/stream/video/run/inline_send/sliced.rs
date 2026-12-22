@@ -80,8 +80,17 @@ impl InlineSender {
                 .frame_warp
                 .tag(wire_frame, claim.as_ref().map(|claim| claim.presented));
             self.abandoned_in_block = 0;
-            let (bps, _) =
-                self.select_route_and_pace(ctx, peer, wire_frame, false, false, cached_pace.take());
+            // Slices are a 4K stream's, whose pictures do not fit a small receive buffer, and
+            // the size is unknown when the first block leaves: these keep the cap.
+            let (bps, ..) = self.select_route_and_pace(
+                ctx,
+                peer,
+                wire_frame,
+                false,
+                false,
+                None,
+                cached_pace.take(),
+            );
             let packetize_started = Instant::now();
             let processing =
                 micros(packetize_started.saturating_duration_since(processing_started));
@@ -453,10 +462,11 @@ impl InlineSender {
                     super::record_inline_sent(
                         s,
                         &mut self.network_pacer,
+                        &mut self.recv_burst,
                         (chunk, stride),
                         (bytes, sent_count, sent_mask),
                         peer,
-                        bps,
+                        (bps, None),
                         send_started,
                         now,
                     );

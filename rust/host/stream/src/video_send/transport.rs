@@ -348,9 +348,7 @@ impl Transport<'_> {
             route,
         );
         let recovery_frame = frame.idr || frame.after_invalidation;
-        let recovery::Pace {
-            bps, needed, safe, ..
-        } = if recovery_frame {
+        let pace = if recovery_frame {
             recovery::recovery_pace_with(
                 s,
                 self.pacing_config,
@@ -363,34 +361,23 @@ impl Transport<'_> {
             steady
         };
         let configured_kbps = self.pacing_config.manual_pacing_kbps;
-        let burst_bps = steady.burst_bps.filter(|_| {
-            !recovery_frame
-                && frame.planned_frame.is_some_and(|(_, wire)| {
-                    self.recv_burst.admit(dequeued, &self.pacer, wire as u64)
-                })
-        });
-        let capped_bps = burst_bps.map(|_| bps);
-        if burst_bps.is_none() {
-            self.recv_burst.hold(&mut self.pacer);
-        }
-        // The loss guard judges the rate this picture really leaves at. If a loss slowed the
-        // stream in between, the cap applies as well.
-        let bps = match s.keyframe_loss_bps(
-            burst_bps.unwrap_or(bps),
-            safe,
-            frame.wire_frame,
-            frame.idr,
-        ) {
-            slowed if burst_bps.is_some_and(|burst| slowed < burst) => slowed.min(bps),
-            chosen => chosen,
-        };
+        let (bps, capped_bps) = recovery::picture_pace(
+            s,
+            pace,
+            steady.burst_bps.filter(|_| !recovery_frame),
+            frame.planned_frame.map(|(_, wire)| wire as u64),
+            (frame.wire_frame, frame.idr),
+            dequeued,
+            &mut self.recv_burst,
+            &mut self.pacer,
+        );
         if Instant::now() >= self.link_due {
             crate::video_send::check_route_mtu(s, s.config.packet_size, self.watch.mtu(peer));
             recovery::report_selected_pacing(
                 s,
                 route,
                 capped_bps.unwrap_or(bps),
-                needed,
+                pace.needed,
                 configured_kbps,
                 &mut self.reported_pacing,
             );

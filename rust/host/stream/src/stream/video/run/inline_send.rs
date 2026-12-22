@@ -39,6 +39,8 @@ pub(in super::super) struct InlineSender {
     pub(super) packets: PacketSlab,
     pub(super) trace_send: bool,
     pub(super) network_pacer: butterpollo_media_policy::network_pacing::Pacer,
+    /// Which pictures skip the pace cap of a client with a small receive buffer.
+    pub(super) recv_burst: butterpollo_media_policy::network_pacing::RecvBurst,
     pub(super) link: Option<butterpollo_win_io::net::Link>,
     pub(super) routed: Option<SocketAddr>,
     pub(super) pacing_report_due: Instant,
@@ -189,6 +191,10 @@ impl InlineSender {
             packets: PacketSlab::new(),
             trace_send,
             network_pacer: butterpollo_media_policy::network_pacing::Pacer::new(Instant::now()),
+            recv_burst: butterpollo_media_policy::network_pacing::RecvBurst::new(
+                s.config.client_recv_buf_kib,
+                Instant::now(),
+            ),
             link: None,
             routed: None,
             pacing_report_due: Instant::now(),
@@ -220,7 +226,10 @@ impl InlineSender {
     }
 
     /// Updates route/link state on roams, computes the current pacing budget,
-    /// emits link/pacing diagnostics, and returns `(bps, link_lookup_duration)`.
+    /// emits link/pacing diagnostics, and returns `(bps, capped_bps, link_lookup_duration)`.
+    /// `wire_bytes` is the picture's size on the wire where it is known; `capped_bps` the cap it
+    /// skipped because it fits the client's small receive buffer.
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn select_route_and_pace(
         &mut self,
         ctx: &SendContext<'_>,
@@ -228,8 +237,9 @@ impl InlineSender {
         wire_frame: u32,
         idr: bool,
         recovery_frame: bool,
+        wire_bytes: Option<u64>,
         precomputed: Option<RoutePace>,
-    ) -> (u64, Duration) {
+    ) -> (u64, Option<u64>, Duration) {
         // A client that roamed takes another route.
         if crate::video_send::recovery::new_route(&mut self.routed, peer) {
             self.link = None;
@@ -260,9 +270,8 @@ impl InlineSender {
                 }
             }
         };
-        let crate::video_send::recovery::Pace {
-            bps, needed, safe, ..
-        } = if recovery_frame {
+        let burst_bps = pace.burst_bps.filter(|_| !recovery_frame);
+        let pace = if recovery_frame {
             crate::video_send::recovery::recovery_pace_with(
                 ctx.s,
                 self.pacing_config,
@@ -279,20 +288,32 @@ impl InlineSender {
             crate::video_send::recovery::warn_if_client_link_below_stream(ctx.s, route);
         }
         let configured_kbps = self.pacing_config.manual_pacing_kbps;
-        let bps = ctx.s.keyframe_loss_bps(bps, safe, wire_frame, idr);
+        let (bps, capped_bps) = crate::video_send::recovery::picture_pace(
+            ctx.s,
+            pace,
+            burst_bps,
+            wire_bytes,
+            (wire_frame, idr),
+            Instant::now(),
+            &mut self.recv_burst,
+            &mut self.network_pacer,
+        );
+        // The stream's own rate, which a burst does not change.
+        let stream_bps = capped_bps.unwrap_or(bps);
         if Instant::now() >= self.pacing_report_due {
             self.pacing_report_due = Instant::now() + Duration::from_secs(2);
             crate::video_send::recovery::report_selected_pacing(
                 ctx.s,
                 route,
-                bps,
-                needed,
+                stream_bps,
+                pace.needed,
                 configured_kbps,
                 &mut self.reported_pacing,
             );
         }
-        self.inline_paced |= butterpollo_media_policy::network_pacing::paced(bps, needed);
-        (bps, link_time)
+        self.inline_paced |=
+            butterpollo_media_policy::network_pacing::paced(stream_bps, pace.needed);
+        (bps, capped_bps, link_time)
     }
 
     pub(super) fn send_frames(
@@ -449,6 +470,8 @@ impl InlineSender {
             || butterpollo_media_policy::network_pacing::paced(bps, needed)
         {
             self.link = Some(route);
+            // The sender knows of no burst, so its first picture waits for them here.
+            self.recv_burst.hold(&mut self.network_pacer);
             // The sender continues the inline sends' frame,
             // packet and IV numbering; nothing sends inline
             // after this.
@@ -609,15 +632,16 @@ pub(super) fn link_sent(
 /// Records only the packets that actually reached the socket (identified by
 /// `sent_mask` for congestion tracking at pre-send `send_at`, and `sent_count`
 /// clamped to the batch size for network pacing at post-send `finished`),
-/// matching `video_send::transport`.
+/// matching `video_send::transport`. `capped_bps` is the cap the picture skipped.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn record_inline_sent(
     session: &Session,
     pacer: &mut butterpollo_media_policy::network_pacing::Pacer,
+    recv_burst: &mut butterpollo_media_policy::network_pacing::RecvBurst,
     (packets, stride): (&[u8], usize),
     (sent_bytes, sent_count, sent_mask): (usize, usize, u64),
     peer: SocketAddr,
-    bps: u64,
+    (bps, capped_bps): (u64, Option<u64>),
     send_at: Instant,
     finished: Instant,
 ) {
@@ -632,13 +656,9 @@ pub(super) fn record_inline_sent(
     }
     let extra =
         wire_overhead.saturating_sub(butterpollo_media_policy::network_pacing::overhead(ipv6));
-    pacer.sent(
-        finished,
-        sent_bytes.saturating_add(sent.saturating_mul(extra)),
-        sent,
-        ipv6,
-        bps,
-    );
+    let paced_bytes = sent_bytes.saturating_add(sent.saturating_mul(extra));
+    pacer.sent(finished, paced_bytes, sent, ipv6, bps);
+    recv_burst.sent(finished, paced_bytes, sent, ipv6, capped_bps);
 }
 
 #[cfg(test)]
@@ -663,6 +683,7 @@ mod tests {
         session.transport_sent.enable(false);
         let now = Instant::now();
         let mut pacer = butterpollo_media_policy::network_pacing::Pacer::new(now);
+        let mut recv_burst = butterpollo_media_policy::network_pacing::RecvBurst::new(0, now);
         // Construct 4 synthetic RTP-like packets with sequence numbers 1..=4.
         let packets = test_packets(4);
         let peer = SocketAddr::new(std::net::IpAddr::V4(std::net::Ipv4Addr::LOCALHOST), 47998);
@@ -671,10 +692,11 @@ mod tests {
         record_inline_sent(
             &session,
             &mut pacer,
+            &mut recv_burst,
             (&packets, 1024),
             (2048, 2, 0b0101),
             peer,
-            80_000_000,
+            (80_000_000, None),
             now,
             now,
         );
@@ -697,10 +719,11 @@ mod tests {
         record_inline_sent(
             &session,
             &mut pacer,
+            &mut recv_burst,
             (&packets, 1024),
             (0, 0, 0),
             peer,
-            80_000_000,
+            (80_000_000, None),
             now,
             now,
         );
@@ -714,15 +737,17 @@ mod tests {
         session.transport_sent.enable(false);
         let now = Instant::now();
         let mut pacer = butterpollo_media_policy::network_pacing::Pacer::new(now);
+        let mut recv_burst = butterpollo_media_policy::network_pacing::RecvBurst::new(0, now);
         let packets = test_packets(2);
         let tunnel_peer: SocketAddr = "127.77.1.2:47998".parse().unwrap();
         record_inline_sent(
             &session,
             &mut pacer,
+            &mut recv_burst,
             (&packets, 1024),
             (2048, 2, 0b11),
             tunnel_peer,
-            80_000_000,
+            (80_000_000, None),
             now,
             now,
         );

@@ -912,6 +912,94 @@ fn only_the_small_buffer_cap_may_be_skipped_by_a_burst() {
     );
 }
 
+/// An 8 Mbps stream stays on the inline sender, which used to spread even these pictures at the
+/// small-buffer cap.
+#[test]
+fn a_low_bitrate_picture_skips_the_small_buffer_cap_and_a_recovery_waits_for_it() {
+    let fixture = crate::state::test_support::Fixture::new();
+    let packetizer = pacing_packetizer();
+    let period = Duration::from_nanos(16_666_667);
+    let peer: SocketAddr = "192.0.2.9:47998".parse().unwrap();
+    let route = Link {
+        bps: 1_000_000_000,
+        wireless: false,
+        ..Default::default()
+    };
+    let session = Session::new(
+        fixture.launch(fixture.client(0), Role::Stream),
+        butterpollo_media_policy::rtsp::Negotiated {
+            codec: 1,
+            bitrate_kbps: 8_000,
+            client_recv_buf_kib: 208,
+            pyrowave_client_link_mbps: 1000,
+            ..Default::default()
+        },
+    );
+    session
+        .bitrate
+        .store(8_000, std::sync::atomic::Ordering::Release);
+    let config = Config::default();
+    let guard = configure(&session, &config);
+    session.configure_keyframe_loss(guard);
+    let chosen = pace(&session, &config, &packetizer, period, peer, route);
+    let (cap, burst) = (chosen.bps, chosen.burst_bps.unwrap());
+    assert!(!network_pacing::paced(cap, chosen.needed), "stays inline");
+    assert!(burst > cap);
+
+    let now = Instant::now();
+    let mut pacer = network_pacing::Pacer::new(now);
+    let mut recv_burst = network_pacing::RecvBurst::new(208, now);
+    let wire = network_pacing::frame_wire_bytes(
+        &packetizer,
+        16_000,
+        network_pacing::overhead(false),
+        false,
+        butterpollo_media_policy::pyrowave::BASE_FRAME_HEADER_BYTES,
+    );
+    let (bps, capped) = picture_pace(
+        &session,
+        chosen,
+        chosen.burst_bps,
+        Some(wire),
+        (5, false),
+        now,
+        &mut recv_burst,
+        &mut pacer,
+    );
+    assert_eq!((bps, capped), (burst, Some(cap)));
+    pacer.sent(now, wire as usize, 0, false, bps);
+    recv_burst.sent(now, wire as usize, 0, false, capped);
+    let at_the_cap = Duration::from_secs_f64(wire as f64 * 8. / cap as f64);
+    assert!(pacer.due() < now + at_the_cap / 2);
+
+    // A recovery picture keeps the cap and starts where it did before bursts.
+    let (bps, capped) = picture_pace(
+        &session,
+        chosen,
+        None,
+        Some(wire),
+        (6, true),
+        now,
+        &mut recv_burst,
+        &mut pacer,
+    );
+    assert!(bps <= cap);
+    assert_eq!(capped, None);
+    assert!(pacer.due() + Duration::from_micros(10) >= now + at_the_cap);
+    // So does one whose size is not known when it starts.
+    let unknown = picture_pace(
+        &session,
+        chosen,
+        chosen.burst_bps,
+        None,
+        (7, false),
+        now,
+        &mut recv_burst,
+        &mut pacer,
+    );
+    assert_eq!(unknown.1, None);
+}
+
 /// A 40 Mbps conventional stream whose services see an internet play tunnel's inner
 /// loopback: `configure` must classify it from the tunnel, not from the loopback address.
 fn tunnelled_stream(
