@@ -1200,6 +1200,7 @@ final class GameHostActions {
         if (!game.connected || game.isFinishing() || game.usbWaveformCompanion == null) return;
         com.limelight.binding.input.haptics.UsbWaveformCompanion companion = game.usbWaveformCompanion;
         companion.refresh();
+        if (game.usbRumbleCompanion != null) game.usbRumbleCompanion.askForAccess();
         final com.limelight.ui.WaveformHapticsSheet[] holder = new com.limelight.ui.WaveformHapticsSheet[1];
         com.limelight.ui.WaveformHapticsSheet sheet = new com.limelight.ui.WaveformHapticsSheet(
                 game,

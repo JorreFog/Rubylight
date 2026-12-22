@@ -4,7 +4,6 @@
  */
 package com.limelight.binding.input.haptics;
 
-import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -16,7 +15,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
-import com.limelight.LimeLog;
 import com.limelight.binding.input.ControllerHandler;
 
 import java.util.ArrayList;
@@ -42,8 +40,9 @@ import java.util.function.Predicate;
  * <p>Pairs a matching attached USB controller (such as GameSir G8+ MFi in Android mode,
  * {@code 3537:0112}) with its assigned Android {@link android.view.InputDevice} player slot,
  * claims only its vendor HID rumble interface via {@link GameSirHidRumbleSink} without taking
- * ownership of gamepad input, requests USB permission at most once per stream attachment, and
- * yields immediately whenever USB forwarding claims the device.
+ * ownership of gamepad input, and yields immediately whenever USB forwarding claims the device.
+ * {@link RumbleUsbPermission} asks for USB access before a stream; this asks, at most once per
+ * attachment, only for a controller plugged in during the stream or from the haptics sheet.
  */
 public final class UsbRumbleCompanion {
     static final String ACTION_RUMBLE_USB_PERMISSION =
@@ -72,6 +71,9 @@ public final class UsbRumbleCompanion {
     private final Map<String, CountDownLatch> inFlightOpens = new ConcurrentHashMap<>();
     private final Set<String> forwardedDeviceKeys = new HashSet<>();
     private final Set<String> permissionRequestedKeys = new HashSet<>();
+    /** Plugged in during this stream, or looked for in the haptics sheet: only these are asked about over it. */
+    private final Set<String> askableKeys = new HashSet<>();
+    private boolean askAll;
     private final Set<String> failedDeviceKeys = new HashSet<>();
 
     private long generation;
@@ -106,7 +108,15 @@ public final class UsbRumbleCompanion {
                         synchronized (stateLock) {
                             forwardedDeviceKeys.remove(key);
                             permissionRequestedKeys.remove(key);
+                            askableKeys.remove(key);
                             failedDeviceKeys.remove(key);
+                        }
+                    }
+                } else {
+                    UsbDevice dev = extractUsbDevice(intent);
+                    if (dev != null && dev.getDeviceName() != null) {
+                        synchronized (stateLock) {
+                            askableKeys.add(dev.getDeviceName());
                         }
                     }
                 }
@@ -199,6 +209,7 @@ public final class UsbRumbleCompanion {
             activeCompanions.clear();
             forwardedDeviceKeys.clear();
             permissionRequestedKeys.clear();
+            askableKeys.clear();
             failedDeviceKeys.clear();
         }
         activeInstances.remove(this);
@@ -348,6 +359,14 @@ public final class UsbRumbleCompanion {
         return finished;
     }
 
+    /** The player looks at the haptics of this stream: a controller that was plugged in before it is asked about too. */
+    public void askForAccess() {
+        synchronized (stateLock) {
+            askAll = true;
+        }
+        refresh();
+    }
+
     /** Re-scans attached USB devices and binds or tears down output-only rumble companions. */
     public void refresh() {
         if (stopped || usbManager == null || controllerHandler == null || !controllerHandler.isRumbleAllowed()) {
@@ -457,10 +476,10 @@ public final class UsbRumbleCompanion {
                 teardownCompanion(key);
                 boolean requestNow;
                 synchronized (stateLock) {
-                    requestNow = !stopped && permissionRequestedKeys.add(key);
+                    requestNow = !stopped && (askAll || askableKeys.contains(key)) && permissionRequestedKeys.add(key);
                 }
                 if (requestNow) {
-                    requestPermission(dev);
+                    RumbleUsbPermission.request(appContext, usbManager, dev);
                 }
                 continue;
             }
@@ -528,24 +547,10 @@ public final class UsbRumbleCompanion {
             }
             failedDeviceKeys.retainAll(seenKeys);
             permissionRequestedKeys.retainAll(seenKeys);
+            askableKeys.retainAll(seenKeys);
         }
         for (String staleKey : staleKeys) {
             teardownCompanion(staleKey);
-        }
-    }
-
-    private void requestPermission(UsbDevice dev) {
-        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            flags |= PendingIntent.FLAG_MUTABLE;
-        }
-        Intent intent = new Intent(ACTION_RUMBLE_USB_PERMISSION);
-        intent.setPackage(appContext.getPackageName());
-        PendingIntent pi = PendingIntent.getBroadcast(appContext, dev.getDeviceId(), intent, flags);
-        try {
-            usbManager.requestPermission(dev, pi);
-        } catch (RuntimeException e) {
-            LimeLog.warning("Rumble companion USB permission request failed: " + e.getMessage());
         }
     }
 
