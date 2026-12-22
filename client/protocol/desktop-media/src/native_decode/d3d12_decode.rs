@@ -268,10 +268,11 @@ pub struct SliceH264Short {
     pub w_bad_slice_chopping: u16,
 }
 
-/// Appends one access unit's slices to a fresh buffer as Annex-B NAL units (fresh start codes,
-/// emulation-prevention bytes inside the copied ranges preserved — the same packing `vk_decode`
-/// uses) and returns each slice's `(offset, length)` in that buffer. DXVA/D3D12VA expects the
-/// bitstream buffer laid out exactly this way; the short slice-control entries point at it.
+/// Appends one access unit's slices to a fresh buffer as Annex-B NAL units (fresh 3-byte start
+/// codes, emulation-prevention bytes inside the copied ranges preserved, as in FFmpeg's
+/// `d3d12va_h264.c`) and returns each slice's `(offset, length)` in that buffer, start code
+/// included. DXVA/D3D12VA expects the bitstream buffer laid out exactly this way; the short
+/// slice-control entries point at it.
 /// `pack_h264_slices` output: the packed Annex-B bytes and each slice's
 /// `(offset, length)` range inside them.
 pub type PackedH264Slices = (Vec<u8>, Vec<(u32, u32)>);
@@ -311,7 +312,7 @@ fn plan_h264_slices<T: From<(u32, u32)>>(
     plan_slices(
         au,
         info.slices.iter().map(|s| s.nal_range.clone()),
-        4,
+        3,
         entries,
     )
 }
@@ -320,8 +321,8 @@ fn write_h264_slices_into(au: &[u8], info: &PictureInfo, dst: &mut [u8]) -> usiz
     let mut offset = 0usize;
     for slice in &info.slices {
         let nal = &au[slice.nal_range.clone()];
-        dst[offset..offset + 4].copy_from_slice(&[0, 0, 0, 1]);
-        offset += 4;
+        dst[offset..offset + 3].copy_from_slice(&[0, 0, 1]);
+        offset += 3;
         dst[offset..offset + nal.len()].copy_from_slice(nal);
         offset += nal.len();
     }

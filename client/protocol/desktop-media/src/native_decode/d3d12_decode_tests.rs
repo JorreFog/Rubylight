@@ -836,18 +836,18 @@ fn slice_packing_and_control_match_phase1_ranges() {
         assert_eq!(location, expect_offset);
         assert_eq!(
             bytes,
-            (4 + (slice.nal_range.end - slice.nal_range.start)) as u32
+            (3 + (slice.nal_range.end - slice.nal_range.start)) as u32
         );
         assert_eq!(bad, 0);
         let at = location as usize;
-        assert_eq!(&packed[at..at + 4], &[0, 0, 0, 1], "start code per slice");
+        assert_eq!(&packed[at..at + 3], &[0, 0, 1], "FFmpeg's start code");
         assert_eq!(
-            packed[at + 4],
+            packed[at + 3],
             0x65,
             "first slice is an IDR slice (nal_ref_idc=3, type 5)"
         );
         assert_eq!(
-            &packed[at + 4..at + bytes as usize],
+            &packed[at + 3..at + bytes as usize],
             &au[slice.nal_range.clone()],
             "packed bytes are the Phase-1 NAL range verbatim"
         );
