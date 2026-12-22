@@ -535,6 +535,73 @@ fn stop_disconnects_control_before_stalled_decoder_cleanup() {
     stopper.join().unwrap();
 }
 
+/// The control thread waits up to two seconds for a silent host's goodbye; the decoder is released
+/// meanwhile, or leaving after a lost connection takes both times together.
+#[test]
+fn the_decoder_does_not_wait_for_the_goodbye_of_a_silent_host() {
+    use nightjar_core::session::{DecodeStatus, VideoDecoder};
+    use nightjar_core::video::Frame;
+
+    struct Timed(std::sync::mpsc::Sender<Instant>);
+    impl VideoDecoder for Timed {
+        fn setup(&mut self, _setup: &VideoSetup) -> Result<(), i32> {
+            Ok(())
+        }
+        fn submit(&mut self, _frame: &Frame) -> DecodeStatus {
+            DecodeStatus::Ok
+        }
+        fn cleanup(&mut self) {
+            let _ = self.0.send(Instant::now());
+        }
+    }
+
+    let host = start_host(None);
+    let record = Arc::new(Mutex::new(Record::default()));
+    let (cleaned, cleanup) = std::sync::mpsc::channel();
+    let session = Session::start(
+        &HostInfo {
+            address: "127.0.0.1".into(),
+            app_version: "7.1.431.-1".into(),
+            rtsp_session_url: Some(format!("rtsp://127.0.0.1:{}", host.rtsp_port)),
+            server_codec_mode_support: SCM_H264,
+        },
+        SessionConfig {
+            stream: StreamConfig {
+                width: 1280,
+                height: 720,
+                fps: 60,
+                packet_size: PACKET_SIZE as i32,
+                remote_input_aes_key: KEY,
+                supported_video_formats: VIDEO_FORMAT_H264,
+                ..Default::default()
+            },
+            location: Location::Local,
+            ..Default::default()
+        },
+        Box::new(Timed(cleaned)),
+        Box::new(Recorder {
+            record: record.clone(),
+            need_idr_at: None,
+        }),
+        Arc::new(Recorder {
+            record: record.clone(),
+            need_idr_at: None,
+        }),
+        &Interrupt::default(),
+    )
+    .unwrap();
+
+    host.silent.store(true, Ordering::SeqCst);
+    thread::sleep(Duration::from_millis(50));
+    session.stop();
+    let stopped = Instant::now();
+    let cleaned_at = cleanup.try_recv().expect("the decoder is released");
+    assert!(
+        stopped.duration_since(cleaned_at) > Duration::from_millis(800),
+        "the goodbye was waited for before the decoder"
+    );
+}
+
 /// Vibepollo and Apollo hosts run their video thread for an input-only session too and end it
 /// when no video ping arrives within ten seconds.
 #[test]

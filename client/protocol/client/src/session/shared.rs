@@ -493,12 +493,10 @@ impl Parts {
         if let Some(thread) = self.audio_pinger.take().and_then(net::Pinger::signal_stop) {
             let _ = join_bounded(thread, "AudioPing", deadline, &log);
         }
-        if let Some(thread) = self.control_thread.take() {
-            let _ = join_bounded(thread, "ControlRecv", deadline, &log);
-        }
-        self.audio_socket = None;
-        // Last: a driver that never gives the decoder back holds up nothing but itself. It cannot
-        // be left behind, as it still uses the GPU device, so the log names it while it hangs.
+        // Only the control thread is joined after this: it was told to stop above and ends by
+        // itself, but may wait two seconds for the host's goodbye, which the decoder need not. A
+        // driver that never gives the decoder back cannot be left behind, as it still uses the
+        // GPU device, so the log names it while it hangs.
         if let Some(mut decoder) = self.video_decoder.take() {
             let warn = self.shared.clone();
             let watch = HangWatch::start("closing the video decoder", move |line| warn.warn(line));
@@ -507,6 +505,10 @@ impl Parts {
             drop(decoder);
             drop(watch);
         }
+        if let Some(thread) = self.control_thread.take() {
+            let _ = join_bounded(thread, "ControlRecv", deadline, &log);
+        }
+        self.audio_socket = None;
         !self.shared.video_abandoned.load(Ordering::Acquire)
             && !self.shared.audio_abandoned.load(Ordering::Acquire)
     }
