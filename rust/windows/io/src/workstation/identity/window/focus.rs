@@ -286,14 +286,6 @@ impl BoundWindow {
         Ok(FocusPin::new(self.clone_pinned_window()?, target))
     }
 
-    /// Require the keyboard target guard plus actual client bounds containing
-    /// `(x, y)` physical client pixels and a physical-point hit test that lands
-    /// on the same root and an eligible window of the same process and GUI
-    /// thread. Occlusion alone does not invalidate background capture.
-    pub fn check_pointer_target(&self, x: u32, y: u32) -> Result<()> {
-        self.observe_checked_pointer(x, y).map(|_| ())
-    }
-
     /// Pin the exact verified pointer target at physical client coordinates
     /// `(x, y)` so a held pointer button can only continue or release while the
     /// same [`BoundWindow`], foreground, active, focus, capture, thread, client

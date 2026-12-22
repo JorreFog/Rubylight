@@ -416,12 +416,6 @@ pub fn write_text_and_png(text: &str, png: &[u8]) -> Result<()> {
     set(format, &png)
 }
 
-/// Whether the Windows clipboard currently carries `CF_HDROP` file references.
-pub fn has_files() -> bool {
-    // SAFETY: `IsClipboardFormatAvailable` leaves the clipboard closed and takes no pointers.
-    unsafe { IsClipboardFormatAvailable(CF_HDROP).is_ok() }
-}
-
 /// Encodes local file paths into a Win32 `DROPFILES` (`fWide = 1`) buffer for `CF_HDROP`.
 pub(crate) fn encode_dropfiles(paths: &[PathBuf]) -> Result<Vec<u8>> {
     if paths.is_empty() {

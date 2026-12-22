@@ -489,12 +489,8 @@ impl Topology {
     pub(crate) fn basic_monitors(&self) -> Vec<Monitor> {
         self.monitors_filtered(false, false)
     }
-    /// Connected monitors only (`targetAvailable`), filtering out disconnected
-    /// cached routes returned by [`Self::query_all`].
-    pub fn available_monitors(&self) -> Vec<Monitor> {
-        self.monitors_filtered(true, true)
-    }
-    /// Connected monitors without colour queries.
+    /// Connected monitors only (`targetAvailable`) without colour queries, filtering out
+    /// disconnected cached routes returned by [`Self::query_all`].
     pub(crate) fn available_basic_monitors(&self) -> Vec<Monitor> {
         self.monitors_filtered(true, false)
     }
