@@ -304,6 +304,10 @@ impl App {
             self.launcher.hdr_display = capable;
             self.window_changed = true;
         }
+        #[cfg(windows)]
+        {
+            self.calibration_display_hdr = self.window_shows_hdr();
+        }
     }
     /// Whether controller navigation of launcher menus is currently enabled.
     pub(crate) fn ui_gamepad_enabled(&self) -> bool {

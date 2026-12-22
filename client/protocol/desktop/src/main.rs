@@ -231,6 +231,10 @@ struct App {
     // Linux & macOS (Unix): Windows manages calibration swapchain switching in `win_renderer.rs`.
     #[cfg(unix)]
     hdr_calibration_swapchain: UnixHdrCalibrationSwapchain,
+    /// Windows: the window's display shows HDR (`App::window_shows_hdr`), kept for the calibration
+    /// page, which asks each frame. Settings, the way to it, and display events refresh it.
+    #[cfg(windows)]
+    calibration_display_hdr: bool,
     /// Active Linux tty/KMS HDR10 calibration planes (`nightjar#313`).
     #[cfg(target_os = "linux")]
     kms_hdr_cal: Option<stream::kms_hdr_calibration::KmsHdrCalibration>,
@@ -1257,6 +1261,8 @@ fn init_app_inner(
         // Linux & macOS (Unix): Windows manages calibration swapchain switching in `win_renderer.rs`.
         #[cfg(unix)]
         hdr_calibration_swapchain: UnixHdrCalibrationSwapchain::default(),
+        #[cfg(windows)]
+        calibration_display_hdr: false,
         #[cfg(target_os = "linux")]
         kms_hdr_cal: None,
         #[cfg(target_os = "linux")]

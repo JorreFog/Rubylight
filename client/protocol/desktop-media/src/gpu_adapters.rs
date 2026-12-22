@@ -12,7 +12,7 @@ use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::OnceLock;
 
 use windows::core::{w, Interface, GUID, HSTRING, PCWSTR};
-use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS, HMODULE, LUID, WIN32_ERROR};
+use windows::Win32::Foundation::{ERROR_FILE_NOT_FOUND, ERROR_SUCCESS, HMODULE, HWND, LUID, WIN32_ERROR};
 use windows::Win32::Graphics::Direct3D::D3D_DRIVER_TYPE_UNKNOWN;
 use windows::Win32::Graphics::Direct3D11::{
     D3D11CreateDevice, ID3D11Device, ID3D11VideoDevice, D3D11_CREATE_DEVICE_VIDEO_SUPPORT, D3D11_SDK_VERSION,
@@ -25,6 +25,7 @@ use windows::Win32::Graphics::Dxgi::{
     IDXGISwapChain, DXGI_ADAPTER_DESC1, DXGI_ADAPTER_FLAG_SOFTWARE, DXGI_GPU_PREFERENCE,
     DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, DXGI_GPU_PREFERENCE_MINIMUM_POWER,
 };
+use windows::Win32::Graphics::Gdi::{MonitorFromWindow, MONITOR_DEFAULTTONEAREST};
 use windows::Win32::System::Registry::{RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW, HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ};
 
 use crate::config::GraphicsCard;
@@ -92,8 +93,6 @@ pub struct OutputCaps {
     /// True when the rendering adapter differs from the adapter driving the display output
     /// (hybrid / no-MUX Optimus routing across PCIe).
     pub hybrid_optimus: bool,
-    /// True when DXGI reports `DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020` (desktop HDR10) on the output.
-    pub desktop_hdr_colorspace: bool,
     pub color_space: i32,
     pub bits_per_color: u32,
     pub min_luminance: f32,
@@ -120,12 +119,25 @@ pub fn swapchain_output_caps(device: *mut c_void, swapchain: *mut c_void) -> Opt
             renderer_adapter: renderer.name,
             output_adapter,
             hybrid_optimus: renderer.luid != output_luid,
-            desktop_hdr_colorspace: desc1.ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020,
             color_space: desc1.ColorSpace.0,
             bits_per_color: desc1.BitsPerColor,
             min_luminance: desc1.MinLuminance,
             max_luminance: desc1.MaxLuminance,
         })
+    }
+}
+
+/// Whether the monitor that `window` (an `HWND`) is on shows HDR now. DXGI's outputs, a swap chain's
+/// too, keep the state from when their factory was made, so this makes a new one, as SDL does.
+pub fn monitor_shows_hdr(window: *mut c_void) -> bool {
+    // SAFETY: Plain DXGI calls, and a query on a window of this process.
+    unsafe {
+        let monitor = MonitorFromWindow(HWND(window), MONITOR_DEFAULTTONEAREST);
+        let Ok(factory) = CreateDXGIFactory1::<IDXGIFactory1>() else { return false };
+        (0..).map_while(|index| factory.EnumAdapters1(index).ok())
+            .flat_map(|adapter| (0..).map_while(move |index| adapter.EnumOutputs(index).ok()))
+            .filter_map(|output| output.cast::<IDXGIOutput6>().ok()?.GetDesc1().ok())
+            .any(|desc| desc.Monitor == monitor && desc.ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020)
     }
 }
 

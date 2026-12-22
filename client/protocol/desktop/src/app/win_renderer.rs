@@ -31,6 +31,15 @@ pub(crate) fn windows_sdr10_uses_scrgb(
     display_hdr && !hybrid_without_desktop_hdr
 }
 
+/// Whether the window's display shows HDR now, for 10-bit SDR, AI enhancement and the HDR
+/// calibration page: scRGB helps them only with SDL's HDR report for the window (`window_hdr`),
+/// which gives the renderer the display's SDR white and headroom, and that report stays behind when
+/// the window moves to another display, so the monitor is asked too (`sdl::window_monitor_hdr`).
+#[cfg(any(windows, test))]
+pub(crate) fn windows_display_hdr(window_hdr: bool, monitor_hdr: impl FnOnce() -> bool) -> bool {
+    window_hdr && monitor_hdr()
+}
+
 /// Whether a Windows D3D11 stream needs a 16-bit floating-point scRGB swapchain
 /// (`SDL_COLORSPACE_SRGB_LINEAR`) rather than an 8-bit sRGB (`BGRA8`) swapchain. HDR streams do when
 /// SDL reports HDR for the window (`window_hdr`), the report `sdl::hdr_available` depends on: without
@@ -66,20 +75,19 @@ impl App {
     /// displays avoid DWM scRGB composition overhead and desktop washout.
     pub(crate) fn switch_for_stream(&mut self, settings: &config::Settings) {
         let window_hdr = sdl::compositor_window_hdr(self.window);
-        let display_hdr = sdl::window_display_hdr(self.window);
+        let display_hdr = !settings.hdr && self.window_shows_hdr();
         let (caps, sdr10_scrgb) = if settings.sdr_10bit && !settings.hdr {
             let device =
                 sdl::renderer_pointer(self.renderer, SDL_PROP_RENDERER_D3D11_DEVICE_POINTER);
             let swapchain =
                 sdl::renderer_pointer(self.renderer, SDL_PROP_RENDERER_D3D11_SWAPCHAIN_POINTER);
             let caps = gpu_adapters::swapchain_output_caps(device, swapchain);
-            let desktop_hdr_colorspace = caps.as_ref().is_some_and(|c| c.desktop_hdr_colorspace);
             let hybrid_without_desktop_hdr = caps
                 .as_ref()
-                .is_some_and(|c| c.hybrid_optimus && !c.desktop_hdr_colorspace);
+                .is_some_and(|c| c.hybrid_optimus && !display_hdr);
             let env_override = std::env::var(WINDOWS_SDR10_SCRGB_ENV).ok();
             let sdr10_scrgb = windows_sdr10_uses_scrgb(
-                display_hdr && desktop_hdr_colorspace,
+                display_hdr,
                 hybrid_without_desktop_hdr,
                 env_override.as_deref(),
             );
@@ -113,12 +121,19 @@ impl App {
         self.switch_swapchain_linear(linear, "stream");
     }
 
+    /// [`windows_display_hdr`] of this window, at this moment.
+    pub(crate) fn window_shows_hdr(&self) -> bool {
+        windows_display_hdr(sdl::compositor_window_hdr(self.window), || {
+            sdl::window_monitor_hdr(self.window)
+        })
+    }
+
     /// Switches the Windows D3D11 swapchain into 16-bit float scRGB while the interactive HDR
     /// calibration page is open on an HDR-enabled display, and back to 8-bit sRGB once left.
     /// Returns `true` when the renderer was recreated for the new colorspace.
     pub(crate) fn sync_hdr_calibration_swapchain(&mut self) -> bool {
         let wants_linear =
-            self.launcher.screen == Screen::HdrCalibration && sdl::window_display_hdr(self.window);
+            self.launcher.screen == Screen::HdrCalibration && self.calibration_display_hdr;
         self.switch_swapchain_linear(wants_linear, "HDR calibration")
     }
 

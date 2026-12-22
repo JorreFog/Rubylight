@@ -222,6 +222,49 @@ fn windows_only_uses_scrgb_swapchain_for_hdr_10bit_sdr_and_ai_on_hdr_display() {
             }
         }
     }
+    // AI enhancement, 10-bit SDR and the calibration page go by the display as it is now.
+    for (case, window_hdr, monitor_hdr, scrgb) in [
+        (
+            "HDR off, or switched off since the start",
+            false,
+            false,
+            false,
+        ),
+        ("HDR on, or switched on since the start", true, true, true),
+        (
+            "moved from an HDR display to an SDR one",
+            true,
+            false,
+            false,
+        ),
+        (
+            "moved from an SDR display to an HDR one",
+            false,
+            true,
+            false,
+        ),
+    ] {
+        let display_hdr = win_renderer::windows_display_hdr(window_hdr, || monitor_hdr);
+        assert_eq!(display_hdr, scrgb, "calibration: {case}");
+        for hybrid in [false, true] {
+            let sdr10_scrgb =
+                win_renderer::windows_sdr10_uses_scrgb(display_hdr, hybrid && !display_hdr, None);
+            for asked in [&ai, &sdr10] {
+                assert_eq!(
+                    win_renderer::windows_needs_linear_with(
+                        asked,
+                        window_hdr,
+                        display_hdr,
+                        sdr10_scrgb
+                    ),
+                    scrgb,
+                    "{:?}, 10-bit SDR {}: {case}",
+                    asked.upscaling,
+                    asked.sdr_10bit
+                );
+            }
+        }
+    }
     // 10-bit SDR stays on 8-bit BGRA (dithered) when Windows HDR is off, and uses scRGB only on
     // HDR-active displays without hybrid Optimus mismatch.
     assert!(!windows_needs_linear(&sdr10, false));

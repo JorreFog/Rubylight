@@ -17,6 +17,16 @@ pub fn window_display_hdr(window: *mut SDL_Window) -> bool {
     }
 }
 
+/// Whether the monitor `window` is on shows HDR now, asked of DXGI. [`window_display_hdr`] keeps the
+/// state from when SDL added the display, and the window's own flag ([`compositor_window_hdr`]) the
+/// last display's when the window moves to another.
+#[cfg(windows)]
+pub fn window_monitor_hdr(window: *mut SDL_Window) -> bool {
+    // SAFETY: a live window; the property is its HWND.
+    let hwnd = unsafe { SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, std::ptr::null_mut()) };
+    crate::gpu_adapters::monitor_shows_hdr(hwnd)
+}
+
 /// What a GPU renderer's swapchain answer depends on, read with cheap property queries: the device,
 /// the window's display and its HDR, the window's HDR request and its size in pixels. A change of
 /// any of them can change the answer, so the cache keeps an answer only for the state it was asked in.
