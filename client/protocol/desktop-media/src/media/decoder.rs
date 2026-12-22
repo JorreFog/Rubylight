@@ -158,9 +158,9 @@ impl SwDecoder {
         }
     }
 
-    /// Marks the end of the input, so held pictures drain out of `receive`: libde265's and
-    /// openh264's end-of-stream flushes. rav1d has no end-of-input marker (its held pictures
-    /// already come out of `receive`'s drain), so the AV1 floor does nothing here.
+    /// Marks the end of the input, so held pictures drain out of `receive`: libde265's
+    /// end-of-stream flush. rav1d has no end-of-input marker (its held pictures already come out
+    /// of `receive`'s drain) and openh264 holds no picture after a send, so both do nothing here.
     pub(super) fn finish(&mut self) {
         match self {
             Self::Av1(_) => {}

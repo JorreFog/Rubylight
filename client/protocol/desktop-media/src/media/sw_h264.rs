@@ -23,11 +23,12 @@
 //! pictures), never as a picture in a wrong kind — FFmpeg remains the decoder for those
 //! streams until/unless it is removed later. The crate exposes no colour description (nothing
 //! from the SPS VUI), and carries no per-frame timestamp the library would honour, so pictures
-//! keep the pooled frame's unspecified colour fields and take their pts from the send queue
-//! (the FIFO fallback the siblings use for a picture with none of its own); the picture order
-//! itself is OpenH264's display order. The crate's thread-count setter is its own unsafe,
-//! segfault-warned option, so this floor runs OpenH264's default decode whatever `threads`
-//! the plumbing asks for.
+//! keep the pooled frame's unspecified colour fields and take the pts of the unit they came out
+//! with: the crate flushes OpenH264 after every NAL, so a unit's picture is always its own. A
+//! queue of sent pts was wrong here, since a unit without its last slice makes neither a picture
+//! nor an error, and its pts went to the next picture. The crate's thread-count setter is its
+//! own unsafe, segfault-warned option, so this floor runs OpenH264's default decode whatever
+//! `threads` the plumbing asks for.
 
 use std::collections::VecDeque;
 use std::ffi::c_int;
@@ -50,10 +51,7 @@ pub(crate) struct SwH264 {
     decoder: Option<Decoder>,
     /// Reusable frame headers and planar pixel storage.
     frames: PlanarFrames,
-    /// Pts of units sent whose picture has not come out, in order: the fallback a picture
-    /// takes, as the siblings fall back to theirs when a picture carries no timestamp.
-    pending_pts: VecDeque<i64>,
-    /// Pictures copied out of the decoder during `send`/`finish`, waiting for `receive`.
+    /// Pictures copied out of the decoder during `send`, waiting for `receive`.
     ready: VecDeque<Frame>,
     /// A NAL OpenH264 refused, or a picture shape with no kind here: surfaced once the ready
     /// pictures are out, as `Received::Error` (the crate's advice is to keep decoding past an
@@ -73,7 +71,6 @@ impl SwH264 {
         Ok(Self {
             decoder: Some(decoder),
             frames: PlanarFrames::new(frames),
-            pending_pts: VecDeque::new(),
             ready: VecDeque::new(),
             failed: false,
         })
@@ -88,11 +85,11 @@ impl SwH264 {
 
     /// Sends one access unit (Annex B, as the FFmpeg H.264 decoder receives it) with `pts`, in
     /// the FFmpeg seam's codes: 0 when OpenH264 took it, -1 when the decoder is gone. An empty
-    /// unit takes nothing: pictures still held come out of `receive`'s drain. The unit's NALs
-    /// are fed in order (parameter sets first, as the unit carries them); a picture any of them
-    /// completes is copied into a pooled frame on the spot, for `receive`. A refused NAL does
-    /// not fail the send — decoding continues past it, and the refusal surfaces at `receive`
-    /// after the ready pictures (see the field doc).
+    /// unit takes nothing. The unit's NALs are fed in order (parameter sets first, as the unit
+    /// carries them); a picture any of them completes is copied into a pooled frame on the spot,
+    /// for `receive`. A refused NAL does not fail the send — decoding continues past it, and the
+    /// refusal surfaces at `receive` after the ready pictures (see the field doc). OpenH264 holds
+    /// no picture afterwards, so none comes out with a later unit's pts.
     pub(crate) fn send(&mut self, data: &[u8], pts: i64) -> i32 {
         if data.is_empty() {
             return 0;
@@ -100,30 +97,28 @@ impl SwH264 {
         let Some(decoder) = self.decoder.as_mut() else {
             return -1;
         };
-        self.pending_pts.push_back(pts);
-        let mut nal_count = 0usize;
-        let mut produced = 0usize;
-        let mut errored = false;
         for nal in openh264::nal_units(data) {
-            nal_count += 1;
             match decoder.decode(nal) {
-                Ok(Some(picture)) => {
-                    produced += 1;
-                    let frame_pts = self.pending_pts.pop_front().unwrap_or(0);
-                    match picture_frame(&mut self.frames, frame_pts, &picture) {
+                Ok(Some(picture)) => match picture_frame(&mut self.frames, pts, &picture) {
+                    Some(frame) => self.ready.push_back(frame),
+                    None => self.failed = true,
+                },
+                Ok(None) => {}
+                Err(_) => self.failed = true,
+            }
+        }
+        // The crate returns a refusal before it flushes. What a refused NAL left behind would
+        // otherwise come out with the next unit, and every picture after it one unit late.
+        match decoder.flush_remaining() {
+            Ok(pictures) => {
+                for picture in &pictures {
+                    match picture_frame(&mut self.frames, pts, picture) {
                         Some(frame) => self.ready.push_back(frame),
                         None => self.failed = true,
                     }
                 }
-                Ok(None) => {}
-                Err(_) => {
-                    errored = true;
-                    self.failed = true;
-                }
             }
-        }
-        if produced == 0 && (nal_count == 0 || errored) {
-            self.pending_pts.pop_back();
+            Err(_) => self.failed = true,
         }
         0
     }
@@ -145,26 +140,9 @@ impl SwH264 {
         Received::None
     }
 
-    /// Marks the end of the input: every picture OpenH264 still holds (a reordered stream's
-    /// tail) is flushed out of the decoder and queued for `receive`'s drain. The seam's restart
-    /// path is [`Self::flush`].
-    pub(crate) fn finish(&mut self) {
-        let Some(decoder) = self.decoder.as_mut() else {
-            return;
-        };
-        match decoder.flush_remaining() {
-            Ok(pictures) => {
-                for picture in &pictures {
-                    let frame_pts = self.pending_pts.pop_front().unwrap_or(0);
-                    match picture_frame(&mut self.frames, frame_pts, picture) {
-                        Some(frame) => self.ready.push_back(frame),
-                        None => self.failed = true,
-                    }
-                }
-            }
-            Err(_) => self.failed = true,
-        }
-    }
+    /// Marks the end of the input. Nothing is left to come out: [`Self::send`] takes every
+    /// picture OpenH264 holds. The seam's restart path is [`Self::flush`].
+    pub(crate) fn finish(&mut self) {}
 
     /// Drops everything OpenH264 still holds (queued pictures and decoder state), for a stream
     /// that starts over or a decoder reopened after a failure: the crate exposes no reset, so
@@ -172,7 +150,6 @@ impl SwH264 {
     pub(crate) fn flush(&mut self) {
         self.ready.clear();
         self.frames.clear();
-        self.pending_pts.clear();
         self.failed = false;
         self.decoder = Decoder::new().ok();
     }
@@ -303,6 +280,20 @@ mod tests {
         }
     }
 
+    /// The pts of the pictures one unit makes, and whether an error came after them.
+    fn outcome(decoder: &mut SwH264, unit: &[u8], pts: i64) -> (Vec<i64>, bool) {
+        assert_eq!(decoder.send(unit, pts), 0);
+        let mut pictures = Vec::new();
+        let mut failed = false;
+        loop {
+            match decoder.receive() {
+                Received::Frame(frame) => pictures.push(frame.info().pts),
+                Received::Error => failed = true,
+                Received::None => return (pictures, failed),
+            }
+        }
+    }
+
     /// Drains every picture still held (the end of the input), as a stream's last frames do.
     fn drain(decoder: &mut SwH264) -> Vec<Frame> {
         decoder.finish();
@@ -330,6 +321,7 @@ mod tests {
         let mut pictures: Vec<Frame> = Vec::new();
         for (index, sample) in clip.samples.iter().enumerate() {
             if let Some(picture) = decode_step(&mut decoder, sample, index as i64) {
+                assert_eq!(picture.info().pts, index as i64, "its own unit's pts");
                 pictures.push(picture);
             }
         }
@@ -339,9 +331,8 @@ mod tests {
             clip.samples.len(),
             "every sample made exactly one picture"
         );
-        // Each frame's pts exactly once (pictures take their pts from the send queue in output
-        // order — the crate carries no per-frame timestamp — so the set, not the order, is the
-        // clip's), every picture the clip's size and the 8-bit 4:2:0 kind the presenter uploads.
+        // Each frame's pts exactly once, every picture the clip's size and the 8-bit 4:2:0 kind
+        // the presenter uploads.
         let mut seen_pts = vec![false; clip.samples.len()];
         for picture in &pictures {
             let info = picture.info();
@@ -391,9 +382,8 @@ mod tests {
         let frame0 = decode_step(&mut decoder, &clip.samples[0], 100).expect("frame 0 decodes");
         assert_eq!(frame0.info().pts, 100);
 
-        // Non-Annex-B bytes (0 NAL units) leave no stale pts queued.
-        assert_eq!(decoder.send(&[1, 2, 3], 200), 0);
-        assert!(decoder.pending_pts.is_empty());
+        // Non-Annex-B bytes (0 NAL units) make nothing.
+        assert_eq!(outcome(&mut decoder, &[1, 2, 3], 200), (vec![], false));
 
         // Malformed Annex-B slice triggers an error without leaving stale pts = 300 queued.
         assert_eq!(decoder.send(&[0, 0, 0, 1, 0x61, 0xFF, 0xFF], 300), 0);
@@ -413,6 +403,41 @@ mod tests {
         assert_eq!(recovered.info().pts, 400);
         let next = decode_step(&mut decoder, &clip.samples[1], 500).expect("valid P frame decodes");
         assert_eq!(next.info().pts, 500);
+    }
+
+    /// OpenH264 waits for the rest of a unit whose last slice is missing: no picture, and no
+    /// error either. Its pts once went to the next picture, and each later one was a frame off.
+    #[test]
+    fn a_unit_without_its_last_slice_does_not_shift_later_frames_pts() {
+        let clip = clip();
+        let whole = &clip.samples[1];
+        let last_slice = openh264::nal_units(whole).last().expect("a slice");
+        assert!(openh264::nal_units(whole).count() > 1, "several slices");
+        let cut = &whole[..whole.len() - last_slice.len()];
+
+        for key_frame_follows in [true, false] {
+            let mut decoder =
+                SwH264::with_pool(0, Arc::new(FramePool::new())).expect("openh264 opens");
+            assert_eq!(
+                outcome(&mut decoder, &clip.samples[0], 100),
+                (vec![100], false)
+            );
+            assert_eq!(
+                outcome(&mut decoder, cut, 200),
+                (vec![], false),
+                "neither a picture nor an error"
+            );
+            if !key_frame_follows {
+                // It refers to the picture that never came.
+                assert_eq!(outcome(&mut decoder, &clip.samples[2], 300), (vec![], true));
+            }
+            // OpenH264 reports the unfinished picture now. The key frame decodes all the same.
+            assert_eq!(outcome(&mut decoder, &clip.samples[0], 400).0, [400]);
+            for (index, sample) in clip.samples[1..5].iter().enumerate() {
+                let pts = 500 + index as i64;
+                assert_eq!(outcome(&mut decoder, sample, pts), (vec![pts], false));
+            }
+        }
     }
 
     /// The `gpu_bench` pattern, for the CPU floor: decode the bundled 1080p60 H.264 clip in
