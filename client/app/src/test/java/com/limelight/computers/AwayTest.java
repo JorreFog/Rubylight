@@ -83,6 +83,22 @@ public class AwayTest {
         assertEquals(R.string.pc_offline, Away.adviceText(null, R.string.pc_offline));
     }
 
+    /** This machine is on none of these networks, or on none at all: the PC's home then counts as unknown or away. */
+    @Test
+    public void aCheckAtHomeGoesToTheVpnAddressThePlayerGave() {
+        Context context = RuntimeEnvironment.getApplication();
+        ComputerDetails pc = new ComputerDetails();
+        pc.uuid = "tower";
+        pc.activeAddress = new ComputerDetails.AddressTuple("pc.example", 47989);
+        assertEquals("no address given", pc.activeAddress, Away.checkedAddress(context, pc));
+        pc.manualAddress = new ComputerDetails.AddressTuple("100.101.102.103", 47989);
+        pc.ownWay = true;
+        assertEquals("not known to be away", pc.manualAddress, Away.checkedAddress(context, pc));
+        // An address typed at home that the PC may have left leads nowhere from outside.
+        pc.manualAddress = new ComputerDetails.AddressTuple("192.168.50.20", 47989);
+        assertEquals(pc.activeAddress, Away.checkedAddress(context, pc));
+    }
+
     @Test
     public void aPcSaysWhichStepIsLeftBeforePlayingAwayFromHome() {
         int unknown = HostCapabilities.UNKNOWN.internetPlayVersion();

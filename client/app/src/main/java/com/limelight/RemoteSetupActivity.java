@@ -235,12 +235,12 @@ public class RemoteSetupActivity extends NightjarActivity {
                     if (reached.awayAdvice != Away.SET_UP_AT_HOME) message = Away.adviceText(reached, message);
                     if (reached.state == ComputerDetails.State.ONLINE) computer = reached;
                 }
-                // Where the PC answers from this network, else the saved manual VPN/public address over an old LAN
-                // discovery address.
+                // Without an answer the saved manual VPN/public address over an old LAN discovery address.
                 ComputerDetails.AddressTuple endpoint = computer == reached && computer.activeAddress != null
-                        ? computer.activeAddress : computer.manualAddress != null ? computer.manualAddress :
+                        ? Away.checkedAddress(this, computer) : computer.manualAddress != null ? computer.manualAddress :
                         ServerHelper.getCurrentAddressFromComputer(computer);
-                internet = computer == reached ? InternetPlay.pathLabel(this, reached.internetPath) : null;
+                internet = computer == reached && endpoint.equals(reached.activeAddress)
+                        ? InternetPlay.pathLabel(this, reached.internetPath) : null;
                 NvHTTP http = new NvHTTP(endpoint, computer.httpsPort, uniqueId, computer.serverCert,
                         PlatformBinding.getCryptoProvider(getApplicationContext()));
                 run.request = http;

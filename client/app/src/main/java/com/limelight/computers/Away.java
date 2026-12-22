@@ -39,6 +39,16 @@ public final class Away {
                 computer.caps.internetPlayVersion(), computer.internetKey, computer.unreachable);
     }
 
+    /**
+     * The address a check of playing {@code reached} from elsewhere goes to: the one it answered at, but at home the VPN
+     * or public address the player gave it, which its address at home says nothing of. Reads the network interfaces.
+     */
+    public static ComputerDetails.AddressTuple checkedAddress(Context context, ComputerDetails reached) {
+        ComputerDetails.AddressTuple given = reached.manualAddress;
+        boolean leadsIn = reached.ownWay && given != null && !AwayWake.isPrivate(given.address);
+        return leadsIn && !AwayWake.isAway(context, reached) ? given : reached.activeAddress;
+    }
+
     /** What to do about the unreachable {@code computer}, or {@code otherwise} without advice. */
     public static int adviceText(ComputerDetails computer, int otherwise) {
         if (computer == null || computer.state != ComputerDetails.State.OFFLINE) return otherwise;
