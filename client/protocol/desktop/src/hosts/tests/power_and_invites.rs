@@ -167,6 +167,46 @@ fn the_engines_invite_errors_are_the_ones_translated() {
     }
 }
 
+/// The details page takes the engine's words apart: every reason it can give has its translation.
+#[test]
+fn the_engines_words_for_an_unreachable_pc_are_the_ones_translated() {
+    use nightjar_core::internet::{InternetPath, Outcome, failure_message};
+    use nightjar_desktop_ui::unreachable::unreachable_text;
+    use rubylight_traverse::client::{
+        BOTH_SYMMETRIC, PC_SILENT, RECORD_NOT_FOUND, RECORD_NOT_STORED, UDP_BLOCKED,
+    };
+    let reasons = [
+        BOTH_SYMMETRIC,
+        PC_SILENT,
+        RECORD_NOT_FOUND,
+        RECORD_NOT_STORED,
+        UDP_BLOCKED,
+    ];
+    let tried = |lan: Outcome, punched: Outcome| {
+        failure_message(&[
+            (InternetPath::Lan, lan.clone()),
+            (InternetPath::Ipv6, lan.clone()),
+            (InternetPath::MappedIpv4, lan),
+            (InternetPath::Punched, punched),
+        ])
+    };
+    let mut all = vec![
+        tried(Outcome::Unknown, Outcome::Unknown),
+        tried(Outcome::NoAnswer, Outcome::NoAnswer),
+    ];
+    all.extend(reasons.map(|why| tried(Outcome::NoAnswer, Outcome::Failed(why.into()))));
+    crate::strings::with_lang(crate::strings::Lang::De, || {
+        for words in all {
+            let shown = unreachable_text(&words);
+            assert_eq!(shown.lines().count(), 4, "{shown}");
+            for line in shown.lines() {
+                let (_, outcome) = line.split_once(": ").unwrap();
+                assert!(!words.contains(outcome), "{outcome} is still English");
+            }
+        }
+    });
+}
+
 const OTHER_PEM: &str = "-----BEGIN CERTIFICATE-----
 BAUG
 -----END CERTIFICATE-----

@@ -534,7 +534,8 @@ impl Launcher {
                 && !host.checking
                 && let Some(reason) = host.error.as_deref().filter(|s| !s.trim().is_empty())
             {
-                value_row(ui, tr("PC unreachable"), reason);
+                let why = crate::unreachable::unreachable_text(reason);
+                value_row(ui, tr("PC unreachable"), &why);
             }
             if let Some(gpu) = host
                 .info

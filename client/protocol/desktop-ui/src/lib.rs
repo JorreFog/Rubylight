@@ -34,6 +34,7 @@ pub mod stream_menu;
 pub mod stream_overlay_widgets;
 pub mod theme;
 pub mod ui;
+pub mod unreachable;
 pub mod update_banner;
 mod workspace_binding;
 pub mod workspaces;
