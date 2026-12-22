@@ -13,9 +13,9 @@ on:
     # commit builds it in the windows job. The host builds Nightjar's shared
     # protocol crates (core, wire, native-api, traverse, client, policy,
     # vendor/rusty_enet) from client/protocol by path, not desktop/android/ffi/cli.
-    paths: ['rust/**', '!rust/**/*.md', 'client/protocol/**', '!client/protocol/**/*.md', '!client/protocol/build-android.sh', '!client/protocol/desktop/**', '!client/protocol/desktop-config/**', '!client/protocol/desktop-media/**', '!client/protocol/desktop-ui/**', '!client/protocol/android/**', '!client/protocol/cli/**', '!client/protocol/ffi/**', '!client/protocol/vendor/sdl3-src/**', '!client/protocol/vendor/rav1d/**', 'tests/**', '!tests/**/*.md', 'Cargo.*', 'rust-toolchain.toml', '.cargo/**', '.signpath/**', 'clippy.toml', 'third-party/**', '.github/workflows/rust-windows.yml', '.github/actions/setup-windows-rust/**']
+    paths: ['rust/**', '!rust/**/*.md', 'client/protocol/**', '!client/protocol/**/*.md', '!client/protocol/build-android.sh', '!client/protocol/desktop/**', '!client/protocol/desktop-config/**', '!client/protocol/desktop-media/**', '!client/protocol/desktop-ui/**', '!client/protocol/android/**', '!client/protocol/cli/**', '!client/protocol/ffi/**', '!client/protocol/vendor/sdl3-src/**', '!client/protocol/vendor/rav1d/**', 'tests/**', '!tests/**/*.md', 'Cargo.*', 'rust-toolchain.toml', '.cargo/**', '.signpath/**', 'clippy.toml', 'third-party/**', '.github/workflows/rust-windows.yml', '.github/workflows/driver-update.yml', '.github/actions/setup-windows-rust/**']
   pull_request:
-    paths: ['rust/**', '!rust/**/*.md', 'client/protocol/**', '!client/protocol/**/*.md', '!client/protocol/build-android.sh', '!client/protocol/desktop/**', '!client/protocol/desktop-config/**', '!client/protocol/desktop-media/**', '!client/protocol/desktop-ui/**', '!client/protocol/android/**', '!client/protocol/cli/**', '!client/protocol/ffi/**', '!client/protocol/vendor/sdl3-src/**', '!client/protocol/vendor/rav1d/**', 'tests/**', '!tests/**/*.md', 'Cargo.*', 'rust-toolchain.toml', '.cargo/**', '.signpath/**', 'clippy.toml', 'third-party/**', '.github/workflows/rust-windows.yml', '.github/actions/setup-windows-rust/**']
+    paths: ['rust/**', '!rust/**/*.md', 'client/protocol/**', '!client/protocol/**/*.md', '!client/protocol/build-android.sh', '!client/protocol/desktop/**', '!client/protocol/desktop-config/**', '!client/protocol/desktop-media/**', '!client/protocol/desktop-ui/**', '!client/protocol/android/**', '!client/protocol/cli/**', '!client/protocol/ffi/**', '!client/protocol/vendor/sdl3-src/**', '!client/protocol/vendor/rav1d/**', 'tests/**', '!tests/**/*.md', 'Cargo.*', 'rust-toolchain.toml', '.cargo/**', '.signpath/**', 'clippy.toml', 'third-party/**', '.github/workflows/rust-windows.yml', '.github/workflows/driver-update.yml', '.github/actions/setup-windows-rust/**']
   workflow_dispatch:
     inputs:
       publish:
@@ -77,6 +77,7 @@ jobs:
               '.signpath/**',
               '.github/actions/setup-windows-rust/**',
               '.github/workflows/rust-windows.yml',
+              '.github/workflows/driver-update.yml',
               'Cargo.toml',
               'Cargo.lock',
               'rust-toolchain.toml',
@@ -504,7 +505,7 @@ jobs:
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
           Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
           Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
-          .\rust\build.ps1 -MsysRoot '${{ steps.msys.outputs.msys2-location }}' -FetchDependencies -Stage Build -Package -ValidationBuild:($env:VALIDATION_ONLY -eq 'true') -TargetDirectory "$env:RUNNER_TEMP\butterpollo-rust-target"
+          .\rust\build.ps1 -MsysRoot '${{ steps.msys.outputs.msys2-location }}' -FetchDependencies -Stage Build -Package -ValidationBuild:($env:VALIDATION_ONLY -eq 'true') -DriverProbe:($env:SIGNPATH_ENABLED -ne 'true') -TargetDirectory "$env:RUNNER_TEMP\butterpollo-rust-target"
       - uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         if: env.SIGNPATH_ENABLED != 'true' && github.ref == 'refs/heads/main' && steps.iddcx-cache.outputs.cache-hit != 'true'
         with:
@@ -658,6 +659,14 @@ jobs:
             ${{ runner.temp }}/butterpollo-rust-target/butterpollo-setup-*.exe
           if-no-files-found: error
           retention-days: 30
+      # What driver-update.yml reads the drivers' input with. It is not in the package.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: env.SIGNPATH_ENABLED != 'true'
+        with:
+          name: butterpollo-driver-probe
+          path: ${{ runner.temp }}/butterpollo-rust-target/release/installed_driver_probe.exe
+          if-no-files-found: error
+          retention-days: 30
       # Saved by main only, as rust-cache: a branch run must not use up the repository cache.
       - uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         if: env.SIGNPATH_ENABLED != 'true' && github.ref == 'refs/heads/main' && steps.sdk-cache.outputs.cache-hit != 'true'
@@ -674,6 +683,17 @@ jobs:
         with:
           path: ~/AppData/Local/ButterpolloRust/shader-cache
           key: ${{ steps.shader-cache.outputs.cache-primary-key }}
+  # Updates the published 8.0.1 to this build with both drivers, on machines thrown away afterwards.
+  # On a push it runs when setup, the service or a driver changed since the branch last passed it.
+  driver-update:
+    needs: windows
+    if: ${{ !cancelled() && needs.windows.result == 'success' && ((github.event_name == 'push' && startsWith(github.ref, 'refs/heads/wip/')) || (github.event_name == 'workflow_dispatch' && !inputs.publish && !inputs.notes)) }}
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/driver-update.yml
+    with:
+      run: ${{ github.run_id }}
   # The NVIDIA component (rust/build.ps1 -Nvidia): the NGX adapter, which
   # links NVIDIA's RTX Video SDK, with NVIDIA's runtime DLLs, in the one
   # archive the console downloads for RTX HDR and RTX Video enhancement. No
