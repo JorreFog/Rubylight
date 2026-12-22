@@ -269,8 +269,10 @@ def driver_signers(folder, label):
             "== $name"
             Get-ItemProperty "HKLM:\SOFTWARE\Rubylight\$name" -ErrorAction SilentlyContinue |
                 Format-List Installed, LocalSigner, PublisherAdded, Problem | Out-String }
-        Get-CimInstance Win32_PnPSignedDriver | Where-Object { $_.HardWareID -like 'Root\Rubylight*' } |
-            Format-List DeviceName, HardWareID, InfName, DriverVersion, IsSigned, Signer | Out-String''')
+        Get-ChildItem Cert:\LocalMachine\TrustedPublisher, Cert:\LocalMachine\Root |
+            Where-Object { $_.Subject -match 'Rubylight|Kara' } | Format-List PSParentPath, Subject, Issuer, Thumbprint | Out-String''')
+    # pnputil, not Win32_PnPSignedDriver, which still names the old version after an update.
+    text += '\n\n'.join(block for block in run(['pnputil', '/enum-drivers']).stdout.split('\n\n') if 'rubylight_' in block)
     (folder / f'signers-{label}.txt').write_text(text, encoding='utf-8')
     print(re.sub(r'\n\s*\n+', '\n', text), flush=True)
 
@@ -467,12 +469,16 @@ class Test:
     def run_setup(self, label, start, clean=True, ok=(0,)):
         """Runs setup through `start`, which returns its exit code, and reads the log it wrote."""
         folders = {pathlib.Path(tempfile.gettempdir()), pathlib.Path(r'C:\Windows\Temp'), pathlib.Path(r'C:\Windows\SystemTemp')}
-        logs = lambda: {path for folder in folders for path in folder.glob('butterpollo-setup-*.log')}
+        # A driver repair writes to the profile instead, over its last log.
+        repair = PROFILE / 'logs' / 'driver-repair.log'
+        logs = lambda: {(path, path.stat().st_mtime_ns) for path in
+                        [path for folder in folders for path in folder.glob('butterpollo-setup-*.log')]
+                        + [repair] * repair.is_file()}
         before, started = logs(), time.monotonic()
         code = start()
         took = time.monotonic() - started
         texts = []
-        for path in sorted(logs() - before):
+        for path, _ in sorted(logs() - before):
             self.setup_logs += 1
             texts.append(path.read_text(encoding='utf-8', errors='replace'))
             shutil.copy2(path, self.report.folder / f'setup-{self.setup_logs:02}-{re.sub(r"[^a-z0-9]+", "-", label.lower())}.log')
@@ -769,6 +775,8 @@ def fresh(test):
             [str(test.setup), '--uninstall', '--quiet', '--factory-reset', '--remove-drivers'], 420, ok=None).returncode)
         wait_until('the program folder to go', lambda: not INSTALL.exists(), 60)
         left = leftovers(before, snapshot())
+        for key in (item.split(': ', 1)[1] for item in left if item.startswith('registry: ')):
+            print(f'what {key} holds:', run(['reg', 'query', key, '/s'], ok=None).stdout.split() or 'nothing, it is empty')
         check('nothing is left of the installation', not left, left)
 
 
