@@ -17,6 +17,7 @@ import com.limelight.nativeapi.KnownCapabilities;
 import com.limelight.nativeapi.NativeApiClient;
 import com.limelight.nativeapi.NativeApiException;
 import com.limelight.nativeapi.NativeCapabilities;
+import com.limelight.nativeapi.SessionErrorText;
 import com.limelight.nativeapi.StreamMove;
 import com.limelight.nvstream.NvConnection;
 import com.limelight.nvstream.http.LaunchConfirmation;
@@ -273,7 +274,7 @@ final class GameMoveFlow {
                                 client.continueHere();
                             } catch (NativeApiException e) {
                                 LimeLog.warning("Continue here failed: " + e.getMessage());
-                                failure = e.getMessage();
+                                failure = SessionErrorText.of(game, e);
                             }
                             String why = failure;
                             game.runOnUiThread(

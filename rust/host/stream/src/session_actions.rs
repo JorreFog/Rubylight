@@ -112,6 +112,7 @@ impl From<crate::continue_here::Refused> for Failure {
     fn from(refused: crate::continue_here::Refused) -> Self {
         match refused {
             crate::continue_here::Refused::Session(refusal) => refusal.into(),
+            // Nightjar matches this sentence to say it in the player's language.
             crate::continue_here::Refused::GuestsWatching => Self::new(
                 ErrorCode::HostInUse,
                 "Guests are watching the other device's stream.",

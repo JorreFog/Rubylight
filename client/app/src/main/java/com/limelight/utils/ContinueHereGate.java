@@ -18,6 +18,7 @@ import com.limelight.nativeapi.KnownCapabilities;
 import com.limelight.nativeapi.NativeApiClient;
 import com.limelight.nativeapi.NativeApiException;
 import com.limelight.nativeapi.NativeCapabilities;
+import com.limelight.nativeapi.SessionErrorText;
 import com.limelight.nativeapi.StreamMove;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.http.NvApp;
@@ -213,7 +214,7 @@ public final class ContinueHereGate {
                 press.send();
             } catch (NativeApiException e) {
                 LimeLog.warning("Continue here failed: " + e.getMessage());
-                failure = e.getMessage();
+                failure = SessionErrorText.of(parent, e);
             }
             String why = failure;
             if (why != null) PinGate.forgetGrant();

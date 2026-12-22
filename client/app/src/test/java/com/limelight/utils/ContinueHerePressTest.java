@@ -119,7 +119,8 @@ public class ContinueHerePressTest {
         assertEquals(null, startedFrom.get());
         assertTrue(PinGate.streamLocked(app, PC));
         assertNotNull(ShadowToast.getLatestToast());
-        assertTrue(ShadowToast.getTextOfLatestToast().startsWith(app.getString(R.string.continue_here_failed)));
+        assertEquals("in the player's language, not the transport's words", app.getString(R.string.continue_here_failed)
+                + "\n" + app.getString(R.string.native_error_unreachable), ShadowToast.getTextOfLatestToast());
     }
 
     @Test
