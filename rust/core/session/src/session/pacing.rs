@@ -102,6 +102,7 @@ impl<P, A> Session<P, A> {
         if self.config.codec != 3 {
             self.keyframe_loss.lock().unwrap().loss_keyframe();
             self.idr.store(true, Ordering::Release);
+            self.wake_recovery();
         }
     }
     pub fn request_invalidation(&self, first: u64, last: u64) {

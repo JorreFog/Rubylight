@@ -434,9 +434,16 @@ fn send_loss_recovery_forces_a_keyframe_without_counting_a_client_request() {
             },
         );
         session.idr.store(false, Ordering::Release);
+        let woken = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let wake = woken.clone();
+        *session.recovery_wake.lock().unwrap() = Some(Box::new(move || {
+            wake.store(true, Ordering::Release);
+        }));
         session.request_send_loss_recovery();
-        // PyroWave frames are all intra; nothing to force.
+        // PyroWave frames are all intra; nothing to force. For the others the
+        // video loop is woken: over a still picture it encodes twice a second.
         assert_eq!(session.idr.load(Ordering::Acquire), codec != 3);
+        assert_eq!(woken.load(Ordering::Acquire), codec != 3);
         assert_eq!(session.stats.idr_requests.load(Ordering::Relaxed), 0);
         assert_eq!(session.info()["send_loss_recoveries"], 1);
     }

@@ -163,6 +163,22 @@ fn recovery_requires_fresh_valid_pings_busy_traffic_and_stable_rtt() {
 }
 
 #[test]
+fn a_game_at_half_the_stream_rate_gets_a_cut_limit_back_and_a_still_picture_does_not() {
+    let raised = |frames, bytes| {
+        let mut stream = Stream::new(true);
+        assert_eq!(stream.failures(), Some((FAST, FAST / 2)));
+        (0..24).any(|_| {
+            let step = stream.step(Some(&PING), frames, bytes, Duration::from_millis(2));
+            step.is_some()
+        })
+    };
+    // 30 fps on the 60 fps stream: half of its frames with half of its bytes.
+    assert!(raised(15, 1_250_000));
+    // The two resends a second of a still picture, however large.
+    assert!(!raised(1, 2_500_000));
+}
+
+#[test]
 fn a_late_control_sample_does_not_count_as_continuous_healthy_streaming() {
     let mut stream = Stream::new(true);
     assert_eq!(stream.failures(), Some((FAST, FAST / 2)));

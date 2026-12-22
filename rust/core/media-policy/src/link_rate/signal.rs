@@ -24,9 +24,8 @@ impl LinkRate {
     /// Call every feedback tick (8 ms is fine; it evaluates every 100 ms). Returns
     /// the encoder bitrate to use while limited, `None` while `Full` or off.
     /// `fec` is the FEC percentage now in use, `current_kbps` the bitrate the
-    /// encoder runs at, `busy` whether video traffic is busy (at least 60 % of
-    /// the frames and bytes expected), and `rtt` the control RTT (zero when
-    /// unknown).
+    /// encoder runs at, `busy` whether video traffic is busy
+    /// (`LinkControl::busy`), and `rtt` the control RTT (zero when unknown).
     pub fn tick(
         &mut self,
         now: Instant,

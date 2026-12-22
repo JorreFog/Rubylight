@@ -189,10 +189,10 @@ impl LinkControl {
     }
 
     /// Whether video is busy, as the legacy controller defines it: over the
-    /// last sample (at least 500 ms, at most 2 s old) at least 60 % of the
-    /// frames and `byte_share` of the bytes the stream should send
-    /// ([`BYTE_SHARE`], [`PYROWAVE_BYTE_SHARE`]). A static desktop sends almost
-    /// nothing, so a probe sent then proves nothing.
+    /// last sample (at least 500 ms, at most 2 s old) a running source whose
+    /// frames carry `byte_share` of their bytes ([`BYTE_SHARE`],
+    /// [`PYROWAVE_BYTE_SHARE`], [`crate::network_pacing::traffic_busy`]). A
+    /// static desktop sends almost nothing, so a probe sent then proves nothing.
     pub fn busy(
         &mut self,
         now: Instant,
@@ -341,6 +341,28 @@ mod tests {
         ));
     }
 
+    #[test]
+    fn a_game_below_the_stream_rate_is_busy_when_its_frames_are_full() {
+        // 60 fps on a 120 fps stream, 30 on 60, a film on either, 60 on 240.
+        for (fps, stream) in [(60, 120), (30, 60), (24, 60), (24, 120), (60, 240)] {
+            let t0 = Instant::now();
+            let second = Duration::from_secs(1);
+            let period = second / stream;
+            // 10 Mbps is 1.25 MB a second at the full stream rate.
+            let full = 1_250_000 * fps / u64::from(stream);
+            let mut link = LinkControl::default();
+            link.busy(t0, 0, 0, period, 10_000, BYTE_SHARE);
+            let game = full * 9 / 10;
+            assert!(
+                link.busy(t0 + second, fps, game, period, 10_000, BYTE_SHARE),
+                "{fps} on {stream}"
+            );
+            // A dark scene that needs a third of it proves nothing.
+            let dark = game + full / 3;
+            assert!(!link.busy(t0 + second * 2, fps * 2, dark, period, 10_000, BYTE_SHARE));
+        }
+    }
+
     /// Review 2026-10-29: a PyroWave game scene fills about 58 % of its frame
     /// budget, under the 60 % that makes H.26x busy, so a cut PyroWave stream
     /// never probed back up.
@@ -356,7 +378,7 @@ mod tests {
             let t1 = t0 + Duration::from_secs(1);
             assert_eq!(link.busy(t1, 60, scene, period, 200_000, share), busy);
         }
-        // A still desktop sends full pictures at the minimum frame rate only.
+        // A still desktop sends full pictures at the rate set for it only.
         let mut link = LinkControl::default();
         link.busy(t0, 0, 0, period, 200_000, PYROWAVE_BYTE_SHARE);
         let t1 = t0 + Duration::from_secs(1);

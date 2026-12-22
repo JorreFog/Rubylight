@@ -17,7 +17,8 @@
 //!   percentage applies, and zero loss after a gap keeps it for a whole
 //!   window before protection drops to [`MINIMUM_PERCENT`].
 //! - Unlike Foundation's, protection never drops below [`MINIMUM_PERCENT`]
-//!   (or the cap): a clean second says nothing about the next burst.
+//!   (or the cap): a clean second says nothing about the next burst. And a
+//!   second of few shards counts as [`MINIMUM_SHARDS`] of them.
 //!
 //! The binomial tails are computed when a report changes the estimate, on the
 //! control thread and outside the lock frames take ([`StatisticalFec::observe`],
@@ -41,6 +42,10 @@ pub const FRAME_FAILURE_TARGET: f64 = 0.001;
 /// what that link lost. Half of it still keeps a few shards per block (5 at
 /// 40 Mbps, 18 at 150 Mbps, 1080p60).
 pub const MINIMUM_PERCENT: u8 = 10;
+/// A second's loss is a share of at least this many shards. A still picture
+/// is sent again twice a second, six shards in all: one of them lost read as
+/// 17 % loss, and the game's next frames went out with up to 50 % parity.
+pub const MINIMUM_SHARDS: u64 = 100;
 /// History the estimate covers, in one-second buckets.
 pub const WINDOW_SECONDS: usize = 10;
 pub const WINDOW: Duration = Duration::from_secs(WINDOW_SECONDS as u64);
@@ -271,7 +276,7 @@ impl StatisticalFec {
                     && b.second
                         .is_some_and(|s| s <= second && second - s < WINDOW_SECONDS as u64)
             })
-            .map(|b| b.missing as f64 / b.sent as f64)
+            .map(|b| b.missing as f64 / b.sent.max(MINIMUM_SHARDS) as f64)
             .reduce(f64::max);
         if loss == self.loss {
             self.pending = None;

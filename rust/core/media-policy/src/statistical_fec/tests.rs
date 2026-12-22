@@ -146,6 +146,20 @@ fn reports_in_one_second_are_weighted_by_shards() {
 }
 
 #[test]
+fn a_lost_packet_of_a_still_picture_is_no_heavy_loss() {
+    let start = Instant::now();
+    let mut fec = StatisticalFec::new(50, 20, 2, start);
+    fec.report(start, &report(0, 6, 1)).unwrap();
+    for shards in [30, 60, 120] {
+        assert_eq!(fec.percent(start, shards), fec.floor(), "{shards}");
+    }
+    // A stream of few shards that loses a tenth of them is still protected.
+    fec.report(start + Duration::from_secs(1), &report(1, 100, 10))
+        .unwrap();
+    assert_eq!(fec.loss(), Some(0.1));
+}
+
+#[test]
 fn repeated_old_and_broken_reports_are_refused() {
     let start = Instant::now();
     let mut fec = StatisticalFec::new(50, 20, 0, start);

@@ -308,8 +308,10 @@ pub(crate) fn newer_frame(frame: u32, previous: u32) -> bool {
     distance > 0 && distance < (1 << 31)
 }
 
-/// Whether observed video traffic is busy: at least 60 % of nominal frame cadence and
-/// `byte_share` of encoder bitrate over `elapsed`.
+/// Whether video is busy over `elapsed`: pictures keep coming, at 60 % of the stream rate or
+/// more than the 20 a second of a still picture with a set rate, and carry `byte_share` of the
+/// bitrate that many frames get. Held against the whole stream rate, a game at half of it was
+/// never busy, and a bitrate cut while it ran did not come back.
 pub(crate) fn traffic_busy(
     elapsed: Duration,
     frames: u64,
@@ -318,9 +320,12 @@ pub(crate) fn traffic_busy(
     kbps: u32,
     byte_share: f64,
 ) -> bool {
+    const RUNNING_FPS: f64 = 22.;
     let seconds = elapsed.as_secs_f64();
-    frames as f64 >= seconds / period.as_secs_f64().max(0.001) * 0.6
-        && bytes as f64 * 8. >= f64::from(kbps) * 1000. * seconds * byte_share
+    let expected = seconds / period.as_secs_f64().max(0.001);
+    let sent = (frames as f64 / expected).min(1.);
+    frames as f64 >= (expected * 0.6).min(seconds * RUNNING_FPS)
+        && bytes as f64 * 8. >= f64::from(kbps) * 1000. * seconds * sent * byte_share
 }
 
 /// A client that says its link is slower than the stream still has to get the
