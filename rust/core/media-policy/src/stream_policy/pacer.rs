@@ -509,6 +509,8 @@ struct SourceClock {
     /// Whether enough pictures were known to place the slots since the clock
     /// started or the source paused.
     settled: bool,
+    /// Whether a picture came right before most of the latest slots (`meets`).
+    met: bool,
 }
 impl SourceClock {
     /// The most a claim moves settled slots, in periods: too little to see. The
@@ -523,10 +525,13 @@ impl SourceClock {
     const TRIED: usize = 24;
     /// How long after its slot, in periods, a picture that is overdue may come:
     /// a refresh of a 240 Hz display at 60 fps. Without the wait, each frame of
-    /// a 120 fps game that missed a refresh cost one twice as old. Only a source
-    /// at a whole multiple of the stream's rate is waited for: its pictures come
-    /// at the slots, and others only went out at more uneven times.
+    /// a 120 fps game that missed a refresh cost one twice as old, and a 60 fps
+    /// game beside which something else changed now and then lost a frame a
+    /// second. Only where pictures keep coming right before the slots: those of
+    /// a source that beats against the stream only went out at more uneven times.
     const LATE: f64 = 0.3;
+    /// Right before a slot, in periods.
+    const FRESH: f64 = 0.1;
 
     /// A picture took a slot at `now`. The next comes a period later, moved
     /// towards `shift` ns: at once until the slots have settled, then in steps.
@@ -557,13 +562,37 @@ impl SourceClock {
             0
         }
     }
+    /// Puts the slots where the pictures of `arrivals` were youngest, the next at
+    /// or after `due`.
+    fn settle(&mut self, arrivals: &VecDeque<Instant>) {
+        let period = self.period.as_nanos() as i64;
+        let shift = self.youngest(arrivals).rem_euclid(period);
+        self.due += Duration::from_nanos(shift as u64);
+        self.met = self.meets(arrivals);
+        self.settled = true;
+    }
+    /// Whether at three of four of the latest 16 slots a picture of `arrivals`
+    /// (oldest first) had just come.
+    fn meets(&self, arrivals: &VecDeque<Instant>) -> bool {
+        let mut slot = self.due;
+        let mut newer = arrivals.iter().rev().peekable();
+        let met = (0..16).filter(|_| {
+            while newer.next_if(|at| **at > slot).is_some() {}
+            let from = slot - self.period.mul_f64(Self::FRESH);
+            slot -= self.period;
+            newer.peek().is_some_and(|at| **at >= from)
+        });
+        met.count() >= 12
+    }
     /// How far the slots are, in ns, from where the pictures that came at
     /// `arrivals` (oldest first) would have been youngest. On a display that
     /// refreshes a whole number of times per stream period that is right after a
     /// refresh; a source that beats against the stream is as old anywhere.
     /// Judged by the root of the mean square: by the mean, slots that missed one
-    /// picture in fifteen looked fine, and each miss is a jolt. A move has to
-    /// gain a quarter of its length: a 120 fps game at 60 fps has pictures as
+    /// picture in fifteen looked fine, and each miss is a jolt. The picture
+    /// before the newest counts a quarter as much: of a game's and a video's
+    /// that come in turn, both are young after the later of the two. A move has
+    /// to gain a quarter of its length: a 120 fps game at 60 fps has pictures as
     /// good 8 ms away, and the slots went there and back.
     fn youngest(&self, arrivals: &VecDeque<Instant>) -> i64 {
         let period = self.period.as_nanos() as i64;
@@ -577,16 +606,17 @@ impl SourceClock {
         // The age at the slots so far, had they been `shift` later.
         let age = |shift: i64| {
             let mut slot = if shift > 0 { shift - period } else { shift };
-            let (mut newest, mut squares, mut slots) = (0, 0f64, 0f64);
+            let (mut newest, mut squares, mut before, mut slots) = (0, 0f64, 0f64, 0f64);
             while slot >= oldest {
                 while found[newest] > slot {
                     newest += 1;
                 }
                 squares += ((slot - found[newest]) as f64).powi(2);
+                before += (slot - found[(newest + 1).min(found.len() - 1)]) as f64;
                 slots += 1.;
                 slot -= period;
             }
-            (squares / slots).sqrt()
+            (squares / slots).sqrt() + before / slots / 4.
         };
         let (mut best, mut least) = (0, age(0));
         for at in &found[..Self::TRIED] {
@@ -983,16 +1013,26 @@ impl Pacer {
         if self.surplus != Some(true) || self.phase_locked {
             self.clock = None;
         } else if self.clock.is_none() {
-            // On the beat of the picture that is there: the latest claim may have
-            // waited for credit.
-            let early = self
-                .last_claim
-                .is_some_and(|last| now < last + self.period / 2);
-            self.clock = Some(SourceClock {
-                due: if early { now + self.period } else { now },
+            let mut clock = SourceClock {
+                due: now,
                 period: self.period,
                 settled: !self.fixed_refresh,
-            });
+                met: false,
+            };
+            if !clock.settled && self.arrivals.len() > SourceClock::TRIED {
+                // Where the pictures so far came: started on the beat of the one
+                // that is there, which may be another window's, a 60 fps game
+                // beside a chat waited 8 ms and lost a frame each time.
+                clock.settle(&self.arrivals);
+            } else if self
+                .last_claim
+                .is_some_and(|last| now < last + self.period / 2)
+            {
+                // On the beat of the picture that is there: the latest claim may
+                // have waited for credit.
+                clock.due = now + self.period;
+            }
+            self.clock = Some(clock);
         }
     }
     /// Half the time between two pictures of a faster source: one that comes
@@ -1396,11 +1436,9 @@ impl Pacer {
         // before it. A source no faster than the stream has no fresher picture to
         // wait for, however close its last few came.
         if self.clock.is_some() || (self.arriving() && claimed.is_none()) {
-            let interval = self.half_interval() * 2;
-            let multiple = self.period.as_secs_f64() / interval.as_secs_f64();
-            let in_step = (multiple - multiple.round()).abs() < 0.03;
+            let fresh = self.period.mul_f64(SourceClock::FRESH);
             let due = match (&self.clock, self.arrivals.back()) {
-                (Some(clock), Some(last)) if in_step && *last + interval <= clock.due => {
+                (Some(clock), Some(last)) if clock.met && *last + fresh < clock.due => {
                     allowed.max(clock.due + self.period.mul_f64(SourceClock::LATE))
                 }
                 _ => allowed,
@@ -1712,6 +1750,7 @@ impl Pacer {
                 // between the two would flicker.
                 clock.taken(now, -signed_slack_ns(clock.due, now));
             } else if self.arrivals.len() > SourceClock::TRIED {
+                clock.met = clock.meets(&self.arrivals);
                 clock.taken(now, clock.youngest(&self.arrivals));
                 clock.settled = true;
             } else {
