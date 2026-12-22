@@ -480,7 +480,7 @@ final class GameDetailView {
 
         renderPlay(m);
         if (!m.hostOnline) {
-            note.setText(activity.isWakeWaiting() ? activity.getString(R.string.console_wake_waiting, m.hostName)
+            note.setText(activity.isWakeWaiting() ? activity.wakeWaitText(m.hostName)
                     : activity.getString(activity.checking() ? R.string.remote_running : R.string.library_offline));
             note.setVisibility(View.VISIBLE);
         } else if (m.blockedNote() != 0) {

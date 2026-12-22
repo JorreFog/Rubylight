@@ -164,6 +164,25 @@ public class HomeShellOfflineWakeTest extends HomeShellCase {
     }
 
     @Test
+    public void wakingFromAnotherNetworkSaysThatTheSignalRarelyArrives() throws Exception {
+        ActivityController<HomeShellTest.Home> controller = home();
+        try {
+            HomeShellTest.Home home = controller.get();
+            ComputerDetails attic = nativeHost("attic", "Attic", false);
+            attic.macAddress = "aa:bb:cc:dd:ee:ff";
+            attic.awayAdvice = com.limelight.computers.Away.SET_UP_AT_HOME;
+            showHosts(home, attic);
+            assertTrue(hostCard(home, "attic").performClick());
+            await(() -> home.woken.size() == 1);
+            AlertDialog wait = (AlertDialog) ShadowDialog.getLatestDialog();
+            assertEquals(home.getString(R.string.away_wake_unlikely, "Attic"),
+                    ((TextView) wait.findViewById(android.R.id.message)).getText().toString());
+        } finally {
+            controller.pause().stop().destroy();
+        }
+    }
+
+    @Test
     public void tappingAPcThatIsAwayWithoutAMacAddressOpensThePcList() throws Exception {
         ActivityController<HomeShellTest.Home> controller = home();
         try {

@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import androidx.annotation.VisibleForTesting;
 
 import com.limelight.R;
+import com.limelight.computers.Away;
 import com.limelight.computers.GameAction;
 import com.limelight.computers.RelaySender;
 import com.limelight.nativeapi.ConsoleRepository;
@@ -570,6 +571,12 @@ public class GameDetailActivity extends NightjarActivity implements HostFeed.Lis
         followTurnSoon();
     }
 
+    /** What the page says while it waits for the PC. */
+    String wakeWaitText(String hostName) {
+        String away = Away.wakeHint(this, currentHost());
+        return away != null ? away : getString(R.string.console_wake_waiting, hostName);
+    }
+
     /** Play on a PC that is away: send the wake packets, wait for it, and let {@link #show} carry on with the game. */
     void wakeAndPlay() {
         ComputerDetails computer = currentHost();
@@ -625,6 +632,7 @@ public class GameDetailActivity extends NightjarActivity implements HostFeed.Lis
                     playWhenReady = false;
                     rerender();
                     openPlay.autoFailed(WakeFeedback.timedOut(GameDetailActivity.this, model.hostName,
+                            Away.wakeHint(GameDetailActivity.this, currentHost()),
                             auto == Auto.GOING ? null : GameDetailActivity.this::wakeAndPlay));
                 }
 

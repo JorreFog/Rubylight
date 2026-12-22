@@ -10,4 +10,5 @@
     <string name="away_ready_turn_on_pc">Còn một bước trên PC: bật “Play over the internet” trong giao diện web của PC, tại “All settings” › “Network”, rồi khởi động lại ứng dụng phát trực tuyến. Sau đó mở Nightjar một lần ở nhà.</string>
     <string name="away_ready_connect_at_home">Sắp xong: hãy mở Nightjar một lần trong mạng gia đình khi PC đang bật. Sau đó, thiết bị này có thể kết nối với PC từ các mạng khác.</string>
     <string name="away_ready_not_offered">Ứng dụng phát trực tuyến của PC này không có “Chơi qua internet”. Để chơi khi không ở nhà, hãy dùng VPN như Tailscale trên PC và trên thiết bị này.</string>
+    <string name="away_wake_unlikely">Thiết bị này không ở trong mạng của %1$s, nên tín hiệu đánh thức gửi từ đây thường không đến được. Hãy nhờ người ở nhà bật PC hoặc để PC bật trước khi bạn ra ngoài.</string>
 </resources>

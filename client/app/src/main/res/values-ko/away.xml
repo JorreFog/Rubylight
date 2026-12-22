@@ -10,4 +10,5 @@
     <string name="away_ready_turn_on_pc">PC에서 한 단계가 남았습니다. PC의 웹 UI에서 \'All settings\' › \'Network\'의 \'Play over the internet\'을 켜고 스트리밍 앱을 다시 시작하세요. 그런 다음 집에서 Nightjar를 한 번 여세요.</string>
     <string name="away_ready_connect_at_home">거의 다 되었습니다. PC가 켜져 있을 때 집 네트워크에서 Nightjar를 한 번 여세요. 그러면 이 기기에서 다른 네트워크를 통해 PC에 연결할 수 있습니다.</string>
     <string name="away_ready_not_offered">이 PC의 스트리밍 앱은 \'인터넷으로 플레이\'를 지원하지 않습니다. 외부에서 플레이하려면 PC와 이 기기에서 Tailscale 같은 VPN을 사용하세요.</string>
+    <string name="away_wake_unlikely">이 기기는 %1$s의 네트워크에 있지 않아 여기서 보낸 깨우기 신호는 대개 도달하지 않습니다. 집에 있는 사람에게 PC를 켜 달라고 하거나, 나가기 전에 PC를 켜 두세요.</string>
 </resources>

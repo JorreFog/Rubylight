@@ -551,7 +551,7 @@
     <string name="wake_relay_unreachable">O Nightjar não conseguiu alcançar seu relé de despertar (%1$s). Verifique se ele está ligado e online e tente de novo.</string>
     <string name="wake_relay_elsewhere">Seu relé de despertar (%1$s) não está na mesma rede que %2$s, então não conseguiu despertá-lo.</string>
     <string name="wake_relay_network">O Nightjar não conseguiu abrir uma conexão nesta rede. Verifique sua conexão com a internet e tente de novo.</string>
-    <string name="wake_relay_none">Ainda não é possível despertar %1$s fora da sua rede doméstica. Para despertá-lo à distância, configure o Nightjar para desktop em um computador sempre ligado em casa como relé de despertar.</string>
+    <string name="wake_relay_none">Ainda não é possível despertar %1$s fora da sua rede doméstica. Para despertá-lo à distância, abra o Nightjar em um computador sempre ligado em casa e ative “Retransmissor de despertar remoto” em Configurações › Transmissão.</string>
     <string name="settings_section_controller">Controle</string>
     <string name="controller_editor_summary">Analógicos, gatilhos, vibração, movimento e botões</string>
     <string name="controller_settings_menu">Configurações do controle</string>

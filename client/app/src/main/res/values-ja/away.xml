@@ -10,4 +10,5 @@
     <string name="away_ready_turn_on_pc">PC 側であと 1 つ設定が必要です。PC のウェブ UI の「All settings」›「Network」で「Play over the internet」をオンにし、配信アプリを再起動してください。その後、自宅で Nightjar を一度開いてください。</string>
     <string name="away_ready_connect_at_home">あと少しです。PC の電源が入っている間に、自宅のネットワークで Nightjar を一度開いてください。その後は、このデバイスから別のネットワーク経由で PC に接続できます。</string>
     <string name="away_ready_not_offered">この PC の配信アプリは「インターネット経由でプレイ」に対応していません。外出先でプレイするには、PC とこのデバイスの両方で Tailscale などの VPN を使ってください。</string>
+    <string name="away_wake_unlikely">このデバイスは %1$s と同じネットワークにないため、ここからのウェイク信号は通常届きません。家にいる人に PC の電源を入れてもらうか、外出前に PC をオンのままにしておいてください。</string>
 </resources>

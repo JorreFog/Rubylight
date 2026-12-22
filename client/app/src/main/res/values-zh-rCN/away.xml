@@ -10,4 +10,5 @@
     <string name="away_ready_turn_on_pc">电脑上还差一步：在其网页界面的“All settings”›“Network”中打开“Play over the internet”，然后重启串流应用。之后在家中打开一次 Nightjar。</string>
     <string name="away_ready_connect_at_home">就快好了：请在电脑开着时，在家庭网络中打开一次 Nightjar。之后，此设备就能从其他网络连接到电脑。</string>
     <string name="away_ready_not_offered">这台电脑的串流应用不支持“通过互联网游玩”。要在外面玩，请在电脑和此设备上使用 Tailscale 等 VPN。</string>
+    <string name="away_wake_unlikely">此设备不在 %1$s 所在的网络中，从这里发出的唤醒信号通常无法到达。请让家里的人打开电脑，或在出门前让电脑保持开机。</string>
 </resources>

@@ -7,6 +7,7 @@ import com.limelight.R;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.http.PairingManager;
 import com.limelight.nvstream.jni.NightjarPolicyJni;
+import com.limelight.nvstream.wol.WakeRelayKeys;
 import com.limelight.preferences.PreferenceConfiguration;
 
 /**
@@ -60,6 +61,37 @@ public final class Away {
             case 4: return R.string.away_network_blocks;
             default: return otherwise;
         }
+    }
+
+    /** Whether {@code computer} was last seen from another network than its own. */
+    private static boolean seenFromAway(ComputerDetails computer) {
+        return computer != null && computer.state == ComputerDetails.State.OFFLINE && computer.awayAdvice != NONE;
+    }
+
+    /** Whether waking {@code computer} from here takes one of its wake relays, which {@link HostActions#wake} asks. */
+    public static boolean wakesThroughRelay(Context context, ComputerDetails computer) {
+        if (!seenFromAway(computer)) return false;
+        WakeRelayKeys.Kept kept = new WakeRelayKeys(context).load(computer.uuid);
+        return kept != null && kept.hasRelay();
+    }
+
+    /**
+     * What to say when {@code computer} is woken from another network: a wake signal from here usually doesn't reach
+     * it, and what works. Null at home, while that is not known, and for a PC with a wake relay.
+     */
+    public static String wakeHint(Context context, ComputerDetails computer) {
+        return seenFromAway(computer) ? wakeAdvice(context, computer) : null;
+    }
+
+    /** {@link #wakeHint} for a saved PC nothing has polled, as the widget has it. Reads the network interfaces. */
+    public static String wakeHintUnpolled(Context context, ComputerDetails computer) {
+        return AwayWake.isAway(context, computer) ? wakeAdvice(context, computer) : null;
+    }
+
+    private static String wakeAdvice(Context context, ComputerDetails computer) {
+        WakeRelayKeys.Kept kept = new WakeRelayKeys(context).load(computer.uuid);
+        if (kept == null) return context.getString(R.string.away_wake_unlikely, computer.displayName());
+        return kept.hasRelay() ? null : AwayWake.noRelay(computer.displayName()).in(context);
     }
 
     /**

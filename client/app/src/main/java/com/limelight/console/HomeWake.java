@@ -8,6 +8,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 
 import com.limelight.R;
+import com.limelight.computers.Away;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.ui.NavigationDialogBuilder;
 
@@ -27,6 +28,8 @@ public final class HomeWake {
     private final HostWaker waker;
     private String uuid;
     private String name;
+    /** Why the wake rarely works from here, null when nothing speaks against it. */
+    private String away;
     /** The wait on screen, null when none shows. */
     private AlertDialog progress;
 
@@ -58,7 +61,7 @@ public final class HomeWake {
             @Override
             public void onTimedOut() {
                 hideProgress();
-                notifySettledAfter(WakeFeedback.timedOut(activity, name, () -> wake(uuid)));
+                notifySettledAfter(WakeFeedback.timedOut(activity, name, away, () -> wake(uuid)));
             }
 
             @Override
@@ -97,6 +100,7 @@ public final class HomeWake {
         }
         uuid = hostUuid;
         name = host.displayName();
+        away = Away.wakeHint(activity, host);
         waker.start();
         showProgress();
         return true;
@@ -124,7 +128,7 @@ public final class HomeWake {
         // Cancel and Back end the wait; the PC may still wake, Home then shows it once a poll finds it.
         progress = new NavigationDialogBuilder(activity)
                 .setTitle(R.string.wol_waking_pc)
-                .setMessage(activity.getString(R.string.console_wake_waiting, name))
+                .setMessage(away != null ? away : activity.getString(R.string.console_wake_waiting, name))
                 .setNegativeButton(android.R.string.cancel, (dialog, which) -> cancel())
                 .setOnCancelListener(dialog -> cancel())
                 .show();

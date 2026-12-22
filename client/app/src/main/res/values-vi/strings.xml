@@ -551,7 +551,7 @@
     <string name="wake_relay_unreachable">Nightjar không thể kết nối tới thiết bị chuyển tiếp đánh thức (%1$s). Hãy kiểm tra thiết bị đã bật và trực tuyến, rồi thử lại.</string>
     <string name="wake_relay_elsewhere">Thiết bị chuyển tiếp đánh thức (%1$s) không cùng mạng với %2$s nên không thể đánh thức nó.</string>
     <string name="wake_relay_network">Nightjar không thể mở kết nối trên mạng này. Hãy kiểm tra kết nối internet rồi thử lại.</string>
-    <string name="wake_relay_none">Chưa thể đánh thức %1$s từ bên ngoài mạng gia đình. Để đánh thức từ xa, hãy thiết lập Nightjar cho máy tính trên một máy tính luôn bật ở nhà làm thiết bị chuyển tiếp đánh thức.</string>
+    <string name="wake_relay_none">Chưa thể đánh thức %1$s từ bên ngoài mạng gia đình. Để đánh thức từ xa, hãy mở Nightjar trên một máy tính luôn bật ở nhà và bật “Trạm tiếp sức đánh thức từ xa” trong Cài đặt › Stream.</string>
     <string name="settings_section_controller">Tay cầm</string>
     <string name="controller_editor_summary">Cần điều khiển, cò, rung, chuyển động và nút bấm</string>
     <string name="controller_settings_menu">Cài đặt tay cầm</string>

@@ -13,9 +13,13 @@ final class WakeFeedback {
     private WakeFeedback() {
     }
 
-    /** The PC did not come online in time. The dialog shown, null when the page is closing. */
-    static AlertDialog timedOut(Activity activity, String hostName, Runnable retry) {
-        return show(activity, hostName, activity.getString(R.string.console_wake_timeout, hostName), retry);
+    /**
+     * The PC did not come online in time; {@code away} says why when it was woken from another network, else null.
+     * The dialog shown, null when the page is closing.
+     */
+    static AlertDialog timedOut(Activity activity, String hostName, String away, Runnable retry) {
+        return show(activity, hostName, away != null ? away
+                : activity.getString(R.string.console_wake_timeout, hostName), retry);
     }
 
     /** The wake packet could not be sent (no network), or there is no MAC address to send it to. The dialog shown, null when the page is closing. */

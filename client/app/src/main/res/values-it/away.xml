@@ -10,4 +10,5 @@
     <string name="away_ready_turn_on_pc">Manca un passaggio sul PC: attiva «Play over the internet» nella sua interfaccia web, in «All settings» › «Network», e riavvia l’app di streaming. Poi apri Nightjar una volta a casa.</string>
     <string name="away_ready_connect_at_home">Quasi pronto: apri Nightjar una volta sulla rete di casa mentre il PC è acceso. Dopo, questo dispositivo potrà raggiungere il PC da altre reti.</string>
     <string name="away_ready_not_offered">L’app di streaming di questo PC non offre «Gioca via internet». Per giocare fuori casa, usa una VPN come Tailscale sul PC e su questo dispositivo.</string>
+    <string name="away_wake_unlikely">Questo dispositivo non è nella rete di %1$s, quindi un segnale di riattivazione inviato da qui di solito non arriva. Chiedi a qualcuno a casa di accendere il PC oppure lascialo acceso prima di uscire.</string>
 </resources>

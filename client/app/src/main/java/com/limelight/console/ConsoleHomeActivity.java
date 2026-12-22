@@ -20,6 +20,7 @@ import com.limelight.LimeLog;
 import com.limelight.R;
 import com.limelight.binding.PlatformBinding;
 import com.limelight.binding.video.DecoderBenchmark;
+import com.limelight.computers.Away;
 import com.limelight.computers.ComputerManagerService;
 import com.limelight.computers.HostActions;
 import com.limelight.computers.HostMenu;
@@ -963,7 +964,7 @@ public class ConsoleHomeActivity extends NightjarActivity implements HostFeed.Li
             return;
         }
         if (action == R.string.console_empty_wake_pc && pc.state == ComputerDetails.State.OFFLINE
-                && wake.wake(pc.uuid)) return;
+                && wakePc(pc)) return;
         if (action == R.string.files_refresh) {
             feed.checkAgain(expected);
             return;
@@ -1107,6 +1108,15 @@ public class ConsoleHomeActivity extends NightjarActivity implements HostFeed.Li
         return AllGamesActivity.class;
     }
 
+    /** Wakes the offline PC, away from home through its wake relay; false when it cannot be woken from here. */
+    private boolean wakePc(ComputerDetails pc) {
+        if (WakeOnLanSender.isEnabled(this) && Away.wakesThroughRelay(this, pc)) {
+            if (!hostActions.isWaking()) hostActions.wake(pc);
+            return true;
+        }
+        return wake.wake(pc.uuid);
+    }
+
     private void openHost(HomeModel.HostCard card) {
         ComputerDetails pc = feed.host(card.uuid);
         if (!shown || feed.binder() == null || pc == null || pc.pairState != PairingManager.PairState.PAIRED
@@ -1120,7 +1130,7 @@ public class ConsoleHomeActivity extends NightjarActivity implements HostFeed.Li
                 return;
             }
             // A PC that is away is woken from here; one that cannot be (no MAC address yet) goes to the list of PCs.
-            if (!wake.wake(card.uuid)) {
+            if (!wakePc(pc)) {
                 openHosts();
             }
             return;

@@ -25,6 +25,7 @@ import com.limelight.Game;
 import com.limelight.LimeLog;
 import com.limelight.R;
 import com.limelight.ShortcutTrampoline;
+import com.limelight.computers.Away;
 import com.limelight.computers.ComputerDatabaseManager;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.wol.WakeOnLanSender;
@@ -317,7 +318,8 @@ public class PcWidgetProvider extends AppWidgetProvider {
                 }
                 WakeOnLanSender.sendWolPacket(appContext, computer);
                 String label = (name != null && !name.isEmpty()) ? name : computer.displayName();
-                showToast(appContext, appContext.getString(R.string.widget_wake_sent, label));
+                String away = Away.wakeHintUnpolled(appContext, computer);
+                showToast(appContext, away != null ? away : appContext.getString(R.string.widget_wake_sent, label));
             } catch (IOException | RuntimeException e) {
                 LimeLog.warning("Widget Wake-on-LAN failed: " + e.getMessage());
                 showToast(appContext, appContext.getString(R.string.wol_fail));

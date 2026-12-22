@@ -10,4 +10,5 @@
     <string name="away_ready_turn_on_pc">Bilgisayarda tek bir adım kaldı: web arayüzünde “All settings” › “Network” altında “Play over the internet”i açın ve yayın uygulamasını yeniden başlatın. Sonra Nightjar’ı evde bir kez açın.</string>
     <string name="away_ready_connect_at_home">Neredeyse hazır: Bilgisayar açıkken Nightjar’ı ev ağınızda bir kez açın. Bundan sonra bu cihaz bilgisayara başka ağlardan da ulaşabilir.</string>
     <string name="away_ready_not_offered">Bu bilgisayarın yayın uygulaması “İnternet üzerinden oyna”yı sunmuyor. Evden uzakta oynamak için bilgisayarda ve bu cihazda Tailscale gibi bir VPN kullanın.</string>
+    <string name="away_wake_unlikely">Bu cihaz %1$s ile aynı ağda değil, bu yüzden buradan gönderilen uyandırma sinyali genellikle ulaşmaz. Evdeki birinden bilgisayarı açmasını isteyin veya çıkmadan önce açık bırakın.</string>
 </resources>

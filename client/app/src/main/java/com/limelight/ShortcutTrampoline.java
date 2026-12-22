@@ -14,6 +14,7 @@ import android.os.SystemClock;
 
 import androidx.appcompat.app.AlertDialog;
 
+import com.limelight.computers.Away;
 import com.limelight.computers.ComputerDatabaseManager;
 import com.limelight.computers.ComputerManagerListener;
 import com.limelight.computers.ComputerManagerService;
@@ -199,7 +200,9 @@ public class ShortcutTrampoline extends Activity {
                         public void onTimedOut() {
                             wakeEnded = true;
                             ComputerDetails pc = latest;
-                            fail(getString(R.string.console_wake_timeout, pc == null ? uuidString : pc.displayName()));
+                            String away = Away.wakeHint(ShortcutTrampoline.this, pc);
+                            fail(away != null ? away
+                                    : getString(R.string.console_wake_timeout, pc == null ? uuidString : pc.displayName()));
                         }
 
                         @Override
@@ -211,7 +214,8 @@ public class ShortcutTrampoline extends Activity {
                     });
         }
         if (waker.start() && blockingLoadSpinner != null) {
-            blockingLoadSpinner.setMessage(getString(R.string.wol_waking_pc));
+            String away = Away.wakeHint(this, latest);
+            blockingLoadSpinner.setMessage(away != null ? away : getString(R.string.wol_waking_pc));
         }
     }
 
