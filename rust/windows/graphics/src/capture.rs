@@ -45,6 +45,7 @@ pub mod idd_push;
 mod luid_resolve;
 mod output;
 mod pool;
+mod ten_bit;
 mod wgc;
 mod window;
 
@@ -83,6 +84,7 @@ pub(crate) use pool::GpuPool;
 use pool::{GPU_SNAPSHOT_CAPACITY, snapshot_capacity};
 pub use pool::{GpuImage, Image, Pixel, PointerShape, read_texture};
 use pool::{acquire_snapshot_frame, snapshot_publication_deadline};
+pub use ten_bit::{TEN_BIT_WARNING, TenBitCheck};
 pub use wgc::*;
 pub use window::WindowTarget;
 

@@ -1,0 +1,1 @@
+- **Rainbow colours on Radeon explained on the stream card.** With **10-Bit Pixel Format** on in AMD Software, an SDR stream of a virtual display can show rainbow bands. Rubylight now recognises such a picture and says which option to turn off. (#196)
