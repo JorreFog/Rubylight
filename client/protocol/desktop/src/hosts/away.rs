@@ -31,15 +31,28 @@ pub(super) fn readiness(record: &HostRecord, info: Option<&ServerInfo>) -> Optio
 }
 
 /// The address the player typed for the PC, if any. A PC joined through an invite counts as added by
-/// hand, but the address it has came with the invite.
+/// hand too, but its address came with the invite.
 fn typed(record: &HostRecord) -> Option<&str> {
     let typed = record.manual_endpoint.as_ref().map(|e| e.address.as_str());
-    typed.or((record.manual && !only_over_internet(record)).then_some(record.address.as_str()))
+    let typed = typed.or(record.manual.then_some(record.address.as_str()))?;
+    (!only_over_internet(record) || !given_by_the_pc(record, typed)).then_some(typed)
+}
+
+/// Whether `address` is this device's end of a tunnel, or one the PC names for the internet itself.
+fn given_by_the_pc(record: &HostRecord, address: &str) -> bool {
+    let Ok(ip) = address.parse::<IpAddr>() else {
+        return false;
+    };
+    ip.is_loopback()
+        || internet_reply(record).is_some_and(|reply| match ip {
+            IpAddr::V4(ip) => reply.external_ipv4 == Some(ip),
+            IpAddr::V6(ip) => reply.ipv6.contains(&ip),
+        })
 }
 
 /// Whether the PC was only ever reached over the internet, as a friend's PC after an invite: it gave
 /// this device its key, and no address or name of it is on a local network.
-fn only_over_internet(record: &HostRecord) -> bool {
+pub(super) fn only_over_internet(record: &HostRecord) -> bool {
     internet_reply(record).is_some_and(|reply| reply.secret.is_some())
         && pc_local_addresses(record).iter().all(|address| {
             address.parse::<IpAddr>().is_ok_and(|ip| {
@@ -170,7 +183,7 @@ mod tests {
     fn a_friends_pc_that_is_off_says_what_to_do() {
         let silent = "a direct internet path: the PC did not answer in time";
         let reply = format!(
-            r#"{{"version":1,"enabled":true,"secret":"{}","externalIpv4":"203.0.113.5","mappedPorts":true,"ports":{{"http":47989,"https":47984,"rtsp":48010,"video":47998,"audio":48000,"control":47999,"mic":48002}}}}"#,
+            r#"{{"version":1,"enabled":true,"secret":"{}","externalIpv4":"203.0.113.5","ipv6":["2001:4860::5"],"mappedPorts":true,"ports":{{"http":47989,"https":47984,"rtsp":48010,"video":47998,"audio":48000,"control":47999,"mic":48002}}}}"#,
             "ab".repeat(32)
         );
         for address in ["203.0.113.5", "127.78.1.2", "2001:4860::5"] {
@@ -178,6 +191,9 @@ mod tests {
             pc.address = address.into();
             pc.manual = true;
             pc.internet_play = Some(reply.clone());
+            // As its first answer leaves it.
+            pc.sync_slots_from_shared();
+            assert!(pc.manual_endpoint.is_some());
             // The friend's router uses the same range as the one here.
             pc.wake_broadcasts = vec!["192.168.50.255".into()];
             let here = on([192, 168, 50, 37]);
@@ -189,6 +205,12 @@ mod tests {
             assert!(!has_own_way(&pc), "nobody typed {address}");
             assert!(!wake_arrives(&pc, &here), "{address}");
             assert_eq!(advice(&pc, None, silent, &[]), None, "no network at all");
+            // A public address the player really typed stays theirs.
+            let mut typed_in = pc.clone();
+            typed_in.address = "8.8.4.4".into();
+            typed_in.manual_endpoint = None;
+            typed_in.sync_slots_from_shared();
+            assert!(wake_arrives(&typed_in, &here));
             // Met on a local network once, by address or by name: that one is its home.
             for home in ["192.168.50.20", "pc.local"] {
                 let mut met = pc.clone();

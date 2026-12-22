@@ -3030,7 +3030,6 @@
 ["Retry sends the signal anyway. That can work if your router passes it on.", "「再試行」を選ぶと、それでも信号を送ります。ルーターが転送する場合は起動できることがあります。"]
 ["The picture stands still", "映像が止まっています"]
 ["No new picture for {} s", "{} 秒間、新しい映像がありません"]
-["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "このデバイスに新しい映像が届いていません。30 秒たっても動かない場合は、再接続してください。よく起きる場合は、PC を有線で接続し、負荷が高すぎないか確認してください。"]
 ["Turn on controllers for this stream", "このストリームでコントローラーを有効にする"]
 ["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "このストリームが映しているゲームのウィンドウが PC から消えました。PC はウィンドウが戻るのを待っています。戻らない場合は、PC でゲームをもう一度起動し、再接続してください。"]
 ["No answer", "応答なし"]
@@ -3044,3 +3043,5 @@
 ["The PC couldn’t be told that this device wants to connect.", "このデバイスが接続しようとしていることを PC に伝えられませんでした。"]
 ["The PC isn’t online. It may be off or asleep, or Play over the internet is off on it.", "PC がオンラインではありません。電源が切れているかスリープ中か、PC で「インターネット経由でプレイ」がオフになっている可能性があります。"]
 ["No answer. The PC may be off or asleep, or its network doesn’t let the connection in.", "応答がありません。PC の電源が切れているかスリープ中か、PC 側のネットワークが接続を受け付けていない可能性があります。"]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.", "このデバイスは {} と同じネットワークになく、外からの起動信号は通常届きません。そこにいる人に PC の電源を入れてもらってください。"]
+["No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.", "新しい映像が表示されていません。30 秒たっても動かない場合は、再接続してください。よく起きる場合は、PC を有線で接続し、PC とこのデバイスの負荷が高すぎないか確認してください。"]

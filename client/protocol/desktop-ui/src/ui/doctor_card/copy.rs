@@ -75,7 +75,7 @@ pub fn explanation(diagnosis: &Diagnosis) -> &'static str {
             tr("Play for a few seconds with this menu closed, then come back just after a stutter.")
         }
         RootCause::Frozen => tr(
-            "No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.",
+            "No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.",
         ),
         RootCause::Healthy => tr(
             "Nothing repeated in the last 30 seconds. A single short spike can still cause a stutter now and then.",

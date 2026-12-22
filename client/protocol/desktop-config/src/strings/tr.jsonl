@@ -3030,7 +3030,6 @@
 ["Retry sends the signal anyway. That can work if your router passes it on.", "“Yeniden dene” sinyali yine de gönderir. Yönlendiriciniz iletirse işe yarayabilir."]
 ["The picture stands still", "Görüntü donmuş durumda"]
 ["No new picture for {} s", "{} saniyedir yeni görüntü yok"]
-["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "Bu cihaza yeni görüntü ulaşmıyor. Yarım dakika içinde yeniden hareket etmezse tekrar bağlanın. Sık oluyorsa bilgisayarı kabloyla bağlayın ve aşırı yüklenmediğini kontrol edin."]
 ["Turn on controllers for this stream", "Bu yayın için kumandaları aç"]
 ["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "Bu yayının gösterdiği oyun penceresi bilgisayarda kayboldu. Bilgisayar geri gelmesini bekliyor. Gelmezse oyunu bilgisayarda yeniden başlatın ve tekrar bağlanın."]
 ["No answer", "Yanıt yok"]
@@ -3044,3 +3043,5 @@
 ["The PC couldn’t be told that this device wants to connect.", "Bu cihazın bağlanmak istediği bilgisayara bildirilemedi."]
 ["The PC isn’t online. It may be off or asleep, or Play over the internet is off on it.", "Bilgisayar çevrimiçi değil. Kapalı veya uykuda olabilir ya da “İnternet üzerinden oyna” bilgisayarda kapalı olabilir."]
 ["No answer. The PC may be off or asleep, or its network doesn’t let the connection in.", "Yanıt yok. Bilgisayar kapalı veya uykuda olabilir ya da ağı bağlantıyı içeri almıyor olabilir."]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.", "Bu cihaz {} ile aynı ağda değil ve uyandırma sinyali dışarıdan genellikle oraya ulaşmaz. Oradaki birinden bilgisayarı açmasını isteyin."]
+["No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.", "Yeni görüntü gösterilmiyor. Yarım dakika içinde yeniden hareket etmezse tekrar bağlanın. Sık oluyorsa bilgisayarı kabloyla bağlayın ve bilgisayarın ya da bu cihazın aşırı yüklenmediğini kontrol edin."]

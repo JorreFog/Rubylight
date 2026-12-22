@@ -3030,7 +3030,6 @@
 ["Retry sends the signal anyway. That can work if your router passes it on.", "„Ponów” mimo to wyśle sygnał. Może się udać, jeśli router go przekazuje."]
 ["The picture stands still", "Obraz stoi w miejscu"]
 ["No new picture for {} s", "Brak nowego obrazu od {} s"]
-["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "Do tego urządzenia nie dociera nowy obraz. Jeśli po pół minuty nie ruszy, połącz się ponownie. Jeśli zdarza się to często, podłącz komputer kablem i sprawdź, czy nie jest przeciążony."]
 ["Turn on controllers for this stream", "Włącz kontrolery dla tej transmisji"]
 ["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "Okno gry pokazywane w tej transmisji zniknęło na komputerze. Komputer czeka na jego powrót. Jeśli nie wróci, uruchom grę ponownie na komputerze i połącz się ponownie."]
 ["No answer", "Brak odpowiedzi"]
@@ -3044,3 +3043,5 @@
 ["The PC couldn’t be told that this device wants to connect.", "Nie udało się powiadomić komputera, że to urządzenie chce się połączyć."]
 ["The PC isn’t online. It may be off or asleep, or Play over the internet is off on it.", "Komputer nie jest online. Może być wyłączony lub uśpiony albo opcja „Graj przez internet” jest na nim wyłączona."]
 ["No answer. The PC may be off or asleep, or its network doesn’t let the connection in.", "Brak odpowiedzi. Komputer może być wyłączony lub uśpiony albo jego sieć nie wpuszcza połączenia."]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.", "To urządzenie nie jest w sieci komputera {}, a sygnał wybudzenia z zewnątrz zwykle tam nie dociera. Poproś kogoś na miejscu o włączenie komputera."]
+["No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.", "Nie widać nowego obrazu. Jeśli po pół minuty nie ruszy, połącz się ponownie. Jeśli zdarza się to często, podłącz komputer kablem i sprawdź, czy komputer lub to urządzenie nie są przeciążone."]

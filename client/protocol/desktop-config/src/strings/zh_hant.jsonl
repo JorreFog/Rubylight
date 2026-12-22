@@ -3030,7 +3030,6 @@
 ["Retry sends the signal anyway. That can work if your router passes it on.", "「重試」仍會傳送訊號。如果你的路由器會轉送，就可能成功。"]
 ["The picture stands still", "畫面靜止不動"]
 ["No new picture for {} s", "已有 {} 秒沒有新畫面"]
-["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "沒有新畫面傳到此裝置。如果半分鐘後仍不動，請重新連線。如果經常發生，請用網路線連接電腦，並檢查它是否負載過高。"]
 ["Turn on controllers for this stream", "為此串流開啟控制器"]
 ["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "此串流顯示的遊戲視窗在電腦上消失了。電腦正在等它恢復。如果沒有恢復，請在電腦上重新啟動遊戲，然後重新連線。"]
 ["No answer", "沒有回應"]
@@ -3044,3 +3043,5 @@
 ["The PC couldn’t be told that this device wants to connect.", "無法告知電腦此裝置想要連線。"]
 ["The PC isn’t online. It may be off or asleep, or Play over the internet is off on it.", "電腦不在線上。它可能已關機或處於睡眠狀態，也可能關閉了「透過網際網路遊玩」。"]
 ["No answer. The PC may be off or asleep, or its network doesn’t let the connection in.", "沒有回應。電腦可能已關機或處於睡眠狀態，或者它的網路不允許連線進入。"]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.", "此裝置不在 {} 的網路中，從外面傳送的喚醒訊號通常到不了那裡。請那邊的人開啟電腦。"]
+["No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.", "沒有顯示新畫面。如果半分鐘後仍不動，請重新連線。如果經常發生，請用網路線連接電腦，並檢查電腦和此裝置是否負載過高。"]

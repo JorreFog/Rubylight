@@ -3030,7 +3030,6 @@
 ["Retry sends the signal anyway. That can work if your router passes it on.", "“Thử lại” vẫn gửi tín hiệu. Cách này có thể được nếu bộ định tuyến chuyển tiếp nó."]
 ["The picture stands still", "Hình ảnh đang đứng yên"]
 ["No new picture for {} s", "Không có hình ảnh mới trong {} giây"]
-["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "Không có hình ảnh mới nào đến thiết bị này. Nếu sau nửa phút hình vẫn không chuyển động, hãy kết nối lại. Nếu việc này xảy ra thường xuyên, hãy nối PC bằng cáp và kiểm tra xem PC có quá tải không."]
 ["Turn on controllers for this stream", "Bật tay cầm cho luồng này"]
 ["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "Cửa sổ trò chơi mà luồng này hiển thị đã biến mất trên PC. PC đang chờ cửa sổ trở lại. Nếu không thấy, hãy khởi động lại trò chơi trên PC rồi kết nối lại."]
 ["No answer", "Không phản hồi"]
@@ -3044,3 +3043,5 @@
 ["The PC couldn’t be told that this device wants to connect.", "Không thể báo cho PC biết thiết bị này muốn kết nối."]
 ["The PC isn’t online. It may be off or asleep, or Play over the internet is off on it.", "PC không trực tuyến. Có thể PC đang tắt hoặc ngủ, hoặc “Chơi qua internet” đang tắt trên PC."]
 ["No answer. The PC may be off or asleep, or its network doesn’t let the connection in.", "Không phản hồi. Có thể PC đang tắt hoặc ngủ, hoặc mạng của PC không cho kết nối vào."]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.", "Thiết bị này không ở trong mạng của {} và tín hiệu đánh thức từ bên ngoài thường không tới được đó. Hãy nhờ người ở đó bật PC."]
+["No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.", "Không có hình ảnh mới nào được hiển thị. Nếu sau nửa phút hình vẫn không chuyển động, hãy kết nối lại. Nếu việc này xảy ra thường xuyên, hãy nối PC bằng cáp và kiểm tra xem PC hoặc thiết bị này có quá tải không."]

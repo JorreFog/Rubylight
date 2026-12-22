@@ -3030,7 +3030,6 @@
 ["Retry sends the signal anyway. That can work if your router passes it on.", "«Riprova» invia comunque il segnale. Può funzionare se il tuo router lo inoltra."]
 ["The picture stands still", "L’immagine è ferma"]
 ["No new picture for {} s", "Nessuna nuova immagine da {} s"]
-["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "A questo dispositivo non arriva nessuna nuova immagine. Se entro mezzo minuto non si muove di nuovo, riconnettiti. Se succede spesso, collega il PC via cavo e controlla che non sia sovraccarico."]
 ["Turn on controllers for this stream", "Attiva i controller per questo stream"]
 ["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "La finestra del gioco mostrata da questo stream è scomparsa sul PC. Il PC aspetta che torni. Se non torna, riavvia il gioco sul PC e riconnettiti."]
 ["No answer", "Nessuna risposta"]
@@ -3044,3 +3043,5 @@
 ["The PC couldn’t be told that this device wants to connect.", "Non è stato possibile avvisare il PC che questo dispositivo vuole connettersi."]
 ["The PC isn’t online. It may be off or asleep, or Play over the internet is off on it.", "Il PC non è online. Potrebbe essere spento o in sospensione, oppure «Gioca via internet» è disattivato sul PC."]
 ["No answer. The PC may be off or asleep, or its network doesn’t let the connection in.", "Nessuna risposta. Il PC potrebbe essere spento o in sospensione, oppure la sua rete non lascia entrare la connessione."]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.", "Questo dispositivo non è sulla rete di {} e di solito un segnale di riattivazione non ci arriva dall’esterno. Chiedi a qualcuno sul posto di accendere il PC."]
+["No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.", "Non viene mostrata nessuna nuova immagine. Se entro mezzo minuto non si muove di nuovo, riconnettiti. Se succede spesso, collega il PC via cavo e controlla che né il PC né questo dispositivo siano sovraccarichi."]

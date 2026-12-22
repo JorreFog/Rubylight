@@ -402,9 +402,14 @@ pub fn no_relay_message(pc: &str) -> String {
 }
 
 /// Waking `pc` from another network without a relay: what works. `offered`: its streaming app has
-/// the relay, and none is set up.
-pub fn away_message(pc: &str, offered: bool) -> String {
-    let works = if offered {
+/// the relay, and none is set up. `elsewhere`: the PC is not at this player's home, as a friend's.
+pub fn away_message(pc: &str, offered: bool, elsewhere: bool) -> String {
+    let works = if elsewhere {
+        trf(
+            "This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.",
+            &[&pc],
+        )
+    } else if offered {
         no_relay_message(pc)
     } else {
         trf(

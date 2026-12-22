@@ -3030,7 +3030,6 @@
 ["Retry sends the signal anyway. That can work if your router passes it on.", "«Повторить» всё равно отправит сигнал. Это сработает, если роутер его пропускает."]
 ["The picture stands still", "Изображение застыло"]
 ["No new picture for {} s", "Нет нового изображения уже {} с"]
-["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "На это устройство не поступает новое изображение. Если через полминуты оно не сдвинется, переподключитесь. Если это случается часто, подключите ПК кабелем и проверьте, не перегружен ли он."]
 ["Turn on controllers for this stream", "Включить контроллеры для этой трансляции"]
 ["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "Окно игры, которое показывает эта трансляция, пропало на ПК. ПК ждёт его возвращения. Если оно не вернётся, снова запустите игру на ПК и переподключитесь."]
 ["No answer", "Нет ответа"]
@@ -3044,3 +3043,5 @@
 ["The PC couldn’t be told that this device wants to connect.", "Не удалось сообщить ПК, что это устройство хочет подключиться."]
 ["The PC isn’t online. It may be off or asleep, or Play over the internet is off on it.", "ПК не в сети. Возможно, он выключен или в спящем режиме, либо на нём выключена функция «Играть через интернет»."]
 ["No answer. The PC may be off or asleep, or its network doesn’t let the connection in.", "Нет ответа. Возможно, ПК выключен или в спящем режиме, либо его сеть не впускает подключение."]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.", "Это устройство не в сети {}, а сигнал пробуждения извне туда обычно не доходит. Попросите кого-нибудь там включить ПК."]
+["No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.", "Новое изображение не показывается. Если через полминуты оно не сдвинется, переподключитесь. Если это случается часто, подключите ПК кабелем и проверьте, не перегружены ли ПК и это устройство."]

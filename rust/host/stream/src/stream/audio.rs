@@ -197,7 +197,11 @@ impl RouteUpkeep {
                 // Endpoint changes wake the next round at once; the poll stays the safety net.
                 let upkeep = thread::current();
                 let _watch = notify::EndpointWatch::new(Arc::new(move || upkeep.unpark()))
-                    .inspect_err(|error| tracing::warn!("audio endpoint notifications unavailable; polling only: {error:#}"))
+                    .inspect_err(|error| {
+                        tracing::warn!(
+                            "audio endpoint notifications unavailable; polling only: {error:#}"
+                        )
+                    })
                     .ok();
                 let mut last_round = Instant::now();
                 loop {

@@ -1391,6 +1391,22 @@ fn a_wake_from_another_network_says_what_works_before_it_sends_anything() {
     let body = away(hosts.start_wake_on(id, 3, &hotel)).expect("told first");
     assert!(body.contains("Remote wake relay"), "{body}");
 
+    // A friend's PC, known through an invite: nobody leaves that one on before going out.
+    hosts.wake_anyway = None;
+    let own_pc = hosts.list[0].record.clone();
+    let record = &mut hosts.list[0].record;
+    record.address = "203.0.113.5".into();
+    record.manual = true;
+    (record.local_endpoint, record.manual_endpoint) = (None, None);
+    record.internet_play = Some(format!(
+        r#"{{"version":1,"enabled":true,"secret":"{}","externalIpv4":"203.0.113.5","ports":{{"http":47989,"https":47984,"rtsp":48010,"video":47998,"audio":48000,"control":47999,"mic":48002}}}}"#,
+        "ab".repeat(32)
+    ));
+    record.sync_slots_from_shared();
+    let body = away(hosts.start_wake_on(id, 7, &hotel)).expect("told first");
+    assert!(body.contains("Ask someone there"), "{body}");
+    hosts.list[0].record = own_pc;
+
     // Nobody presses Retry on an automatic start.
     hosts.wake_anyway = None;
     hosts.wake_from_anywhere(id);

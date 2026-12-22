@@ -3030,7 +3030,6 @@
 ["Retry sends the signal anyway. That can work if your router passes it on.", "«Повторити» все одно надішле сигнал. Це може спрацювати, якщо роутер його пропускає."]
 ["The picture stands still", "Зображення застигло"]
 ["No new picture for {} s", "Немає нового зображення вже {} с"]
-["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "На цей пристрій не надходить нове зображення. Якщо за пів хвилини воно не зрушить, перепід’єднайтеся. Якщо це трапляється часто, під’єднайте ПК кабелем і перевірте, чи він не перевантажений."]
 ["Turn on controllers for this stream", "Увімкнути контролери для цієї трансляції"]
 ["The game window this stream shows disappeared on the PC. The PC waits for it to come back. If it doesn’t, start the game again on the PC and reconnect.", "Вікно гри, яке показує ця трансляція, зникло на ПК. ПК чекає на його повернення. Якщо воно не повернеться, знову запустіть гру на ПК і перепід’єднайтеся."]
 ["No answer", "Немає відповіді"]
@@ -3044,3 +3043,5 @@
 ["The PC couldn’t be told that this device wants to connect.", "Не вдалося повідомити ПК, що цей пристрій хоче підключитися."]
 ["The PC isn’t online. It may be off or asleep, or Play over the internet is off on it.", "ПК не в мережі. Можливо, він вимкнений або в режимі сну, або на ньому вимкнено функцію «Грати через інтернет»."]
 ["No answer. The PC may be off or asleep, or its network doesn’t let the connection in.", "Немає відповіді. Можливо, ПК вимкнений або в режимі сну, або його мережа не впускає підключення."]
+["This device isn’t on the network of {}, and a wake signal usually doesn’t get there from outside. Ask someone there to turn the PC on.", "Цей пристрій не в мережі {}, а сигнал пробудження ззовні туди зазвичай не доходить. Попросіть когось там увімкнути ПК."]
+["No new picture is being shown. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that neither the PC nor this device is overloaded.", "Нове зображення не показується. Якщо за пів хвилини воно не зрушить, перепід’єднайтеся. Якщо це трапляється часто, під’єднайте ПК кабелем і перевірте, чи не перевантажені ПК і цей пристрій."]

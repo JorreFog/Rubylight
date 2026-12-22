@@ -289,8 +289,13 @@ impl Hosts {
             let anyway = self.wake_anyway.is_some_and(|(pc, at)| {
                 pc == id && now.saturating_duration_since(at) < WAKE_ANYWAY
             });
-            let body = (!anyway)
-                .then(|| wake_relay::away_message(host.display_name(), path == WakePath::NoRelay));
+            let body = (!anyway).then(|| {
+                wake_relay::away_message(
+                    host.display_name(),
+                    path == WakePath::NoRelay,
+                    super::away::only_over_internet(&host.record),
+                )
+            });
             self.wake_anyway = Some((id, now));
             return body.map_or(WakeStart::Lan, |body| WakeStart::Away { body });
         }
