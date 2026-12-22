@@ -14,6 +14,7 @@ import android.util.LruCache;
 
 import com.limelight.LimeLog;
 import com.limelight.binding.PlatformBinding;
+import com.limelight.grid.assets.ArtworkVersions;
 import com.limelight.grid.assets.DiskAssetLoader;
 import com.limelight.grid.assets.MemoryAssetLoader;
 import com.limelight.nativeapi.ConsoleSnapshot;
@@ -58,7 +59,6 @@ final class HeroArtLoader {
         }
     };
 
-    private static final long UNUSED_AGE_MS = TimeUnit.DAYS.toMillis(60);
     private static final ThreadPoolExecutor WORKER = createWorker();
     private static final AtomicBoolean TRIM_REGISTERED = new AtomicBoolean(false);
 
@@ -250,8 +250,7 @@ final class HeroArtLoader {
                     File disk = diskFile(host, app, source);
                     if (disk.isFile() && disk.length() > 0) {
                         loaded = decodeBounded(disk);
-                        // Its time tells when it was last used, for pruneUnused.
-                        if (loaded != null) disk.setLastModified(System.currentTimeMillis());
+                        if (loaded != null) ArtworkVersions.used(disk);
                     }
                     if (loaded == null && !released) {
                         try {
@@ -313,7 +312,7 @@ final class HeroArtLoader {
             byte[] bytes = fetcher.fetch(host, app);
             if (bytes == null || bytes.length == 0) return null;
             writeAtomic(bytes, target);
-            pruneUnused(target.getParentFile());
+            ArtworkVersions.deleteUnused(target.getParentFile());
             return decodeBounded(bytes);
         } catch (UnsatisfiedLinkError ignored) {
             return null;
@@ -367,19 +366,6 @@ final class HeroArtLoader {
             out.write(buf, 0, n);
         }
         return out.toByteArray();
-    }
-
-    /**
-     * Deletes the artwork in a PC's folder that nothing showed for {@link #UNUSED_AGE_MS}: earlier versions, each a
-     * file of its own, and games that left the library. One that is shown again is only downloaded again.
-     */
-    private static void pruneUnused(File dir) {
-        File[] files = dir == null ? null : dir.listFiles();
-        if (files == null) return;
-        long cutoff = System.currentTimeMillis() - UNUSED_AGE_MS;
-        for (File file : files) {
-            if (file.lastModified() < cutoff) file.delete();
-        }
     }
 
     private static void writeAtomic(byte[] bytes, File target) {

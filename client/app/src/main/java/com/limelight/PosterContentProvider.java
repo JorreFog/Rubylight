@@ -88,6 +88,12 @@ public class PosterContentProvider extends ContentProvider {
         if (poster.isFile()) {
             return ParcelFileDescriptor.open(poster, ParcelFileDescriptor.MODE_READ_ONLY);
         }
+        // A card keeps the key it was made with until the game is started again, which can be longer than an
+        // earlier version of the cover is kept.
+        File current = file.isFile() ? null : mDiskAssetLoader.findCoverOfSameGame(uuid, appId);
+        if (current != null) {
+            return ParcelFileDescriptor.open(current, ParcelFileDescriptor.MODE_READ_ONLY);
+        }
         throw new FileNotFoundException();
     }
 

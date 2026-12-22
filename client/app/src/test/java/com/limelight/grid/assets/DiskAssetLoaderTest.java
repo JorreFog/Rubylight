@@ -11,9 +11,11 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.*;
 
@@ -52,6 +54,31 @@ public class DiskAssetLoaderTest {
         });
         assertArrayEquals(original, Files.readAllBytes(loader.getFile(tuple.computer.uuid, tuple.cacheKey).toPath()));
         assertEquals(1, loader.getFile(tuple.computer.uuid, tuple.cacheKey).getParentFile().list().length);
+    }
+
+    /** The PC gives each new cover a new key, and the earlier files stayed until the PC was removed. */
+    @Test
+    public void savingANewCoverDeletesTheVersionsNobodySawForTwoMonths() {
+        DiskAssetLoader loader = new DiskAssetLoader(temporary.getRoot(), false);
+        File first = save(loader, "first");
+        File second = save(loader, "second");
+        assertTrue(first.setLastModified(System.currentTimeMillis() - TimeUnit.DAYS.toMillis(61)));
+        assertTrue(second.setLastModified(System.currentTimeMillis() - TimeUnit.DAYS.toMillis(59)));
+
+        File third = save(loader, "third");
+        assertFalse(first.exists());
+        assertTrue(second.exists());
+        assertTrue(third.exists());
+    }
+
+    private static File save(DiskAssetLoader loader, String version) {
+        ComputerDetails computer = new ComputerDetails();
+        computer.uuid = "test-pc";
+        NvApp app = new NvApp("App", 1, false);
+        app.setArtVersion(version);
+        loader.populateCacheWithStream(new CachedAppAssetLoader.LoaderTuple(computer, app),
+                new ByteArrayInputStream(new byte[] {1, 2, 3}));
+        return loader.getFile(computer.uuid, app.getAssetCacheKey());
     }
 
     /** A loader thread that threw ended the whole app; a file the decoder rejects just has no cover. */

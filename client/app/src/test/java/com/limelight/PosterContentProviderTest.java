@@ -69,6 +69,26 @@ public class PosterContentProviderTest {
                 () -> provider.openBoxArtFile(PosterContentProvider.createBoxArtUri(PC, "13"), "r"));
     }
 
+    @Test
+    public void aCardWithTheKeyOfADeletedCoverShowsTheGamesNewestOne() throws Exception {
+        PosterContentProvider provider = Robolectric.buildContentProvider(PosterContentProvider.class).create().get();
+        String deleted = "31-11111111-1111-1111-1111-111111111111";
+        String current = "31-22222222-2222-2222-2222-222222222222";
+        Bitmap cover = Bitmap.createBitmap(60, 90, Bitmap.Config.ARGB_8888);
+        for (String key : new String[] {current, "3-33333333-3333-3333-3333-333333333333"}) {
+            try (FileOutputStream out = new FileOutputStream(cached(key))) {
+                cover.compress(Bitmap.CompressFormat.PNG, 100, out);
+            }
+        }
+        try (ParcelFileDescriptor poster = provider.openBoxArtFile(PosterContentProvider.createBoxArtUri(PC, deleted), "r")) {
+            assertEquals(cached(current).length(), poster.getStatSize());
+        }
+        for (String other : new String[] {"32", "99999999999"}) {
+            assertThrows("no other game's cover", FileNotFoundException.class,
+                    () -> provider.openBoxArtFile(PosterContentProvider.createBoxArtUri(PC, other), "r"));
+        }
+    }
+
     // nightjar#130: a failed poster is an empty grey card on the TV home screen, so a game without
     // a cover gets the poster with its title the channel wrote; its own cover still comes first.
     @Test

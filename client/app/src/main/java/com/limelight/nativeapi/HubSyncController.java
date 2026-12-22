@@ -6,6 +6,7 @@ import com.limelight.LimeLog;
 import com.limelight.binding.PlatformBinding;
 import com.limelight.computers.HostCapabilityCache;
 import com.limelight.computers.IdentityManager;
+import com.limelight.grid.assets.ArtworkVersions;
 import com.limelight.nvstream.http.ComputerDetails;
 import com.limelight.nvstream.http.HostCapabilities;
 import com.limelight.nvstream.http.NvApp;
@@ -778,6 +779,7 @@ public final class HubSyncController {
                     if (renamed) {
                         String cleanEtag = HubSyncStore.normalizeEtag(reply.optString("etag", null));
                         if (!cleanEtag.isEmpty()) downloaded.put(appId, cleanEtag);
+                        ArtworkVersions.deleteUnused(dest.getParentFile());
                     }
                 } else if (tmp.exists()) {
                     tmp.delete();

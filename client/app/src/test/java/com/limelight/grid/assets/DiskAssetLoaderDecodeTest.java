@@ -2,6 +2,7 @@ package com.limelight.grid.assets;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import android.app.Application;
 import android.graphics.Bitmap;
@@ -19,6 +20,8 @@ import org.robolectric.annotation.GraphicsMode;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.util.concurrent.TimeUnit;
 
 /** The real decoder on a real 3840x1080 PNG: the bitmap the cache holds is the banner's middle 800x450. */
 @RunWith(RobolectricTestRunner.class)
@@ -44,8 +47,13 @@ public class DiskAssetLoaderDecodeTest {
         DiskAssetLoader loader = new DiskAssetLoader(temporary.getRoot(), false);
         loader.populateCacheWithStream(tuple, new ByteArrayInputStream(png.toByteArray()));
 
+        File file = loader.getFile(computer.uuid, tuple.cacheKey);
+        long longAgo = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(61);
+        assertTrue(file.setLastModified(longAgo));
+
         ScaledBitmap decoded = loader.loadBitmapFromCache(tuple, 1);
         assertNotNull(decoded);
+        assertTrue("a cover that is shown counts as used", file.lastModified() > longAgo);
         assertEquals(3840, decoded.originalWidth);
         assertEquals(1080, decoded.originalHeight);
         assertEquals(800, decoded.bitmap.getWidth());
