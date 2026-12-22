@@ -2,6 +2,8 @@
 
 > Rubylight is a free, open-source Windows host for low-latency game streaming to Nightjar, Moonlight-compatible clients and modern browsers. It supports 4K120 HDR, Workstation Mode for isolated background sessions, and optional MCP computer use for AI agents.
 
+Coming from Sunshine, Apollo or Vibepollo: the installer can replace it and bring its settings and paired devices along, so devices stay paired.
+
 Rubylight is licensed under GPL-3.0. It was called Butterpollo until October 2026; the executable, profile folder and `BUTTERPOLLO_*` environment variables keep that name. Nightjar is the matching client, developed in `client/` and released from the separate [nightjar repository](https://github.com/RamazanKara/nightjar).
 
 ## Requirements
@@ -17,6 +19,7 @@ Rubylight is licensed under GPL-3.0. It was called Butterpollo until October 202
 - MCP computer use: a standalone `rubylight-mcp` server with explicit local approval, a live audit feed and `Ctrl+Alt+Esc` panic takeover.
 - Browser streaming: zero-install `/play` and `/guest` pages, plus the isolated `/work/` client.
 - Host-drawn Couch Menu, Couch Party Audio, Quick Suspend, Instant Replay DVR and Away Wake Relay.
+- With Nightjar: clipboard sync, the device microphone on the PC, a phone as the controller's gyro, a controller-only mode and games on the Android home screen. Most are off until turned on ([Features](https://github.com/RamazanKara/Rubylight/blob/main/docs/features.md)).
 
 ## Documentation
 
