@@ -388,10 +388,14 @@ fn the_lost_network_notice_promises_a_reconnect_only_when_one_follows() {
 }
 
 #[test]
-fn a_network_return_rejoins_without_the_first_delay_and_only_on_its_own() {
+fn a_network_return_rejoins_without_a_delay_and_only_on_its_own() {
     let mut plan = launch_plan();
     plan.app.control = nightjar_core::http::AppControl::None;
     let now = recovery::now_ms();
+    // The first attempt never waits; this drop follows one that already reconnected.
+    let mut begun = recovery::Backoff::default();
+    assert_eq!(begun.next_delay(now), Some(0));
+    plan.recovery = Some(begun);
     let mut rejoined =
         automatic_rejoin(&plan, AppRole::Stream, true, false, 0, true, true).expect("a plan");
     assert!(rejoined.resume);
@@ -402,13 +406,13 @@ fn a_network_return_rejoins_without_the_first_delay_and_only_on_its_own() {
         Some(0),
         "no delay, but it spends an attempt"
     );
-    assert_eq!(budget.attempts(), 1);
-    // Without retry_now the usual first delay.
+    assert_eq!(budget.attempts(), 2);
+    // Without retry_now the usual delay.
     let mut usual = automatic_rejoin(&plan, AppRole::Stream, true, false, 0, false, true)
         .unwrap()
         .recovery
         .unwrap();
-    assert_eq!(usual.next_delay(now), Some(1000));
+    assert_eq!(usual.next_delay(now), Some(2000));
     // Minimized, off, or a stream that is not a game: the user decides.
     assert!(automatic_rejoin(&plan, AppRole::Stream, true, true, 0, true, true).is_none());
     assert!(automatic_rejoin(&plan, AppRole::Stream, false, false, 0, true, true).is_none());

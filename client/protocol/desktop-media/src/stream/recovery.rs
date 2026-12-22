@@ -122,7 +122,7 @@ mod tests {
     fn retries_are_bounded_across_short_connections() {
         let mut recovery = Backoff::default();
         let mut now = 5_000;
-        for (attempt, seconds) in [1, 2, 4, 8, 12].into_iter().enumerate() {
+        for (attempt, seconds) in [0, 2, 4, 8, 13].into_iter().enumerate() {
             assert_eq!(recovery.next_delay(now), Some(seconds * 1000));
             assert_eq!(recovery.attempts() as usize, attempt + 1);
             now += (seconds + 1) * 1000;
@@ -130,7 +130,7 @@ mod tests {
         }
         assert_eq!(recovery.next_delay(now), None);
         recovery.reset_after(STABLE_MS);
-        assert_eq!(recovery.next_delay(now), Some(1000));
+        assert_eq!(recovery.next_delay(now), Some(0));
         assert_eq!(recovery.next_delay(now + WINDOW_MS), None);
         // The window starts at the drop, before the first attempt.
         let mut dropped = Backoff::default();

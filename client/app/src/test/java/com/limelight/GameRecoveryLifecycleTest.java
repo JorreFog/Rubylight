@@ -195,10 +195,10 @@ public class GameRecoveryLifecycleTest {
         try {
             long firstFailure = 0;
             int recoveries = 0;
-            long[] delays = {1, 2, 4, 8, 12};
+            long[] delays = {0, 2, 4, 8, 13};
             while (true) {
-                // A flapping connection: up 15 s at a time, never the 30 s that earns a new budget.
-                org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(15));
+                // A flapping connection: up 16 s at a time, never the 30 s that earns a new budget.
+                org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(16));
                 if (firstFailure == 0) firstFailure = SystemClock.elapsedRealtime();
                 ReflectionHelpers.setField(stream, "conn", new MuteConnection() {
                     @Override public boolean hasEndedSession() { return false; }
@@ -217,7 +217,7 @@ public class GameRecoveryLifecycleTest {
                 startStream(stream, retry);
                 stream.streamRecovery.onStreamConnected(SystemClock.elapsedRealtime());
             }
-            // Failures at 0, 16, 33 and 52 s: the fourth attempt would end past the minute.
+            // Failures at 0, 16, 34 and 54 s: the fourth attempt would end past the minute.
             assertEquals(3, recoveries);
             assertTrue(SystemClock.elapsedRealtime() - firstFailure < NightjarPolicyJni.RECOVERY_WINDOW_MS);
             assertFalse(stream.isFinishing());

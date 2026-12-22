@@ -150,9 +150,9 @@ mod tests {
     #[test]
     fn a_wrong_expectation_fails() {
         let call = |expect: i64| json!([{"call": "next_delay", "args": [5, -1], "expect": expect}]);
-        assert_eq!(replay(&trace(call(1000))), Ok(1));
+        assert_eq!(replay(&trace(call(0))), Ok(1));
         let error = replay(&trace(call(2000))).unwrap_err();
-        assert!(error.contains("expected 2000, got 1000"), "{error}");
+        assert!(error.contains("expected 2000, got 0"), "{error}");
     }
 
     #[test]
@@ -160,8 +160,8 @@ mod tests {
         for calls in [
             json!([]),
             json!([{"call": "next_delay", "args": [5, -1]}]),
-            json!([{"call": "next_delay", "args": [5], "expect": 1000}]),
-            json!([{"call": "next_delay", "args": [-5, -1], "expect": 1000}]),
+            json!([{"call": "next_delay", "args": [5], "expect": 0}]),
+            json!([{"call": "next_delay", "args": [-5, -1], "expect": 0}]),
             json!([{"call": "no_such_method", "args": [], "expect": null}]),
         ] {
             assert!(replay(&trace(calls.clone())).is_err(), "{calls}");

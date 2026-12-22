@@ -13,7 +13,11 @@ pub const WINDOW_MS: u64 = 60_000;
 pub const STABLE_MS: u64 = 30_000;
 /// The resume after the user's own trip: the first retry's delay, never counted as an attempt.
 pub const TRIP_RESUME_DELAY_MS: u64 = 1_000;
-const DELAYS_MS: [u64; MAX_ATTEMPTS as usize] = [1000, 2000, 4000, 8000, 12000];
+/// The wait before each attempt. The first starts at once: a stream that dropped has already waited
+/// for its connection to time out, and an attempt still waits for a route to the PC. The later
+/// waits spare a PC that answers with another failure, and the last attempt starts no earlier
+/// than 27 s after the drop, so a PC that needs half a minute is still found.
+const DELAYS_MS: [u64; MAX_ATTEMPTS as usize] = [0, 2000, 4000, 8000, 13000];
 
 /// How an automatic recovery that gives up ends, after why its last attempt failed.
 pub const RECOVERY_STOPPED: &str =
@@ -614,7 +618,8 @@ mod network_grace_tests {
     fn backoff_allows_attempt_respects_retry_now() {
         let mut backoff = Backoff::default();
         backoff.begin(0);
-        // 500 ms left in the 60 s window, below DELAYS_MS[0] (1000 ms).
+        assert_eq!(backoff.next_delay(0), Some(0));
+        // 500 ms left in the 60 s window, below DELAYS_MS[1] (2000 ms).
         let near_end = WINDOW_MS - 500;
         assert!(!backoff.allows_attempt(near_end));
         backoff.retry_now();
@@ -738,5 +743,74 @@ mod still_closing_tests {
         // One that never closes ends the recovery within the same minute as any other failure.
         let gave_up = resume_against_a_closing_pc(u64::MAX / 2).expect_err("it never closes");
         assert!(gave_up < WINDOW_MS, "{gave_up}");
+    }
+}
+
+#[cfg(test)]
+mod first_attempt_tests {
+    use super::*;
+
+    /// Drops at 0, and every attempt takes `attempt_ms` before the stream is gone again: when each
+    /// attempt started, on both clients' budgets, which agree. Panics when it does not end.
+    fn attempts_of_a_stream_that_keeps_failing(attempt_ms: u64) -> Vec<u64> {
+        let (mut desktop, mut android) = (Backoff::default(), StreamRecoveryPolicy::default());
+        let mut starts = Vec::new();
+        let mut now = 0;
+        desktop.begin(now);
+        let mut connected_at = Some(now);
+        loop {
+            let delay = desktop.next_delay(now);
+            // Android keeps its budget in the intent of the next stream screen.
+            android = StreamRecoveryPolicy::new(android.attempts(), android.started_at_ms());
+            assert_eq!(delay, android.next_delay(now, connected_at), "at {now}");
+            let Some(delay) = delay else { return starts };
+            now += delay;
+            starts.push(now);
+            assert!(starts.len() <= MAX_ATTEMPTS as usize, "{starts:?}");
+            connected_at = Some(now);
+            now += attempt_ms;
+            desktop.reset_after(attempt_ms);
+        }
+    }
+
+    #[test]
+    fn a_stream_that_fails_right_after_each_reconnect_ends_instead_of_looping() {
+        assert_eq!(
+            attempts_of_a_stream_that_keeps_failing(0),
+            [0, 2_000, 6_000, 14_000, 27_000]
+        );
+        // One second longer up each time, and up to just short of a stable connection.
+        for attempt_ms in [1_000, 5_000, 15_000, STABLE_MS - 1] {
+            let starts = attempts_of_a_stream_that_keeps_failing(attempt_ms);
+            assert!(starts.iter().all(|&at| at < WINDOW_MS), "{starts:?}");
+            // Only the first attempt follows a drop at once.
+            for pair in starts.windows(2) {
+                assert!(pair[1] - pair[0] >= attempt_ms + 2_000, "{starts:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_flapping_link_gets_one_attempt_at_once_for_each_stable_connection() {
+        let mut backoff = Backoff::default();
+        let mut now = 0;
+        for _ in 0..10 {
+            backoff.reset_after(STABLE_MS);
+            backoff.begin(now);
+            assert_eq!(backoff.next_delay(now), Some(0));
+            assert_eq!(backoff.attempts(), 1);
+            // Down again before it was stable: the budget goes on, with a wait.
+            backoff.reset_after(STABLE_MS - 1);
+            assert_eq!(backoff.next_delay(now + STABLE_MS - 1), Some(2_000));
+            now += 2 * STABLE_MS;
+        }
+    }
+
+    #[test]
+    fn the_recovery_reaches_as_far_as_before_the_first_wait_went() {
+        assert_eq!(
+            DELAYS_MS.iter().sum::<u64>(),
+            1000 + 2000 + 4000 + 8000 + 12000
+        );
     }
 }

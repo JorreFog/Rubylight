@@ -4,7 +4,7 @@
   "java": null,
   "new": [],
   "calls": [
-    {"call": "next_delay", "args": [0], "expect": 1000},
+    {"call": "next_delay", "args": [0], "expect": 0},
     {"call": "attempts", "args": [], "expect": 1},
     {"call": "reset_after", "args": [1000], "expect": null},
     {"call": "next_delay", "args": [2000], "expect": 2000},
@@ -16,12 +16,12 @@
     {"call": "next_delay", "args": [10000], "expect": 8000},
     {"call": "attempts", "args": [], "expect": 4},
     {"call": "reset_after", "args": [1000], "expect": null},
-    {"call": "next_delay", "args": [19000], "expect": 12000},
+    {"call": "next_delay", "args": [19000], "expect": 13000},
     {"call": "attempts", "args": [], "expect": 5},
     {"call": "reset_after", "args": [1000], "expect": null},
     {"call": "next_delay", "args": [32000], "expect": -1},
     {"call": "reset_after", "args": [30000], "expect": null},
-    {"call": "next_delay", "args": [32000], "expect": 1000},
+    {"call": "next_delay", "args": [32000], "expect": 0},
     {"call": "next_delay", "args": [92000], "expect": -1}
   ]
 }

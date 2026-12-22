@@ -10,7 +10,7 @@ Nightjar keeps a stream running through transient failures and adapts its qualit
 
 | Rule | Value |
 | --- | --- |
-| Attempts | Up to five, after 1, 2, 4, 8 and 12 seconds |
+| Attempts | Up to five: the first at once, the next after 2, 4, 8 and 13 seconds. Each also waits until the network has a route to the PC. An attempt that finds the PC still closing the previous stream counts as one of the five, and the next one follows. |
 | Budget | One minute, including connection startup |
 | Fresh budget | After the connection has stayed up for 30 seconds |
 | Cancel | Back in the progress dialog, or leaving the stream |

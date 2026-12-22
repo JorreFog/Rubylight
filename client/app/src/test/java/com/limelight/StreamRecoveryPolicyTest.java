@@ -16,7 +16,7 @@ public class StreamRecoveryPolicyTest {
         int attempts = 0;
         long startedAt = 0;
         long now = 10000;
-        for (long delay : new long[] {1000, 2000, 4000, 8000, 12000}) {
+        for (long delay : new long[] {0, 2000, 4000, 8000, 13000}) {
             long[] res = NightjarPolicyJni.recoveryNextDelay(attempts, startedAt, now, -1);
             assertEquals(delay, res[0]);
             now += delay;
@@ -28,6 +28,18 @@ public class StreamRecoveryPolicyTest {
         assertEquals(10000, end[2]);
     }
 
+    @Test public void aStreamThatFailsRightAfterEachReconnectEndsInsteadOfLooping() {
+        int[] state = {0, 10000};
+        long now = 10000;
+        java.util.List<Long> starts = new java.util.ArrayList<>();
+        for (long delay = nextDelay(state, now, now); delay >= 0; delay = nextDelay(state, now, now)) {
+            now += delay;
+            starts.add(now - 10000);
+            assertTrue(starts.toString(), starts.size() <= NightjarPolicyJni.RECOVERY_MAX_ATTEMPTS);
+        }
+        assertEquals(java.util.List.of(0L, 2000L, 6000L, 14000L, 27000L), starts);
+    }
+
     @Test public void slowStartupAndFlappingConnectionsCannotExtendTheWindow() {
         assertEquals(-1, NightjarPolicyJni.recoveryNextDelay(3, 1000, 59000, 58000)[0]);
         assertEquals(-1, NightjarPolicyJni.recoveryNextDelay(5, 1000, 25000, 20000)[0]);
@@ -35,7 +47,7 @@ public class StreamRecoveryPolicyTest {
 
     @Test public void stableConnectionReceivesANewBudget() {
         long[] res = NightjarPolicyJni.recoveryNextDelay(5, 1000, 70000, 40000);
-        assertEquals(1000, res[0]);
+        assertEquals(0, res[0]);
         assertEquals(1, res[1]);
         assertEquals(70000, res[2]);
     }
@@ -43,7 +55,7 @@ public class StreamRecoveryPolicyTest {
     @Test public void aStableSessionResetsAtStopWhileTimeLockedDoesNotCountAsStability() {
         long[] stable = NightjarPolicyJni.recoveryResetAfterStableConnection(5, 1000, 40000, 10000);
         long[] stableNext = NightjarPolicyJni.recoveryNextDelay((int) stable[0], stable[1], 200000, -1);
-        assertEquals(1000, stableNext[0]);
+        assertEquals(0, stableNext[0]);
         assertEquals(200000, stableNext[2]);
 
         long[] flapping = NightjarPolicyJni.recoveryResetAfterStableConnection(4, 1000, 25000, 20000);
@@ -57,7 +69,7 @@ public class StreamRecoveryPolicyTest {
         long[] fresh = NightjarPolicyJni.recoveryAfterUserTrip(0, 0, 20000, 50000);
         assertEquals(0, fresh[0]);
         assertEquals(0, fresh[1]);
-        assertEquals(1000, NightjarPolicyJni.recoveryNextDelay((int) fresh[0], fresh[1], 60000, -1)[0]);
+        assertEquals(0, NightjarPolicyJni.recoveryNextDelay((int) fresh[0], fresh[1], 60000, -1)[0]);
 
         long[] paused = NightjarPolicyJni.recoveryAfterUserTrip(3, 1000, 20000, 50000);
         assertEquals(3, paused[0]);

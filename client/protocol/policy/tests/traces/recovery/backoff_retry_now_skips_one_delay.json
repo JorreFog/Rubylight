@@ -12,7 +12,7 @@
     {"call": "attempts", "args": [], "expect": 2},
     {"new": []},
     {"call": "begin", "args": [0], "expect": null},
-    {"call": "next_delay", "args": [0], "expect": 1000},
+    {"call": "next_delay", "args": [0], "expect": 0},
     {"call": "next_delay", "args": [0], "expect": 2000},
     {"call": "next_delay", "args": [0], "expect": 4000},
     {"call": "next_delay", "args": [0], "expect": 8000},
