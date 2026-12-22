@@ -784,7 +784,7 @@ test('Home checks game access once when idle and recovers after the device permi
   await hero.getByRole('heading', { name: 'Ready to play' }).waitFor();
   await hero.getByRole('button', { name: 'Connection help' }).press('Enter');
   await hero.getByRole('heading', { name: 'Connect from your device' }).waitFor();
-  assert.equal(await hero.getByRole('link', { name: 'Troubleshoot' }).getAttribute('href'), '/troubleshoot');
+  assert.equal(await hero.getByRole('link', { name: 'Get help' }).getAttribute('href'), '/help');
   assert.deepEqual(writes, []);
 });
 
@@ -1079,7 +1079,8 @@ test('the stream card shows present to sent across the metrics, also on a phone'
   assert.equal(await showDetails.getAttribute('aria-expanded'), 'true');
   assert.equal(await showDetails.getAttribute('aria-controls'), await details.getAttribute('id'));
   await page.setViewportSize({ width: 360, height: 800 });
-  const format = page.getByRole('region', { name: 'Live stream' }).locator('.format');
+  // What the picture is made of is one line of the open details.
+  const format = details.locator('.format');
   assert.match(await format.innerText(), /Packed 4:4:4 10-bit/);
   assert(await format.evaluate(line => line.scrollWidth <= line.clientWidth && line.getBoundingClientRect().right <= innerWidth));
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -1224,6 +1225,26 @@ test('a device that pairs while Home shows the code becomes its card, and Home i
 
 const pairingPhone = { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', hasTouch: true };
 const focused = locator => locator.evaluate(element => document.activeElement === element);
+
+test('a closed pairing panel keeps Watch only, but never Everything', async t => {
+  const clients = [{ uuid: 'first', name: 'TV', enabled: true, connected: false, perm: 0x071f1f00 }];
+  const { page } = await fixture(t, { clients });
+  await page.goto(base + '/devices');
+  const access = page.locator('summary', { hasText: 'Pairing access' });
+  for (const [chosen, reopened] of [['Everything', 'Play games'], ['Watch only', 'Watch only']]) {
+    await page.getByRole('button', { name: 'Pair a device', exact: true }).click();
+    await access.click();
+    await page.getByRole('radio', { name: new RegExp('^' + chosen) }).check();
+    await access.getByText(chosen, { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Close pairing', exact: true }).click();
+    await access.waitFor({ state: 'detached' });
+    await page.getByRole('button', { name: 'Pair a device', exact: true }).click();
+    await access.getByText(reopened, { exact: true }).waitFor();
+    await access.click();
+    assert(await page.getByRole('radio', { name: new RegExp('^' + reopened) }).isChecked(), `${chosen} opens as ${reopened}`);
+    await page.getByRole('button', { name: 'Close pairing', exact: true }).click();
+  }
+});
 
 test('game access recovery opens the paired list directly, and a real request can still arrive', async t => {
   const clients = [{ uuid: 'first', name: 'TV', enabled: true, connected: false, perm: 0x03000000 }];
@@ -1454,6 +1475,8 @@ test('all four PIN digits fit as the two actions wrap into one row', async t => 
   await pin.fill('1234');
   for (const width of [320, 360, 390, 820, 1040, 1060, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    // The shell changes between its rail and its tab bar just after the window does.
+    await page.locator(width <= 860 ? '.shell.compact' : '.shell:not(.compact)').waitFor();
     assert(await pin.evaluate(node => node.scrollWidth <= node.clientWidth &&
       [...node.form.querySelectorAll('button')].every(button => button.offsetHeight >= 44 && button.scrollWidth <= button.clientWidth) &&
       document.documentElement.scrollWidth <= innerWidth), `PIN controls at ${width}px`);
@@ -2142,9 +2165,11 @@ test('a button that disappears when it is pressed leaves the focus on the page',
   } });
   const button = name => page.getByRole('button', { name, exact: true });
   const lost = [];
-  const press = async (where, target) => {
+  const press = async (where, target, done) => {
     await target.press('Enter');
     await target.waitFor({ state: 'detached' });
+    // A button that says "Adding games…" while it works is gone only after that.
+    await done?.waitFor();
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     if (await page.evaluate(() => document.activeElement === document.body)) lost.push(where);
   };
@@ -2153,7 +2178,7 @@ test('a button that disappears when it is pressed leaves the focus on the page',
   await game.press('Space');
   await press('Add games: Clear', button('Clear'));
   await game.press('Space');
-  await press('Add games: Add selected games', button('Add selected games'));
+  await press('Add games: Add selected games', button('Add selected games'), page.getByText('1 game added.', { exact: true }));
   await page.goto(base + '/library');
   await press('Games: Select', button('Select'));
   await press('Games: Done', button('Done'));
@@ -2392,6 +2417,63 @@ test('Games filters by source and title and resets only game overrides through t
   assert.equal(record['config-overrides'], undefined);
   assert.deepEqual(record['device-overrides'], apps[0]['device-overrides']);
   assert.equal(record.cmd, 'game.exe');
+});
+
+test('the name of a monitor that is not connected can be cleared and typed over, also with a listed one', async t => {
+  const listed = '\\\\.\\DISPLAY1', away = '\\\\.\\DISPLAY9';
+  const { page } = await fixture(t, { apps: [{ uuid: 'one', name: 'One', 'display-output': away }],
+    metadata: { capture_status: { displays: [{ display_name: listed, friendly_name: 'Desk monitor' }], virtual_display_configured: false } } });
+  await page.goto(base + '/library/one');
+  const field = page.getByLabel('Monitor name', { exact: true });
+  await field.waitFor({ state: 'attached' });
+  if (!await field.isVisible()) await page.locator('main details', { has: field }).first().locator(':scope > summary').click();
+  assert.equal(await field.inputValue(), away);
+  await field.fill('');
+  assert.equal(await field.isVisible(), true, 'an empty name keeps its field');
+  await field.pressSequentially(listed);
+  assert.equal(await field.inputValue(), listed);
+  assert(await focused(field), 'the field stays under the hands that type in it');
+  const submitted = page.waitForRequest(request => request.method() === 'POST' && request.url().endsWith('/api/apps'));
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  assert.equal((await submitted).postDataJSON()['display-output'], listed);
+});
+
+test('Sessions and Clips turn rows into labelled blocks when the table has no room, and never hide a column', async t => {
+  const now = Date.now();
+  const session = { id: 's1', device: 'phone', device_name: 'Pixel 9', app_id: 3, app: 'Skybound', role: 'stream', transport: 'moonlight',
+    codec: 'hevc', width: 2400, height: 1080, fps: 120, hdr: false, bitrate_kbps: 50_000, requested_bitrate_kbps: 50_000, mean_bitrate_kbps: 47_600,
+    mean_fps: 119.4, p95_fps: 117.8, loss_percent: 0.04, end_reason: 'ended', end_detail: '', end_category: null,
+    started_unix_ms: now - 3_840_000, ended_unix_ms: now - 120_000, duration_ms: 3_720_000 };
+  const clip = { id: 'clip', app_title: 'Skybound', created_unix_ms: now - 240_000, duration_ms: 60_000, width: 2400, height: 1080, fps: 120,
+    codec: 'hevc', hdr: false, container: 'mp4', size_bytes: 96_000_000, kind: 'replay', recovered: false };
+  const used = { quota_used_bytes: 96_000_000, quota_limit_bytes: 20_000_000_000 };
+  const { page } = await fixture(t, { api: (_, path) => ({
+    '/api/sessions/history': { json: { status: true, limit: 200, days: 90, bytes: 1, sessions: [session, { ...session, id: 's2', app: 'Jade Circuit' }] } },
+    '/api/dvr': { json: { state: 'armed', reason: 'none', ring_buffered_secs: 48, ring_capacity_secs: 60, recording: false, recording_elapsed_secs: 0,
+      clips_dir_available: true, container: 'mp4', enabled: true, clips_dir: 'D:\\Clips', ...used } },
+    '/api/dvr/clips': { json: { clips: [clip], next_cursor: null, ...used } },
+  })[path] });
+  for (const [route, caption] of [['/sessions', /./], ['/clips', /^Saved clips/]]) {
+    await page.goto(base + route);
+    const region = page.locator('main .scroll.stack').filter({ has: page.locator('caption', { hasText: caption }) });
+    await region.waitFor();
+    const seen = new Set();
+    for (const width of [1440, 1280, 1160, 1024, 880, 390, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      if (width <= 860) await page.getByRole('navigation', { name: 'Tabs' }).waitFor();
+      const look = await region.evaluate(node => ({
+        room: node.clientWidth, hidden: node.scrollWidth - node.clientWidth,
+        blocks: getComputedStyle(node.querySelector('tbody tr')).display === 'grid',
+        labels: [...node.querySelectorAll('td[data-label]')].map(cell => getComputedStyle(cell, '::before').content),
+      }));
+      assert.equal(look.blocks, look.room <= 980, `${route} at ${width}px has ${look.room}px`);
+      assert(look.hidden <= 1, `${route} at ${width}px hides ${look.hidden}px`);
+      assert(look.labels.length > 0 && look.labels.every(label => look.blocks ? label.length > 2 && label !== 'none' : label === 'none'), 'labels show with the blocks');
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} at ${width}px`);
+      seen.add(look.blocks);
+    }
+    assert.equal(seen.size, 2, `${route} was seen as a table and as blocks`);
+  }
 });
 
 test('console motion is brief, turns off immediately, and Work stays opaque on narrow screens', async t => {

@@ -762,3 +762,28 @@ test('search finds the parent of a compound field and a phone can open any secti
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(writes, []);
 });
+
+test('search results keep their places while a switch in them turns another setting off', async t => {
+  const { page, writes } = await fixture(t);
+  await page.goto(base + '/settings');
+  await setting(page, 'sunshine_name').waitFor();
+  await search(page, 'controller');
+  await setting(page, 'gamepad').waitFor();
+  const order = () => page.locator('main [data-setting]').evaluateAll(rows => rows.map(row => row.dataset.setting));
+  const before = await order();
+  // Both are in one category; only the first needs Controller input.
+  assert(before.indexOf('gamepad') < before.indexOf('couch_menu'), before.join(', '));
+  const controller = setting(page, 'controller').getByRole('switch');
+  await controller.press('Space');
+  await setting(page, 'gamepad').locator('.dependency').waitFor();
+  assert.deepEqual(await order(), before);
+  assert.equal(await controller.evaluate(node => node === document.activeElement), true);
+  // A new search puts what does nothing now last.
+  await search(page, 'controller input');
+  await search(page, 'controller');
+  await page.waitForFunction(() => {
+    const keys = [...document.querySelectorAll('main [data-setting]')].map(row => row.dataset.setting);
+    return keys.indexOf('gamepad') > keys.indexOf('couch_menu') && keys.includes('couch_menu');
+  });
+  assert.deepEqual(writes, []);
+});

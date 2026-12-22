@@ -345,7 +345,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 2px var(--space-3);
+    /* The links' targets reach 6px over their line: wrapped lines keep them apart. */
+    gap: var(--space-3);
     min-width: 0;
     font-size: var(--text-xs);
     color: var(--muted);
