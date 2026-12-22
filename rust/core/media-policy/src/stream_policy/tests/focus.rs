@@ -161,6 +161,113 @@ fn a_video_beside_a_game_that_drifts_across_the_refresh_does_not_cost_it_a_frame
         .fold(0., f64::max);
     assert!(longest < 1., "{longest:.2} ms");
 }
+/// A 60 fps game over a whole 1920x1080 display that refreshes `hz` times a
+/// second, whose frames drift across the refresh and end after `still` seconds,
+/// and a 480x270 window on top of it that changes `video` times a second. Windows
+/// needs 2.6 ms before a refresh to show a change in it. Returns 20 s of
+/// compositions with the rectangles that changed, and the times of those with a
+/// new game frame. With `twice` every one of these comes a second time with its
+/// timestamp and the video's rectangle, as on Windows 11 26H2.
+fn full_screen(
+    hz: f64,
+    video: f64,
+    still: f64,
+    twice: bool,
+) -> (Vec<(f64, Vec<[i32; 4]>)>, Vec<f64>) {
+    const GAME: [i32; 4] = [0, 0, 1920, 1080];
+    const VIDEO: [i32; 4] = [1400, 60, 1880, 330];
+    let (mut compositions, mut frames) = (vec![], vec![]);
+    let (mut game, mut film) = (0, 0);
+    for i in 0..(20. * hz) as usize {
+        let at = i as f64 * 1000. / hz;
+        let ready = at - 2.6 - 0.4 * noise(i, 1);
+        let presented = (ready.min(still * 1000.) / 16.69).max(0.) as usize;
+        let played = ((ready - 3.7) * video / 1000.).max(0.) as usize;
+        let mut dirty = vec![];
+        if presented > game {
+            frames.push(at);
+            dirty.push(GAME);
+        }
+        if played > film {
+            dirty.push(VIDEO);
+        }
+        if !dirty.is_empty() {
+            compositions.push((at, dirty));
+        }
+        if twice && presented > game {
+            compositions.push((at, vec![VIDEO]));
+        }
+        (game, film) = (presented, played);
+    }
+    (compositions, frames)
+}
+/// What the host sends of `full_screen` with the capture's labels, or with those
+/// that only ask whether a change touched the game's window.
+fn stream_full_screen(compositions: &[(f64, Vec<[i32; 4]>)], touch: bool) -> Vec<(f64, f64)> {
+    let start = Instant::now();
+    let focus = crate::capture_policy::FocusWindow {
+        id: 1,
+        bounds: [0, 0, 1920, 1080],
+    };
+    let mut frames = crate::capture_policy::FocusFrames::default();
+    let mut label = |at: f64, dirty: &[[i32; 4]]| {
+        let now = start + Duration::from_secs_f64(at / 1000.);
+        frames.observe(now, dirty, Some(focus))
+    };
+    let labelled: Vec<_> = compositions
+        .iter()
+        .map(|(at, dirty)| (*at, if touch { Some(true) } else { label(*at, dirty) }))
+        .collect();
+    let detect = |i: usize| {
+        let again = i > 0 && labelled[i].0 == labelled[i - 1].0;
+        if again { 1.5 } else { 0.2 }
+    };
+    simulate_focus(1000. / 60., &labelled, detect, |pacer| {
+        pacer.with_source_phase(true).with_fixed_refresh(true)
+    })
+}
+#[test]
+fn a_video_on_top_of_a_full_screen_game_does_not_cost_it_a_frame() {
+    // The video lies inside the game's window. Asked only whether a change
+    // touched that window, the host took each of the video's for a game frame.
+    for hz in [60., 120., 144., 240.] {
+        let mut without = 0;
+        for (video, twice) in [(24., false), (30., false), (60., false), (60., true)] {
+            let (compositions, frames) = full_screen(hz, video, 20., twice);
+            let shown = |touch: bool| {
+                let mut claims = stream_full_screen(&compositions, touch);
+                claims.retain(|(at, _)| *at > 2_000.);
+                let wait = claims.iter().map(|(claim, at)| claim - at);
+                let longest = wait.fold(0., f64::max);
+                (game_frames_shown(&claims, &frames), longest)
+            };
+            let case = format!("{video} fps on top at {hz} Hz, twice {twice}");
+            let (counts, longest) = shown(false);
+            assert_eq!(counts, (0, 0, 0), "{case}");
+            assert!(longest < 1., "{case}: {longest:.2} ms");
+            let (repeats, skipped, behind) = shown(true).0;
+            without += repeats + skipped + behind;
+        }
+        assert!(without > 20, "{hz} Hz: {without} without the shares");
+    }
+}
+#[test]
+fn a_video_on_top_of_a_game_that_stops_goes_on_at_its_own_rate() {
+    // A paused or loading game, or one that shows a still menu: the video's
+    // changes no longer wait for a game frame.
+    for hz in [60., 120., 144., 240.] {
+        let (compositions, _) = full_screen(hz, 60., 8., false);
+        let claims = stream_full_screen(&compositions, false);
+        let after: Vec<f64> = claims.iter().map(|c| c.0).filter(|c| *c > 7_900.).collect();
+        let gaps = after.windows(2).map(|pair| pair[1] - pair[0]);
+        let longest = gaps.fold(0., f64::max);
+        assert!(longest < 80., "{hz} Hz: {longest:.1} ms");
+        let settled: Vec<f64> = after.into_iter().filter(|at| *at > 8_600.).collect();
+        let span = settled[settled.len() - 1] - settled[0];
+        let rate = (settled.len() - 1) as f64 * 1000. / span;
+        assert!((58.5..60.5).contains(&rate), "{hz} Hz: {rate:.2}/s");
+    }
+}
 #[test]
 fn a_pointer_beside_a_game_moves_at_the_stream_rate_where_the_game_leaves_room() {
     // The pointer changes with every refresh of a 120 Hz display.

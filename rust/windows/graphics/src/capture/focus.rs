@@ -1,7 +1,10 @@
-//! Which WGC compositions of a display changed the foreground window, for
-//! `Freshness::observe_focus`: a window animating beside a game made every
-//! refresh a composition of its own.
-use butterpollo_media_policy::capture_policy::{focus_changed, focus_on_display, merge_focus};
+//! Which compositions of a display have a new frame of the foreground window, for
+//! `Freshness::observe_focus`: a window animating beside a game, or on top of it,
+//! made every refresh a composition of its own. `FocusFrames` decides; this reads
+//! the rectangles Windows reports and the window's bounds.
+use butterpollo_media_policy::capture_policy::{
+    FocusFrames, FocusWindow, focus_on_display, merge_focus,
+};
 use std::time::{Duration, Instant};
 use windows::Graphics::Capture::Direct3D11CaptureFrame;
 use windows::Win32::{
@@ -14,8 +17,8 @@ pub(super) struct Focus {
     /// The captured display's desktop rectangle; `None` for a window
     /// capture, whose every update is the window's own.
     display: Option<[i32; 4]>,
-    /// The foreground window's bounds in the display's pixels.
-    window: Option<[i32; 4]>,
+    window: Option<FocusWindow>,
+    frames: FocusFrames,
     checked: Option<Instant>,
     /// Cleared once a frame cannot report dirty regions (before Windows 11
     /// 24H2): every composition is then unlabelled, as before.
@@ -32,6 +35,7 @@ impl Focus {
         Self {
             display,
             window: None,
+            frames: FocusFrames::default(),
             checked: None,
             regions: true,
             dirty: Vec::new(),
@@ -72,7 +76,27 @@ impl Focus {
             self.since = Some(true);
             return;
         }
-        self.since = merge_focus(self.since, focus_changed(&self.dirty, self.window));
+        self.label();
+    }
+    /// Label the composition whose rectangles are in `dirty`.
+    fn label(&mut self) {
+        let label = self
+            .frames
+            .observe(Instant::now(), &self.dirty, self.window);
+        self.since = merge_focus(self.since, label);
+        let (share, usual) = self.frames.shares();
+        // Belongs to the next `publish` line. The shares are of `whole`, and
+        // from before when the composition could not tell (`focus` is `None`).
+        tracing::trace!(
+            target: "pacing",
+            focus = ?label,
+            share,
+            usual,
+            whole = FocusFrames::WHOLE,
+            window = ?self.window,
+            dirty = ?self.dirty,
+            "regions"
+        );
     }
     /// The label of the compositions since the last call, for the picture
     /// published now.
@@ -93,11 +117,13 @@ impl Focus {
             return;
         }
         self.checked = Some(now);
-        self.window = foreground().and_then(|window| focus_on_display(window, display));
+        self.window = foreground().and_then(|(id, bounds)| {
+            focus_on_display(bounds, display).map(|bounds| FocusWindow { id, bounds })
+        });
     }
 }
-/// The foreground window's visible bounds in desktop coordinates.
-fn foreground() -> Option<[i32; 4]> {
+/// The foreground window and its visible bounds in desktop coordinates.
+fn foreground() -> Option<(usize, [i32; 4])> {
     // SAFETY: GetForegroundWindow and IsIconic take no pointers; each
     // DwmGetWindowAttribute writes at most the size given into a live local.
     unsafe {
@@ -118,6 +144,7 @@ fn foreground() -> Option<[i32; 4]> {
             std::mem::size_of::<RECT>() as u32,
         )
         .ok()?;
-        Some([rect.left, rect.top, rect.right, rect.bottom])
+        let bounds = [rect.left, rect.top, rect.right, rect.bottom];
+        Some((window.0 as usize, bounds))
     }
 }

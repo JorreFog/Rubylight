@@ -143,25 +143,209 @@ fn compositions_tell_a_focus_change_only_by_dirty_rectangles_inside_it() {
         Some([1440, 900, 1920, 1080])
     );
     assert_eq!(focus_on_display([0, 0, 2560, 1440], display), None);
+    let changed = |dirty: &[[i32; 4]], game: Option<[i32; 4]>| {
+        let focus = game.map(|bounds| FocusWindow { id: 1, bounds });
+        FocusFrames::default().observe(Instant::now(), dirty, focus)
+    };
     // Another window animating beside the game.
-    assert_eq!(focus_changed(&[[1500, 0, 1900, 400]], game), Some(false));
+    assert_eq!(changed(&[[1500, 0, 1900, 400]], game), Some(false));
     // A rectangle touching the game's edge does not overlap it.
-    assert_eq!(focus_changed(&[[1380, 0, 1900, 400]], game), Some(false));
-    // Any rectangle inside the game changes it.
+    assert_eq!(changed(&[[1380, 0, 1900, 400]], game), Some(false));
+    // Any rectangle inside the game changes it, as long as nothing is known
+    // about how much its own frames change.
     assert_eq!(
-        focus_changed(&[[1500, 0, 1900, 400], [600, 300, 700, 400]], game),
+        changed(&[[1500, 0, 1900, 400], [600, 300, 700, 400]], game),
         Some(true)
     );
     // No dirty rectangles (a forced repaint, or Windows before 11 24H2)
     // or no focus window on the display cannot tell.
-    assert_eq!(focus_changed(&[], game), None);
-    assert_eq!(focus_changed(&[[1500, 0, 1900, 400]], None), None);
+    assert_eq!(changed(&[], game), None);
+    assert_eq!(changed(&[[1500, 0, 1900, 400]], None), None);
     // A dropped composition's focus change survives into the published one.
     assert_eq!(merge_focus(Some(true), Some(false)), Some(true));
     assert_eq!(merge_focus(Some(false), Some(true)), Some(true));
     assert_eq!(merge_focus(None, Some(false)), Some(false));
     assert_eq!(merge_focus(Some(false), None), Some(false));
     assert_eq!(merge_focus(None, None), None);
+}
+const SCREEN: [i32; 4] = [0, 0, 1920, 1080];
+/// A 480x270 window on top of a full-screen game, and what the game's
+/// rectangles are if Windows leaves out what that window covers.
+const ON_TOP: [i32; 4] = [1400, 60, 1880, 330];
+const AROUND: [[i32; 4]; 4] = [
+    [0, 0, 1920, 60],
+    [0, 60, 1400, 330],
+    [1880, 60, 1920, 330],
+    [0, 330, 1920, 1080],
+];
+/// A focus window on a display and what its compositions are labelled.
+struct Desk {
+    frames: FocusFrames,
+    now: Instant,
+    window: FocusWindow,
+}
+impl Desk {
+    fn new(bounds: [i32; 4]) -> Self {
+        Self {
+            frames: FocusFrames::default(),
+            now: Instant::now(),
+            window: FocusWindow { id: 1, bounds },
+        }
+    }
+    /// The label of a composition `ms` after the one before.
+    fn after(&mut self, ms: u64, dirty: &[[i32; 4]]) -> bool {
+        self.now += Duration::from_millis(ms);
+        let label = self.frames.observe(self.now, dirty, Some(self.window));
+        label.expect("a composition with rectangles is labelled")
+    }
+    /// `count` times a frame `own` and, 8 ms later, a change `other`, 16 ms per
+    /// pair. Every frame must be the window's; how many of the others were?
+    fn play(&mut self, count: usize, own: &[[i32; 4]], other: &[[i32; 4]]) -> usize {
+        let mut taken = 0;
+        for index in 0..count {
+            assert!(self.after(8, own), "frame {index} of the window hidden");
+            taken += usize::from(self.after(8, other));
+        }
+        taken
+    }
+}
+#[test]
+fn a_window_on_top_of_a_full_screen_game_does_not_make_its_frames() {
+    // The whole window counts as changed, or all but what the video covers.
+    for own in [&[SCREEN][..], &AROUND[..]] {
+        let mut desk = Desk::new(SCREEN);
+        // Known after half a second of the game's frames.
+        let learning = desk.play(125, own, &[ON_TOP]);
+        assert!((31..=33).contains(&learning), "{learning}");
+        assert_eq!(desk.play(125, own, &[ON_TOP]), 0);
+        // Both in one composition is a frame of the game.
+        assert!(desk.after(8, &[own, &[ON_TOP]].concat()));
+        // Four small windows on top, and a pointer drawn into the picture.
+        let more = [ON_TOP, [0, 0, 300, 200], [0, 800, 300, 1000]];
+        assert_eq!(desk.play(60, own, &more), 0);
+        assert_eq!(desk.play(60, own, &[[700, 500, 732, 532]]), 0);
+    }
+}
+#[test]
+fn a_letterboxed_or_windowed_games_own_frames_are_known_by_what_they_usually_change() {
+    // 2.4:1 inside a 16:9 window, 4:3 inside it, and a title bar left alone.
+    for own in [
+        [0, 140, 1920, 940],
+        [240, 0, 1680, 1080],
+        [0, 40, 1920, 1080],
+    ] {
+        let mut desk = Desk::new(SCREEN);
+        desk.play(125, &[own], &[ON_TOP]);
+        assert_eq!(desk.play(125, &[own], &[ON_TOP]), 0, "{own:?}");
+    }
+    // A display turned upright whose rectangles came as it scans out: the
+    // game's frames seem to change only part of it, but always the same part.
+    let mut desk = Desk::new([0, 0, 1080, 1920]);
+    desk.play(125, &[SCREEN], &[[100, 100, 400, 300]]);
+    assert_eq!(desk.play(125, &[SCREEN], &[[100, 100, 400, 300]]), 0);
+}
+#[test]
+fn a_windows_own_small_changes_are_its_frames_once_the_large_ones_end() {
+    // A game that ran alone, then pauses behind a blinking cursor, opens a
+    // menu, or a page that was scrolled and now shows a small animation: the
+    // small changes come instead of the large ones, not between them.
+    let small = [600, 400, 640, 440];
+    for wait in [8, 16, 33, 500] {
+        let mut desk = Desk::new(SCREEN);
+        for _ in 0..200 {
+            assert!(desk.after(16, &[SCREEN]));
+        }
+        for _ in 0..100 {
+            assert!(desk.after(wait, &[small]), "every {wait} ms");
+        }
+    }
+    // With a video on top the pause must show first, half a second at most.
+    let mut desk = Desk::new(SCREEN);
+    desk.play(1000, &[SCREEN], &[ON_TOP]);
+    let hidden = (0..200).filter(|_| !desk.after(16, &[small])).count();
+    assert!(hidden <= 32, "{hidden}");
+}
+#[test]
+fn a_game_that_redraws_now_less_and_now_more_keeps_all_its_frames() {
+    // Present with the changed rectangles only: from a tenth of the window to
+    // all of it, each time another part.
+    for seed in 1..20u32 {
+        let mut desk = Desk::new(SCREEN);
+        let mut random = seed;
+        let mut hidden = 0;
+        for _ in 0..2000 {
+            random = random.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+            let width = 192 + (random >> 16) % 1729;
+            hidden += u32::from(!desk.after(16, &[[0, 0, width as i32, 1080]]));
+        }
+        // It looks like two kinds of change only for as long as no frame in
+        // between comes by for a second.
+        assert!(hidden <= 5, "seed {seed}: {hidden}");
+    }
+}
+#[test]
+fn a_page_repainted_now_and_then_does_not_hide_the_video_in_it() {
+    // A browser or the desktop in front: a small video plays in it, and
+    // something repaints the whole window once, three times in a row, or
+    // every 400 ms. Those are not the window's usual frames.
+    let mut desk = Desk::new(SCREEN);
+    for index in 0..1000 {
+        assert!(desk.after(16, &[ON_TOP]), "{index}");
+        let repaint = matches!(index, 100 | 200..=202) || index > 300 && index % 25 == 0;
+        assert!(!repaint || desk.after(3, &[SCREEN]), "{index}");
+    }
+}
+#[test]
+fn another_a_resized_or_a_covered_window_is_learned_anew() {
+    let mut desk = Desk::new([100, 100, 1380, 820]);
+    let own = desk.window.bounds;
+    let other = [200, 200, 400, 300];
+    desk.play(125, &[own], &[other]);
+    assert_eq!(desk.play(10, &[own], &[other]), 0);
+    // Moved, its bounds up to 50 ms old: the overlap is still most of it.
+    let moved = [300, 200, 1580, 920];
+    assert_eq!(desk.play(3, &[own, moved], &[other]), 0);
+    desk.window.bounds = moved;
+    assert_eq!(desk.play(10, &[moved], &[[400, 300, 600, 400]]), 0);
+    // Resized, or another window in the same place (Alt+Tab): every change is
+    // the window's until its own frames are known.
+    desk.window.bounds = [300, 200, 1000, 600];
+    assert_eq!(
+        desk.play(3, &[desk.window.bounds], &[[400, 300, 500, 400]]),
+        3
+    );
+    let mut desk = Desk::new(SCREEN);
+    desk.play(125, &[SCREEN], &[ON_TOP]);
+    desk.window.id = 2;
+    assert_eq!(desk.play(3, &[SCREEN], &[ON_TOP]), 3);
+    // What covers nearly half the game may be the game's: as without the rule.
+    let mut desk = Desk::new(SCREEN);
+    assert_eq!(desk.play(250, &[SCREEN], &[[0, 0, 900, 1080]]), 250);
+}
+#[test]
+fn a_share_counts_what_rectangles_have_in_common_once() {
+    let window = [100, 100, 1100, 1100];
+    let share = |dirty: &[[i32; 4]]| changed_share(dirty, window);
+    assert_eq!(share(&[[0, 0, 2000, 2000]]), Some(1024));
+    assert_eq!(share(&[[100, 100, 600, 600]]), Some(256));
+    // Twice the same, one inside the other, two crossing, two side by side.
+    let half = [100, 100, 600, 1100];
+    assert_eq!(share(&[half, half]), Some(512));
+    assert_eq!(share(&[half, [200, 200, 300, 300]]), Some(512));
+    assert_eq!(share(&[half, [100, 100, 1100, 600]]), Some(768));
+    assert_eq!(share(&[half, [600, 100, 1100, 1100]]), Some(1024));
+    // Outside, only touching, empty, and a single pixel.
+    assert_eq!(share(&[[0, 0, 100, 2000], [1100, 0, 1200, 90]]), Some(0));
+    assert_eq!(share(&[[500, 500, 500, 700]]), Some(0));
+    assert_eq!(share(&[[500, 500, 501, 501]]), Some(1));
+    // More than are worth adding up: the window's own frame.
+    let many: Vec<_> = (0..17)
+        .map(|i| [110 + i * 20, 200, 120 + i * 20, 210])
+        .collect();
+    assert_eq!(share(&many), None);
+    assert!(share(&many[1..]).is_some());
+    let mut desk = Desk::new(window);
+    assert_eq!(desk.play(250, &[window], &many), 250);
 }
 #[test]
 fn static_capture_sleeps_longer_only_without_a_pending_gpu_handoff() {

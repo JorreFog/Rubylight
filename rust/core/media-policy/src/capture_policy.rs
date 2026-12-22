@@ -647,19 +647,182 @@ pub fn focus_on_display(window: [i32; 4], display: [i32; 4]) -> Option<[i32; 4]>
         ]
     })
 }
-/// Whether a composition with the dirty rectangles `dirty` changed the focus
-/// window `focus` ([left, top, right, bottom] in the display's pixels), for
-/// `Freshness::observe_focus`. `None` without a focus window on the display
-/// or without dirty rectangles (only the cursor moved): the composition
-/// cannot tell, and extends a picture only while the focus window animates.
-pub fn focus_changed(dirty: &[[i32; 4]], focus: Option<[i32; 4]>) -> Option<bool> {
-    let focus = focus?;
-    (!dirty.is_empty()).then(|| {
-        dirty.iter().any(|rect| {
-            rect[0].max(focus[0]) < rect[2].min(focus[2])
-                && rect[1].max(focus[1]) < rect[3].min(focus[3])
-        })
-    })
+/// The focus (foreground) window on the captured display.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FocusWindow {
+    /// Which window it is: another one has frames of its own to learn.
+    pub id: usize,
+    /// [left, top, right, bottom] in the display's pixels (`focus_on_display`).
+    pub bounds: [i32; 4],
+}
+/// Tells the focus window's own frames from changes of something else on the
+/// display, for `Freshness::observe_focus`, by the rectangles Windows reports
+/// for each composition.
+///
+/// A change beside the window is never its frame. A change inside it can still
+/// be another window's: a video, a chat or an overlay on top of a full-screen
+/// game. A game presents its whole picture, a window on top changes only its own
+/// part, so a composition is judged by the share of the focus window it changed
+/// against the share that window's own frames change (`usual`). It is another
+/// window's only while all of this holds, and the focus window's otherwise:
+///
+/// - it changed at most 3/8 of the usual share,
+/// - usual frames have come without a pause for `Freshness::FOCUS_SUSTAINED`,
+/// - such small changes came between them, so they come in addition to the
+///   window's frames and not instead of them (`BESIDE`),
+/// - no change lay between a small one and a usual one lately (`MIXED`), as with
+///   a game that redraws now less and now more of its window.
+///
+/// The usual share is learned rather than taken as the whole window: a
+/// letterboxed game or a video player leaves the bars alone, a title bar does not
+/// change, and Windows may leave out what a window on top covers.
+#[derive(Debug, Default)]
+pub struct FocusFrames {
+    /// The window the rest was learned from, and its size.
+    window: Option<(usize, i32, i32)>,
+    /// The largest share its frames changed in the current run, in 1/`WHOLE`.
+    usual: u32,
+    /// The first and the latest usual frame of the current run.
+    run: Option<(Instant, Instant)>,
+    /// Usual frames that followed a small change, up to `BESIDE`.
+    beside: u32,
+    /// Whether a small change came since the latest usual frame.
+    small: bool,
+    /// The latest change between a small and a usual one.
+    mixed: Option<Instant>,
+    /// The share the latest composition changed, for the trace.
+    share: u32,
+}
+impl FocusFrames {
+    /// A share of the whole window.
+    pub const WHOLE: u32 = 1024;
+    /// How often a small change must have come before a usual frame.
+    const BESIDE: u32 = 3;
+    /// How long a change between small and usual keeps every change the window's.
+    const MIXED: Duration = Duration::from_secs(1);
+    /// More rectangles than this inside the window count as its own frame,
+    /// without working out what they cover.
+    const RECTANGLES: usize = 16;
+    /// The pause that ends a run of usual frames, as `Freshness` judges a pause,
+    /// but at most half a second: what a window's frames change is soon learned
+    /// again, and may be different after a pause.
+    fn pause(run: Duration) -> Duration {
+        (run / 8).clamp(
+            Duration::from_nanos(Freshness::FOCUS_ANIMATING),
+            Duration::from_millis(500),
+        )
+    }
+    /// Whether the composition seen at `now` with the changed rectangles `dirty`
+    /// has a new frame of the focus window. `None` without a focus window on the
+    /// display or without rectangles: the composition cannot tell.
+    pub fn observe(
+        &mut self,
+        now: Instant,
+        dirty: &[[i32; 4]],
+        focus: Option<FocusWindow>,
+    ) -> Option<bool> {
+        let focus = focus?;
+        if dirty.is_empty() {
+            return None;
+        }
+        let size = |low: usize, high: usize| focus.bounds[high] - focus.bounds[low];
+        let window = Some((focus.id, size(0, 2), size(1, 3)));
+        if self.window != window {
+            *self = Self {
+                window,
+                ..Default::default()
+            };
+        }
+        let Some(share) = changed_share(dirty, focus.bounds) else {
+            return Some(true);
+        };
+        self.share = share;
+        if share == 0 {
+            return Some(false);
+        }
+        if self
+            .run
+            .is_some_and(|(first, last)| now - last > Self::pause(last - first))
+        {
+            self.run = None;
+            self.usual = 0;
+        }
+        if share * 8 <= self.usual * 3 {
+            self.small = true;
+            let steady = self.run.is_some_and(|(first, last)| {
+                last - first >= Duration::from_nanos(Freshness::FOCUS_SUSTAINED)
+            });
+            let apart = self.mixed.is_none_or(|at| now - at >= Self::MIXED);
+            return Some(!(steady && apart && self.beside >= Self::BESIDE));
+        }
+        if share * 2 <= self.usual {
+            self.mixed = Some(now);
+            return Some(true);
+        }
+        match self.run {
+            Some((first, _)) if share < self.usual * 2 => {
+                self.run = Some((first, now));
+                self.usual = self.usual.max(share);
+                self.beside = (self.beside + u32::from(self.small)).min(Self::BESIDE);
+            }
+            // The window's first frame, or one next to which all before it were small.
+            _ => {
+                self.run = Some((now, now));
+                self.usual = share;
+                self.beside = 0;
+            }
+        }
+        self.small = false;
+        Some(true)
+    }
+    /// The share of the focus window the latest composition changed and the
+    /// share its own frames usually change, in 1/`WHOLE`, for the trace.
+    pub fn shares(&self) -> (u32, u32) {
+        (self.share, self.usual)
+    }
+}
+/// How much of `window` the rectangles `dirty` cover together, in
+/// 1/`FocusFrames::WHOLE`, and at least 1 when they touch it. `None` when more
+/// than `FocusFrames::RECTANGLES` of them do.
+fn changed_share(dirty: &[[i32; 4]], window: [i32; 4]) -> Option<u32> {
+    let mut inside = [[0; 4]; FocusFrames::RECTANGLES];
+    let mut count = 0;
+    for rect in dirty {
+        let rect = [
+            rect[0].max(window[0]),
+            rect[1].max(window[1]),
+            rect[2].min(window[2]),
+            rect[3].min(window[3]),
+        ];
+        if rect == window {
+            return Some(FocusFrames::WHOLE);
+        }
+        if rect[0] < rect[2] && rect[1] < rect[3] {
+            *inside.get_mut(count)? = rect;
+            count += 1;
+        }
+    }
+    let inside = &inside[..count];
+    // In bands between the rectangles' upper and lower edges, so that what two
+    // of them share counts once.
+    let mut area = 0i64;
+    let mut top = window[1];
+    while top < window[3] {
+        let edges = inside.iter().flat_map(|rect| [rect[1], rect[3]]);
+        let bottom = edges.filter(|y| *y > top).min().unwrap_or(window[3]);
+        let band = || inside.iter().filter(|r| r[1] <= top && top < r[3]);
+        let mut left = window[0];
+        while let Some(start) = band().filter(|r| r[2] > left).map(|r| r[0].max(left)).min() {
+            let reached = band().filter(|r| r[0] <= start).map(|r| r[2]).max();
+            let right = reached.unwrap_or(window[2]);
+            area += i64::from(right - start) * i64::from(bottom - top);
+            left = right;
+        }
+        top = bottom;
+    }
+    let whole = i64::from(window[2] - window[0]) * i64::from(window[3] - window[1]);
+    let share = area * i64::from(FocusFrames::WHOLE) / whole.max(1);
+    Some((share as u32).max(u32::from(count > 0)))
 }
 /// The focus label of compositions published as one picture (a capture
 /// drops older ones for the newest): a change of the focus window in any of
