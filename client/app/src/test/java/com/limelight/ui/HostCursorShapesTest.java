@@ -193,6 +193,42 @@ public class HostCursorShapesTest {
         }
     }
 
+    /** The arrow usually comes first and is shown again from the cache: it must not stay smaller than the others. */
+    @Test public void aShrunkCursorGetsItsFullSizeOnceTheDisplaysScaleIsKnown() throws Exception {
+        Context context = RuntimeEnvironment.getApplication();
+        LocalCursorView cursor = new LocalCursorView(context);
+        TrackpadPointer pointer = new TrackpadPointer(null, new View(context), cursor, false, null, null);
+        float density = context.getResources().getDisplayMetrics().density;
+        byte[] ordinary = image(2, 0);
+        ordinary[18] = (byte) 150;
+        // A shrunk image above 100% tells the scale too: 110 * 32 / 16 = 220%.
+        byte[][] tellsTheScale = {ordinary, shrunkImage(3, 110)};
+        float[] size = {64 / 1.5f, 64 / 2.2f};
+        // The arrow: 64 pixels on the host, sent with 16.
+        byte[] arrow = shrunkImage(1, 100);
+        arrow[20] = arrow[22] = 64;
+        for (int i = 0; i < tellsTheScale.length; i++) {
+            HostCursorShapes shapes = new HostCursorShapes(context.getResources(), cursor, pointer, () -> fail("rejected"));
+            try {
+                shapes.accept(arrow);
+                decoded(shapes);
+                cursor.measure(0, 0);
+                assertEquals(Math.round(16 * density), cursor.getMeasuredWidth());
+                shapes.accept(tellsTheScale[i]);
+                byte[] show = plain(CursorShapeMessage.Kind.SHOW);
+                show[4] = 1;
+                shapes.accept(show);
+                decoded(shapes);
+                cursor.measure(0, 0);
+                assertEquals(Math.round(size[i] * density), cursor.getMeasuredWidth());
+                assertEquals(cursor.getMeasuredWidth() / 2f,
+                        (float) ReflectionHelpers.getField(cursor, "hotspotX"), 0.51f);
+            } finally {
+                shapes.close();
+            }
+        }
+    }
+
     @Test public void onlyANewCursorSizeLaysTheViewOutAgain() {
         Context context = RuntimeEnvironment.getApplication();
         LocalCursorView cursor = new LocalCursorView(context);
