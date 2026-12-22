@@ -231,6 +231,12 @@ pub fn output_decision() -> Option<Result<crate::handheld::Output, crate::handhe
     *OUTPUT.lock().unwrap_or_else(|e| e.into_inner())
 }
 
+/// Stands in for a renderer made with `decision`.
+#[cfg(all(test, target_os = "linux"))]
+pub(super) fn set_output_decision(decision: Option<Result<crate::handheld::Output, crate::handheld::SdrReason>>) {
+    *OUTPUT.lock().unwrap_or_else(|e| e.into_inner()) = decision;
+}
+
 /// A PQ renderer could not be made this run: its fallback stays, and no later renderer tries PQ
 /// again (`handheld::pq_unused`).
 #[cfg(any(

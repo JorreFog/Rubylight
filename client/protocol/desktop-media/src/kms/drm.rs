@@ -1201,7 +1201,8 @@ mod tests {
             let _ = card.add_dmabuf_fb(&layout, &[-1]);
             card.add_dmabuf_fb(&layout, &[-1]).err().unwrap()
         };
-        // SDL's descriptor (-1 here) would answer EBADF.
+        // SDL's descriptor (-1 here) would answer EBADF. /dev/null can only refuse with ENOTTY;
+        // no answer of the private descriptor leads to SDL's.
         assert_eq!(import(None).kind(), std::io::ErrorKind::Unsupported);
         let refused = import(Some(std::fs::File::open("/dev/null").unwrap()));
         assert_eq!(refused.raw_os_error(), Some(libc::ENOTTY));
