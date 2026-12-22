@@ -6,7 +6,8 @@
 </h1>
 <p align="center">
   <strong>4K120 HDR Game Streaming. Private Workstation Mode. Safe AI Agent Computer Use.</strong><br>
-  One free, open-source Windows host for <a href="client/README.md">Nightjar</a>, Moonlight, and any modern browser.
+  One free, open-source Windows host for <a href="client/README.md">Nightjar</a>, Moonlight, and any modern browser.<br>
+  <strong>Coming from Sunshine, Apollo or Vibepollo?</strong> <a href="docs/getting-started.md#coming-from-another-host">Your devices stay paired.</a>
 </p>
 <p align="center">
   <a href="https://github.com/RamazanKara/Rubylight/releases/latest"><img src="docs/media/readme/download.svg" width="228" height="44" alt="Download Rubylight for Windows"></a>
@@ -180,7 +181,7 @@ When a stream is live, **Home** becomes your real-time telemetry stage. Blank or
 | **Local Cursor &amp; Automatic Mouse** | Hardware cursor separation streams your PC’s live cursor shapes, hotspots, visibility, and clip bounds off the frame path so Nightjar (Desktop—including Captured mode—and Android **Local cursor**) and WebRTC browsers render a **zero-latency local cursor** at native screen refresh. Nightjar’s **Automatic mouse mode** switches seamlessly between captured FPS mouse-look and desktop pointer with zero timers, and separates cleanly before RTX HDR/Video. |
 | **Pacing, Real VRR &amp; Frame Warp 2** | **Fixed Grid** source-aware pacing and **Display Phase Lock** align capture to fixed-refresh screens; [Real VRR](client/docs/real-vrr.md) follows the game’s cadence natively on variable-refresh displays; [Frame Warp 2](docs/frame-warp.md) projects mouse, right-stick, and gyro turns in 3D with central crosshair lock. [Trace a single frame](docs/timing-record.md) |
 | **Hardware Encoding, HDR &amp; 4:4:4** | Native **AMD Radeon AMF** and **NVIDIA NVENC** (including single-pass **High refresh mode**, fence-synced **RTX HDR &amp; RTX Video**, and native NVIDIA 4:4:4) for H.264, HEVC, and AV1, plus **Intel Quick Sync** codec probing. **HDR10, HDR10+, HLG, Dolby Vision**, BT.2446 HDR-to-SDR highlights, 3-step HDR calibration, and **PyroWave 4:4:4** up to 8 Gbps (with [native Metal GPU decode](client/docs/pyrowave-decode.md) on Apple Silicon). |
-| **Audio &amp; Couch Party Mixing** | Up to **7.1.4 Opus**, **lossless Hi-Res PCM**, and Dolby Digital / DD+ passthrough; **Display app (stereo)** per-display audio; game-only audio isolation; **Couch Party Audio** per-guest voice mixing &amp; ducking; and per-game **Keep PC audio playing**. |
+| **Audio &amp; Couch Party Mixing** | Up to **7.1.4 Opus**, **lossless Hi-Res PCM**, and Dolby Digital / DD+ passthrough; **Display app (stereo)** per-display audio; game-only audio isolation; **Couch Party Audio** per-guest voice mixing &amp; ducking; per-game **Keep PC audio playing**; and your device's microphone as the PC's microphone. |
 | **First-Party HID Drivers &amp; Direct-UDP** | Signed `rubylight-vgamepad` driver delivers **Xbox**, **DualSense** (with composite [haptics &amp; speaker](docs/dualsense-haptics.md)), **Switch Pro / Switch 2 Pro**, and wired **Steam Controller (2026)** (250 Hz gyro) **plus** hardware-origin **virtual keyboard, mouse, and Windows Precision Touchpad** built in (never flagged as injected input, [details](docs/virtual-mouse.md)), paired with **Direct-UDP input**, DSU emulator motion, and optional [USB forwarding](docs/usb-forwarding.md). |
 | **Wi-Fi &amp; WAN Resilience** | Packet-slab UDP GSO, **GF(2<sup>16</sup>) SIMD FEC**, 4K slice delivery, packet-arrival congestion control, bidirectional **Keep Wi-Fi awake**, oversize scene-cut protection, no-keyframe LTR recovery, SPAKE2 / ChaCha20-Poly1305 security, and dual-stack IPv4/IPv6 roaming &amp; direct P2P internet play. |
 
@@ -188,7 +189,7 @@ When a stream is live, **Home** becomes your real-time telemetry stage. Blank or
 
 ### Interactive Display Topology &amp; Essentials
 
-Create virtual displays automatically matched to every phone, handheld, laptop, or 4K TV — then drag monitors into place under **Advanced → Troubleshoot → Displays**, with automatic pre-stream layout restore and a saved golden layout backup. **Settings** opens on **Essentials**, the few settings most people change (including the **`Workstation` stream preset** for crisp text and steady pacing), and its monitor-layout preview updates live as you choose whether physical displays stay on. Switch live displays mid-stream with **`Ctrl+Alt+Shift+F1`–`F12`**.
+On Windows 11 23H2 or later, the PC changes to your screen's shape, ultrawide too, and back after the stream. Virtual displays are automatically matched to every phone, handheld, laptop, or 4K TV — then drag monitors into place under **Advanced → Troubleshoot → Displays**, with automatic pre-stream layout restore and a saved golden layout backup. **Settings** opens on **Essentials**, the few settings most people change (including the **`Workstation` stream preset** for crisp text and steady pacing), and its monitor-layout preview updates live as you choose whether physical displays stay on. Switch live displays mid-stream with **`Ctrl+Alt+Shift+F1`–`F12`**.
 
 <p align="center">
   <picture>
@@ -226,7 +227,7 @@ Import your library automatically from **Steam** (with optional stream-scoped Bi
 
 ### Zero-Install Browser Streaming (`/play` &amp; `/guest`)
 
-No app required on a borrowed laptop, TV browser, or friend’s computer. Pair any WebRTC browser with **`/play`** for full-screen H.264, HEVC, or AV1 streaming with an opaque **Play Dock** (live codec, resolution, and frame-rate switching, 1-click **Recommended** quality reset, stream volume, and **Copy diagnostics**). Or send a time-limited **`/guest`** link so a friend can watch or jump in with controller, keyboard, and mouse — complete with a live FPS / Mbps / RTT stats capsule.
+No app required on a borrowed laptop, TV browser, or friend’s computer. The play page is off until you turn on **WebRTC server** (**Settings → Network → WebRTC**) and restart Rubylight. Then pair a WebRTC browser with **`/play`** for full-screen H.264, HEVC, or AV1 streaming with an opaque **Play Dock** (live codec, resolution, and frame-rate switching, 1-click **Recommended** quality reset, stream volume, and **Copy diagnostics**). Or send a time-limited **`/guest`** link so a friend can watch or jump in with controller, keyboard, and mouse — complete with a live FPS / Mbps / RTT stats capsule.
 
 <p align="center">
   <img src="docs/media/readme/browser-play.webp" width="49%" alt="The stream menu in the browser player over Redline, with sound, resolution, frame rate and codec.">
@@ -241,8 +242,9 @@ No app required on a borrowed laptop, TV browser, or friend’s computer. Pair a
 ### Host-Drawn Couch Menu, Instant Replay DVR &amp; Local Co-op
 
 - **Host-Drawn Couch Menu (`L3 + R3` or `Ctrl+Alt+Backspace`):** Rendered directly into the stream so it works on **every Moonlight client**, not just Nightjar. Toggle **Night mode**, **Headphone surround**, **Privacy curtain**, **Save clip**, **Radeon settings**, **Stream preset**, or **Disconnect / Quit game** without leaving the couch.
-- **Zero-Re-Encode Instant Replay &amp; Clips:** Keep a rolling 30–120 second ring buffer right off the live encoder and save crisp HDR / AV1 / HEVC MP4 highlights in one click — or record full sessions from **Clips**.
-- **Quick Suspend:** Pause supported single-player games safely (automatically refuses while anti-cheat is active).
+- **Zero-Re-Encode Instant Replay &amp; Clips:** Keep a rolling 30–120 second ring buffer right off the live encoder and save crisp HDR / AV1 / HEVC MP4 highlights in one click — or record full sessions from **Clips**. Off until you turn on **Instant replay & clips** (**Settings → Picture → Stream DVR and clips**).
+- **Quick Suspend:** Pause supported single-player games safely (automatically refuses while anti-cheat is active). Off until you set **Settings → Games → Quick Suspend** to **Allow from devices**.
+- **Launch Curtain:** See the game's cover in Nightjar instead of the desktop while the game starts. Turn on **Settings → Games → Launch curtain**.
 
 <p align="center">
   <img src="docs/media/readme/couch-menu.webp" width="49%" alt="Rubylight 8.0 Host-Drawn Couch Menu over Redline showing GPU temperature, power, 2560x1440 120 Hz telemetry, Radeon settings, Stream preset, Night mode, Headphone surround toggle, and gamepad keycap hints.">
@@ -275,6 +277,15 @@ No app required on a borrowed laptop, TV browser, or friend’s computer. Pair a
 
 [Nightjar](client/README.md) brings your games and Work sessions to **Android phones, tablets, handhelds, Android TV, Fire TV, Windows, Linux, macOS, iOS, iPadOS, Apple TV, and LG webOS TVs**. Tune sticks and triggers in **Controller Studio**, open the zero-blur **Control Center** mid-stream to adjust bitrate, save a clip, or hand off your live game to another device with **Continue here** — and enjoy full inner-screen and half-open layouts on iPhone Duo (iOS 27.1).
 
+Easy to miss, and most of it is off until you turn it on:
+
+- **Copy on one side, paste on the other.** **Clipboard sync** in Nightjar's settings. The PC must allow the clipboard for that device.
+- **Aim with your phone.** **Use device motion sensors** in Nightjar on Android, iPhone and iPad, for a controller without a gyro.
+- **Talk in voice chat.** **Microphone forwarding** in Nightjar's audio settings. The PC needs Steam installed.
+- **Use the device as a controller only.** On the PC, turn on **Remote Input app entry** (**Settings → Sound & controls → Input devices**), then choose **Remote Input** in Nightjar's library.
+- **Start a game from your Android home screen.** **Create shortcut** on a game, or the **Nightjar PC** widget.
+- **Less banding in skies and gradients.** **10-bit SDR color** in Nightjar's video settings, for streams without HDR.
+
 <p align="center">
   <a href="client/README.md"><img src="client/docs/assets/readme/showcase.webp" width="920" alt="Demo of Nightjar Desktop, Android phone, and in-stream Control Center."></a>
 </p>
@@ -302,7 +313,7 @@ Keep your existing Moonlight client. Rubylight speaks the standard Moonlight pro
 
 ## Get started in three steps
 
-1. **[Download for Windows](https://github.com/RamazanKara/Rubylight/releases/latest) and run the installer.** It sets up the Windows service plus the signed virtual display and virtual gamepad drivers. Already using Sunshine, Apollo, or Vibepollo? [Choose whether to replace it or install alongside it](docs/getting-started.md#coming-from-another-host).
+1. **[Download for Windows](https://github.com/RamazanKara/Rubylight/releases/latest) and run the installer.** It sets up the Windows service plus the signed virtual display and virtual gamepad drivers. Already using Sunshine, Apollo, or Vibepollo? Replace it, and your settings and paired devices come along, or [install alongside it](docs/getting-started.md#coming-from-another-host).
 2. **Pair on your home network.** Open [https://localhost:47990](https://localhost:47990) on the PC and create your console account. Open **Devices** and select **Pair a device**, then either scan the one-time QR code with Nightjar or enter the client’s 4-digit PIN.
 3. **Launch Desktop or any game.** Start at 1080p60 SDR to verify picture, sound, and controls — then dial up 4K120 HDR, PyroWave 4:4:4, or Real VRR. **Home** shows your live stream health in real time.
 
