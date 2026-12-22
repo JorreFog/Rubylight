@@ -1,0 +1,1 @@
+- **Capture recovers after a slow display change.** If Windows took long to switch displays as a stream started or recovered, Windows Graphics Capture was refused and the stream stayed on Desktop Duplication until you reconnected. Rubylight now asks once more after three seconds. (#247)

@@ -1,5 +1,6 @@
 //! Unit tests for capture worker deferred release, WGC stall recovery, cursor policy reapplication, and single-flight startup.
 
+use super::refused_wgc::{REFUSED_WGC_RETRY, RefusedWgc};
 use super::single_flight::{InFlightList, run_with_single_flight};
 use super::stall::{PHYSICAL_WGC_STALL, PhysicalWgcDiag};
 use super::*;
@@ -455,4 +456,61 @@ fn concurrent_capture_key_opens_coalesce_to_single_start_and_recover_from_failur
     )
     .unwrap();
     assert!(after_abort.load(Ordering::Acquire));
+}
+
+/// #247: Windows refused Windows Graphics Capture while a display change took
+/// longer than opening waits, and the stream stayed on Desktop Duplication.
+#[test]
+fn a_refused_wgc_is_asked_once_more_after_the_display_settled() {
+    let start = Instant::now();
+    let at = |ms: u64| start + Duration::from_millis(ms);
+    let retry = REFUSED_WGC_RETRY.as_millis() as u64;
+    for kind in ["wgc", "idd-push"] {
+        let mut refused = RefusedWgc::default();
+        assert!(!refused.retry_now(at(0), kind, "ddx", false, true));
+        assert!(!refused.retry_now(at(retry - 1), kind, "ddx", false, true));
+        assert!(refused.retry_now(at(retry), kind, "ddx", false, true));
+        // Refused again: this PC keeps Desktop Duplication, with no further reopen.
+        for later in 1..100 {
+            assert!(!refused.retry_now(at(retry * (1 + later)), kind, "ddx", false, true));
+        }
+        // It opened after all, and a later display change is refused: one more.
+        let later = retry * 200;
+        assert!(!refused.retry_now(at(later), kind, "wgc", false, true));
+        assert!(!refused.retry_now(at(later + 100), kind, "ddx", false, true));
+        assert!(refused.retry_now(at(later + 100 + retry), kind, "ddx", false, true));
+    }
+}
+
+#[test]
+fn a_chosen_desktop_duplication_is_never_reopened_on_wgc() {
+    let start = Instant::now();
+    let later = start + REFUSED_WGC_RETRY * 10;
+    // The setting, then the fullscreen or stall fallback, then another backend.
+    for (kind, backend, chose) in [
+        ("ddx", "ddx", false),
+        ("dxgi", "ddx", false),
+        ("wgc", "ddx", true),
+        ("wgc", "wgc", false),
+        ("amd", "amd", false),
+    ] {
+        let mut refused = RefusedWgc::default();
+        assert!(!refused.retry_now(start, kind, backend, chose, true));
+        assert!(
+            !refused.retry_now(later, kind, backend, chose, true),
+            "{kind} {backend}"
+        );
+    }
+}
+
+#[test]
+fn a_hidden_desktop_postpones_the_attempt() {
+    let start = Instant::now();
+    let shown = start + REFUSED_WGC_RETRY * 4;
+    let mut refused = RefusedWgc::default();
+    assert!(!refused.retry_now(start, "wgc", "ddx", false, true));
+    // A UAC prompt, or the primary display standing in for the stream's.
+    assert!(!refused.retry_now(shown, "wgc", "ddx", false, false));
+    assert!(!refused.retry_now(shown, "wgc", "ddx", false, true));
+    assert!(refused.retry_now(shown + REFUSED_WGC_RETRY, "wgc", "ddx", false, true));
 }
