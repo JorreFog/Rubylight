@@ -8,7 +8,9 @@ use windows::core::Interface;
 
 use super::surface_view;
 
-const MAX_CACHED_TEXTURES: usize = 32;
+/// Every texture of a ring at its largest: it is walked in order, so with fewer entries each
+/// picture would have its views made anew.
+const MAX_CACHED_TEXTURES: usize = crate::media::MAX_RING_TEXTURES;
 
 fn touch_lru<T>(entries: &mut Vec<T>, pos: usize) {
     if pos + 1 < entries.len() {

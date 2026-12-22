@@ -18,7 +18,8 @@ use crate::media;
 /// Warp's three rows.
 const PRESENTATION_FLOATS: usize = 20;
 pub(super) const PRESENTATION_BYTES: u32 = PRESENTATION_FLOATS as u32 * 4;
-const MAX_SHARED_VIEWS: usize = 32;
+/// Every shared texture a decode bridge makes, so a picture never has its views made anew.
+const MAX_SHARED_VIEWS: usize = media::MAX_RING_TEXTURES;
 
 struct CopyInput {
     texture: ID3D11Texture2D,

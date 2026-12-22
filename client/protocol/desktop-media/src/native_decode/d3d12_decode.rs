@@ -2290,7 +2290,7 @@ fn transient_output_count(dpb_slots: usize) -> usize {
 /// The most transient outputs a session makes, as many as the D3D11VA bridge's shared
 /// textures. The presenter caches this many opened ones.
 #[cfg(any(windows, test))]
-pub(crate) const MAX_TRANSIENT_OUTPUTS: usize = 32;
+pub(crate) const MAX_TRANSIENT_OUTPUTS: usize = crate::media::MAX_RING_TEXTURES;
 
 /// How far the transient ring may grow for `waiting` pictures waiting to be shown
 /// (`pipeline::pool_waiting`), plus the ones held beyond them and the one being decoded. Pacing

@@ -583,6 +583,17 @@ fn a_hold_spike_with_host_times_keeps_every_picture_and_the_pool_has_a_surface_f
 }
 
 #[test]
+fn the_largest_texture_ring_holds_every_picture_up_to_1000_fps() {
+    for fps in [60, 240, 360, 480, 540, 1000] {
+        let held = pool_waiting(true, 8, fps) + media::HELD_BEYOND_WAITING;
+        assert!(
+            held < media::MAX_RING_TEXTURES,
+            "{fps} FPS: {held} held and one to decode into"
+        );
+    }
+}
+
+#[test]
 fn at_the_pool_limit_with_nothing_in_the_pacer_the_oldest_queued_picture_goes() {
     use super::super::present::tests::decoded;
     let (_, shared) = decoder();

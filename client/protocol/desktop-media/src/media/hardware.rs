@@ -361,10 +361,18 @@ pub const EXTRA_HW_FRAMES: i32 = 6;
 /// (`skipped_picture`).
 pub const HELD_BEYOND_WAITING: usize = 3;
 
+/// The most pictures waiting to be shown that a pool gets surfaces for.
+const MAX_WAITING: usize = 64;
+
+/// The most textures a ring of decoded pictures grows to: one for every picture that may wait,
+/// the [`HELD_BEYOND_WAITING`] ones and the one being decoded. Pictures held for 50 ms and a full
+/// queue need 38 at 480 FPS and 63 at 1000.
+pub const MAX_RING_TEXTURES: usize = MAX_WAITING + HELD_BEYOND_WAITING + 1;
+
 /// The pool's surfaces beyond FFmpeg's minimum for `waiting` pictures waiting to be shown, plus
 /// the [`HELD_BEYOND_WAITING`] ones.
 pub fn pool_extra(waiting: usize) -> i32 {
-    (waiting.min(64) as i32 + HELD_BEYOND_WAITING as i32).max(EXTRA_HW_FRAMES)
+    (waiting.min(MAX_WAITING) as i32 + HELD_BEYOND_WAITING as i32).max(EXTRA_HW_FRAMES)
 }
 
 /// The device VAAPI opens on for `hardware` (`Pictures::vaapi_node`): the GPU renderer's render

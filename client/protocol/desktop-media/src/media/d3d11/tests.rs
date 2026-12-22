@@ -613,6 +613,8 @@ impl DecodeBridge {
 fn choose_reuse_slot_never_picks_unflushed_slot_while_headroom_exists() {
     let slots = [(true, 1), (true, 2), (false, 5)];
     assert_eq!(choose_reuse_slot(&slots, 1, 3, 2, HARD_SLOT_CAP), SlotChoice::Alloc);
+    // Every picture of a 50 ms hold at 480 FPS, a full queue and the three on their way out.
+    assert_eq!(choose_reuse_slot(&[(true, 0); 37], 0, 0, 16, HARD_SLOT_CAP), SlotChoice::Alloc);
     let capped = vec![(false, 5); HARD_SLOT_CAP];
     assert_eq!(choose_reuse_slot(&capped, 1, 3, 2, HARD_SLOT_CAP), SlotChoice::Exhausted);
     let flushed_slots = [(true, 1), (false, 5), (false, 4)];

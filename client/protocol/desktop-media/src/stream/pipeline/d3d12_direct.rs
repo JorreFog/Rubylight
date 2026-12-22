@@ -751,11 +751,18 @@ mod tests {
 
     #[test]
     fn as_many_pictures_may_wait_as_the_pacer_holds() {
-        for (fps, waiting) in [(60, 13), (120, 16), (240, 22), (360, 28)] {
+        for (fps, waiting) in [
+            (60, 13),
+            (120, 16),
+            (240, 22),
+            (360, 28),
+            (480, 34),
+            (1000, 59),
+        ] {
             assert_eq!(output_waiting(true, 8, fps), waiting, "{fps} FPS");
         }
         assert_eq!(
-            output_waiting(true, 8, 1000) + HELD_BEYOND_WAITING + 1,
+            output_waiting(true, 8, 10_000) + HELD_BEYOND_WAITING + 1,
             MAX_TRANSIENT_OUTPUTS,
             "within what one session makes"
         );

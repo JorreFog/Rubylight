@@ -43,7 +43,8 @@ pub(super) fn clone_device_ref(raw: *mut c_void) -> Option<ID3D11Device> {
     unsafe { ID3D11Device::from_raw_borrowed(&raw) }.cloned()
 }
 
-pub(crate) const HARD_SLOT_CAP: usize = 32;
+/// The most shared textures one bridge makes, reached only while every one is held.
+pub(crate) const HARD_SLOT_CAP: usize = super::MAX_RING_TEXTURES;
 const SHARED_DEVICE_ENV: &str = "NIGHTJAR_D3D11_SHARED_DEVICE";
 static NEXT_BRIDGE_ID: AtomicU64 = AtomicU64::new(1);
 
