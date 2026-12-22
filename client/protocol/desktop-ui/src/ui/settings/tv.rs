@@ -50,7 +50,6 @@ const HIDDEN: &[&str] = &[
     "swap_macos_modifiers",
     // Controller: the TV's app is always in front, its USB devices stay its own, and the Control
     // Center is driven with the D-pad.
-    "emulated_controller",
     "background_controllers",
     "disable_ui_gamepad",
     "stream_menu_buttons",

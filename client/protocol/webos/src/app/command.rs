@@ -453,6 +453,13 @@ impl<'a> App<'a> {
                     self.pads_view = self.pads.view();
                 }
             }
+            Command::TestControllerRumble { pad_key } => {
+                let feel = self.launcher.settings.rumble_feel;
+                let ran = self.pads.test_rumble(self.sdl, pad_key.as_deref(), feel);
+                if !ran && let Some(key) = pad_key {
+                    self.launcher.pad_rumble_support.insert(key, false);
+                }
+            }
             Command::HostSettings(host) => {
                 if let Some(h) = self.model.get(host) {
                     self.launcher.open_host_settings(host, h);

@@ -115,6 +115,10 @@ pub enum Event {
     /// The stream is over, with the reason when it was not ended as asked.
     StreamEnded { session_id: u64, code: i32, reason: Option<String> },
     Rumble { session_id: u64, controller: u16, low: u16, high: u16 },
+    /// The same for the motors in the triggers.
+    TriggerRumble { session_id: u64, controller: u16, left: u16, right: u16 },
+    /// The colour a game gives a controller's light.
+    Led { session_id: u64, controller: u16, rgb: [u8; 3] },
     ConnectionPoor { session_id: u64, poor: bool },
     /// The PC's answer to a bitrate change: the rate it now streams at.
     Bitrate { session_id: u64, result: Result<u32, String> },
@@ -153,6 +157,8 @@ impl Event {
         match self {
             Event::StreamEnded { session_id, .. }
             | Event::Rumble { session_id, .. }
+            | Event::TriggerRumble { session_id, .. }
+            | Event::Led { session_id, .. }
             | Event::Motion { session_id, .. }
             | Event::ConnectionPoor { session_id, .. }
             | Event::Bitrate { session_id, .. }

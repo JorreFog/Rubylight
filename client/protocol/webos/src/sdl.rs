@@ -300,6 +300,10 @@ sdl_api! {
         game_controller_has_sensor = b"SDL_GameControllerHasSensor\0": fn(*mut GameController, c_int) -> c_int;
         game_controller_set_sensor_enabled = b"SDL_GameControllerSetSensorEnabled\0": fn(*mut GameController, c_int, c_int) -> c_int;
         game_controller_get_num_touchpads = b"SDL_GameControllerGetNumTouchpads\0": fn(*mut GameController) -> c_int;
+        game_controller_rumble_triggers = b"SDL_GameControllerRumbleTriggers\0": fn(*mut GameController, u16, u16, u32) -> c_int;
+        game_controller_has_rumble_triggers = b"SDL_GameControllerHasRumbleTriggers\0": fn(*mut GameController) -> c_int;
+        game_controller_has_led = b"SDL_GameControllerHasLED\0": fn(*mut GameController) -> c_int;
+        game_controller_set_led = b"SDL_GameControllerSetLED\0": fn(*mut GameController, u8, u8, u8) -> c_int;
         webos_cursor_visibility = b"SDL_webOSCursorVisibility\0": fn(c_int) -> c_int;
         set_relative_mouse_mode = b"SDL_SetRelativeMouseMode\0": fn(c_int) -> c_int;
         show_cursor = b"SDL_ShowCursor\0": fn(c_int) -> c_int;
@@ -571,6 +575,11 @@ impl Drop for Sdl {
 /// How long the motors run on after one request, should Nightjar stop asking.
 pub const RUMBLE_MS: u32 = 5_000;
 
+/// How long a request to run at these levels lasts: stopping is at once.
+fn rumble_ms(a: u16, b: u16) -> u32 {
+    if a == 0 && b == 0 { 0 } else { RUMBLE_MS }
+}
+
 /// An opened game controller and what the host is told about it.
 pub struct Controller {
     pub handle: NonNull<GameController>,
@@ -580,6 +589,10 @@ pub struct Controller {
     pub product: u16,
     pub kind: i32,
     pub rumble: bool,
+    /// Motors in its triggers (an Xbox One controller's).
+    pub trigger_rumble: bool,
+    /// A light a game can colour (a PlayStation controller's light bar).
+    pub led: bool,
     /// The buttons it has, as bits of `1 << SDL_GameControllerButton`.
     pub buttons: u32,
     pub triggers: bool,
@@ -626,6 +639,10 @@ impl Controller {
                 None => sdl.game_controller_rumble.is_some(),
             };
             let gc = handle.as_ptr();
+            let trigger_rumble = sdl
+                .game_controller_has_rumble_triggers
+                .is_some_and(|f| f(gc) != 0);
+            let led = sdl.game_controller_has_led.is_some_and(|f| f(gc) != 0);
             let buttons = match sdl.game_controller_has_button {
                 Some(f) => (0..21)
                     .filter(|&b| f(gc, b) != 0)
@@ -648,6 +665,8 @@ impl Controller {
                 product,
                 kind,
                 rumble,
+                trigger_rumble,
+                led,
                 buttons,
                 triggers,
                 accel,
@@ -672,10 +691,29 @@ impl Controller {
 
     /// Runs the motors for [`RUMBLE_MS`], or stops them; `pads.rs` asks again while they should run.
     pub fn rumble(&self, sdl: &Sdl, low: u16, high: u16) {
-        if let Some(f) = sdl.game_controller_rumble {
-            let duration_ms = if low == 0 && high == 0 { 0 } else { RUMBLE_MS };
-            // SAFETY: an open controller handle; SDL stops the effect after the duration (0 stops now).
-            unsafe { f(self.handle.as_ptr(), low, high, duration_ms) };
+        self.rumble_for(sdl, low, high, rumble_ms(low, high));
+    }
+
+    /// Runs the motors for `ms`; false when the controller did not take it.
+    pub fn rumble_for(&self, sdl: &Sdl, low: u16, high: u16, ms: u32) -> bool {
+        sdl.game_controller_rumble.is_some_and(|f| {
+            // SAFETY: an open controller handle; SDL stops the effect after `ms` (0 stops now).
+            unsafe { f(self.handle.as_ptr(), low, high, ms) == 0 }
+        })
+    }
+
+    /// [`Self::rumble`] for the motors in the triggers.
+    pub fn rumble_triggers(&self, sdl: &Sdl, left: u16, right: u16) {
+        if let Some(f) = sdl.game_controller_rumble_triggers {
+            // SAFETY: as above.
+            unsafe { f(self.handle.as_ptr(), left, right, rumble_ms(left, right)) };
+        }
+    }
+
+    pub fn set_led(&self, sdl: &Sdl, [r, g, b]: [u8; 3]) {
+        if let Some(f) = sdl.game_controller_set_led {
+            // SAFETY: an open controller handle.
+            unsafe { f(self.handle.as_ptr(), r, g, b) };
         }
     }
 }

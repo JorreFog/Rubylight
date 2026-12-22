@@ -539,6 +539,25 @@ impl<'a> App<'a> {
                     self.pads.rumble(self.sdl, controller, low, high);
                 }
             }
+            Event::TriggerRumble {
+                session_id,
+                controller,
+                left,
+                right,
+            } => {
+                if self.is_running_session(session_id) {
+                    self.pads.rumble_triggers(self.sdl, controller, left, right);
+                }
+            }
+            Event::Led {
+                session_id,
+                controller,
+                rgb,
+            } => {
+                if self.is_running_session(session_id) {
+                    self.pads.set_led(self.sdl, controller, rgb);
+                }
+            }
             Event::Motion {
                 session_id,
                 controller,

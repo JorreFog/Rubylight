@@ -1612,6 +1612,13 @@ fn a_tv_leaves_out_the_settings_only_the_desktop_uses() {
             && keys.contains(&"hide_connection_warnings"),
         "{keys:?}"
     );
+    in_section(&mut f, "Controller");
+    open_folds(&mut f);
+    let pad_keys = setting_keys(&f);
+    assert!(
+        pad_keys.contains(&"emulated_controller") && !pad_keys.contains(&"usb_forwarding"),
+        "{pad_keys:?}"
+    );
     in_section(&mut f, "Display & image");
     open_folds(&mut f);
     let display_keys = setting_keys(&f);
