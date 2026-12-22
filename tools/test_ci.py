@@ -119,6 +119,19 @@ class Filters(unittest.TestCase):
                     self.assertIn('ios-deps.sh', line, f'{wf_path}: {line}')
                     self.assertIn('metal-command-queue.patch', line, f'{wf_path}: {line}')
 
+    def test_a_nightjar_release_restores_the_apple_libraries_main_built(self):
+        # A release only restores these caches, so a key main never writes means a cold build.
+        def media_keys(name):
+            workflow = yaml.safe_load((ci.ROOT / f'client/.github/workflows/{name}.yml').read_text(encoding='utf-8'))
+            steps = [step for job in workflow['jobs'].values() for step in job.get('steps', [])]
+            return {step['with']['key'] for step in steps
+                    if str(step.get('uses', '')).startswith('actions/cache') and '-deps.sh' in step['with']['key']}
+
+        built = media_keys('ios') | {key.replace('${{ env.MEDIA_ARCH }}', 'x86_64') for key in media_keys('macos')}
+        released = media_keys('release')
+        self.assertEqual({key.split('-media-')[0] for key in released}, {'ios', 'macos', 'tvos'})
+        self.assertEqual(released - built, set())
+
     def test_desktop_lint_reads_the_desktop_jobs_cache(self):
         # rust-cache names a cache v0-rust-<key>-<job id>, or v0-rust-<shared-key>.
         jobs = yaml.safe_load((ci.ROOT / '.github/workflows/nightjar-android.yml').read_text(encoding='utf-8'))['jobs']
