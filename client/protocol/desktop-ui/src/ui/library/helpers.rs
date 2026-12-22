@@ -169,6 +169,8 @@ pub(in crate::ui) enum PlayWake {
     /// Asked for at this time. Not every app shows the wake it runs ([`View::waking`]).
     Asked(f64),
     Waking,
+    /// The wake failed and a dialog says so: only its Retry goes on to the game.
+    Failed,
     /// The PC answered at this time; its app list may still be on its way.
     Awake(f64),
 }
@@ -193,6 +195,7 @@ impl PlayWake {
     /// or could not be.
     pub fn step(self, waking: bool, online: bool, listed: bool, now: f64) -> WakeStep {
         match self {
+            Self::Failed => WakeStep::LetGo,
             _ if waking => WakeStep::Wait(Self::Waking),
             // From the next frame on: what is known of the list now can be from before the wake.
             Self::Asked(_) | Self::Waking if online => WakeStep::Wait(Self::Awake(now)),

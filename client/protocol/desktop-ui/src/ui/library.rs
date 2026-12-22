@@ -1841,6 +1841,18 @@ impl Launcher {
             return;
         }
         if !matches!(self.dialog, Dialog::None) {
+            let over = match &self.dialog {
+                Dialog::WakeFailed { host, .. } => *host == pending.host,
+                // A wake that never began, away from home without a relay for one, says so in a
+                // plain message.
+                Dialog::Message { .. } => {
+                    view.waking.is_none() && matches!(pending.wake, Some(PlayWake::Asked(_)))
+                }
+                _ => false,
+            };
+            if over && let Some(wake) = self.pending_play.as_mut().and_then(|p| p.wake.as_mut()) {
+                *wake = PlayWake::Failed;
+            }
             return;
         }
         if pending.wake.is_some() {

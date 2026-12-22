@@ -400,8 +400,10 @@ impl<'a> App<'a> {
             Command::Refresh(host) | Command::ReadAppsAgain(host) => {
                 if let Some(uuid) = self.uuid_of(host) {
                     self.hosts.refresh(&uuid);
-                    self.hosts.load_apps(&uuid);
                 }
+                // A list that failed before reads as loading from here on: a game that waits for
+                // its PC to wake up would take the old failure for the answer.
+                self.load_apps(host);
             }
             Command::LoadApps(host) => {
                 if matches!(self.model.get(host).map(|h| &h.apps), Some(Apps::NotLoaded)) {

@@ -117,6 +117,45 @@ fn a_cancelled_wake_starts_nothing_later() {
     }
 }
 
+/// The PC comes on while the failure is still on screen: its button is OK, and OK starts nothing.
+/// The same goes for a wake that failed before it was ever on screen.
+#[test]
+fn a_pc_that_comes_on_behind_the_failure_starts_nothing() {
+    for shown in [true, false] {
+        let (mut f, pc) = asleep(false);
+        if shown {
+            wake(&mut f, pc);
+            f.waking = None;
+        } else {
+            f.press(Key::Enter);
+        }
+        f.l.ask(if shown {
+            Dialog::WakeFailed {
+                host: pc,
+                title: "The PC did not wake up".into(),
+                body: "Desk did not answer.".into(),
+            }
+        } else {
+            Dialog::Message {
+                title: "Could not wake the PC".into(),
+                body: "Desk has no wake relay.".into(),
+            }
+        });
+        f.settle();
+        f.hosts.list[0].reach = Reach::Online;
+        f.hosts.list[0].info = Some(answer(true, 0));
+        f.hosts.list[0].apps = listed("Game 00", 1000);
+        f.settle();
+        assert!(!f.no_dialog(), "shown {shown}: it stays until it is read");
+        let mut commands = f.press(Key::Escape);
+        for _ in 0..4 {
+            commands.extend(f.frame(Vec::new()));
+        }
+        assert!(f.no_dialog());
+        assert_eq!(launches(&commands), 0, "shown {shown}");
+    }
+}
+
 /// Retry after a wake that timed out still leads into the game. OK does not.
 #[test]
 fn retry_after_a_failed_wake_still_starts_the_game() {
