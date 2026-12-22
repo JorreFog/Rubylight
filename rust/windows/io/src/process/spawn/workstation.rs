@@ -176,7 +176,6 @@ pub(super) fn spawn_helper(target: &LaunchTarget, pipe_id: &str) -> Result<Proce
     let process = Process {
         handle: owned(info.hProcess),
         job,
-        host_stop: None,
         pid: info.dwProcessId,
     };
     let thread = owned(info.hThread);

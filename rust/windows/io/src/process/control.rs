@@ -1,11 +1,7 @@
 //! Owned child process lifecycle control, job queries, and supervisor stop events.
 use super::{Process, inspect::processes, owned, raw, tokens::token_elevated};
 use anyhow::{Context, Result, bail};
-use std::{
-    mem::size_of,
-    os::windows::io::{AsRawHandle, OwnedHandle},
-    time::Duration,
-};
+use std::{mem::size_of, os::windows::io::OwnedHandle, time::Duration};
 use windows::{
     Win32::{
         Foundation::*,
@@ -313,29 +309,6 @@ impl Process {
         }
         Ok(closing.sent)
     }
-    pub fn shutdown_host(&self) -> Result<HostShutdown> {
-        if let Some(code) = self.exit_code()? {
-            return Ok(HostShutdown::Graceful(code));
-        }
-        self.host_stop
-            .as_ref()
-            .context("host has no supervisor stop channel")?
-            .request()?;
-        match self.wait(Duration::from_secs(20)) {
-            Ok(code) => Ok(HostShutdown::Graceful(code)),
-            Err(error) => {
-                tracing::warn!(pid=self.pid, %error, "host shutdown timed out; terminating its owned job");
-                self.stop()?;
-                Ok(HostShutdown::Forced)
-            }
-        }
-    }
-}
-
-#[derive(Debug, PartialEq, Eq)]
-pub enum HostShutdown {
-    Graceful(u32),
-    Forced,
 }
 
 /// A shared, manual-reset event for cancelling owned application commands.
@@ -361,7 +334,10 @@ impl HostStop {
             CreateEventW(None, true, false, PCWSTR::null())?
         })))
     }
+    /// What the service puts after `--service-stop-source` (rust/service/src/process.rs).
+    #[cfg(test)]
     pub(super) fn source(&self) -> String {
+        use std::os::windows::io::AsRawHandle;
         format!(
             "{}:{:x}",
             // SAFETY: GetCurrentProcessId has no preconditions.

@@ -28,8 +28,7 @@ pub mod suspend;
 pub mod suspend_watch;
 mod tokens;
 
-use control::HostStop;
-pub use control::{CommandCancellation, HostShutdown, StopSignal};
+pub use control::{CommandCancellation, StopSignal};
 #[cfg(test)]
 use inspect::snapshot_processes;
 pub use inspect::{
@@ -85,7 +84,6 @@ pub use tokens::{
 pub struct Process {
     handle: OwnedHandle,
     job: OwnedHandle,
-    host_stop: Option<HostStop>,
     pub pid: u32,
 }
 

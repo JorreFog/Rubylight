@@ -1,7 +1,6 @@
 //! Process environment blocks, inheritable pipes, and job-assigned spawning.
 use super::{
     Process,
-    control::HostStop,
     inspect::shell_command,
     owned, quote, raw,
     tokens::{Target, is_system, target_token},
@@ -295,22 +294,6 @@ impl Process {
         pipe_id: &str,
     ) -> Result<Self> {
         workstation::spawn_helper(target, pipe_id)
-    }
-    /// Keep the supervisor's unnamed stop event alive for the entire child.
-    /// The child duplicates a wait-only handle; handle inheritance cannot cross
-    /// Windows sessions, and session-local object names cannot reach the service.
-    pub fn spawn_host(
-        program: &Path,
-        args: &[OsString],
-        directory: Option<&Path>,
-        target: Target,
-    ) -> Result<Self> {
-        let stop = HostStop::new()?;
-        let mut args = args.to_vec();
-        args.extend(["--service-stop-source".into(), stop.source().into()]);
-        let mut process = Self::spawn(program, &args, directory, target, &BTreeMap::new(), true)?;
-        process.host_stop = Some(stop);
-        Ok(process)
     }
     pub fn spawn(
         program: &Path,
@@ -640,7 +623,6 @@ impl Process {
             let process = Self {
                 handle: owned(info.hProcess),
                 job,
-                host_stop: None,
                 pid: info.dwProcessId,
             };
             let thread = owned(info.hThread);
