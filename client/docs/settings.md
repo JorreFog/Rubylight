@@ -584,7 +584,7 @@ Defaults are those of a fresh installation. **Main** rows show when a section op
 | Vibration | More | Standard | Off, Subtle, Standard, Strong | Off turns off rumble, trigger rumble and waveform haptics; the others shape how strong weak and strong rumble feel. |
 | Controller mouse mode | More | On | On, Off | Hold Start for 750 ms, then release, to drive the PC's pointer with the controller. A and B click, the D-pad scrolls. |
 | Stick for scrolling | More | Right | Off, Left, Right | Shown with Controller mouse mode on; the other stick moves the pointer, and Off lets both move it. |
-| Precise controller mouse | More | Off | On, Off | Shown with Controller mouse mode on. Hold X for fixed pixel steps; Y doubles the step, from 1 to 128 pixels. |
+| Step-based controller mouse | More | Off | On, Off | Shown with Controller mouse mode on. Hold X for fixed pixel steps; Y doubles the step, from 1 to 128 pixels. |
 | Controller touchpad as mouse | More | Off | On, Off | One finger moves, two scroll; press for a left click, with two fingers for a right click. |
 | Input in the background | More | Off | On, Off | Keeps controllers working while Nightjar is not focused. |
 | *Control Center:* Hold Guide to open the Control Center | More | 1 s | Off, 0.5, 1, 1.5, 2 s | A short press still goes to the PC. |
@@ -608,11 +608,11 @@ The Controllers group, the Control Center group's controller rows and USB DualSe
 | --- | --- | --- | --- | --- |
 | Channels | Main | Stereo | Stereo, 5.1 surround, 7.1 surround, 7.1.4 surround | 7.1.4 is Windows only, offered for a 12-channel output, and needs a Rubylight 3.0 PC. |
 | Play audio on the PC too | Main | Off | On, Off | Keeps sound on the PC's speakers while streaming. |
-| Send microphone to the PC | Main | Off | On, Off | Sends the default microphone to a host that accepts one. |
-| Echo cancellation | More | Automatic | Automatic, On, Off | Shown with Send microphone to the PC on. Windows uses its own echo canceller; Automatic turns it off when sound plays through headphones or a headset. Linux and macOS record from an echo-cancel input when there is one (on Linux, PipeWire's or PulseAudio's echo-cancel module); without one the microphone is sent without echo cancellation and the stream says so. |
-| Noise suppression | More | On | On, Off | Shown with Send microphone to the PC on. Filters steady background noise out of the microphone; adds about 7 ms to the microphone's delay. |
-| Automatic gain | More | Off | On, Off | Shown with Send microphone to the PC on. Evens out quiet and loud speech. |
-| Microphone gain | More | 100 % | 25–400 % in 5 % steps | Shown with Send microphone to the PC on. Makes the microphone quieter or louder before it is sent; 100 % leaves it as it is. |
+| Microphone forwarding | Main | Off | On, Off | Sends the default microphone to a host that accepts one. |
+| Echo cancellation | More | Automatic | Automatic, On, Off | Shown with Microphone forwarding on. Windows uses its own echo canceller; Automatic turns it off when sound plays through headphones or a headset. Linux and macOS record from an echo-cancel input when there is one (on Linux, PipeWire's or PulseAudio's echo-cancel module); without one the microphone is sent without echo cancellation and the stream says so. |
+| Noise suppression | More | On | On, Off | Shown with Microphone forwarding on. Filters steady background noise out of the microphone; adds about 7 ms to the microphone's delay. |
+| Automatic gain | More | Off | On, Off | Shown with Microphone forwarding on. Evens out quiet and loud speech. |
+| Microphone gain | More | 100 % | 25–400 % in 5 % steps | Shown with Microphone forwarding on. Makes the microphone quieter or louder before it is sent; 100 % leaves it as it is. |
 | Mute audio | More | Off | On, Off | Plays no sound from the stream on this computer; the audio is still received. Play audio on the PC too and the microphone are unaffected, and Audio passthrough is not asked for. |
 | Audio passthrough | More | Off | On, Off | Asks a Rubylight PC for uncompressed PCM instead of Opus: about 1.5 Mbps for stereo, up to 6 Mbps for 7.1. Other PCs keep Opus. The desktop client does not pass through Dolby. |
 
