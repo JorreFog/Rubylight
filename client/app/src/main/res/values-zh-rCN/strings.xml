@@ -1126,4 +1126,5 @@
     <string name="summary_av1_low_latency">控制 AV1 解码器的低延迟标志。若解码器曾因此卡死，自动会不再使用这些标志；若 AV1 有声音但没有画面，请选择关闭。</string>
     <string name="applist_quit_screen_left">你在电脑响应之前离开了此屏幕，因此未退出 %1$s。</string>
     <string name="away_ready_address_chosen">尚未就绪：Nightjar 只会尝试你为这台电脑选择的地址，而该地址只在家中有效。请将“连接地址”设为“自动”。</string>
+    <string name="conn_metered_cap">设置中的“%1$s”可限制用量。</string>
 </resources>

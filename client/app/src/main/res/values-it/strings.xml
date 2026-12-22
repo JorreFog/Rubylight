@@ -1128,4 +1128,5 @@
     <string name="summary_av1_low_latency">Controlla i flag a bassa latenza dei decoder AV1. Automatico li omette quando un decoder si è bloccato con essi; scegli Disattivato se AV1 ha l’audio ma non l’immagine.</string>
     <string name="applist_quit_screen_left">Hai lasciato la schermata prima della risposta del PC, quindi %1$s non è stato chiuso.</string>
     <string name="away_ready_address_chosen">Non ancora pronto: Nightjar prova solo l’indirizzo che hai scelto per questo PC, e quello funziona solo a casa. Imposta “Indirizzo di connessione” su “Automatico”.</string>
+    <string name="conn_metered_cap">«%1$s» nelle impostazioni ne limita il consumo.</string>
 </resources>
