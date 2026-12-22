@@ -347,6 +347,29 @@ fn microphone_only_is_offered_only_where_the_pc_lets_this_device_start_it() {
     assert!(!offered(Reach::Online, sleep_answer(true)));
 }
 
+/// An LG TV has no files to pick and no microphone; the PC offers both.
+#[test]
+fn a_tv_offers_neither_files_nor_microphone_only_on_a_pc() {
+    let mut f = Frames::with(
+        record("PC", true, false),
+        Reach::Online,
+        Some(mic_only_answer(true)),
+        Vec::new(),
+    );
+    let main = crate::ui::dialogs::HostMenuPage::Main(None);
+    let offered = |f: &Frames| {
+        let options = f.l.menu_options(main, &f.hosts.list[0]);
+        [HostOption::Files, HostOption::MicOnly].map(|o| options.contains(&o))
+    };
+    assert_eq!(offered(&f), [true; 2]);
+    f.l.tv = true;
+    assert_eq!(offered(&f), [false; 2]);
+    assert!(
+        f.l.menu_options(main, &f.hosts.list[0])
+            .contains(&HostOption::OpenLibrary)
+    );
+}
+
 // ---- A PC's details page. ----
 
 /// The details page says what the remote test tells the user, not how it works, and has no
@@ -474,6 +497,14 @@ fn the_details_page_shows_shared_folders_and_co_op_once_the_native_read_offers_t
     info_lands(&mut f.hosts, id, native_info());
     f.settle();
     assert_eq!(rows(&f), [true; 2], "the next poll keeps them");
+    f.l.tv = true;
+    f.settle();
+    assert_eq!(
+        rows(&f),
+        [false, true],
+        "a TV has no files to share: {:?}",
+        f.drawn
+    );
     // A host without the native API: no rows, even with a native read from before.
     let mut f = Frames::with(
         record("uid", true, false),

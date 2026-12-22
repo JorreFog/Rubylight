@@ -24,11 +24,13 @@ const SECTIONS: [(&str, &str); 6] = [
 
 /// Whether this device has the section titled `section`: keyboard shortcuts where a keyboard is
 /// what `source` says is in hand (`InputSource::names_keys`), no sharing without files or a
-/// pasteboard (`crate::device`).
-fn shown(section: &str, source: crate::input_source::InputSource) -> bool {
+/// pasteboard (`crate::device`, and an LG TV is a `tv` with neither).
+fn shown(section: &str, source: crate::input_source::InputSource, tv: bool) -> bool {
     match section {
         s if s == SECTIONS[1].1 => source.names_keys(),
-        s if s == SECTIONS[3].1 => crate::device::HAS_FILES || crate::device::HAS_CLIPBOARD,
+        s if s == SECTIONS[3].1 => {
+            !tv && (crate::device::HAS_FILES || crate::device::HAS_CLIPBOARD)
+        }
         _ => true,
     }
 }
@@ -162,7 +164,7 @@ impl Launcher {
         head(ui, en("Getting started"), &mut jump);
         self.help_start(ui, width, view, commands);
 
-        if shown(en("Keyboard shortcuts"), self.input_source) {
+        if shown(en("Keyboard shortcuts"), self.input_source, self.tv) {
             head(ui, en("Keyboard shortcuts"), &mut jump);
             self.help_keyboard(ui, width);
         }
@@ -170,7 +172,7 @@ impl Launcher {
         head(ui, en("Controllers"), &mut jump);
         self.help_controller(ui, width, view);
 
-        if shown(en("Sharing"), self.input_source) {
+        if shown(en("Sharing"), self.input_source, self.tv) {
             head(ui, en("Sharing"), &mut jump);
             self.help_sharing(ui, width);
         }
@@ -213,9 +215,10 @@ impl Launcher {
                 .layout(Layout::left_to_right(across).with_main_wrap(true)),
         );
         chips.spacing_mut().item_spacing = vec2(space::S, space::S);
+        let tv = self.tv;
         for (n, (name, section)) in SECTIONS
             .iter()
-            .filter(|(_, section)| shown(section, source))
+            .filter(|(_, section)| shown(section, source, tv))
             .enumerate()
         {
             let tone = if *section == current {
@@ -700,7 +703,7 @@ impl Launcher {
                 separator(ui);
                 ui.add_space(space::S);
             }
-            if crate::device::HAS_FILES {
+            if self.has_files() {
                 let words = |ui: &mut Ui| {
                     ui.label(
                         RichText::new(tr("Anything else"))

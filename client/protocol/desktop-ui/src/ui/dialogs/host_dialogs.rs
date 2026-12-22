@@ -22,7 +22,7 @@ impl Launcher {
                 let id = *id;
                 if let Some(host) = view.hosts.get(id) {
                     let mut page = self.host_menu_page;
-                    let mut options = page.options(host);
+                    let mut options = self.menu_options(page, host);
                     // A host can drop all power offers while its page is open.
                     // Return to a safe row and discard any activation in that same frame.
                     let lost_power = page == HostMenuPage::Power && options == [HostOption::Back];
@@ -33,7 +33,7 @@ impl Launcher {
                             HostOption::CheckAgain
                         };
                         page = HostMenuPage::Main(Some(safe));
-                        options = page.options(host);
+                        options = self.menu_options(page, host);
                     }
                     let main = matches!(page, HostMenuPage::Main(_));
                     let wake = (main && host.reach != Reach::Online)

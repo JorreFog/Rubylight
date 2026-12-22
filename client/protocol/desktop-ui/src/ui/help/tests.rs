@@ -655,3 +655,13 @@ fn the_jump_chips_keep_their_height_on_a_duo() {
         );
     }
 }
+
+/// An LG TV has neither files nor a clipboard to share.
+#[test]
+fn a_tv_has_no_sharing_section() {
+    use crate::input_source::InputSource;
+    let sharing = SECTIONS[3].1;
+    assert!(shown(sharing, InputSource::None, false));
+    assert!(!shown(sharing, InputSource::None, true));
+    assert!(shown(SECTIONS[4].1, InputSource::None, true));
+}

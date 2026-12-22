@@ -211,6 +211,22 @@ impl HostMenuPage {
     }
 }
 
+impl Launcher {
+    /// Files can be picked and saved here: on an LG TV only webOS's own apps do that.
+    pub(super) fn has_files(&self) -> bool {
+        crate::device::HAS_FILES && !self.tv
+    }
+
+    /// The options of `page`, without what a TV has no part for (files, a microphone).
+    pub(super) fn menu_options(&self, page: HostMenuPage, host: &Host) -> Vec<HostOption> {
+        let mut options = page.options(host);
+        if self.tv {
+            options.retain(|o| !matches!(o, HostOption::Files | HostOption::MicOnly));
+        }
+        options
+    }
+}
+
 /// A missing permission is explained once for Sleep/Hibernate and once for
 /// Restart/Shut down. A PC that offers none of these has no Power page.
 fn power_options(host: &Host) -> Vec<HostOption> {

@@ -15,8 +15,8 @@ use nightjar_desktop_ui::hosts_model::{
     Apps, Host as UiHost, LaunchApp, Reach, launch_target, running_app_unlisted,
 };
 use nightjar_desktop_ui::ui::{
-    Command, ConnectingView, Dialog, Screen, asked_start, join_target, playing_elsewhere,
-    settings_line,
+    ABOUT_SOURCE, Command, ConnectingView, Dialog, GUIDES, Screen, asked_start, join_target,
+    playing_elsewhere, settings_line,
 };
 use nightjar_policy::continue_here::joins_after_read;
 use nightjar_policy::http::StreamMove;
@@ -557,7 +557,14 @@ impl<'a> App<'a> {
             | Command::WantFacts(_)
             | Command::PinPassed
             | Command::PinCancelled => {}
+            // No browser to open a page in: its address, to open elsewhere.
             Command::OpenWebUi(url) => self.launcher.message(tr("Open on another device"), url),
+            Command::OpenGuide(page) => self
+                .launcher
+                .message(tr("Open on another device"), format!("{GUIDES}{page}")),
+            Command::OpenSource => self
+                .launcher
+                .message(tr("Open on another device"), ABOUT_SOURCE),
             _ => self.unavailable(),
         }
     }

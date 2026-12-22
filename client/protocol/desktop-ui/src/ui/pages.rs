@@ -19,7 +19,7 @@ impl Launcher {
                 };
                 self.focus_dialog = true;
             }
-            if crate::device::HAS_FILES {
+            if self.has_files() {
                 if quiet_button(ui, "Import…").clicked() {
                     commands.push(Command::ImportShortcuts);
                 }
@@ -636,12 +636,12 @@ impl Launcher {
                 }
             }
             self.connection_address(ui, host, commands);
-            if caps.has(nightjar_policy::http::Feature::SharedFolders) && crate::device::HAS_FILES {
+            if caps.has(nightjar_policy::http::Feature::SharedFolders) && self.has_files() {
                 self.shared_folders(ui, id, commands);
             }
             if caps.has(nightjar_policy::http::Feature::StreamDvr)
                 && caps.has(nightjar_policy::http::Feature::DvrDownload)
-                && crate::device::HAS_FILES
+                && self.has_files()
             {
                 self.dvr_clips_section(ui, host, id, commands);
             }
