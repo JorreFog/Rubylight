@@ -33,7 +33,7 @@ env:
   # pre-releases main publishes by itself are: test those by the number of main's run.
   PACKAGE_TAG: ''
   # Or a run of Rubylight Windows, whose drivers are unsigned: setup signs them on the PC.
-  PACKAGE_RUN: ''
+  PACKAGE_RUN: '51005013336'
   # A run's number; empty builds the probe; any other word goes without it.
   PROBE_RUN: '51001084474'
 jobs:
