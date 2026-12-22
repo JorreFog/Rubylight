@@ -23,7 +23,7 @@ use windows::Win32::Graphics::Dxgi::Common::{
 use windows::Win32::Graphics::Dxgi::{
     CreateDXGIFactory1, IDXGIAdapter1, IDXGIDevice, IDXGIFactory1, IDXGIFactory6, IDXGIOutput6,
     IDXGISwapChain, DXGI_ADAPTER_DESC1, DXGI_ADAPTER_FLAG_SOFTWARE, DXGI_GPU_PREFERENCE,
-    DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, DXGI_GPU_PREFERENCE_MINIMUM_POWER,
+    DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, DXGI_GPU_PREFERENCE_MINIMUM_POWER, DXGI_OUTPUT_DESC1,
 };
 use windows::Win32::Graphics::Gdi::{MonitorFromWindow, MONITOR_DEFAULTTONEAREST};
 use windows::Win32::System::Registry::{RegDeleteKeyValueW, RegGetValueW, RegSetKeyValueW, HKEY_CURRENT_USER, REG_SZ, RRF_RT_REG_SZ};
@@ -127,18 +127,29 @@ pub fn swapchain_output_caps(device: *mut c_void, swapchain: *mut c_void) -> Opt
     }
 }
 
-/// Whether the monitor that `window` (an `HWND`) is on shows HDR now. DXGI's outputs, a swap chain's
-/// too, keep the state from when their factory was made, so this makes a new one, as SDL does.
-pub fn monitor_shows_hdr(window: *mut c_void) -> bool {
-    // SAFETY: Plain DXGI calls, and a query on a window of this process.
+/// Whether a monitor that is one of the `wanted` shows HDR now. DXGI's outputs, a swap chain's too,
+/// keep the state from when their factory was made, so this makes a new one, as SDL does.
+fn hdr_monitor(wanted: impl Fn(&DXGI_OUTPUT_DESC1) -> bool) -> bool {
+    // SAFETY: Plain DXGI calls.
     unsafe {
-        let monitor = MonitorFromWindow(HWND(window), MONITOR_DEFAULTTONEAREST);
         let Ok(factory) = CreateDXGIFactory1::<IDXGIFactory1>() else { return false };
         (0..).map_while(|index| factory.EnumAdapters1(index).ok())
             .flat_map(|adapter| (0..).map_while(move |index| adapter.EnumOutputs(index).ok()))
             .filter_map(|output| output.cast::<IDXGIOutput6>().ok()?.GetDesc1().ok())
-            .any(|desc| desc.Monitor == monitor && desc.ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020)
+            .any(|desc| desc.ColorSpace == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020 && wanted(&desc))
     }
+}
+
+/// Whether the monitor that `window` (an `HWND`) is on shows HDR now.
+pub fn monitor_shows_hdr(window: *mut c_void) -> bool {
+    // SAFETY: a query on a window of this process.
+    let monitor = unsafe { MonitorFromWindow(HWND(window), MONITOR_DEFAULTTONEAREST) };
+    hdr_monitor(|desc| desc.Monitor == monitor)
+}
+
+/// Whether any monitor of this PC shows HDR now.
+pub fn any_monitor_shows_hdr() -> bool {
+    hdr_monitor(|_| true)
 }
 
 /// The renderer's GPU by its PCI ids and revision, and the version of its user-mode driver (as
@@ -542,6 +553,12 @@ mod tests {
     fn hevc_444_profiles_are_ffmpegs() {
         assert_eq!(format!("{:?}", super::HEVC_MAIN_444).to_ascii_lowercase(), "4008018f-f537-4b36-98cf-61af8a2c1a33");
         assert_eq!(format!("{:?}", super::HEVC_MAIN10_444).to_ascii_lowercase(), "0dabeffa-4458-4602-bc03-0795659d617c");
+    }
+
+    /// Asks the real outputs: the window's monitor, here the primary one, is one of them all.
+    #[test]
+    fn a_monitor_that_shows_hdr_is_one_of_all_monitors() {
+        assert!(!super::monitor_shows_hdr(std::ptr::null_mut()) || super::any_monitor_shows_hdr());
     }
 
     /// DXGI packs a driver version as dxdiag shows it, four 16-bit parts from the highest.

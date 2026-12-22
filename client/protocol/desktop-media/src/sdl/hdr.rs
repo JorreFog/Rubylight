@@ -298,7 +298,13 @@ pub fn scrgb_offered(renderer: *mut SDL_Renderer) -> bool {
 /// A display of the compositor has HDR on, by what has arrived so far: a Wayland compositor answers
 /// SDL about its outputs in its own time, so this takes what is waiting first. A compositor with
 /// only frog colour management tells a window, never SDL about a display: this stays false there.
+/// On Windows DXGI answers: stock SDL keeps what each display had when it was added.
 pub fn any_display_hdr() -> bool {
+    #[cfg(windows)]
+    {
+        crate::gpu_adapters::any_monitor_shows_hdr()
+    }
+    #[cfg(not(windows))]
     // SAFETY: SDL's video is initialized on this thread; the list is SDL's copy, freed here.
     unsafe {
         SDL_PumpEvents();
