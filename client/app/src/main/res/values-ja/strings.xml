@@ -38,7 +38,7 @@
     <string name="wol_pc_online">PC はオンラインです</string>
     <string name="wol_no_mac">Nightjar はまだこの PC をウェイクできません。一度ご自身で PC の電源を入れ、Nightjar を接続してください。その後は Nightjar からウェイクを試せるようになります。</string>
     <string name="wol_waking_pc">PC をウェイクしています…</string>
-    <string name="wol_fail">Wake-on-LAN パケットを送信できませんでした</string>
+    <string name="wol_fail">Nightjar はウェイク信号を送信できませんでした。このデバイスがホームネットワークに接続されていることを確認して、もう一度お試しください。</string>
     <string name="unpair_success">ペアリングを解除しました</string>
     <string name="unpair_fail">ペアリングを解除できませんでした</string>
     <string name="unpair_error">このデバイスはペアリングされていませんでした</string>

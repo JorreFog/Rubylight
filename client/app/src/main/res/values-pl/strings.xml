@@ -38,7 +38,7 @@
     <string name="wol_pc_online">Komputer jest online</string>
     <string name="wol_no_mac">Nightjar nie może jeszcze wybudzić tego komputera. Włącz go samodzielnie i pozwól Nightjar raz się z nim połączyć. Potem Nightjar może spróbować go wybudzić.</string>
     <string name="wol_waking_pc">Wybudzanie komputera…</string>
-    <string name="wol_fail">Nie udało się wysłać pakietów Wake-on-LAN</string>
+    <string name="wol_fail">Nightjar nie mógł wysłać sygnału wybudzenia. Sprawdź, czy to urządzenie jest połączone z siecią domową, i spróbuj ponownie.</string>
     <string name="unpair_success">Parowanie usunięte</string>
     <string name="unpair_fail">Nie udało się usunąć parowania</string>
     <string name="unpair_error">Urządzenie nie było sparowane</string>

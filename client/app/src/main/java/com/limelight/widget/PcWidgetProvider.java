@@ -312,7 +312,7 @@ public class PcWidgetProvider extends AppWidgetProvider {
                     return;
                 }
                 if (!WakeTargets.hasMac(appContext, computer)) {
-                    showToast(appContext, appContext.getString(R.string.wol_fail));
+                    showToast(appContext, appContext.getString(R.string.wol_no_mac));
                     return;
                 }
                 WakeOnLanSender.sendWolPacket(appContext, computer);
@@ -341,6 +341,6 @@ public class PcWidgetProvider extends AppWidgetProvider {
             lastToastAtMs = now;
         }
         new Handler(Looper.getMainLooper()).post(
-                () -> Toast.makeText(context, message, Toast.LENGTH_SHORT).show());
+                () -> Toast.makeText(context, message, Toast.LENGTH_LONG).show());
     }
 }

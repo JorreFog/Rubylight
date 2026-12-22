@@ -38,7 +38,7 @@
     <string name="wol_pc_online">Комп’ютер у мережі</string>
     <string name="wol_no_mac">Nightjar поки не може розбудити цей ПК. Увімкніть його самостійно й дайте Nightjar один раз підключитися. Після цього Nightjar зможе спробувати його розбудити.</string>
     <string name="wol_waking_pc">ПК прокидається…</string>
-    <string name="wol_fail">Не вдалося надіслати пакети Wake-on-LAN</string>
+    <string name="wol_fail">Nightjar не вдалося надіслати сигнал пробудження. Перевірте, чи цей пристрій під’єднано до домашньої мережі, і спробуйте ще раз.</string>
     <string name="unpair_success">Сполучення скасовано</string>
     <string name="unpair_fail">Не вдалося скасувати сполучення</string>
     <string name="unpair_error">Пристрій не було сполучено</string>

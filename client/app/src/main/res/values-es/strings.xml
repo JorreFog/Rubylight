@@ -38,7 +38,7 @@
     <string name="wol_pc_online">El PC está en línea</string>
     <string name="wol_no_mac">Nightjar aún no puede activar este PC. Enciéndelo tú y deja que Nightjar se conecte a él una vez. Después, Nightjar podrá intentar activarlo.</string>
     <string name="wol_waking_pc">Activando PC…</string>
-    <string name="wol_fail">No se han podido enviar los paquetes Wake-on-LAN</string>
+    <string name="wol_fail">Nightjar no ha podido enviar la señal de activación. Comprueba que este dispositivo esté conectado a tu red doméstica y vuelve a intentarlo.</string>
     <string name="unpair_success">Desvinculado correctamente</string>
     <string name="unpair_fail">No se ha podido desvincular</string>
     <string name="unpair_error">El dispositivo no estaba vinculado</string>

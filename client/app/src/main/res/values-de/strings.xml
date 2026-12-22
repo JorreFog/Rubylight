@@ -38,7 +38,7 @@
     <string name="wol_pc_online">PC ist online</string>
     <string name="wol_no_mac">Nightjar kann diesen PC noch nicht wecken. Schalte ihn selbst ein und verbinde Nightjar einmal mit ihm. Danach kann Nightjar versuchen, ihn zu wecken.</string>
     <string name="wol_waking_pc">PC wird aufgeweckt…</string>
-    <string name="wol_fail">Aufwecken fehlgeschlagen</string>
+    <string name="wol_fail">Nightjar konnte das Wecksignal nicht senden. Prüfe, ob dieses Gerät mit deinem Heimnetz verbunden ist, und versuche es noch einmal.</string>
     <string name="unpair_success">Kopplung aufgehoben</string>
     <string name="unpair_fail">Kopplung konnte nicht aufgehoben werden</string>
     <string name="unpair_error">Gerät war nicht gekoppelt</string>

@@ -38,7 +38,7 @@
     <string name="wol_pc_online">Il PC è online</string>
     <string name="wol_no_mac">Nightjar non può ancora riattivare questo PC. Accendilo tu e lascia che Nightjar si connetta una volta. Dopo, Nightjar potrà provare a riattivarlo.</string>
     <string name="wol_waking_pc">Riattivazione del PC…</string>
-    <string name="wol_fail">Invio dei pacchetti Wake-on-LAN non riuscito</string>
+    <string name="wol_fail">Nightjar non è riuscito a inviare il segnale di riattivazione. Controlla che questo dispositivo sia connesso alla rete di casa, poi riprova.</string>
     <string name="unpair_success">Disaccoppiato</string>
     <string name="unpair_fail">Disaccoppiamento non riuscito</string>
     <string name="unpair_error">Il dispositivo non era accoppiato</string>

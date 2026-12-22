@@ -38,7 +38,7 @@
     <string name="wol_pc_online">O PC está on-line</string>
     <string name="wol_no_mac">O Nightjar ainda não consegue despertar este PC. Ligue-o você mesmo e deixe o Nightjar se conectar uma vez. Depois disso, o Nightjar pode tentar despertá-lo.</string>
     <string name="wol_waking_pc">Despertando o PC…</string>
-    <string name="wol_fail">Falha ao enviar pacotes Wake-on-LAN</string>
+    <string name="wol_fail">O Nightjar não conseguiu enviar o sinal para despertar o PC. Verifique se este dispositivo está conectado à sua rede doméstica e tente novamente.</string>
     <string name="unpair_success">Despareado com sucesso</string>
     <string name="unpair_fail">Falha ao desparear</string>
     <string name="unpair_error">O dispositivo não estava pareado</string>

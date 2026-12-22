@@ -38,7 +38,7 @@
     <string name="wol_pc_online">컴퓨터가 온라인 상태입니다</string>
     <string name="wol_no_mac">Nightjar가 아직 이 PC를 깨울 수 없습니다. PC를 직접 켜고 Nightjar를 한 번 연결하세요. 그다음부터는 Nightjar가 PC를 깨워 볼 수 있습니다.</string>
     <string name="wol_waking_pc">PC 절전 해제 중…</string>
-    <string name="wol_fail">Wake-on-LAN 패킷을 보내지 못했습니다</string>
+    <string name="wol_fail">Nightjar가 깨우기 신호를 보내지 못했습니다. 이 기기가 홈 네트워크에 연결되어 있는지 확인한 다음 다시 시도하세요.</string>
     <string name="unpair_success">페어링을 해제했습니다</string>
     <string name="unpair_fail">페어링을 해제하지 못했습니다</string>
     <string name="unpair_error">기기가 페어링되어 있지 않습니다</string>

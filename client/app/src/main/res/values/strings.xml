@@ -57,7 +57,7 @@
     <string name="wol_pc_online">Computer is online</string>
     <string name="wol_no_mac">Nightjar can’t wake this PC yet. Turn it on yourself and let Nightjar connect to it once. After that, Nightjar can try to wake it.</string>
     <string name="wol_waking_pc">Waking PC…</string>
-    <string name="wol_fail">Failed to send Wake-On-LAN packets</string>
+    <string name="wol_fail">Nightjar couldn’t send the wake signal. Check that this device is connected to your home network, then try again.</string>
     <string name="wol_disabled">Wake-on-LAN is turned off in Settings</string>
     <string name="title_wake_on_lan">Wake-on-LAN</string>
     <string name="summary_wake_on_lan">Allows Nightjar to send Wake-on-LAN packets to wake sleeping PCs. Turn off to prevent all Wake-on-LAN packets.</string>

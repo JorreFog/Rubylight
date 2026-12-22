@@ -38,7 +38,7 @@
     <string name="wol_pc_online">电脑在线</string>
     <string name="wol_no_mac">Nightjar 目前还无法唤醒这台电脑。请先手动开机，让 Nightjar 连接一次，之后 Nightjar 就可以尝试唤醒它。</string>
     <string name="wol_waking_pc">正在唤醒电脑…</string>
-    <string name="wol_fail">无法发送 Wake-on-LAN 数据包</string>
+    <string name="wol_fail">Nightjar 无法发送唤醒信号。请检查此设备是否已连接到家庭网络，然后重试。</string>
     <string name="unpair_success">已成功取消配对</string>
     <string name="unpair_fail">无法取消配对</string>
     <string name="unpair_error">设备未配对</string>

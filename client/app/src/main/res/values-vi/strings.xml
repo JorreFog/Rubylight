@@ -38,7 +38,7 @@
     <string name="wol_pc_online">Máy tính đang trực tuyến</string>
     <string name="wol_no_mac">Nightjar chưa thể đánh thức PC này. Hãy tự bật PC và để Nightjar kết nối một lần. Sau đó Nightjar có thể thử đánh thức PC.</string>
     <string name="wol_waking_pc">Đang đánh thức PC…</string>
-    <string name="wol_fail">Không thể gửi gói Wake-on-LAN</string>
+    <string name="wol_fail">Nightjar không gửi được tín hiệu đánh thức. Hãy kiểm tra xem thiết bị này đã kết nối với mạng gia đình chưa rồi thử lại.</string>
     <string name="unpair_success">Hủy ghép đôi thành công</string>
     <string name="unpair_fail">Hủy ghép đôi thất bại</string>
     <string name="unpair_error">Thiết bị chưa được ghép đôi</string>

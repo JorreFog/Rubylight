@@ -38,7 +38,7 @@
     <string name="wol_pc_online">Bilgisayar çevrimiçi</string>
     <string name="wol_no_mac">Nightjar bu bilgisayarı henüz uyandıramıyor. Bilgisayarı kendiniz açın ve Nightjar’ın bir kez bağlanmasını sağlayın. Sonrasında Nightjar bilgisayarı uyandırmayı deneyebilir.</string>
     <string name="wol_waking_pc">Bilgisayar uyandırılıyor…</string>
-    <string name="wol_fail">Wake-on-LAN paketleri gönderilemedi</string>
+    <string name="wol_fail">Nightjar uyandırma sinyalini gönderemedi. Bu cihazın ev ağınıza bağlı olduğunu kontrol edip yeniden deneyin.</string>
     <string name="unpair_success">Eşleştirme başarıyla kaldırıldı</string>
     <string name="unpair_fail">Eşleştirme kaldırılamadı</string>
     <string name="unpair_error">Cihaz eşleştirilmemişti</string>

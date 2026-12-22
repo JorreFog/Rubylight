@@ -38,7 +38,7 @@
     <string name="wol_pc_online">Le PC est en ligne</string>
     <string name="wol_no_mac">Nightjar ne peut pas encore réveiller ce PC. Allumez-le vous-même et laissez Nightjar s’y connecter une fois. Ensuite, Nightjar pourra essayer de le réveiller.</string>
     <string name="wol_waking_pc">Réveil du PC…</string>
-    <string name="wol_fail">Échec de l’envoi des paquets Wake-on-LAN</string>
+    <string name="wol_fail">Nightjar n’a pas pu envoyer le signal de réveil. Vérifiez que cet appareil est connecté à votre réseau domestique, puis réessayez.</string>
     <string name="unpair_success">Dissocié</string>
     <string name="unpair_fail">Échec de la dissociation</string>
     <string name="unpair_error">L’appareil n’était pas associé</string>
