@@ -471,6 +471,7 @@ fn host_record_from_entry_preserves_shared_and_extra_fields() {
 
 #[test]
 fn controllers_play_the_app_in_front_until_nightjar_is_back() {
+    use super::command::may_start;
     use crate::sdl;
     let event = |kind: u32, window: u8| {
         let mut e = sdl::Event::default();
@@ -486,6 +487,15 @@ fn controllers_play_the_app_in_front_until_nightjar_is_back() {
     ] {
         assert!(background_after(false, &leaves));
     }
+    // Nor does a game start there that waited for its PC to wake.
+    assert!(!may_start(background_after(
+        false,
+        &window(sdl::WINDOWEVENT_HIDDEN)
+    )));
+    assert!(may_start(background_after(
+        true,
+        &window(sdl::WINDOWEVENT_SHOWN)
+    )));
     // A press meant for the other app changes nothing.
     assert!(background_after(true, &event(sdl::CONTROLLERBUTTONDOWN, 0)));
     assert!(!background_after(
