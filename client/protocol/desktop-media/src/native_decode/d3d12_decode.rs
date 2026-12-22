@@ -588,6 +588,25 @@ impl Default for PicParamsHevc {
     }
 }
 
+/// `DXVA_PicParams_HEVC_RangeExt` (SDK `dxva.h` since Windows 11 24H2, packed-1, 253 bytes): the
+/// Main parameters with the range extension fields behind them, which the 4:4:4 profiles take.
+/// `dwRangeExtensionFlags`, a `USHORT` despite its name, is kept as its raw word; the bit
+/// positions are in [`build_hevc_range_ext`].
+#[repr(C, packed(1))]
+#[derive(Clone, Copy)]
+pub struct PicParamsHevcRangeExt {
+    pub params: PicParamsHevc,
+    pub dw_range_extension_flags: u16,
+    pub diff_cu_chroma_qp_offset_depth: u8,
+    pub log2_sao_offset_scale_luma: u8,
+    pub log2_sao_offset_scale_chroma: u8,
+    pub log2_max_transform_skip_block_size_minus2: u8,
+    pub cb_qp_offset_list: [i8; 6],
+    pub cr_qp_offset_list: [i8; 6],
+    pub chroma_qp_offset_list_len_minus1: u8,
+    pub reserved_bits9: u16,
+}
+
 /// `DXVA_Qmatrix_HEVC` (SDK `dxva.h` lines 1315-1325, packed-1, 1000 bytes): the
 /// resolved HEVC scaling lists in the spec's diagonal scan order (the order the
 /// parser stores and the bitstream codes them), the two 32x32 lists DXVA carries
@@ -1004,6 +1023,109 @@ pub fn build_hevc_pic_params(
         reserved_bits7: 0,
         status_report_feedback_number: feedback,
     })
+}
+
+/// Pure `DXVA_PicParams_HEVC_RangeExt` builder: `params` with the active parameter sets' range
+/// extensions, in the field mapping of the FFmpeg patch that decodes 4:4:4 with D3D11VA
+/// (`ffmpeg-patches/windows/0001-dxva-hevc-rext.patch`). All zero without the extensions.
+pub fn build_hevc_range_ext(
+    params: PicParamsHevc,
+    source: &HevcParams,
+) -> Result<PicParamsHevcRangeExt> {
+    let narrow = |value: u32| u8::try_from(value).map_err(|_| D3d12DecodeError::Overflow);
+    let mut ext = PicParamsHevcRangeExt {
+        params,
+        dw_range_extension_flags: 0,
+        diff_cu_chroma_qp_offset_depth: 0,
+        log2_sao_offset_scale_luma: 0,
+        log2_sao_offset_scale_chroma: 0,
+        log2_max_transform_skip_block_size_minus2: 0,
+        cb_qp_offset_list: [0; 6],
+        cr_qp_offset_list: [0; 6],
+        chroma_qp_offset_list_len_minus1: 0,
+        reserved_bits9: 0,
+    };
+    let mut flags = 0u16;
+    if let Some(sps) = &source.range_extension {
+        for (bit, set) in [
+            sps.transform_skip_rotation_enabled_flag,
+            sps.transform_skip_context_enabled_flag,
+            sps.implicit_rdpcm_enabled_flag,
+            sps.explicit_rdpcm_enabled_flag,
+            sps.extended_precision_processing_flag,
+            sps.intra_smoothing_disabled_flag,
+            sps.persistent_rice_adaptation_enabled_flag,
+            sps.high_precision_offsets_enabled_flag,
+            sps.cabac_bypass_alignment_enabled_flag,
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            flags |= u16::from(set) << bit;
+        }
+    }
+    if let Some(pps) = &source.pps_range_extension {
+        flags |= u16::from(pps.cross_component_prediction_enabled_flag) << 9;
+        flags |= u16::from(pps.chroma_qp_offset_list_enabled_flag) << 10;
+        ext.diff_cu_chroma_qp_offset_depth = narrow(pps.diff_cu_chroma_qp_offset_depth)?;
+        ext.log2_sao_offset_scale_luma = narrow(pps.log2_sao_offset_scale_luma)?;
+        ext.log2_sao_offset_scale_chroma = narrow(pps.log2_sao_offset_scale_chroma)?;
+        ext.log2_max_transform_skip_block_size_minus2 =
+            narrow(pps.log2_max_transform_skip_block_size_minus2)?;
+        if pps.chroma_qp_offset_list_enabled_flag {
+            let last = narrow(pps.chroma_qp_offset_list_len_minus1)?;
+            if last > 5 {
+                return Err(D3d12DecodeError::BadParams(
+                    "HEVC chroma QP offset list exceeds the 6 entries it can have",
+                ));
+            }
+            ext.chroma_qp_offset_list_len_minus1 = last;
+            for index in 0..=usize::from(last) {
+                let offset =
+                    |value: i32| i8::try_from(value).map_err(|_| D3d12DecodeError::Overflow);
+                ext.cb_qp_offset_list[index] = offset(pps.cb_qp_offset_list[index])?;
+                ext.cr_qp_offset_list[index] = offset(pps.cr_qp_offset_list[index])?;
+            }
+        }
+    }
+    ext.dw_range_extension_flags = flags;
+    Ok(ext)
+}
+
+/// Refuses coding tools a session cannot be told about, which it would decode wrongly: range
+/// extensions with 4:2:0, whose profiles take the Main parameters only, and screen content
+/// coding, which has a DXVA profile of its own. Pure.
+#[cfg(any(windows, test))]
+fn refuse_untold_hevc_tools(params: &HevcParams) -> Result<()> {
+    let screen_content = params.scc_extension.as_ref().is_some_and(|scc| {
+        scc.curr_pic_ref_enabled_flag
+            || scc.palette_mode_enabled_flag
+            || scc.motion_vector_resolution_control_idc != 0
+            || scc.intra_boundary_filtering_disabled_flag
+    }) || params.pps_scc_extension.as_ref().is_some_and(|scc| {
+        scc.curr_pic_ref_enabled_flag || scc.residual_adaptive_colour_transform_enabled_flag
+    });
+    if screen_content {
+        return Err(D3d12DecodeError::BadParams(
+            "HEVC screen content coding tools are not in the parameters of this session",
+        ));
+    }
+    if params.chroma_format_idc == 3 {
+        return Ok(());
+    }
+    let ext = build_hevc_range_ext(PicParamsHevc::default(), params)?;
+    let sizes = [
+        ext.diff_cu_chroma_qp_offset_depth,
+        ext.log2_sao_offset_scale_luma,
+        ext.log2_sao_offset_scale_chroma,
+        ext.log2_max_transform_skip_block_size_minus2,
+    ];
+    if ext.dw_range_extension_flags != 0 || sizes != [0; 4] {
+        return Err(D3d12DecodeError::BadParams(
+            "HEVC range extension tools are not in the parameters of a 4:2:0 session",
+        ));
+    }
+    Ok(())
 }
 
 /// Adds the pictures `pp`'s picture keeps for later ones without predicting from them, after
@@ -2784,6 +2906,7 @@ mod session_impl {
     enum PicParamsArg<'a> {
         H264(&'a mut PicParamsH264),
         Hevc(&'a mut PicParamsHevc),
+        HevcRangeExt(&'a mut PicParamsHevcRangeExt),
         Av1(&'a mut PicParamsAv1),
     }
 
@@ -2792,6 +2915,7 @@ mod session_impl {
             match self {
                 Self::H264(params) => frame_argument(*params),
                 Self::Hevc(params) => frame_argument(*params),
+                Self::HevcRangeExt(params) => frame_argument(*params),
                 Self::Av1(params) => frame_argument(*params),
             }
         }
@@ -3126,6 +3250,7 @@ mod session_impl {
                  downconverted)",
             ));
         }
+        refuse_untold_hevc_tools(params)?;
         if params.coded_width == 0 || params.coded_height == 0 {
             return Err(D3d12DecodeError::BadParams("HEVC SPS coded size is zero"));
         }
@@ -4033,11 +4158,20 @@ mod session_impl {
                 }
                 _ => unreachable!("state matched HEVC above"),
             };
+            // The 4:4:4 profiles take the longer structure, the Main ones refuse it.
+            let mut range_ext = if info.params.chroma_format_idc == 3 {
+                Some(build_hevc_range_ext(pic_params, &info.params)?)
+            } else {
+                None
+            };
             let prepared = PreparedPicture {
                 source: BitstreamSource::Hevc { au, info },
                 unpadded,
                 padded,
-                pic_params: PicParamsArg::Hevc(&mut pic_params),
+                pic_params: match &mut range_ext {
+                    Some(range_ext) => PicParamsArg::HevcRangeExt(range_ext),
+                    None => PicParamsArg::Hevc(&mut pic_params),
+                },
                 aux: qmatrix.as_mut().map(AuxArg::Hevc),
                 output_index: slot_index,
                 reference_slots: &reference_slots,

@@ -223,6 +223,7 @@ fn dxva_struct_sizes_match_the_packed_sdk_layout() {
     // HEVC mirrors (dxva.h lines 1177-1332): the local structs must be the SDK's
     // packed bytes, or the driver reads past/through every following field.
     assert_eq!(std::mem::size_of::<PicParamsHevc>(), 232);
+    assert_eq!(std::mem::size_of::<PicParamsHevcRangeExt>(), 253);
     assert_eq!(std::mem::size_of::<QmatrixHevc>(), 1000);
     assert_eq!(std::mem::size_of::<SliceHevcShort>(), 10);
     assert_eq!(std::mem::align_of::<PicParamsHevc>(), 1);
@@ -1147,6 +1148,57 @@ fn hevc_ref_pic_list_names_pictures_kept_for_later_frames() {
     let list = pp.ref_pic_list;
     assert_eq!(list[0], anchor as u8);
     assert_eq!(list[1..], [0xFF; 14], "dropped pictures leave the list");
+}
+
+#[test]
+fn hevc_range_extensions_reach_the_driver_in_the_sdk_layout() {
+    use crate::native_decode::types::{HevcPpsRangeExtension, HevcSpsRangeExtension};
+    let (_, info) = hevc_clip_pictures().swap_remove(0);
+    let mut params = info.params.clone();
+    params.chroma_format_idc = 3;
+    params.range_extension = Some(HevcSpsRangeExtension {
+        transform_skip_rotation_enabled_flag: true,
+        transform_skip_context_enabled_flag: false,
+        implicit_rdpcm_enabled_flag: true,
+        explicit_rdpcm_enabled_flag: false,
+        extended_precision_processing_flag: false,
+        intra_smoothing_disabled_flag: true,
+        high_precision_offsets_enabled_flag: false,
+        persistent_rice_adaptation_enabled_flag: true,
+        cabac_bypass_alignment_enabled_flag: true,
+    });
+    params.pps_range_extension = Some(HevcPpsRangeExtension {
+        log2_max_transform_skip_block_size_minus2: 3,
+        cross_component_prediction_enabled_flag: true,
+        chroma_qp_offset_list_enabled_flag: true,
+        diff_cu_chroma_qp_offset_depth: 1,
+        chroma_qp_offset_list_len_minus1: 1,
+        cb_qp_offset_list: [-12, 12, 7, 7, 7, 7],
+        cr_qp_offset_list: [5, -5, 7, 7, 7, 7],
+        log2_sao_offset_scale_luma: 2,
+        log2_sao_offset_scale_chroma: 4,
+    });
+    let main = build_hevc_pic_params(&info, &[], 0, 4, 9).unwrap();
+    let ext = build_hevc_range_ext(main, &params).unwrap();
+    // SAFETY: a packed structure of plain integers has no padding.
+    let bytes = unsafe { std::mem::transmute::<PicParamsHevcRangeExt, [u8; 253]>(ext) };
+    // SAFETY: as above.
+    let main = unsafe { std::mem::transmute::<PicParamsHevc, [u8; 232]>(main) };
+    assert_eq!(bytes[..232], main);
+    let flags: u16 = 1 | 1 << 2 | 1 << 5 | 1 << 6 | 1 << 8 | 1 << 9 | 1 << 10;
+    assert_eq!(bytes[232..234], flags.to_le_bytes());
+    assert_eq!(bytes[234..238], [1, 2, 4, 3]);
+    assert_eq!(bytes[238..244], [-12i8 as u8, 12, 0, 0, 0, 0]);
+    assert_eq!(bytes[244..250], [5, -5i8 as u8, 0, 0, 0, 0]);
+    assert_eq!(bytes[250..], [1, 0, 0]);
+
+    refuse_untold_hevc_tools(&params).unwrap();
+    params.chroma_format_idc = 1;
+    assert!(
+        refuse_untold_hevc_tools(&params).is_err(),
+        "4:2:0 profiles have no such fields"
+    );
+    refuse_untold_hevc_tools(&info.params).unwrap();
 }
 
 #[test]
