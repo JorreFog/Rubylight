@@ -13,6 +13,7 @@ import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 
+import com.limelight.binding.video.CrashAccounting;
 import com.limelight.preferences.PreferenceConfiguration;
 
 import org.junit.Test;
@@ -116,6 +117,23 @@ public class DualScreenTest {
         assertEquals(1, sent.size());
         assertEquals(DualScreen.ACTION_END, sent.get(0).getAction());
         assertEquals("a", sent.get(0).getStringExtra(DualScreen.EXTRA_FIRST_STREAM));
+    }
+
+    /** The second starts in a process of its own while the first's marker says that it is streaming. */
+    @Test
+    public void theFirstStreamIsNoCrashToTheSecond() {
+        SharedPreferences first = DualScreen.crashRecord(Robolectric.buildActivity(Game.class).get());
+        SharedPreferences second = DualScreen.crashRecord(Robolectric.buildActivity(Game.class,
+                new Intent().putExtra(DualScreen.EXTRA_SECOND_SCREEN, true)).get());
+        CrashAccounting.markStreamActive(first, "pc", 100);
+        assertFalse(CrashAccounting.promoteUncleanStreamExit(second, 200));
+        assertEquals("its decoder keeps every feature", 0, second.getInt("CrashCount", 0));
+        CrashAccounting.markStreamActive(second, "pc", 200);
+        CrashAccounting.clearStreamActive(second);
+        assertTrue("a crash of the first still counts", CrashAccounting.promoteUncleanStreamExit(first, 300));
+
+        CrashAccounting.markStreamActive(second, "pc", 200);
+        assertTrue("and so does one of the second", CrashAccounting.promoteUncleanStreamExit(second, 400));
     }
 
     @Test

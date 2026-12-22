@@ -189,7 +189,7 @@ final class GameStreamUiSetup {
                 game.prefConfig.vrr, game.prefConfig.fps,
                 DisplayFrameRatePolicy.maxRefreshRate(game.videoOutput.getVideoDisplay()));
         game.nativeTouchEnabled = game.prefConfig.touchMode == TouchMode.MULTI_TOUCH;
-        game.tombstonePrefs = game.getSharedPreferences("DecoderTombstone", 0);
+        game.tombstonePrefs = DualScreen.crashRecord(game);
         CrashAccounting.promoteUncleanStreamExit(game.tombstonePrefs, android.os.Process.myPid());
         game.streamOrientation = game.prefConfig.streamOrientation;
         game.lastWindowOrientation = game.getResources().getConfiguration().orientation;

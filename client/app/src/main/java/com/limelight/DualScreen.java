@@ -53,6 +53,15 @@ final class DualScreen {
         return intent != null && intent.getBooleanExtra(EXTRA_SECOND_SCREEN, false);
     }
 
+    /**
+     * Where a stream keeps its decoder's crashes and the marker that it is running. The second one has its own: in the
+     * first's it would take that stream, which runs in another process, for one that crashed.
+     */
+    static SharedPreferences crashRecord(Game game) {
+        return game.getSharedPreferences(
+                isSecond(game.getIntent()) ? "DecoderTombstoneSecond" : "DecoderTombstone", Context.MODE_PRIVATE);
+    }
+
     /** A settings change made from a stream (its menu, its touch mode, its overlay). */
     interface SettingsChange {
         void write(SharedPreferences.Editor editor);
