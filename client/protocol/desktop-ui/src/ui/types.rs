@@ -248,6 +248,8 @@ pub enum Command {
     OpenWebUi(String),
     /// Open one of Nightjar's guides (a page under [`GUIDES`]) in the default browser.
     OpenGuide(&'static str),
+    /// Open the system's settings page of this app (`crate::device::HAS_APP_SETTINGS`).
+    OpenAppSettings,
     /// Open the details page's browser of the folders a PC shares with this device.
     SharedFolders(u64),
     /// Open the details page's browser of saved Stream DVR clips on this PC.

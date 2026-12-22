@@ -868,6 +868,13 @@ Redacted logs, oldest line first; addresses, PC names, user folders, PINs and cr
                     self.launcher.message(title, body);
                 }
             }
+            // The value of `UIApplicationOpenSettingsURLString`: Nightjar's own page in Settings.
+            Command::OpenAppSettings => {
+                if let Err(e) = sdl::open_url("app-settings:") {
+                    eprintln!("nightjar: could not open the system's settings: {e}");
+                    self.launcher.toast(e);
+                }
+            }
             // No browser to open a guide in (an Apple TV): Nightjar's own Help says the same.
             Command::OpenGuide(_) if !nightjar_desktop_ui::device::HAS_BROWSER => {
                 let mut more = Vec::new();

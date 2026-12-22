@@ -73,10 +73,15 @@ const LINK_H: f32 = t::SIZE_TOUCH_MIN;
 struct SearchActions {
     add: Rect,
     again: Option<Rect>,
+    /// The system's settings page of this app, under the words that ask for a permission there.
+    settings: Option<Rect>,
 }
 
+/// The button to the page [`help::LOCAL_NETWORK_IOS`] describes.
+pub(super) const OPEN_APP_SETTINGS: &str = en("Open system settings");
+
 impl SearchActions {
-    fn new(ui: &Ui, primary: bool, retry: bool) -> Self {
+    fn new(ui: &Ui, primary: bool, retry: bool, permission: bool) -> Self {
         let room = ui.max_rect();
         let middle = room.center().x;
         let label = tr("Add PC");
@@ -102,11 +107,20 @@ impl SearchActions {
             };
             Rect::from_min_size(at, vec2(again_w, height))
         });
-        Self { add, again }
+        let settings = permission.then(|| {
+            let wide = capsule_width(ui, tr(OPEN_APP_SETTINGS)).min(room.width());
+            let top = again.unwrap_or(add).bottom() + ACTIONS_GAP;
+            Rect::from_min_size(pos2(middle - wide / 2.0, top), vec2(wide, height))
+        });
+        Self {
+            add,
+            again,
+            settings,
+        }
     }
 
     fn height(&self) -> f32 {
-        self.again.unwrap_or(self.add).bottom()
+        self.settings.or(self.again).unwrap_or(self.add).bottom()
     }
 }
 
@@ -348,6 +362,22 @@ impl Launcher {
                 commands.push(Command::SearchAgain);
             }
         }
+        if let Some(settings) = actions.settings {
+            let label = tr(OPEN_APP_SETTINGS);
+            let r = control_capsule(
+                ui,
+                settings.translate(shift),
+                Id::unique("first-run-app-settings"),
+                Icon::Gear,
+                label,
+                label,
+                true,
+            );
+            self.focus_item(&r, "first-run-app-settings", false);
+            if r.clicked() {
+                commands.push(Command::OpenAppSettings);
+            }
+        }
         let top = y + actions.height() + LINK_GAP;
         let page = ui.max_rect();
         let room = Rect::from_min_max(pos2(page.left(), top), pos2(page.right(), top + LINK_H));
@@ -446,6 +476,7 @@ impl Launcher {
             ui,
             true,
             !searching && self.identity_ready && self.identity_error.is_none(),
+            crate::device::HAS_APP_SETTINGS && words == tr(help::LOCAL_NETWORK_IOS),
         );
         let under = head_h + hint_h + WORDS_TO_ADD + actions.height() + LINK_GAP + LINK_H;
         let (center, radius) = pulse_place(content_room(&ctx), under);
@@ -538,7 +569,7 @@ impl Launcher {
         // The search goes on, under what it found.
         let (words, searching) = self.search_words(view, self.search_elapsed(&ctx, view));
         let retry = !searching && self.identity_ready && self.identity_error.is_none();
-        let actions = SearchActions::new(ui, false, retry);
+        let actions = SearchActions::new(ui, false, retry, false);
         let mut title = egui::text::LayoutJob::simple(
             tr("Connect to your PC").to_owned(),
             bold(text::LARGE_TITLE),
@@ -786,6 +817,30 @@ mod tests {
             true,
             SEARCH_SETTLED_AFTER * 2
         ));
+    }
+
+    /// The button to the system's settings joins the others without covering them, in a phone's
+    /// width as in a window's, and the page counts it when it places what stands above.
+    #[test]
+    fn the_settings_button_stands_under_the_other_actions() {
+        for width in [320.0, 390.0, 1024.0] {
+            let ctx = egui::Context::default();
+            crate::theme::apply(&ctx);
+            let input = egui::RawInput {
+                screen_rect: Some(window(width, 700.0)),
+                ..Default::default()
+            };
+            let _ = ctx.run_ui(input, |ui| {
+                let without = SearchActions::new(ui, true, true, false);
+                assert!(without.settings.is_none());
+                let with = SearchActions::new(ui, true, true, true);
+                let settings = with.settings.expect("the permission's button");
+                assert!(settings.top() >= without.height() + ACTIONS_GAP - 0.5);
+                assert!(ui.max_rect().x_range().contains(settings.left()));
+                assert!(ui.max_rect().x_range().contains(settings.right()));
+                assert_eq!(with.height(), settings.bottom());
+            });
+        }
     }
 
     #[test]

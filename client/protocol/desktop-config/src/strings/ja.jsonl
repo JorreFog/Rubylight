@@ -3029,3 +3029,4 @@
 ["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "まだ準備ができていません。Nightjar はこの PC 用に選んだアドレスだけを試しますが、それは自宅でしか使えません。「接続先アドレス」を「自動」にしてください。"]
 ["Everything is ready", "準備ができました"]
 ["Choose a game to play it. Nightjar has already picked the settings for this device and {}, so you don’t need to change anything.", "ゲームを選ぶとプレイできます。設定は Nightjar がこのデバイスと {} に合わせて選んであるので、何も変更する必要はありません。"]
+["Open system settings", "システム設定を開く"]

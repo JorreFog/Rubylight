@@ -3029,3 +3029,4 @@
 ["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "Ще не готово: Nightjar пробує лише адресу, вибрану для цього ПК, а вона працює тільки вдома. Установіть для параметра «Адреса підключення» значення «Автоматично»."]
 ["Everything is ready", "Усе готово"]
 ["Choose a game to play it. Nightjar has already picked the settings for this device and {}, so you don’t need to change anything.", "Виберіть гру, щоб почати. Nightjar уже підібрав налаштування для цього пристрою та {}, тож нічого змінювати не потрібно."]
+["Open system settings", "Відкрити налаштування системи"]

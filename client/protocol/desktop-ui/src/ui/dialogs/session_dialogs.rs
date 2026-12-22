@@ -520,6 +520,9 @@ impl Launcher {
                 });
             }
             Dialog::Message { title, body } => {
+                // No PC at a typed address: the words may ask for a permission in Settings.
+                let permission = crate::device::HAS_APP_SETTINGS
+                    && body.contains(tr(crate::ui::help::LOCAL_NETWORK_IOS));
                 modal(ctx, "message", |ui| {
                     dialog_width(ui, 440.0);
                     dialog_title(ui, title.as_str());
@@ -531,6 +534,13 @@ impl Launcher {
                             focused = true;
                         }
                         if r.clicked() {
+                            close = true;
+                        }
+                        if permission
+                            && quiet_button(ui, tr(crate::ui::first_run::OPEN_APP_SETTINGS))
+                                .clicked()
+                        {
+                            commands.push(Command::OpenAppSettings);
                             close = true;
                         }
                     });

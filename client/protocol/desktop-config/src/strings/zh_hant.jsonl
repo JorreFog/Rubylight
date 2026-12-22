@@ -3029,3 +3029,4 @@
 ["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "尚未就緒：Nightjar 只會嘗試你為這台電腦選擇的位址，而該位址只在家中有效。請將「連線位址」設為「自動」。"]
 ["Everything is ready", "一切就緒"]
 ["Choose a game to play it. Nightjar has already picked the settings for this device and {}, so you don’t need to change anything.", "選擇一個遊戲即可開始玩。Nightjar 已為此裝置和 {} 選好設定，你不需要變更任何內容。"]
+["Open system settings", "開啟系統設定"]

@@ -699,6 +699,13 @@ impl Launcher {
                 });
                 focus_ring(ui, rect, &response, radius::SMALL);
                 self.focus_item(&response, &format!("help-problem-{n}"), false);
+                if crate::device::HAS_APP_SETTINGS && *fix == LOCAL_NETWORK_IOS {
+                    let open = link_button(ui, first_run::OPEN_APP_SETTINGS);
+                    self.focus_item(&open, "help-app-settings", false);
+                    if open.clicked() {
+                        commands.push(Command::OpenAppSettings);
+                    }
+                }
                 ui.add_space(space::S);
                 separator(ui);
                 ui.add_space(space::S);

@@ -3029,3 +3029,4 @@
 ["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "尚未就绪：Nightjar 只会尝试你为这台电脑选择的地址，而该地址只在家中有效。请将“连接地址”设为“自动”。"]
 ["Everything is ready", "一切就绪"]
 ["Choose a game to play it. Nightjar has already picked the settings for this device and {}, so you don’t need to change anything.", "选择一个游戏即可开始玩。Nightjar 已为此设备和 {} 选好设置，你无需更改任何内容。"]
+["Open system settings", "打开系统设置"]

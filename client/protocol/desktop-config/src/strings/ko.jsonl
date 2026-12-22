@@ -3029,3 +3029,4 @@
 ["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "아직 준비되지 않았습니다. Nightjar는 이 PC에 대해 선택한 주소만 시도하는데, 그 주소는 집에서만 작동합니다. ‘연결 주소’를 ‘자동’으로 설정하세요."]
 ["Everything is ready", "모든 준비가 끝났습니다"]
 ["Choose a game to play it. Nightjar has already picked the settings for this device and {}, so you don’t need to change anything.", "게임을 선택하면 플레이할 수 있습니다. Nightjar가 이 기기와 {}에 맞는 설정을 이미 골랐으므로 아무것도 바꿀 필요가 없습니다."]
+["Open system settings", "시스템 설정 열기"]

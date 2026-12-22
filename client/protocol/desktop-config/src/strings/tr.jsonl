@@ -3029,3 +3029,4 @@
 ["Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.", "Henüz hazır değil: Nightjar yalnızca bu bilgisayar için seçtiğiniz adresi dener ve o adres yalnızca evde çalışır. “Bağlantı adresi” ayarını “Otomatik” yapın."]
 ["Everything is ready", "Her şey hazır"]
 ["Choose a game to play it. Nightjar has already picked the settings for this device and {}, so you don’t need to change anything.", "Oynamak için bir oyun seçin. Nightjar bu cihaz ve {} için ayarları zaten seçti, hiçbir şeyi değiştirmeniz gerekmez."]
+["Open system settings", "Sistem ayarlarını aç"]
