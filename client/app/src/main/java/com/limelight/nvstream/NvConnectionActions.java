@@ -34,6 +34,8 @@ import java.util.concurrent.atomic.AtomicReference;
 
 final class NvConnectionActions {
     private static final long STREAM_MOVE_WAIT_MS = 1500;
+    // How long a dropped stream waits to hear whether the PC ended the session.
+    static final long ENDED_SESSION_WAIT_MS = 1000;
 
     private NvConnectionActions() {
     }
@@ -71,13 +73,35 @@ final class NvConnectionActions {
         return details;
     }
 
-    static boolean hasEndedSession(NvConnection conn) {
+    /**
+     * Whether the PC says within {@code waitMs} that it ended the session. No answer by then reads as
+     * no: often the link that dropped the stream is still down, and the recovery must not wait for it.
+     * A late yes is not lost. The recovery only resumes, and asks the PC again before it does
+     * ({@link NvConnectionPreflight}), so a session that ended closes the stream there.
+     */
+    static boolean hasEndedSession(NvConnection conn, long waitMs) {
         NvHTTP connection;
         synchronized (conn) {
             if (conn.stopRequested || conn.http == null) return false;
             connection = conn.http;
         }
-        return hasEndedSession(conn, connection);
+        AtomicBoolean ended = new AtomicBoolean();
+        Thread ask = new Thread(() -> {
+            try {
+                ended.set(hasEndedSession(conn, connection));
+            } catch (RuntimeException e) {
+                LimeLog.warning("The PC's answer whether it ended the session could not be read: " + e);
+            }
+        }, "Ended session");
+        ask.setDaemon(true);
+        ask.start();
+        try {
+            ask.join(waitMs);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        if (ask.isAlive()) LimeLog.info("The PC did not say within " + waitMs + " ms whether it ended the session");
+        return ended.get();
     }
 
     static boolean hasEndedSession(NvConnection conn, NvHTTP connection) {

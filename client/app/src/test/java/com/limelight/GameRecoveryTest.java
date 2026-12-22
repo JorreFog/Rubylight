@@ -443,6 +443,40 @@ public class GameRecoveryTest {
         }
     }
 
+    /**
+     * The PC ended the session but its answer came too late for the drop: the player sees the first
+     * reconnect begin, then the stream closes as it does after an answer in time. It never comes back.
+     */
+    @Test
+    @Config(shadows = RecoveryBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
+    public void aSessionWhoseEndIsHeardLateClosesDuringTheReconnect() throws Exception {
+        Game dropped = establishedGame();
+        ReflectionHelpers.setField(dropped, "conn", new MuteConnection() {
+            @Override public boolean hasEndedSession() { return false; }
+        });
+        Game resumed = establishedGame();
+        try {
+            dropped.connectionTerminated(-1);
+            assertNotNull(dropped.pendingRecovery);
+            assertNotNull("the reconnect shows", dropped.spinner);
+            startStream(resumed, awaitRecoveryLaunch(dropped, 0));
+            assertTrue("it never launches a game", resumed.streamRecovery.isResumeOnlyStream());
+            ReflectionHelpers.setField(resumed, "conn", new MuteConnection());
+            resumed.connected = false;
+            resumed.connecting = true;
+            // What a resume reports once the PC says that the session is over.
+            resumed.connectionTerminated(MoonBridge.ML_ERROR_GRACEFUL_TERMINATION);
+            assertTrue(resumed.isFinishing());
+            assertNull(resumed.pendingRecovery);
+            assertNull("no error over it", resumed.streamMenu);
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(30, java.util.concurrent.TimeUnit.SECONDS);
+            assertNull(org.robolectric.Shadows.shadowOf(resumed).getNextStartedActivity());
+        } finally {
+            cleanupRecovery(dropped);
+            cleanupRecovery(resumed);
+        }
+    }
+
     @Test
     @Config(shadows = RecoveryBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
     public void unconfirmedDisconnectStillRetriesOrShowsTheOriginalErrorAndKeepsItsReason() {

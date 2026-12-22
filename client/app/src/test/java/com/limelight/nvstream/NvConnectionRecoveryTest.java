@@ -364,11 +364,45 @@ public class NvConnectionRecoveryTest {
         assertFalse(connection.hasEndedSession());
     }
 
+    /** The PC ended the session, but says so too late: the drop reads as a lost connection, and the resume finds out. */
+    @Test public void aLateAnswerThatTheSessionEndedStopsTheResumeInstead() throws Exception {
+        NvConnection dropped = connection(true);
+        assertEquals("a dropped stream waits a second at most", 1000, dropped.endedSessionWaitMs);
+        java.util.concurrent.CountDownLatch answer = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.CountDownLatch answered = new java.util.concurrent.CountDownLatch(1);
+        ReflectionHelpers.setField(dropped, "http", new NvHTTP(new ComputerDetails.AddressTuple("192.0.2.1", 47989),
+                47984, "device", null, crypto()) {
+            @Override public ComputerDetails probePairedComputer() throws IOException, XmlPullParserException {
+                try {
+                    answer.await();
+                } catch (InterruptedException e) {
+                    throw new IOException(e);
+                }
+                answered.countDown();
+                return getComputerDetails(FakeHost.probed);
+            }
+        });
+        dropped.endedSessionWaitMs = 20;
+        try {
+            assertFalse("no answer yet", dropped.hasEndedSession());
+        } finally {
+            answer.countDown();
+        }
+        assertTrue(answered.await(10, java.util.concurrent.TimeUnit.SECONDS));
+
+        // The recovery's own start asks again before it resumes: nothing runs, so nothing starts.
+        FakeHost.initial = FakeHost.probed;
+        assertGraceful(start(true));
+        assertTrue("neither resumed nor launched", FakeHost.requests.isEmpty());
+    }
+
     @Test public void apolloInputOnlyModeIsNotAnEndedSession() throws Exception {
         // Apollo reports game 0 and a free state while its input-only mode hides the game, but keeps its UUID.
         NvConnection connection = connection(true);
         ReflectionHelpers.setField(connection, "http", new NvHTTP(new ComputerDetails.AddressTuple("192.0.2.1", 47989),
                 47984, "device", null, crypto()));
+        // The verdict counts here, not how fast a loaded machine gives it.
+        connection.endedSessionWaitMs = 10_000;
         FakeHost.probed = serverInfo("SUNSHINE_SERVER_FREE", 0, "game-a", true, -1);
         assertFalse(connection.hasEndedSession());
         FakeHost.probed = serverInfo("SUNSHINE_SERVER_FREE", 0, "", true, -1);

@@ -748,7 +748,11 @@ public class NvConnection {
     }
 
     public int hostHttpsPort() { return context.httpsPort; }
-    public boolean hasEndedSession() { return NvConnectionActions.hasEndedSession(this); }
+    // How long hasEndedSession waits for the PC's answer (tests shorten it).
+    long endedSessionWaitMs = NvConnectionActions.ENDED_SESSION_WAIT_MS;
+
+    /** Blocks for up to a second: whether the PC confirms that it ended the session. */
+    public boolean hasEndedSession() { return NvConnectionActions.hasEndedSession(this, endedSessionWaitMs); }
     public String hostFailureReason() { return NvConnectionActions.hostFailureReason(this); }
     public int startFoundationAbr(int maxKbps) throws IOException { return NvConnectionActions.startFoundationAbr(this, maxKbps); }
     public void stopFoundationAbr() throws IOException { NvConnectionActions.stopFoundationAbr(this); }
