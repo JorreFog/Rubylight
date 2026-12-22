@@ -1,0 +1,108 @@
+name: Nightjar webOS
+
+# Compiles and packs Nightjar for LG TVs, for webOS 5 and later and for webOS 4.4, as the release does
+# (client/.github/actions/webos-package). The desktop job of nightjar-android.yml runs the TV app's
+# tests on Linux; only this job meets the TV's 32-bit ARM compiler, its glibc and the bundled libraries.
+on:
+  push:
+    # wip/** branches are a CI lane for work not yet on main (tools\dev.ps1 ci).
+    branches: [main, 'wip/**']
+    # The TV app, the crates it is made of and what packs it.
+    paths: &paths
+      - 'client/protocol/webos/**'
+      - 'client/protocol/client/**'
+      - 'client/protocol/core/**'
+      - 'client/protocol/desktop-config/**'
+      - 'client/protocol/desktop-ui/**'
+      - 'client/protocol/desktop/assets/**'
+      - 'client/protocol/native-api/**'
+      - 'client/protocol/policy/**'
+      - 'client/protocol/traverse/**'
+      - 'client/protocol/wire/**'
+      - 'client/protocol/vendor/rusty_enet/**'
+      - 'client/protocol/Cargo.toml'
+      - 'client/protocol/Cargo.lock'
+      - 'client/protocol/build-webos.sh'
+      - 'client/app/build.gradle'
+      - 'client/scripts/*webos*'
+      - 'client/.github/actions/webos-package/**'
+      - '.github/workflows/nightjar-webos.yml'
+  # Same paths as push, so a pull request is gated before it lands.
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+# A newer push to the same branch supersedes any in-flight run.
+concurrency:
+  group: nightjar-webos-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The compiled-dependency cache's name, fixed as in nightjar-android.yml. Change it to start over.
+  DEPENDENCY_CACHE: '570c4dcd10d2a9aaf2fc92cf4336d07b6d51baac2dd17abb9097d090a390ff5c'
+  # Pinned to the host's compiler (rust-toolchain.toml), as in the release.
+  RUSTUP_TOOLCHAIN: '1.98.1-x86_64-unknown-linux-gnu'
+  CARGO_INCREMENTAL: '0'
+  # Validation only, about half the release's build time. The release links with fat LTO and a single
+  # codegen unit.
+  CARGO_PROFILE_WEBOS_LTO: 'thin'
+  CARGO_PROFILE_WEBOS_CODEGEN_UNITS: '16'
+
+jobs:
+  packages:
+    name: Packages for webOS 5 and webOS 4.4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Test the packaging scripts
+        working-directory: client/scripts
+        run: python3 -m unittest test_package_webos test_check_webos_package test_gen_webos_repo
+      - name: Rust toolchain
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+      # Compiled dependencies of both packages, after the toolchain.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          workspaces: |
+            client/protocol -> target
+            client/protocol -> target-glibc-2.24
+          key: ${{ env.DEPENDENCY_CACHE }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # Both Zig versions, SDL and Opus as downloaded; the build checks each against its SHA-256.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: downloads
+        with:
+          path: |
+            ~/.cache/nightjar-webos
+            client/protocol/target*/webos-deps/*/*.tar.gz
+          key: webos-downloads-${{ hashFiles('client/.github/actions/webos-package/action.yml', 'client/protocol/build-webos.sh') }}
+      - name: webOS 5 and later
+        uses: ./client/.github/actions/webos-package
+        with:
+          glibc: '2.28'
+      # Also after a failure above: one run then shows what is wrong with either package.
+      - name: webOS 4.4
+        if: ${{ !cancelled() }}
+        uses: ./client/.github/actions/webos-package
+        with:
+          glibc: '2.24'
+      # Saved by main only, as rust-cache: a branch run must not use up the repository cache.
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: github.ref == 'refs/heads/main' && steps.downloads.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cache/nightjar-webos
+            client/protocol/target*/webos-deps/*/*.tar.gz
+          key: ${{ steps.downloads.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: nightjar-webos-log
+          path: ${{ runner.temp }}/webos-glibc-*.log
+          if-no-files-found: ignore
+          retention-days: 7

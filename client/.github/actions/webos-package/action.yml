@@ -1,0 +1,63 @@
+name: LG TV package
+description: >-
+  Compiles Nightjar for LG TVs (32-bit ARM, linked with zig), packs the .ipk and checks what is in it.
+  The release and Rubylight's CI both build with this. The caller installs Rust (RUSTUP_TOOLCHAIN).
+
+inputs:
+  glibc:
+    description: The glibc of the TVs. 2.28 is webOS 5 and later, 2.24 is webOS 4.4.
+    required: true
+  version:
+    description: The version the package must have. Left out, any version passes.
+    default: ''
+
+outputs:
+  package:
+    description: The .ipk, relative to Nightjar's folder
+    value: ${{ steps.build.outputs.package }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install Zig
+      id: zig
+      shell: bash
+      env:
+        GLIBC: ${{ inputs.glibc }}
+      run: |
+        case "$GLIBC" in
+          2.28) version=0.15.2 sha256=02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239 ;;
+          2.24) version=0.14.1 sha256=24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c ;;
+          *) echo "::error::no Zig version is chosen for glibc $GLIBC"; exit 1 ;;
+        esac
+        # A caller may cache this folder. The checksum is checked either way.
+        downloads="$HOME/.cache/nightjar-webos"
+        archive="$downloads/zig-x86_64-linux-$version.tar.xz"
+        mkdir -p "$downloads"
+        [ -f "$archive" ] || curl -sSLf --retry 10 --retry-delay 30 --retry-all-errors -o "$archive" \
+          "https://ziglang.org/download/$version/zig-x86_64-linux-$version.tar.xz"
+        echo "$sha256  $archive" | sha256sum -c -
+        mkdir -p "$RUNNER_TEMP/zig"
+        tar -xf "$archive" -C "$RUNNER_TEMP/zig"
+        echo "folder=$RUNNER_TEMP/zig/zig-x86_64-linux-$version" >> "$GITHUB_OUTPUT"
+    - name: Build and check the package
+      id: build
+      shell: bash
+      env:
+        NIGHTJAR_WEBOS_GLIBC: ${{ inputs.glibc }}
+        VERSION: ${{ inputs.version }}
+        ZIG: ${{ steps.zig.outputs.folder }}
+      run: |
+        # Nightjar's folder: the repository in nightjar, client/ in Rubylight.
+        cd "$GITHUB_ACTION_PATH/../../.."
+        export PATH="$ZIG:$PATH"
+        zig version
+        target=protocol/target
+        [ "$NIGHTJAR_WEBOS_GLIBC" = 2.28 ] || target="$target-glibc-$NIGHTJAR_WEBOS_GLIBC"
+        {
+          bash protocol/build-webos.sh
+          package=$(ls "$target"/webos/com.butterpollo.nightjar_*_arm.ipk)
+          ls -lh "$package"
+          python3 scripts/check_webos_package.py "$package" --max-glibc "$NIGHTJAR_WEBOS_GLIBC" ${VERSION:+--version "$VERSION"}
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+        } 2>&1 | tee "$RUNNER_TEMP/webos-glibc-$NIGHTJAR_WEBOS_GLIBC.log"

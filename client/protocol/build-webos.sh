@@ -93,7 +93,7 @@ fetch_sdl() {
         mkdir -p "$sdl_dir"
         if [ ! -f "$sdl_dir/$sdl_archive" ]; then
             echo "Downloading $sdl_archive from webosbrew/SDL-webOS ($sdl_release)"
-            curl -fsSL -o "$sdl_dir/$sdl_archive.part" \
+            curl -fsSL --retry 5 -o "$sdl_dir/$sdl_archive.part" \
                 "https://github.com/webosbrew/SDL-webOS/releases/download/$sdl_release/$sdl_archive"
             mv "$sdl_dir/$sdl_archive.part" "$sdl_dir/$sdl_archive"
         fi
@@ -116,7 +116,7 @@ fetch_opus() {
         mkdir -p "$opus_dir"
         if [ ! -f "$opus_dir/$opus_archive" ]; then
             echo "Downloading $opus_archive from downloads.xiph.org"
-            curl -fsSL -o "$opus_dir/$opus_archive.part" \
+            curl -fsSL --retry 5 -o "$opus_dir/$opus_archive.part" \
                 "https://downloads.xiph.org/releases/opus/$opus_archive"
             mv "$opus_dir/$opus_archive.part" "$opus_dir/$opus_archive"
         fi

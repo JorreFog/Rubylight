@@ -233,7 +233,7 @@ class MirrorTest(unittest.TestCase):
 
 
 class MirrorGatePathspecTests(unittest.TestCase):
-    def test_mirror_gate_matches_apple_workflow_push_paths(self):
+    def test_mirror_gate_matches_workflow_push_paths(self):
         import pathlib
         import shlex
         import yaml
@@ -249,7 +249,7 @@ class MirrorGatePathspecTests(unittest.TestCase):
             self.assertEqual(tokens[0], 'check', tokens)
             calls[tokens[1]] = tokens[2:]
 
-        for wf_name in ('nightjar-macos.yml', 'nightjar-ios.yml'):
+        for wf_name in ('nightjar-macos.yml', 'nightjar-ios.yml', 'nightjar-webos.yml'):
             wf = yaml.safe_load((root / '.github/workflows' / wf_name).read_text(encoding='utf-8'))
             on_cfg = wf.get('on') or wf.get(True)
             push_paths = on_cfg['push']['paths']

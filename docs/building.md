@@ -264,7 +264,7 @@ Pushes to `wip/**` branches run the host, Nightjar and tools workflows with
 main's path filters (docs-only pushes run nothing; only main saves the
 compiled-dependency caches). `tools\dev.ps1 ci wip/<topic>` pushes nothing: it
 watches the runs of the branch's head on origin and prints the result;
-`-Dispatch host,android,macos,tools|all` starts them on the branch when the last
+`-Dispatch host,android,macos,ios,webos,tools|all` starts them on the branch when the last
 push touched only docs, since GitHub filters each push by its own changes.
 
 `tools\remote-check.ps1 -Host laptop -Branch wip/<topic>` runs `tools\dev.ps1

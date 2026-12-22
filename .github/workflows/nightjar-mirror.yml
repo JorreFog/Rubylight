@@ -13,7 +13,7 @@ name: Nightjar mirror
 
 on:
   workflow_run:
-    workflows: [Nightjar Android, Nightjar macOS, Nightjar iOS]
+    workflows: [Nightjar Android, Nightjar macOS, Nightjar iOS, Nightjar webOS]
     types: [completed]
     branches: [main]
   push:
@@ -92,7 +92,13 @@ jobs:
              ! check nightjar-ios.yml client/protocol client/scripts client/app/build.gradle \
             client/app/src/main/assets/pyrowave_notices.txt client/app/src/main/assets/NOTICE-FSR1.txt \
             client/app/src/main/assets/NOTICE-SGSR1.txt client/app/src/main/assets/bench \
-            .github/workflows/nightjar-ios.yml; then
+            .github/workflows/nightjar-ios.yml || \
+             ! check nightjar-webos.yml client/protocol/webos client/protocol/client client/protocol/core \
+            client/protocol/desktop-config client/protocol/desktop-ui client/protocol/desktop/assets \
+            client/protocol/native-api client/protocol/policy client/protocol/traverse client/protocol/wire \
+            client/protocol/vendor/rusty_enet client/protocol/Cargo.toml client/protocol/Cargo.lock \
+            client/protocol/build-webos.sh client/app/build.gradle ':(glob)client/scripts/*webos*' \
+            client/.github/actions/webos-package .github/workflows/nightjar-webos.yml; then
             exit 0
           fi
       - if: steps.gate.outputs.skip != 'true'
