@@ -3016,3 +3016,8 @@
 ["Another device owns this session. End it on that device or on the PC, then try again.", "Этим сеансом владеет другое устройство. Завершите его на том устройстве или на ПК и повторите попытку."]
 ["The app is minimized. Restore it on the PC, or quit the session and start it again.", "Приложение свёрнуто. Разверните его на ПК или закройте сеанс и запустите его снова."]
 ["The TV isn’t playing the stream’s sound. Choose Reconnect to start the stream again. The game keeps running on the PC.", "Телевизор не воспроизводит звук трансляции. Выберите «Переподключиться», чтобы запустить трансляцию заново. Игра продолжает работать на ПК."]
+["Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.", "Для сканирования нужна камера. Разрешите её для Nightjar в разделе «Настройки» › «Конфиденциальность и безопасность» › «Камера» или введите адрес ПК."]
+["Scan QR code", "Сканировать QR-код"]
+["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "Это не действительный код сопряжения. Покажите новый QR-код на ПК и отсканируйте его снова."]
+["This QR code is not a pairing code from a PC.", "Этот QR-код не является кодом сопряжения ПК."]
+["The camera could not start. Type the PC’s address instead.", "Камера не смогла запуститься. Введите вместо этого адрес ПК."]

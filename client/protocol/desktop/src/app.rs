@@ -507,6 +507,26 @@ impl App {
         self.launcher.open_link(&link);
     }
 
+    /// Add PC's camera closed with something: a pairing code pairs at once, as Add PC's pasted link
+    /// does.
+    pub(crate) fn qr_scanned(&mut self, scan: crate::ios_bridge::QrScan) {
+        use crate::ios_bridge::QrScan;
+        let refused = match &scan {
+            QrScan::NotAllowed => Some(hosts::CAMERA_NOT_ALLOWED),
+            QrScan::NoCamera => Some(hosts::NO_CAMERA),
+            QrScan::Code(text) => hosts::scanned_code_refusal(text),
+        };
+        match (refused, scan) {
+            (Some(why), _) => self.launcher.no_code_scanned(tr(why)),
+            (None, QrScan::Code(text)) if self.launcher.locked() => self.links.put(text),
+            (None, QrScan::Code(text)) => {
+                self.launcher.dialog = Dialog::None;
+                self.add_entry(&text);
+            }
+            (None, _) => {}
+        }
+    }
+
     /// The next answer of this PC starts its pairing, while the player stays on this page.
     pub(crate) fn pair_when_answered(&mut self, id: u64) {
         self.added = Some((id, self.launcher.screen, Instant::now() + ADDED_WAIT));

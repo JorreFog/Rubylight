@@ -110,7 +110,8 @@ mod ffi {
         pub fn nj_ios_share_file(ui_window: *mut c_void, path: *const c_char) -> bool;
         pub fn nj_ios_install_pencil_interaction(ui_window: *mut c_void);
         pub fn nj_ios_take_pencil_taps() -> u32;
-        pub fn nj_ios_qr_scan_start(ui_window: *mut c_void) -> bool;
+        pub fn nj_ios_qr_scan_start(cancel: *const c_char) -> bool;
+        pub fn nj_ios_qr_scan_problem() -> i32;
         pub fn nj_ios_qr_scan_take(buf: *mut c_char, cap: usize) -> usize;
         pub fn nj_ios_bonjour_start() -> bool;
         pub fn nj_ios_bonjour_stop();
@@ -856,35 +857,59 @@ pub fn take_pencil_taps() -> u32 {
     }
 }
 
-/// Presents the native camera QR scanner for pairing/invite URIs (`rubylight://`).
-pub fn start_qr_scanner(ui_window: *mut c_void) -> bool {
+/// Opens the camera to scan a pairing or invite code, with `cancel` on the button that closes it.
+/// False where there is none (the simulator, Apple TV). Main thread only.
+pub fn start_qr_scanner(cancel: &str) -> bool {
     #[cfg(any(target_os = "ios", target_os = "tvos"))]
     {
-        // SAFETY: Main-thread modal camera presentation.
-        unsafe { ffi::nj_ios_qr_scan_start(ui_window) }
+        let Ok(cancel) = std::ffi::CString::new(cancel) else {
+            return false;
+        };
+        // SAFETY: a NUL-terminated string the call copies.
+        unsafe { ffi::nj_ios_qr_scan_start(cancel.as_ptr()) }
     }
     #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
     {
-        let _ = ui_window;
+        let _ = cancel;
         false
     }
 }
 
-/// Takes a completed QR scan payload, if one arrived.
-pub fn take_qr_scan_result() -> Option<String> {
+/// What the QR scanner closed with. Closed by the player it says nothing.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum QrScan {
+    /// The code's text, whatever it is.
+    Code(String),
+    /// The player does not let Nightjar use the camera.
+    NotAllowed,
+    /// The camera gave no picture.
+    NoCamera,
+}
+
+/// Takes what the QR scanner found, if it closed with something since the last call.
+pub fn take_qr_scan_result() -> Option<QrScan> {
     #[cfg(any(target_os = "ios", target_os = "tvos"))]
     {
-        let mut buf = [0u8; 2048];
+        // A QR code holds at most 2953 bytes.
+        let mut buf = [0u8; 3072];
         // SAFETY: `buf` is valid writable memory of length `buf.len()`.
         let len = unsafe { ffi::nj_ios_qr_scan_take(buf.as_mut_ptr().cast(), buf.len()) };
-        if len == 0 {
-            return None;
-        }
-        String::from_utf8(buf[..len].to_vec()).ok()
+        // SAFETY: Lock-free atomic exchange.
+        qr_scan(&buf[..len], unsafe { ffi::nj_ios_qr_scan_problem() })
     }
     #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
     {
         None
+    }
+}
+
+#[cfg(any(target_os = "ios", target_os = "tvos", test))]
+fn qr_scan(text: &[u8], problem: i32) -> Option<QrScan> {
+    match problem {
+        _ if !text.is_empty() => Some(QrScan::Code(String::from_utf8_lossy(text).into_owned())),
+        0 => None,
+        1 => Some(QrScan::NotAllowed),
+        _ => Some(QrScan::NoCamera),
     }
 }
 
@@ -1015,6 +1040,14 @@ mod tests {
         ] {
             assert!(!is_use(kind.0), "{:#x}", kind.0);
         }
+    }
+
+    #[test]
+    fn the_scanner_reports_a_code_a_refused_camera_and_nothing_when_closed() {
+        assert_eq!(qr_scan(b"", 0), None);
+        assert_eq!(qr_scan(b"hello", 0), Some(QrScan::Code("hello".into())));
+        assert_eq!(qr_scan(b"", 1), Some(QrScan::NotAllowed));
+        assert_eq!(qr_scan(b"", 2), Some(QrScan::NoCamera));
     }
 
     #[test]

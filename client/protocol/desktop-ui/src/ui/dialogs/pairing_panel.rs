@@ -56,12 +56,17 @@ pub(super) fn separate_paste(ui: &Ui) -> bool {
 }
 
 pub(super) fn paste_row(ui: &mut Ui) -> Response {
+    wide_row(ui, tr("Paste link"))
+}
+
+/// A quiet button as wide as the dialog, on a row of its own.
+pub(super) fn wide_row(ui: &mut Ui, words: &str) -> Response {
     ui.add_space(space::S);
     button_at_least(
         ui,
         None,
         None,
-        tr("Paste link"),
+        words,
         None,
         Tone::Quiet,
         BUTTON,

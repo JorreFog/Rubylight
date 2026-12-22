@@ -329,6 +329,14 @@ impl Launcher {
         }
     }
 
+    /// The camera read no code Add PC can use: says why there, or in a message once it was closed.
+    pub fn no_code_scanned(&mut self, why: &str) {
+        match &mut self.dialog {
+            Dialog::AddHost { error, .. } => *error = Some(why.to_owned()),
+            _ => self.message(tr("Could not pair"), why),
+        }
+    }
+
     /// Opens `dialog` once the open one is closed: for an answer that arrives by itself, which must
     /// not take away what the player is reading or answering.
     pub fn ask_after(&mut self, dialog: Dialog) {
@@ -446,11 +454,14 @@ impl Launcher {
 
     /// Whether a link from the system can be shown now, in front of nothing the user is doing.
     pub fn can_open_link(&self) -> bool {
-        matches!(self.dialog, Dialog::None)
-            && !self
-                .pin
-                .as_ref()
-                .is_some_and(crate::pin_ui::PinLock::app_locked)
+        matches!(self.dialog, Dialog::None) && !self.locked()
+    }
+
+    /// Whether the PIN screen stands in front of the whole app.
+    pub fn locked(&self) -> bool {
+        self.pin
+            .as_ref()
+            .is_some_and(crate::pin_ui::PinLock::app_locked)
     }
 
     /// Asks about a link from the system, or refuses it. The link is not shown back: it holds a

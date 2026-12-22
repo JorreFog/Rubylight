@@ -3016,3 +3016,8 @@
 ["Another device owns this session. End it on that device or on the PC, then try again.", "Bu oturum başka bir cihaza ait. Oturumu o cihazda veya bilgisayarda sonlandırıp tekrar deneyin."]
 ["The app is minimized. Restore it on the PC, or quit the session and start it again.", "Uygulama simge durumunda. Bilgisayarda geri yükleyin veya oturumdan çıkıp yeniden başlatın."]
 ["The TV isn’t playing the stream’s sound. Choose Reconnect to start the stream again. The game keeps running on the PC.", "TV yayının sesini çalmıyor. Yayını baştan başlatmak için Yeniden bağlan’ı seçin. Oyun PC’de çalışmaya devam eder."]
+["Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.", "Tarama için kamera gerekir. Ayarlar › Gizlilik ve Güvenlik › Kamera bölümünde Nightjar’a izin verin veya bilgisayarın adresini yazın."]
+["Scan QR code", "QR kodunu tara"]
+["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "Bu geçerli bir eşleştirme kodu değil. Bilgisayarda yeni bir QR kodu gösterin ve yeniden tarayın."]
+["This QR code is not a pairing code from a PC.", "Bu QR kodu bir bilgisayarın eşleştirme kodu değildir."]
+["The camera could not start. Type the PC’s address instead.", "Kamera başlatılamadı. Bunun yerine bilgisayarın adresini yazın."]

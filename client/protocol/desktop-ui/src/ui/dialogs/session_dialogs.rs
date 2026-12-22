@@ -437,7 +437,7 @@ impl Launcher {
                             ui,
                             text,
                             None,
-                            if separate_paste { 2 } else { 1 },
+                            1 + usize::from(separate_paste) + usize::from(self.ios),
                             focus_first,
                         );
                         if text.len() != before {
@@ -452,6 +452,10 @@ impl Launcher {
                         focused = true;
                     }
                     let submitted = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+                    if self.ios && pairing_panel::wide_row(ui, tr("Scan QR code")).clicked() {
+                        *error = None;
+                        commands.push(Command::ScanQr);
+                    }
                     if separate_paste && pairing_panel::paste_row(ui).clicked() {
                         self.typed_address = text.clone();
                         commands.push(Command::AddFromClipboard);

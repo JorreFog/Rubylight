@@ -1023,9 +1023,8 @@ impl App {
         self.follow_steam_overlay();
         state_changed |= self.repeat_navigation();
         let had_dialog = !matches!(self.launcher.dialog, Dialog::None);
-        #[cfg(any(target_os = "ios", target_os = "tvos"))]
         if let Some(scanned) = ios_bridge::take_qr_scan_result() {
-            self.links.put(scanned);
+            self.qr_scanned(scanned);
             state_changed = true;
         }
         self.open_waiting_link();

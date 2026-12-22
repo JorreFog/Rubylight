@@ -3016,3 +3016,8 @@
 ["Another device owns this session. End it on that device or on the PC, then try again.", "このセッションは別のデバイスが使用しています。そのデバイスか PC でセッションを終了してから、もう一度お試しください。"]
 ["The app is minimized. Restore it on the PC, or quit the session and start it again.", "アプリが最小化されています。PC でアプリを元に戻すか、セッションを終了して再起動してください。"]
 ["The TV isn’t playing the stream’s sound. Choose Reconnect to start the stream again. The game keeps running on the PC.", "テレビがストリームの音声を再生していません。「再接続」を選ぶとストリームを開始し直します。ゲームは PC で実行されたままです。"]
+["Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.", "スキャンにはカメラが必要です。「設定」›「プライバシーとセキュリティ」›「カメラ」で Nightjar を許可するか、PC のアドレスを入力してください。"]
+["Scan QR code", "QR コードをスキャン"]
+["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "これは有効なペアリングコードではありません。PC に新しい QR コードを表示し、もう一度スキャンしてください。"]
+["This QR code is not a pairing code from a PC.", "この QR コードは PC のペアリングコードではありません。"]
+["The camera could not start. Type the PC’s address instead.", "カメラを開始できませんでした。代わりに PC のアドレスを入力してください。"]

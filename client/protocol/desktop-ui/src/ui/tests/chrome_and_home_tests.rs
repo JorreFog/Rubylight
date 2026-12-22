@@ -854,7 +854,7 @@ fn add_pc_takes_a_pasted_pairing_link_or_one_from_the_clipboard() {
     let mut f = Frames::new(record("PC", false, false), Reach::Online);
     // A link that reads: Add PC keeps one that does not.
     let link = format!(
-        "rubylight://pair?v=1&host=192.168.4.2&port=47989&otp=4821&fp={}",
+        "rubylight://pair?v=1&host=192.168.1.2&port=47989&otp=4821&fp={}",
         "00".repeat(32)
     );
     f.l.dialog = Dialog::AddHost {
@@ -914,6 +914,62 @@ fn a_tv_offers_no_paste_link_it_could_not_read() {
         assert!(shows(&f, "Cancel"));
         assert_eq!(shows(&f, "Paste link"), !tv);
         f.press(Key::Escape);
+    }
+}
+
+/// The camera opens over Add PC, which keeps what was typed and says why a code was not taken.
+#[test]
+fn only_an_iphone_offers_to_scan_a_code_and_add_pc_stays_behind_the_camera() {
+    let mut f = Frames::new(record("PC", true, false), Reach::Online);
+    for ios in [false, true] {
+        f.l.ios = ios;
+        f.l.ask(Dialog::AddHost {
+            text: "192.168.4".into(),
+            error: None,
+        });
+        f.settle();
+        assert_eq!(shows(&f, "Scan QR code"), ios, "{:?}", f.drawn);
+        if ios {
+            let commands = click_in_dialog(&mut f, "Scan QR code");
+            assert!(commands.iter().any(|c| matches!(c, Command::ScanQr)));
+            f.l.no_code_scanned(crate::hosts::NOT_A_PAIRING_CODE);
+            f.settle();
+            assert!(shows(&f, crate::hosts::NOT_A_PAIRING_CODE));
+            assert!(
+                matches!(&f.l.dialog, Dialog::AddHost { text, .. } if text == "192.168.4"),
+                "what was typed stays"
+            );
+        }
+        f.press(Key::Escape);
+    }
+    f.l.dialog = Dialog::None;
+    f.l.no_code_scanned(crate::hosts::NO_CAMERA);
+    assert!(matches!(f.l.dialog, Dialog::Message { .. }));
+}
+
+#[test]
+fn a_scanned_code_is_taken_for_a_link_only() {
+    use crate::hosts::{CODE_INVALID, NOT_A_PAIRING_CODE, scanned_code_refusal};
+    let link = format!(
+        "rubylight://pair?v=1&host=192.168.1.2&port=47989&otp=4821&fp={}",
+        "00".repeat(32)
+    );
+    assert_eq!(scanned_code_refusal(&link), None);
+    assert_eq!(
+        scanned_code_refusal("rubylight://pair?v=1"),
+        Some(CODE_INVALID)
+    );
+    for other in [
+        "gaming-pc",
+        "192.168.1.2",
+        "WIFI:S:home;T:WPA;;",
+        "https://example.com/a",
+    ] {
+        assert_eq!(
+            scanned_code_refusal(other),
+            Some(NOT_A_PAIRING_CODE),
+            "{other}"
+        );
     }
 }
 

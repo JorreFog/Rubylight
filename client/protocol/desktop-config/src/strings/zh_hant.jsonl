@@ -3016,3 +3016,8 @@
 ["Another device owns this session. End it on that device or on the PC, then try again.", "這個工作階段由另一部裝置所有。請在該裝置或電腦上結束工作階段，然後再試一次。"]
 ["The app is minimized. Restore it on the PC, or quit the session and start it again.", "應用程式已最小化。請在電腦上將其還原，或結束工作階段後重新啟動。"]
 ["The TV isn’t playing the stream’s sound. Choose Reconnect to start the stream again. The game keeps running on the PC.", "電視沒有播放串流的聲音。請選擇「重新連線」以重新開始串流。遊戲會繼續在電腦上執行。"]
+["Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.", "掃描需要相機。請在「設定」›「隱私權與安全性」›「相機」中允許 Nightjar，或輸入電腦的位址。"]
+["Scan QR code", "掃描 QR 碼"]
+["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "這不是有效的配對碼。請在電腦上顯示一個新的 QR 碼，然後重新掃描。"]
+["This QR code is not a pairing code from a PC.", "此 QR 碼不是電腦的配對碼。"]
+["The camera could not start. Type the PC’s address instead.", "相機無法啟動。請改為輸入電腦的位址。"]

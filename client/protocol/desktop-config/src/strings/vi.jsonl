@@ -3016,3 +3016,8 @@
 ["Another device owns this session. End it on that device or on the PC, then try again.", "Một thiết bị khác đang sở hữu phiên này. Hãy kết thúc phiên trên thiết bị đó hoặc trên PC rồi thử lại."]
 ["The app is minimized. Restore it on the PC, or quit the session and start it again.", "Ứng dụng đang bị thu nhỏ. Hãy khôi phục ứng dụng trên PC, hoặc thoát phiên rồi bắt đầu lại."]
 ["The TV isn’t playing the stream’s sound. Choose Reconnect to start the stream again. The game keeps running on the PC.", "TV không phát âm thanh của luồng. Hãy chọn Kết nối lại để bắt đầu lại luồng. Trò chơi vẫn chạy trên PC."]
+["Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.", "Việc quét cần camera. Hãy cho phép Nightjar trong Cài đặt › Quyền riêng tư & Bảo mật › Camera, hoặc nhập địa chỉ của PC."]
+["Scan QR code", "Quét mã QR"]
+["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "Đây không phải mã ghép nối hợp lệ. Hiển thị mã QR mới trên PC và quét lại."]
+["This QR code is not a pairing code from a PC.", "Mã QR này không phải mã ghép nối từ PC."]
+["The camera could not start. Type the PC’s address instead.", "Camera không khởi động được. Hãy nhập địa chỉ của PC thay vào đó."]

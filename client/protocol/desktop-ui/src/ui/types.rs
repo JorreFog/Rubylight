@@ -265,6 +265,8 @@ pub enum Command {
     AddHost(String),
     /// Add PC from a pairing link on the clipboard.
     AddFromClipboard,
+    /// iPhone and iPad: add PC from a QR code the camera reads. Add PC stays open behind it.
+    ScanQr,
     Unpair(u64),
     Remove(u64),
     Refresh(u64),

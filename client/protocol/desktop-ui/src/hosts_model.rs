@@ -815,6 +815,13 @@ pub const PORT_INVALID: &str =
     en("Use a port from 1 to 65535, or remove the port to use the default.");
 pub const CLIPBOARD_NO_LINK: &str = en("Copy a pairing link from the PC, then paste it here.");
 pub const INVITE_INVALID: &str = en("This is not a Nightjar invite link");
+pub const CODE_INVALID: &str =
+    en("This is not a valid pairing code. Show a new QR code on the PC and scan it again.");
+pub const NOT_A_PAIRING_CODE: &str = en("This QR code is not a pairing code from a PC.");
+pub const NO_CAMERA: &str = en("The camera could not start. Type the PC’s address instead.");
+pub const CAMERA_NOT_ALLOWED: &str = en(
+    "Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.",
+);
 
 /// `failure` is what `error` says about the way to the PC. An invite whose PC was not reached is
 /// not spent, so these say what to do before opening it again.
@@ -897,6 +904,16 @@ pub fn parse_entry(text: &str) -> Result<Entry, &'static str> {
             config::AddressError::Host => ADDRESS_INVALID,
             config::AddressError::Port => PORT_INVALID,
         })
+}
+
+/// Why a scanned QR code is none Add PC can use, `None` for a pairing or invite link. Unlike typed
+/// text, the code of a poster or a Wi-Fi network is never taken for a PC's name.
+pub fn scanned_code_refusal(text: &str) -> Option<&'static str> {
+    match parse_entry(text) {
+        Ok(Entry::Link(_) | Entry::Invite(_)) => None,
+        Err(LINK_INVALID | INVITE_INVALID) => Some(CODE_INVALID),
+        _ => Some(NOT_A_PAIRING_CODE),
+    }
 }
 
 pub fn parse_link(text: &str) -> Result<Box<PairingUri>, &'static str> {

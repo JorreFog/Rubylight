@@ -1453,9 +1453,13 @@ uint32_t nj_ios_take_pencil_taps(void) {
 
 #if TARGET_OS_TV
 // Apple TV has no Scan QR action or camera permission in its bundle.
-bool nj_ios_qr_scan_start(void *ui_window) {
-    (void)ui_window;
+bool nj_ios_qr_scan_start(const char *cancel) {
+    (void)cancel;
     return false;
+}
+
+int32_t nj_ios_qr_scan_problem(void) {
+    return 0;
 }
 
 size_t nj_ios_qr_scan_take(char *buf, size_t cap) {
@@ -1466,15 +1470,19 @@ size_t nj_ios_qr_scan_take(char *buf, size_t cap) {
 #else
 static os_unfair_lock g_qr_lock = OS_UNFAIR_LOCK_INIT;
 static char *g_qr_result = NULL;
+// Why the scanner closed without a code: 1 no permission for the camera, 2 no picture from it.
+static _Atomic int32_t g_qr_problem = 0;
 
 @interface NJQrScannerVC : UIViewController <AVCaptureMetadataOutputObjectsDelegate>
 @property (nonatomic, strong) AVCaptureSession *session;
 @property (nonatomic, strong) AVCaptureVideoPreviewLayer *preview;
 @property (nonatomic, strong) dispatch_queue_t sessionQueue;
 @property (nonatomic, assign) BOOL dismissed;
+@property (nonatomic, copy) NSString *cancelTitle;
 #if !TARGET_OS_SIMULATOR
 - (void)startCaptureSession;
 #endif
+- (void)placePreview;
 - (void)stopCaptureSession;
 - (void)dismissScanner;
 - (void)onCancel;
@@ -1488,7 +1496,7 @@ static char *g_qr_result = NULL;
     self.sessionQueue = dispatch_queue_create("io.github.ramazankara.nightjar.qr", DISPATCH_QUEUE_SERIAL);
 
     UIButton *cancel = [UIButton buttonWithType:UIButtonTypeSystem];
-    [cancel setTitle:@"Cancel" forState:UIControlStateNormal];
+    [cancel setTitle:self.cancelTitle forState:UIControlStateNormal];
     cancel.titleLabel.font = [UIFont boldSystemFontOfSize:17.0];
     [cancel setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     cancel.backgroundColor = [UIColor colorWithWhite:0.1 alpha:0.75];
@@ -1519,12 +1527,14 @@ static char *g_qr_result = NULL;
                     [strongSelf startCaptureSession];
                 } else {
                     NSLog(@"Nightjar QR scanner: camera permission denied");
+                    atomic_store(&g_qr_problem, 1);
                     [strongSelf dismissScanner];
                 }
             });
         }];
     } else {
         NSLog(@"Nightjar QR scanner: camera permission restricted or denied (%ld)", (long)status);
+        atomic_store(&g_qr_problem, 1);
         __weak typeof(self) weakSelf = self;
         dispatch_async(dispatch_get_main_queue(), ^{
             [weakSelf dismissScanner];
@@ -1543,6 +1553,7 @@ static char *g_qr_result = NULL;
     AVCaptureDeviceInput *input = device ? [AVCaptureDeviceInput deviceInputWithDevice:device error:&err] : nil;
     if (!input) {
         NSLog(@"Nightjar QR scanner: camera unavailable: %@", err);
+        atomic_store(&g_qr_problem, 2);
         [self dismissScanner];
         return;
     }
@@ -1559,7 +1570,7 @@ static char *g_qr_result = NULL;
     self.session = sess;
     self.preview = [AVCaptureVideoPreviewLayer layerWithSession:sess];
     self.preview.videoGravity = AVLayerVideoGravityResizeAspectFill;
-    self.preview.frame = self.view.bounds;
+    [self placePreview];
     [self.view.layer insertSublayer:self.preview atIndex:0];
     dispatch_async(self.sessionQueue, ^{
         if (!sess.isRunning) {
@@ -1588,7 +1599,18 @@ static char *g_qr_result = NULL;
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
+    [self placePreview];
+}
+
+- (void)placePreview {
     self.preview.frame = self.view.bounds;
+    // The camera's picture stays upright only in portrait by itself. Both enumerations number the
+    // four orientations alike, by the side the home button is on.
+    UIInterfaceOrientation turned = self.view.window.windowScene.interfaceOrientation;
+    AVCaptureConnection *connection = self.preview.connection;
+    if (turned != UIInterfaceOrientationUnknown && connection.isVideoOrientationSupported) {
+        connection.videoOrientation = (AVCaptureVideoOrientation)turned;
+    }
 }
 
 - (void)dismissScanner {
@@ -1632,11 +1654,13 @@ didOutputMetadataObjects:(NSArray<__kindof AVMetadataObject *> *)metadataObjects
 
 @end
 
-bool nj_ios_qr_scan_start(void *ui_window) {
-    (void)ui_window;
+bool nj_ios_qr_scan_start(const char *cancel) {
 #if TARGET_OS_SIMULATOR
+    (void)cancel;
     return false;
 #else
+    NSString *title = cancel ? [NSString stringWithUTF8String:cancel] : nil;
+    atomic_store(&g_qr_problem, 0);
     dispatch_async(dispatch_get_main_queue(), ^{
         @autoreleasepool {
             // Re-query active UIWindow on main thread rather than capturing raw void* across async.
@@ -1649,12 +1673,17 @@ bool nj_ios_qr_scan_start(void *ui_window) {
                 return;
             }
             NJQrScannerVC *scanner = [NJQrScannerVC new];
+            scanner.cancelTitle = title ?: @"Cancel";
             scanner.modalPresentationStyle = UIModalPresentationFullScreen;
             [vc presentViewController:scanner animated:YES completion:nil];
         }
     });
     return true;
 #endif
+}
+
+int32_t nj_ios_qr_scan_problem(void) {
+    return atomic_exchange(&g_qr_problem, 0);
 }
 
 size_t nj_ios_qr_scan_take(char *buf, size_t cap) {

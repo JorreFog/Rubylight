@@ -3016,3 +3016,8 @@
 ["Another device owns this session. End it on that device or on the PC, then try again.", "Ta sesja należy do innego urządzenia. Zakończ ją na tamtym urządzeniu lub na komputerze, a potem spróbuj ponownie."]
 ["The app is minimized. Restore it on the PC, or quit the session and start it again.", "Aplikacja jest zminimalizowana. Przywróć ją na komputerze albo zamknij sesję i uruchom ją ponownie."]
 ["The TV isn’t playing the stream’s sound. Choose Reconnect to start the stream again. The game keeps running on the PC.", "Telewizor nie odtwarza dźwięku strumienia. Wybierz Połącz ponownie, aby uruchomić strumień od nowa. Gra dalej działa na komputerze."]
+["Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.", "Skanowanie wymaga aparatu. Zezwól na niego Nightjar w Ustawienia › Prywatność i bezpieczeństwo › Aparat lub wpisz adres komputera."]
+["Scan QR code", "Zeskanuj kod QR"]
+["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "To nie jest prawidłowy kod parowania. Pokaż nowy kod QR na komputerze i zeskanuj go ponownie."]
+["This QR code is not a pairing code from a PC.", "Ten kod QR nie jest kodem parowania komputera."]
+["The camera could not start. Type the PC’s address instead.", "Aparat nie mógł się uruchomić. Wpisz zamiast tego adres komputera."]

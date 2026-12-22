@@ -3016,3 +3016,8 @@
 ["Another device owns this session. End it on that device or on the PC, then try again.", "다른 기기가 이 세션을 사용 중입니다. 해당 기기나 PC에서 세션을 종료한 후 다시 시도하세요."]
 ["The app is minimized. Restore it on the PC, or quit the session and start it again.", "앱이 최소화되어 있습니다. PC에서 앱을 복원하거나, 세션을 종료하고 다시 시작하세요."]
 ["The TV isn’t playing the stream’s sound. Choose Reconnect to start the stream again. The game keeps running on the PC.", "TV에서 스트림 소리가 재생되지 않고 있습니다. 다시 연결을 선택하면 스트림을 새로 시작합니다. 게임은 PC에서 계속 실행됩니다."]
+["Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.", "스캔하려면 카메라가 필요합니다. 설정 › 개인정보 보호 및 보안 › 카메라에서 Nightjar를 허용하거나 PC 주소를 입력하세요."]
+["Scan QR code", "QR 코드 스캔"]
+["This is not a valid pairing code. Show a new QR code on the PC and scan it again.", "올바른 페어링 코드가 아닙니다. PC에 새 QR 코드를 표시하고 다시 스캔하세요."]
+["This QR code is not a pairing code from a PC.", "이 QR 코드는 PC의 페어링 코드가 아닙니다."]
+["The camera could not start. Type the PC’s address instead.", "카메라를 시작할 수 없었습니다. 대신 PC 주소를 입력하세요."]

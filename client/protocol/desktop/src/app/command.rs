@@ -881,6 +881,11 @@ Redacted logs, oldest line first; addresses, PC names, user folders, PINs and cr
                     .launcher
                     .no_link_pasted(tr("No pairing link to paste"), tr(hosts::CLIPBOARD_NO_LINK)),
             },
+            Command::ScanQr => {
+                if !crate::ios_bridge::start_qr_scanner(tr("Cancel")) {
+                    self.launcher.no_code_scanned(tr(hosts::NO_CAMERA));
+                }
+            }
             Command::Unpair(host) => {
                 // The library and the certificate go when the PC has answered (see the event).
                 if let Err(e) = self.hosts.unpair(host) {
