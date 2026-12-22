@@ -125,12 +125,8 @@ impl SessionThread<'_> {
         // and the VRR virtual display runs at 1000 Hz: uncapped, a game
         // or desktop faster than the stream starved every frame of
         // bits (a blurry picture, fringed text) and flooded the link.
-        // Predictive waits apply to a source whose frames are at least
-        // 2 ms apart (a 120 or 240 Hz game on the 1000 Hz display
-        // is claimed as it arrives, not a quarter period late); a
-        // source at the display's own 1000 Hz is claimed on arrival.
-        // A stable surplus of WGC compositions can also be aligned
-        // with the game's updates.
+        // Of a faster game, the frames closest to even steps at the
+        // stream rate go out, each as it arrives.
         let vrr = s.config.vrr_low_latency;
         let pacing = butterpollo_media_policy::stream_policy::Pacing::from_config(&c);
         let arrival_pacing =

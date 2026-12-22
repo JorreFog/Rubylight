@@ -224,6 +224,15 @@ fn on_the_clock(start: Instant, period: Duration, interval: Duration) -> Pacer {
     pacer.observe_sustained_rate(Some(interval));
     pacer
 }
+/// The slot after the first claims on the clock, of a picture that came at
+/// `arrived`: this much later than a period, until the slots have settled.
+fn slot_after(arrived: Instant, period: Duration) -> Instant {
+    arrived + period + Duration::from_micros(700)
+}
+/// How long a slot stays open for a picture that should have come before it.
+fn open(period: Duration) -> Duration {
+    period.mul_f64(0.3)
+}
 #[test]
 fn only_a_claim_moves_the_clock() {
     let start = Instant::now();
@@ -236,13 +245,14 @@ fn only_a_claim_moves_the_clock() {
     let retry = ms(0.5);
     assert_eq!(pacer.decide(retry, start, Some(interval)), Pace::Claim);
     pacer.claimed_at(retry, start);
-    for at in [1., 5., 8.] {
+    let slot = slot_after(start, period);
+    // After the first picture another one is due before the slot.
+    for (at, until) in [(1., slot + open(period)), (5., slot), (8., slot)] {
         assert_eq!(
             pacer.decide(ms(at), ms(at), Some(interval)),
-            Pace::WaitUntil(start + period)
+            Pace::WaitUntil(until)
         );
     }
-    let slot = start + period;
     assert_eq!(pacer.decide(slot, slot, Some(interval)), Pace::Claim);
 }
 #[test]
@@ -253,15 +263,15 @@ fn a_claim_after_a_missed_slot_keeps_its_distance_to_the_next() {
     assert_eq!(pacer.decide(start, start, Some(interval)), Pace::Claim);
     pacer.claimed_at(start, start);
     // The source paused: its next picture comes 5 ms after the slot. The clock
-    // starts over from it, with the margin a slot counts on.
+    // starts over from it.
     let late = start + period + Duration::from_millis(5);
     assert_eq!(pacer.decide(late, late, Some(interval)), Pace::Claim);
     pacer.claimed_at(late, late);
-    let margin = Duration::from_micros(200);
+    let next_slot = |claim: Instant| slot_after(claim, period) + open(period);
     let next = late + Duration::from_micros(500);
     assert_eq!(
         pacer.decide(next, next, Some(interval)),
-        Pace::WaitUntil(late + period + margin)
+        Pace::WaitUntil(next_slot(late))
     );
     // So it does from the picture that ends a longer pause.
     let resumed = late + period * 3;
@@ -270,7 +280,7 @@ fn a_claim_after_a_missed_slot_keeps_its_distance_to_the_next() {
     let next = resumed + Duration::from_micros(500);
     assert_eq!(
         pacer.decide(next, next, Some(interval)),
-        Pace::WaitUntil(resumed + period + margin)
+        Pace::WaitUntil(next_slot(resumed))
     );
 }
 #[test]
@@ -279,9 +289,9 @@ fn a_keyframe_well_before_the_slot_leaves_it_in_place() {
     let (period, interval) = (Duration::from_micros(8_333), Duration::from_micros(4_167));
     for (at, next) in [
         // Moved on, the slot would come 14.7 ms after the keyframe.
-        (Duration::from_millis(2), start + period),
+        (Duration::from_millis(2), slot_after(start, period)),
         // Close to the slot, the keyframe takes it.
-        (Duration::from_millis(7), start + period * 2),
+        (Duration::from_millis(7), slot_after(start, period) + period),
     ] {
         let mut pacer = on_the_clock(start, period, interval);
         assert_eq!(pacer.decide(start, start, Some(interval)), Pace::Claim);
@@ -292,7 +302,7 @@ fn a_keyframe_well_before_the_slot_leaves_it_in_place() {
         let soon = keyframe + Duration::from_micros(500);
         assert_eq!(
             pacer.decide(soon, soon, Some(interval)),
-            Pace::WaitUntil(next),
+            Pace::WaitUntil(next + open(period)),
             "keyframe after {at:?}"
         );
     }
@@ -336,7 +346,7 @@ fn the_clock_runs_only_while_the_source_keeps_presenting_faster_than_the_stream(
     let mut vrr = pacer(|pacer| pacer.with_fixed_refresh(false).with_spacing(0.5));
     assert_eq!(next(&mut vrr, 0.5), start + period.mul_f64(0.75));
     assert_eq!(next(&mut vrr, 1.), on_arrival);
-    // Phase Lock has its own beat; released, the clock starts from the latest claim.
+    // Phase Lock has its own beat; released, the clock starts over.
     let mut locked = pacer(|pacer| pacer);
     assert_eq!(next(&mut locked, 0.5), start + period);
     locked.set_phase_locked(start, true);
@@ -345,7 +355,7 @@ fn the_clock_runs_only_while_the_source_keeps_presenting_faster_than_the_stream(
     assert_eq!(next(&mut locked, 0.5), start + period);
 }
 #[test]
-fn a_new_stream_rate_or_capture_restarts_the_clock_from_the_latest_claim() {
+fn a_new_stream_rate_or_capture_restarts_the_clock_from_the_next_picture() {
     let start = Instant::now();
     let (period, interval) = (Duration::from_micros(8_333), Duration::from_micros(4_167));
     let claimed = start + Duration::from_millis(1);
@@ -357,13 +367,22 @@ fn a_new_stream_rate_or_capture_restarts_the_clock_from_the_latest_claim() {
     };
     let now = start + Duration::from_millis(3);
     let next = |pacer: &mut Pacer| pacer.decide(now, now, Some(interval));
-    assert_eq!(next(&mut running()), Pace::WaitUntil(start + period));
+    assert_eq!(
+        next(&mut running()),
+        Pace::WaitUntil(slot_after(start, period) + open(period))
+    );
     let mut slower = running();
     slower.set_period(now, period * 2);
-    assert_eq!(next(&mut slower), Pace::WaitUntil(claimed + period * 2));
+    assert_eq!(
+        next(&mut slower),
+        Pace::WaitUntil(now + period * 2 + open(period * 2))
+    );
     let mut reopened = running();
     reopened.reset_source_phase();
-    assert_eq!(next(&mut reopened), Pace::WaitUntil(claimed + period));
+    assert_eq!(
+        next(&mut reopened),
+        Pace::WaitUntil(now + period + open(period))
+    );
 }
 #[test]
 fn an_unaligned_faster_source_stays_fresh_and_within_the_stream_rate() {

@@ -418,6 +418,52 @@ fn the_slots_start_over_from_the_picture_that_ends_a_hitch() {
 }
 
 #[test]
+fn a_faster_game_in_step_with_its_display_goes_out_as_fresh_as_it_comes() {
+    // At 60 fps, with a 40 ms hitch every four seconds. Slots right at the
+    // pictures' edge, or that kept changing between two places as good, sent
+    // pictures up to 8 ms old. So did each frame that missed a refresh.
+    for (game, display, late) in [(120., 240., 25), (120., 120., 0), (90., 120., 0)] {
+        for offset in 0..8 {
+            let refresh = 1000. / display;
+            let frames = (game * 20.) as usize;
+            let mut shown = 0;
+            let ready: Vec<f64> = (0..frames)
+                .map(|i| {
+                    let hitches = (i / (game as usize * 4)) as f64;
+                    let drawn = (i as f64 + f64::from(offset) / 8.) * 1000. / game + 40. * hitches;
+                    let missed = usize::from(late > 0 && i % late == 0);
+                    shown = ((drawn / refresh + 0.01) as usize + 1 + missed).max(shown + 1);
+                    shown as f64 * refresh + 0.6 * noise(i, 5)
+                })
+                .collect();
+            let end = *ready.last().unwrap();
+            let encodes = session(&stream(60), Pacing::Arrival, "", &ready, end);
+            let steady = sent_from(&encodes, 2_000.);
+            let old = steady.iter().filter(|(at, i)| at - ready[*i] > 2.).count();
+            assert!(
+                old <= 20,
+                "{game} fps on {display} Hz, offset {offset}: {old} of {}",
+                steady.len()
+            );
+        }
+    }
+}
+
+#[test]
+fn an_uneven_game_does_not_pull_the_slots_forward() {
+    // At 300 fps some frames come two intervals after the one before without a
+    // hitch. Slots that started over at each of them sent 61.4 frames a second.
+    let ready: Vec<f64> = (0..6_000)
+        .map(|i| f64::from(i) * 1000. / 300. + 4. * noise(i as usize, 5))
+        .collect();
+    for fps in [60, 120] {
+        let encodes = session(&stream(fps), Pacing::Arrival, "", &ready, 19_900.);
+        let sent = sent_from(&encodes, 9_900.).len() as f64 / 10.;
+        assert!(sent <= f64::from(fps) * 1.005, "{sent} at {fps}");
+    }
+}
+
+#[test]
 fn the_last_picture_of_a_faster_game_goes_out_when_no_other_follows() {
     for stream in [stream(60), vrr(60)] {
         for count in 300..320 {
@@ -467,7 +513,8 @@ fn the_slots_of_a_faster_game_settle_right_after_a_refresh_of_its_display() {
                 .map(|(at, _)| at % refresh)
                 .collect();
             after.sort_by(f64::total_cmp);
-            let late = percentile(&after, 0.95);
+            // A move to a better refresh, once in the three seconds, takes 0.4 s.
+            let late = percentile(&after, 0.8);
             assert!(
                 late < 1.5,
                 "{game} fps on {display} Hz at {fps}, offset {offset}: {late:.2} ms"
