@@ -89,6 +89,14 @@ button.copy:has(+ [role='status']:not(:empty)) {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }
+  /* A search field, and the bars that float over the page they act on. */
+  div.search-field > input,
+  .save-bar,
+  .selectbar,
+  .import-bar,
+  footer.bar {
+    border: 1px solid CanvasText;
+  }
   .surface .surface,
   .disclosure.card .surface,
   .folds .disclosure.card {

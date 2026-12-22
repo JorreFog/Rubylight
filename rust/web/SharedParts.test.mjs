@@ -133,6 +133,19 @@ test('a search field is named, and Escape empties it before anything else hears 
   );
 });
 
+test('a search field and the floating bars keep an edge in forced colours, which drop their fill and shadow', () => {
+  const forced = source('styles/console.css').split('@media (forced-colors: active) {')[1];
+  const [, selectors] = forced.match(/([^{}]*)\{\s*border: 1px solid CanvasText;\s*\}/);
+  const lined = selectors.replace(/\/\*[\s\S]*?\*\//g, '').split(',').map((selector) => selector.trim());
+  assert.deepEqual(lined, ['div.search-field > input', '.save-bar', '.selectbar', '.import-bar', 'footer.bar']);
+  // The names the rule relies on.
+  assert.match(html(SearchField, { label: 'Search the log' }), /<div class="search-field[^"]*">(?:(?!<div)[\s\S])*<input/);
+  assert.match(source('components/settings/SaveBar.svelte'), /<div class="save-bar"/);
+  assert.match(source('components/library/LibraryGrid.svelte'), /<div class="selectbar"/);
+  assert.match(source('pages/LibraryImport.svelte'), /<div class="import-bar"/);
+  assert.match(source('components/library/AppEditor.svelte'), /<footer class="bar"/);
+});
+
 test('a named hue colours a cover in place of the title’s own', () => {
   const draw = (hue) => covers.generateCoverSvg({ name: 'Portal 2', style: 'geometric', hue });
   assert.notEqual(draw('ruby'), draw('ocean'));
