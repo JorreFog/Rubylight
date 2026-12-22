@@ -3031,3 +3031,4 @@
 ["The picture stands still", "Изображение застыло"]
 ["No new picture for {} s", "Нет нового изображения уже {} с"]
 ["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "На это устройство не поступает новое изображение. Если через полминуты оно не сдвинется, переподключитесь. Если это случается часто, подключите ПК кабелем и проверьте, не перегружен ли он."]
+["Turn on controllers for this stream", "Включить контроллеры для этой трансляции"]

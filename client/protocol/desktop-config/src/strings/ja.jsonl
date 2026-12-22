@@ -3031,3 +3031,4 @@
 ["The picture stands still", "映像が止まっています"]
 ["No new picture for {} s", "{} 秒間、新しい映像がありません"]
 ["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "このデバイスに新しい映像が届いていません。30 秒たっても動かない場合は、再接続してください。よく起きる場合は、PC を有線で接続し、負荷が高すぎないか確認してください。"]
+["Turn on controllers for this stream", "このストリームでコントローラーを有効にする"]

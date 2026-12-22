@@ -3031,3 +3031,4 @@
 ["The picture stands still", "画面静止不动"]
 ["No new picture for {} s", "已有 {} 秒没有新画面"]
 ["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "没有新画面到达此设备。如果半分钟后仍不动，请重新连接。如果经常发生，请用网线连接电脑，并检查它是否负载过高。"]
+["Turn on controllers for this stream", "为此串流开启手柄"]

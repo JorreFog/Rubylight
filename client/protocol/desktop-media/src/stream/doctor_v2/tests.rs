@@ -492,3 +492,34 @@ fn no_sound_names_the_reason_that_lies_on_this_device() {
         );
     });
 }
+
+/// Controllers turned off can join the running stream; a monitor that only looks takes none.
+#[test]
+fn controllers_that_are_off_can_be_offered_where_the_stream_takes_them() {
+    use crate::app_types::ControllersFrom;
+    let off = config::Settings {
+        controllers: false,
+        ..Default::default()
+    };
+    let offered = |settings: &config::Settings, from: ControllersFrom, role, connected| {
+        controllers_off(settings, &from, role, connected).is_some()
+    };
+    for role in [AppRole::Stream, AppRole::InputOnly] {
+        assert!(offered(&off, ControllersFrom::Pc, role, 1));
+    }
+    assert!(!offered(
+        &off,
+        ControllersFrom::Settings,
+        AppRole::RemoteMonitor,
+        1
+    ));
+    assert!(!offered(&off, ControllersFrom::Pc, AppRole::Stream, 0));
+    assert!(!offered(
+        &off,
+        ControllersFrom::StreamKind,
+        AppRole::Stream,
+        1
+    ));
+    let on = config::Settings::default();
+    assert!(!offered(&on, ControllersFrom::Pc, AppRole::Stream, 1));
+}

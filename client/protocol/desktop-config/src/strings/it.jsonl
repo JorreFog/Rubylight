@@ -3031,3 +3031,4 @@
 ["The picture stands still", "L’immagine è ferma"]
 ["No new picture for {} s", "Nessuna nuova immagine da {} s"]
 ["No new picture reaches this device. If it doesn’t move again within half a minute, reconnect. If this happens often, connect the PC by cable and check that it isn’t overloaded.", "A questo dispositivo non arriva nessuna nuova immagine. Se entro mezzo minuto non si muove di nuovo, riconnettiti. Se succede spesso, collega il PC via cavo e controlla che non sia sovraccarico."]
+["Turn on controllers for this stream", "Attiva i controller per questo stream"]

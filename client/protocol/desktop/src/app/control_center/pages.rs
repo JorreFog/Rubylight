@@ -291,6 +291,13 @@ impl Host<'_> {
             cards::notice_row(ui, &text);
             ui.add_space(cards::GAP);
         }
+        if self.s.controllers_off_here(self.pads).is_some() {
+            let words = tr("Turn on controllers for this stream");
+            if menu_style::action(ui, Icon::Controller, words, None).clicked() {
+                self.s.turn_on_controllers(self.pads);
+            }
+            ui.add_space(cards::GAP);
+        }
         let problems = self.s.pc_problems(self.pads);
         // A still picture draws no frames of its own: the page asks for the next look.
         ui.ctx()

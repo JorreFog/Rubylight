@@ -86,6 +86,19 @@ pub(crate) fn sound_problem(no_output: bool, muted: bool, volume: f32) -> Option
     }
 }
 
+/// The notice that Controllers is Off here while `connected` controllers wait, where the stream
+/// could take them: a view-only monitor sends none whatever the setting.
+pub(crate) fn controllers_off(
+    settings: &config::Settings,
+    from: &crate::app_types::ControllersFrom,
+    role: AppRole,
+    connected: usize,
+) -> Option<String> {
+    (role != AppRole::RemoteMonitor)
+        .then(|| crate::app_types::controllers_notice(settings, from, connected))
+        .flatten()
+}
+
 /// The text of an error the PC answered: its own plain words when it gave them.
 fn plain(error: &HttpError) -> String {
     match error {
@@ -149,11 +162,7 @@ impl Streaming {
             .local_audio_available()
             .then(|| sound_problem(no_output, self.stream_muted(), self.stream_volume()))
             .flatten();
-        let off = crate::app_types::controllers_notice(
-            &self.settings,
-            &self.plan.controllers_from,
-            pads.connected_count(),
-        );
+        let off = self.controllers_off_here(pads);
         let refused = self
             .sends_controllers()
             .then(|| pads.refused_text())
@@ -162,6 +171,36 @@ impl Streaming {
             .into_iter()
             .flatten()
             .collect()
+    }
+
+    /// Why the controllers connected here do nothing, while [`Self::turn_on_controllers`] helps.
+    pub fn controllers_off_here(&self, pads: &Gamepads) -> Option<String> {
+        controllers_off(
+            &self.settings,
+            &self.plan.controllers_from,
+            self.facts.role,
+            pads.connected_count(),
+        )
+    }
+
+    /// Sends the controllers connected here from now on, though Controllers is Off: the PC takes
+    /// one that arrives during a stream. It lasts for this stream and its reconnects; the setting
+    /// stays. Vibration through a controller's own speaker or haptics is agreed at a stream's
+    /// start, so it joins with the next one.
+    pub fn turn_on_controllers(&mut self, pads: &mut Gamepads) {
+        if self.settings.controllers || self.facts.role == AppRole::RemoteMonitor {
+            return;
+        }
+        eprintln!("nightjar: controllers turned on for this stream");
+        self.settings.controllers = true;
+        self.plan.settings.controllers = true;
+        // As at a stream's start.
+        pads.configure(&self.settings);
+        pads.prepare_audio(self.controller_audio_available());
+        pads.set_limit(self.facts.controller_limit);
+        pads.prepare_sc26_announce();
+        self.session.input(|q| pads.announce_all(q));
+        self.needs_redraw = true;
     }
 
     /// What the PC says is wrong with this stream right now, of the parts this device uses. Call
