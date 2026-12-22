@@ -294,7 +294,16 @@ fn quick_sync_encoder_names_are_kept_and_never_become_auto_or_software() {
 
 #[test]
 fn every_encoder_the_host_no_longer_has_selects_automatically() {
-    for name in ["software", "mediafoundation", "something_else"] {
+    // A Linux host still encodes on the CPU when it is told to.
+    let software = if cfg!(target_os = "linux") {
+        "software"
+    } else {
+        "auto"
+    };
+    let (config, retired) = Config::parse_retiring("encoder = software\n").unwrap();
+    assert_eq!(config.get("encoder", ""), software);
+    assert_eq!(retired.is_empty(), cfg!(target_os = "linux"));
+    for name in ["mediafoundation", "something_else"] {
         let (config, retired) = Config::parse_retiring(&format!("encoder = {name}\n")).unwrap();
         assert_eq!(config.get("encoder", ""), "auto", "{name}");
         assert_eq!(retired.len(), 1, "{name}");
@@ -325,6 +334,8 @@ fn every_encoder_the_host_no_longer_has_selects_automatically() {
     // A save sending a removed encoder stores automatic selection.
     let mut config = Config::default();
     change(&mut config, "encoder", "software").unwrap();
+    assert_eq!(config.get("encoder", ""), software);
+    change(&mut config, "encoder", "mediafoundation").unwrap();
     assert_eq!(config.get("encoder", ""), "auto");
     change(&mut config, "encoder", "nvenc").unwrap();
     assert_eq!(config.get("encoder", ""), "nvenc");
@@ -335,7 +346,7 @@ fn every_encoder_the_host_no_longer_has_selects_automatically() {
     assert_eq!(
         app,
         serde_json::json!({"name": "Game", "frame-generation-mode": "none",
-                "config-overrides": {"encoder": "auto"}})
+                "config-overrides": {"encoder": software}})
     );
     assert!(!migrate_app(app.as_object_mut().unwrap()));
 }

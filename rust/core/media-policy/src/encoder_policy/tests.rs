@@ -577,9 +577,16 @@ fn imported_amd_nvidia_and_intel_encoder_names_select_their_encoder_and_others_a
     for name in ["", "auto", "qsv"] {
         assert_eq!(canonical_name(name), name);
     }
-    for unusable in ["mediafoundation", "unknown", "pyrowave", "software"] {
+    for unusable in ["mediafoundation", "unknown", "pyrowave"] {
         assert_eq!(canonical_name(unusable), "auto");
     }
+    // Linux encodes on the CPU where that is chosen, never by itself.
+    let software = if cfg!(target_os = "linux") {
+        "software"
+    } else {
+        "auto"
+    };
+    assert_eq!(canonical_name("software"), software);
 }
 #[test]
 fn legacy_codec_specific_settings_and_auto_are_preserved() {

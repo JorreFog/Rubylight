@@ -9,19 +9,53 @@ use std::{
 /// installed service's profile and what every profile on this PC shares.
 /// Falls back to `C:\ProgramData` when the variable is unset, as it is for
 /// some service accounts.
+///
+/// On Linux `$XDG_DATA_HOME/rubylight`: the host runs per user there.
+#[cfg(target_os = "linux")]
+pub fn data_root() -> PathBuf {
+    xdg("XDG_DATA_HOME", ".local/share").unwrap_or_else(|| PathBuf::from("/var/lib/rubylight"))
+}
+#[cfg(target_os = "linux")]
+fn xdg(variable: &str, default: &str) -> Option<PathBuf> {
+    let absolute = |name| {
+        std::env::var_os(name)
+            .map(PathBuf::from)
+            .filter(|path| path.is_absolute())
+    };
+    Some(
+        absolute(variable)
+            .or_else(|| Some(absolute("HOME")?.join(default)))?
+            .join("rubylight"),
+    )
+}
+#[cfg(not(target_os = "linux"))]
 pub fn data_root() -> PathBuf {
     PathBuf::from(std::env::var_os("PROGRAMDATA").unwrap_or_else(|| r"C:\ProgramData".into()))
         .join("Butterpollo")
 }
 
-/// The installed service's profile, `%ProgramData%\Butterpollo\config`.
+/// The installed service's profile, `%ProgramData%\Butterpollo\config`; on Linux
+/// `$XDG_CONFIG_HOME/rubylight`.
 pub fn installed_profile() -> PathBuf {
+    #[cfg(target_os = "linux")]
+    if let Some(profile) = xdg("XDG_CONFIG_HOME", ".config") {
+        return profile;
+    }
     data_root().join("config")
 }
 
 /// A portable host uses an existing `config` folder beside its executable,
 /// or `%LocalAppData%\ButterpolloRust\config` otherwise.
 pub fn portable_profile() -> Result<PathBuf> {
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("LOCALAPPDATA").is_none() {
+        let beside = std::env::current_exe()?.with_file_name("config");
+        return Ok(if beside.is_dir() {
+            beside
+        } else {
+            installed_profile()
+        });
+    }
     portable_profile_at(
         &std::env::current_exe()?,
         std::env::var_os("LOCALAPPDATA").as_deref(),

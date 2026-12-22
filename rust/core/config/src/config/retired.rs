@@ -46,23 +46,25 @@ pub const BACKGROUND_MODE_KEY: &str = "background_mode";
 /// An `encoder` value naming an encoder this host does not have: software,
 /// Media Foundation or anything else. The configuration replaces it with
 /// automatic selection. Quick Sync is a native encoder again, under its
-/// canonical `qsv` name or the earlier `quicksync` spelling.
+/// canonical `qsv` name or the earlier `quicksync` spelling. A Linux host also
+/// encodes on the CPU, only when this names it.
 pub fn retired_encoder(name: &str) -> bool {
-    !matches!(
-        name,
-        "" | "auto"
-            | "amf"
-            | "nvenc"
-            | "qsv"
-            | "quicksync"
-            | "pyrowave"
-            | "amdvce"
-            | "amdvce_experimental"
-            | "amdvce_ffmpeg"
-            | "amdvce_legacy"
-            | "nvenc_experimental"
-            | "nvenc_legacy"
-    )
+    !(cfg!(target_os = "linux") && name == "software")
+        && !matches!(
+            name,
+            "" | "auto"
+                | "amf"
+                | "nvenc"
+                | "qsv"
+                | "quicksync"
+                | "pyrowave"
+                | "amdvce"
+                | "amdvce_experimental"
+                | "amdvce_ffmpeg"
+                | "amdvce_legacy"
+                | "nvenc_experimental"
+                | "nvenc_legacy"
+        )
 }
 
 fn eq_alnum_ignore_ascii_case(value: &str, target: &str) -> bool {

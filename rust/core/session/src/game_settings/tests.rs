@@ -1118,3 +1118,24 @@ mod write_game_tests {
         assert_eq!(std::fs::read(&target).unwrap(), b"fps=120\n");
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn a_linux_file_is_taken_and_keeps_its_slashes() {
+    let home = |name: &str| (name == "HOME").then(|| "/home/player/".to_owned());
+    for (path, expected) in [
+        ("/srv/game/Settings.ini", "/srv/game/Settings.ini"),
+        ("%HOME%/.config/game.ini", "/home/player/.config/game.ini"),
+        ("%HOME%\\game.ini", "/home/player/game.ini"),
+    ] {
+        assert_eq!(paths::expand(path, home).unwrap().to_str(), Some(expected));
+    }
+    for refused in [
+        "//server/share/a.ini",
+        "/srv/../etc/passwd",
+        "/srv/game/",
+        "game.ini",
+    ] {
+        assert!(paths::expand(refused, home).is_err(), "{refused}");
+    }
+}

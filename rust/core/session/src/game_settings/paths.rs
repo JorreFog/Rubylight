@@ -97,6 +97,10 @@ fn variables(path: &str) -> Result<Vec<String>> {
 
 /// A drive letter, a colon and a slash first.
 fn check_absolute(path: &str) -> Result<()> {
+    // An absolute path of Linux.
+    if crate::network_path::posix_absolute(path) {
+        return Ok(());
+    }
     let bytes = path.as_bytes();
     if matches!(bytes.first(), Some(b'\\' | b'/')) {
         bail!("{path}: network and device paths are not taken; start with a drive letter");
@@ -135,7 +139,13 @@ pub fn expand(path: &str, lookup: impl Fn(&str) -> Option<String>) -> Result<Pat
     {
         bail!("{path} becomes {expanded}, which is not a plain file path");
     }
-    Ok(PathBuf::from(expanded.replace('/', "\\")))
+    Ok(PathBuf::from(
+        if crate::network_path::posix_absolute(&expanded) {
+            expanded.replace('\\', "/")
+        } else {
+            expanded.replace('/', "\\")
+        },
+    ))
 }
 
 /// A path compared without regard to ASCII case or slashes.

@@ -757,6 +757,12 @@ pub struct Pacer {
     claimed_picture: Option<Instant>,
     /// How long another window's update waits for the focus window's next picture.
     hold: Duration,
+    /// Leave a picture out rather than hold back all that follow it
+    /// (`with_leaving_out`).
+    leaves_out: bool,
+    /// The picture that gives way, and until when. The wait can end early, by
+    /// when it may have its credit: claimed late, it would leave the debt.
+    gave_way: Option<(Instant, Instant)>,
     /// The source phase's 1.25-period bound when a wait since the latest
     /// claim ran past it into `PREDICTED_NOTICE` (`claimed_capture`).
     notice_bound: Option<Instant>,
@@ -829,6 +835,8 @@ impl Pacer {
             extends: false,
             claimed_picture: None,
             hold: Duration::from_millis(50),
+            leaves_out: false,
+            gave_way: None,
         }
     }
     /// How long a running source's picture stays before it counts as still
@@ -837,6 +845,27 @@ impl Pacer {
     pub fn with_hold(mut self, hold: Duration) -> Self {
         self.hold = hold;
         self
+    }
+    /// A source at the stream rate that sent one picture more than it, such as a
+    /// window's that was sent twice or a game's that its limiter let through at
+    /// once, leaves the stream in debt. Each picture then waited for its credit,
+    /// up to 5 ms, for the next 40 to 80 of them, and the client had one more
+    /// to show than its display had refreshes, so that all of them waited one
+    /// refresh longer. Now the first picture without credit gives way to the
+    /// next one, which pays the debt.
+    pub fn with_leaving_out(mut self, leaves_out: bool) -> Self {
+        self.leaves_out = leaves_out;
+        self
+    }
+    /// How long a picture without credit waits for the next one of a source at
+    /// the stream rate to take its place.
+    fn gives_way(&self, now: Instant, presented: Instant, interval: Duration) -> Option<Instant> {
+        let at_rate =
+            !self.faster && !self.phase_locked && interval.abs_diff(self.period) <= self.period / 8;
+        let short = Self::CLAIM_CREDIT - self.credit(now);
+        // A shorter wait is over before the next picture, and does not show.
+        (self.leaves_out && at_rate && short > 1. / 16.)
+            .then(|| presented + interval + self.period / 4)
     }
     /// Whether the newest capture only extends the focus window's latest
     /// picture (`Freshness::extends_picture`).
@@ -1721,8 +1750,21 @@ impl Pacer {
                 return Pace::WaitUntil(deadline);
             }
         }
+        if let Some((_, until)) = self
+            .gave_way
+            .filter(|(picture, until)| *picture == presented && now < *until)
+        {
+            return Pace::WaitUntil(until);
+        }
         if now >= allowed {
             return Pace::Claim;
+        }
+        if let Some(next) = source_interval
+            .and_then(|interval| self.gives_way(now, presented, interval))
+            .filter(|next| *next > allowed)
+        {
+            self.gave_way = Some((presented, next));
+            return Pace::WaitUntil(next);
         }
         // A 1:1 source has no surplus pictures to wait for.
         if self.prediction

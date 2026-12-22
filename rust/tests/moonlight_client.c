@@ -463,6 +463,13 @@ static int video_frame(PDECODE_UNIT unit){
             // latency sample. Both processes use the same Windows QPC clock.
             if(age_ms<0||age_ms>3000){picture_sequence=0;age_ms=-1;}
             }
+#else
+            // tests/linux/motion.c stamps CLOCK_MONOTONIC nanoseconds, the clock of clock_ms().
+            const char *host=getenv("BUTTERPOLLO_TEST_HOST");
+            if(!host||strncmp(host,"127.",4)==0||strcmp(host,"::1")==0){
+            age_ms=clock_ms()-(double)picture_ticks/1000000.0;
+            if(age_ms<0||age_ms>3000){picture_sequence=0;age_ms=-1;}
+            }
 #endif
         }
 #ifdef _WIN32
@@ -592,6 +599,28 @@ static void hdr_mode(bool enabled){
                (unsigned)metadata.maxFullFrameLuminance);
     }else printf("HDR_CONTROL {\"notification\":%d,\"enabled\":%s,\"metadata_available\":false,\"metadata_valid\":false}\n",notification,enabled?"true":"false");
 }
+/* One step of the input a person would give, each on its own tick, for a window on the host that
+   writes down what reaches it. The keys spell what tests/linux/virtual-display.sh looks for. */
+static unsigned send_input(unsigned step){
+    static const short keys[]={0x52,0x4c,0x31}; /* R L 1 */
+    const short w=1000,h=1000;
+    int result=0;
+    if(step<10)result=LiSendMousePositionEvent((short)(300+step*20),(short)(300+step*10),w,h);
+    else if(step==10)result=LiSendMouseMoveEvent(12,7);
+    else if(step<17)result=LiSendMouseButtonEvent((step-11)%2?BUTTON_ACTION_RELEASE:BUTTON_ACTION_PRESS,(step-11)/2+1);
+    else if(step==17)result=LiSendHighResScrollEvent(120);
+    else if(step==18)result=LiSendHighResHScrollEvent(120);
+    else if(step==19)result=LiSendKeyboardEvent((short)0x80a0,KEY_ACTION_DOWN,MODIFIER_SHIFT);
+    else if(step<26)result=LiSendKeyboardEvent((short)(0x8000|keys[(step-20)/2]),(step-20)%2?KEY_ACTION_UP:KEY_ACTION_DOWN,MODIFIER_SHIFT);
+    else if(step==26)result=LiSendKeyboardEvent((short)0x80a0,KEY_ACTION_UP,0);
+    else if(step<30)result=LiSendTouchEvent(step==27?LI_TOUCH_EVENT_DOWN:step==28?LI_TOUCH_EVENT_MOVE:LI_TOUCH_EVENT_UP,1,step==27?.25f:.5f,.5f,.5f,0,0,LI_ROT_UNKNOWN);
+    else if(step<34)result=LiSendPenEvent(step==30?LI_TOUCH_EVENT_HOVER:step==31?LI_TOUCH_EVENT_DOWN:step==32?LI_TOUCH_EVENT_MOVE:LI_TOUCH_EVENT_UP,LI_TOOL_TYPE_PEN,0,step==32?.6f:.5f,.5f,.5f,0,0,LI_ROT_UNKNOWN,LI_TILT_UNKNOWN);
+    else return step;
+    if(result)printf("INPUT step=%u result=%d\n",step,result);
+    if(step==33)printf("INPUT done\n");
+    return step+1;
+}
+
 int main(int argc,char**argv){
     if(argc<2){fprintf(stderr,"session URL required\n");return 2;}
     setbuf(stdout,NULL);
@@ -709,10 +738,12 @@ int main(int argc,char**argv){
         fprintf(stderr,"PyroWave requires bitstream=%s and encrypted video/audio: bitstream=%s encryption=%u\n",PYROWAVE_BITSTREAM_ID,LiGetHostPyroWaveBitstreamId(),EncryptionFeaturesEnabled);LiStopConnection();return 1;
     }
 #endif
-    double started=clock_ms();
+    double started=clock_ms(),input_after=getenv("BUTTERPOLLO_TEST_INPUT_AFTER")?atof(getenv("BUTTERPOLLO_TEST_INPUT_AFTER")):-1;
+    unsigned input_step=0;
     uint64_t probe_started=idr_probe_count?LiGetMicroseconds():0;
     while(clock_ms()-started<(duration?duration*1000.0:10000)&&!atomic_load(&ended)&&(duration||atomic_load(&frames)<30)){
         if(idr_probe_count)poll_idr_probe(LiGetMicroseconds(),probe_started);
+        if(input_after>=0&&clock_ms()-started>input_after*1000)input_step=send_input(input_step);
         wait_ms(100);
     }
     double end_ms=clock_ms(),seconds=(end_ms-started)/1000.0;

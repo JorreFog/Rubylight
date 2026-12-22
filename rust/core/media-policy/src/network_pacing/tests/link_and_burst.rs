@@ -842,3 +842,75 @@ fn small_receive_buffer_bounds_the_whole_paced_keyframe_not_just_its_rate() {
         recovery_frame_cap(pace, bitrate, fast, 10, 1392, false)
     );
 }
+
+#[test]
+fn an_average_picture_opens_with_whole_batches_once_the_pace_has_headroom() {
+    const PERIOD: Duration = Duration::from_nanos(8_333_333);
+    const DATAGRAM: usize = 1408;
+    let limit = |bps: u64, needed: u64, period: Duration, maximum: usize| {
+        let batch =
+            batch_payload_limit_for_period(bps, DATAGRAM, false, maximum, period) / DATAGRAM;
+        let opening = opening_burst_payload_limit(
+            bps,
+            needed,
+            period,
+            DATAGRAM,
+            overhead(false),
+            batch * DATAGRAM,
+            maximum,
+        );
+        assert_eq!(opening % DATAGRAM, 0);
+        assert_eq!(opening / DATAGRAM % batch, 0, "whole batches");
+        (batch, opening / DATAGRAM)
+    };
+    // 21.4 Mbps at 120 fps with 20 % parity on Wi-Fi: 21 datagrams a picture, batches of 7.
+    assert_eq!(limit(85_552_000, 29_715_842, PERIOD, 65_536), (7, 21));
+    // The controller's starting rate and one that loss halved keep the plain batch.
+    assert_eq!(limit(42_776_000, 29_715_842, PERIOD, 65_536), (3, 3));
+    // A slow frame rate has large pictures: the datagram limit decides.
+    assert_eq!(
+        limit(85_552_000, 29_715_842, Duration::from_millis(16), 65_536),
+        (7, 28)
+    );
+    // A batch that already holds more than the limit is not made smaller.
+    assert_eq!(limit(800_000_000, 90_000_000, PERIOD, 65_536).1, 46);
+    // A small receive buffer's batch cap holds for the burst too.
+    assert_eq!(limit(85_552_000, 29_715_842, PERIOD, 16_384), (7, 7));
+    // One datagram at least.
+    assert_eq!(limit(1_000_000, 100_000, PERIOD, 1_000), (1, 1));
+}
+
+#[test]
+fn an_opening_burst_never_ends_a_picture_later_and_keeps_the_average_rate() {
+    const BPS: u64 = 85_552_000;
+    const DATAGRAM: usize = 1408;
+    // When the last batch leaves, and when the next picture may start, with sends that take no
+    // time and wakes that are exact.
+    let send = |packets: usize, opening: usize| {
+        let start = Instant::now();
+        // The previous picture's last interval ended long ago.
+        let mut pacer = Pacer::new(start - Duration::from_millis(5));
+        let (mut now, mut left, mut limit) = (start, packets, opening);
+        while left > 0 {
+            now = now.max(pacer.due());
+            let count = left.min(limit);
+            pacer.sent(now, count * DATAGRAM, count, false, BPS);
+            left -= count;
+            limit = 7;
+        }
+        (now - start, pacer.due() - start)
+    };
+    let near = |a: Duration, b: Duration| a.abs_diff(b) < Duration::from_micros(1);
+    for packets in 1..=120 {
+        let (plain, plain_due) = send(packets, 7);
+        let (burst, burst_due) = send(packets, 21);
+        if packets <= 21 {
+            assert_eq!(burst, Duration::ZERO);
+        } else {
+            assert!(near(plain, burst), "{packets}: {plain:?} {burst:?}");
+        }
+        assert!(near(plain_due, burst_due), "{packets}");
+    }
+    // The 1.44 ms the unchanged pacer adds to every picture of 15 to 21 datagrams.
+    assert!(near(send(18, 7).0, Duration::from_nanos(1_429_677)));
+}

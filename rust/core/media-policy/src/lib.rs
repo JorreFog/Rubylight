@@ -137,6 +137,7 @@ pub mod audio_passthrough;
 pub mod bandwidth_probe;
 pub mod bitstream;
 pub mod capture_policy;
+pub mod client_refresh;
 pub mod clock_sync;
 pub mod codec_support;
 pub mod cold_launch;
@@ -164,6 +165,7 @@ pub mod host_timing;
 #[cfg(any(test, feature = "test-internals"))]
 pub mod image_quality;
 pub mod keyframe_loss;
+pub mod limit_phase;
 pub mod link_control;
 pub mod link_notice;
 pub mod link_rate;

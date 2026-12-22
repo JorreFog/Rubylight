@@ -1,4 +1,9 @@
 use super::*;
+/// Twice the stream rate, on Linux four times.
+fn default_refresh(stream: u32) -> Rate {
+    Rate(stream * if cfg!(target_os = "linux") { 4 } else { 2 })
+}
+
 #[test]
 fn advertised_limiter_flags_follow_manual_virtual_policy_and_fractional_limits() {
     for (text, virtual_display, expected) in [
@@ -38,8 +43,8 @@ fn frame_limiter_off_disables_rtss_while_preserving_virtual_display_refresh() {
         assert_eq!(vdisp.provider, Provider::None, "{text}");
         assert_eq!(
             vdisp.display_rate,
-            Rate(240_000),
-            "{text} keeps 2x virtual display refresh"
+            default_refresh(120_000),
+            "{text} keeps the virtual display refresh"
         );
         let vrr = Policy::resolve(&config, Rate(120_000), true, "none", false)
             .unwrap()
@@ -225,7 +230,7 @@ fn inherited_framegen_keeps_explicit_capture_and_sync_contract() {
     .unwrap();
     // Explicit global `rtss_frame_limit_type` takes precedence over virtual-display auto-selection (Rubylight#144).
     let p = Policy::resolve(&c, Rate(59940), true, "game-provided", false).unwrap();
-    assert_eq!(p.display_rate, Rate(119880));
+    assert_eq!(p.display_rate, default_refresh(59_940));
     assert_eq!(p.sync_limiter, 2);
     assert!(!p.automatic_sync);
     assert_eq!(p.capture, "ddx");
@@ -395,14 +400,14 @@ fn virtual_refresh_reads_vibepollo_spellings() {
         ("disable", VirtualRefresh::Disabled),
         ("smoother", VirtualRefresh::Enabled),
         ("1000hz", VirtualRefresh::Vrr),
-        ("sideways", VirtualRefresh::Legacy),
+        ("sideways", DEFAULT_VIRTUAL_REFRESH),
     ] {
         let c = Config::parse(&format!("virtual_display_refresh={value}")).unwrap();
         assert_eq!(virtual_refresh(&c), mode, "{value}");
     }
-    assert_eq!(virtual_refresh(&Config::default()), VirtualRefresh::Legacy);
+    assert_eq!(virtual_refresh(&Config::default()), DEFAULT_VIRTUAL_REFRESH);
     let default = Policy::resolve(&Config::default(), Rate(60_000), true, "none", false).unwrap();
-    assert_eq!(default.display_rate, Rate(120_000));
+    assert_eq!(default.display_rate, default_refresh(60_000));
     let c = Config::parse("virtual_display_refresh=fixed-2x").unwrap();
     let p = Policy::resolve(&c, Rate(60000), true, "none", false).unwrap();
     assert_eq!(p.display_rate, Rate(120000));
@@ -416,7 +421,7 @@ fn virtual_refresh_reads_vibepollo_spellings() {
     );
     assert_eq!(advertised(&c480, true), (true, true, 0));
     let unsupported = Config::parse("virtual_display_refresh=120hz").unwrap();
-    assert_eq!(virtual_refresh(&unsupported), VirtualRefresh::Legacy);
+    assert_eq!(virtual_refresh(&unsupported), DEFAULT_VIRTUAL_REFRESH);
 }
 
 #[test]
@@ -432,7 +437,7 @@ fn rate_144hz_policy_resolves_exact_integer_cap_and_display_refresh() {
     assert!(vdd.follows_display);
     assert_eq!(vdd.rate, Rate(144_000));
     assert_eq!(vdd.rate.rational(), (144, 1));
-    assert_eq!(vdd.display_rate, Rate(288_000));
+    assert_eq!(vdd.display_rate, default_refresh(144_000));
     assert!(cap_suits_display(vdd.rate, vdd.display_rate));
     assert_eq!(vdd.clone().for_gpu(false).sync_limiter, SYNC_FRONT_EDGE);
     assert_eq!(vdd.clone().for_gpu(true).sync_limiter, SYNC_REFLEX);

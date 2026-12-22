@@ -16,6 +16,7 @@ pub fn canonical_name(name: &str) -> &str {
         "nvenc_experimental" | "nvenc_legacy" => "nvenc",
         "quicksync" => "qsv",
         "" | "auto" | "amf" | "nvenc" | "qsv" => name,
+        "software" if cfg!(target_os = "linux") => name,
         // Chooses PyroWave's own encoder; other codecs select automatically.
         "pyrowave" => "auto",
         other => {
@@ -33,7 +34,12 @@ pub use butterpollo_config::config::retired_encoder as retired;
 /// GPU, NVENC on an NVIDIA one and QSV (Intel Quick Sync) on an Intel one.
 /// An `encoder` setting that names another vendor's encoder is refused in
 /// words, never swapped for the right one.
+///
+/// `software`, a value of Linux hosts, needs no GPU. Automatic never selects it.
 pub fn backend(setting: &str, vendor: u32, adapter: &str) -> Result<&'static str> {
+    if canonical_name(setting) == "software" {
+        return Ok("software");
+    }
     let own = if crate::encoder_gpu::is_nvidia(vendor) {
         "nvenc"
     } else if crate::encoder_gpu::is_amd(vendor) {
@@ -77,6 +83,7 @@ fn display_name(backend: &str) -> &'static str {
     match backend {
         "nvenc" => "NVIDIA NVENC",
         "qsv" => "Intel Quick Sync",
+        "software" => "the software encoder",
         _ => "AMD AMF",
     }
 }

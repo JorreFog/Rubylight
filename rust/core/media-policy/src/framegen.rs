@@ -146,6 +146,14 @@ pub enum VirtualRefresh {
     Vrr,
     Disabled,
 }
+/// Linux: four times. There a program waits for the next refresh before its picture can be
+/// captured, which was the largest part of the delay: pictures of a game capped at 60 fps were
+/// 17.6 ms old at 120 Hz and 12.1 ms at 480 Hz (BENCHMARKS.md).
+pub const DEFAULT_VIRTUAL_REFRESH: VirtualRefresh = if cfg!(target_os = "linux") {
+    VirtualRefresh::Enabled
+} else {
+    VirtualRefresh::Legacy
+};
 /// The setting with Vibepollo's spellings. The default, and the fallback for a value it
 /// does not know, is twice the stream rate. The fixed 1000 Hz is offered because a
 /// game capped at the stream rate then waits at most 1 ms for a refresh, so its frames
@@ -153,9 +161,10 @@ pub enum VirtualRefresh {
 /// timer drifts against the display's (rust/PERFORMANCE.md, November 16). A display that
 /// refuses its refresh falls back to the fastest refresh it offers below it.
 pub fn virtual_refresh(config: &Config) -> VirtualRefresh {
-    let value = config.get("virtual_display_refresh", "legacy");
+    let value = config.get("virtual_display_refresh", "");
     match normalize(value).as_str() {
-        "" | "legacy" | "2x" | "fixed2x" => VirtualRefresh::Legacy,
+        "" => DEFAULT_VIRTUAL_REFRESH,
+        "legacy" | "2x" | "fixed2x" => VirtualRefresh::Legacy,
         "480hz" | "480" | "fixed480hz" | "8x" => VirtualRefresh::Hz480,
         "vrr" | "1000hz" | "1000" | "fixed1000hz" => VirtualRefresh::Vrr,
         "false" | "no" | "disable" | "disabled" | "off" | "0" => VirtualRefresh::Disabled,
@@ -168,7 +177,7 @@ pub fn virtual_refresh(config: &Config) -> VirtualRefresh {
                 value,
                 "accepted values are legacy (2x stream rate), enabled (4x), 480hz, vrr (1000 Hz), or disabled (match stream rate); arbitrary Hz strings such as 120hz are unsupported",
             );
-            VirtualRefresh::Legacy
+            DEFAULT_VIRTUAL_REFRESH
         }
     }
 }

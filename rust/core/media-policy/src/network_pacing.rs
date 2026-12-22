@@ -566,6 +566,40 @@ pub fn batch_payload_limit_with_overhead(
         .max(datagram as u64) as usize
 }
 
+/// The most datagrams [`opening_burst_payload_limit`] lets out at once: half of the 64 one
+/// 802.11 block acknowledgement covers, so an access point can forward them in one or two turns.
+pub const OPENING_BURST_PACKETS: usize = 32;
+
+/// Payload limit for the first batch of an ordinary picture whose later batches hold `batch`
+/// payload bytes: as many whole batches as one picture of the stream's average packetized size
+/// (`needed_bps` over `period`) takes, at most [`OPENING_BURST_PACKETS`].
+///
+/// A batch is about 1 ms at the pace, so an average picture otherwise ends one or two batches
+/// late with a handful of datagrams. The pacer charges the burst in full: a larger picture's last
+/// datagram leaves when it did, and the average rate is the same. `batch` alone while the pace is
+/// under twice the demand: at the start of a stream, and after loss lowered it.
+pub fn opening_burst_payload_limit(
+    bps: u64,
+    needed_bps: u64,
+    period: Duration,
+    datagram: usize,
+    wire_overhead: usize,
+    batch: usize,
+    maximum: usize,
+) -> usize {
+    if bps < needed_bps.saturating_mul(2) {
+        return batch;
+    }
+    let datagram = datagram.max(1);
+    let wire_packet = datagram.saturating_add(wire_overhead) as f64;
+    let picture = needed_bps as f64 * period.as_secs_f64() / 8. / wire_packet;
+    let packets = (batch / datagram).max(1);
+    let most = (picture.round() as usize)
+        .min(OPENING_BURST_PACKETS)
+        .min(maximum / datagram);
+    ((most / packets).max(1) * packets * datagram).max(batch)
+}
+
 /// First wire frames whose segmented batches are bounded so stream startup does
 /// not overflow an unprimed adapter send queue while QoS initializes.
 pub const STARTUP_BATCH_FRAMES: u32 = 8;

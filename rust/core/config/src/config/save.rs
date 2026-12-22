@@ -36,11 +36,18 @@ fn spelling(key: &str, value: &str) -> Option<&'static str> {
         .copied()
 }
 
+/// Encoding on the CPU, which only a Linux host has, is no choice of the catalog.
+fn linux_encoder(config: &Config, key: &str) -> bool {
+    cfg!(target_os = "linux") && key == "encoder" && config.get(key, "") == "software"
+}
+
 impl Config {
     /// Apply every catalog validator for which a value is present. Callers
     /// handling a restricted set of keys must check their own allowlist first.
     pub fn validate_catalog_values(&self) -> Result<()> {
-        catalog_gen::validate_changed(self, &|key| self.values.contains_key(key))
+        catalog_gen::validate_changed(self, &|key| {
+            self.values.contains_key(key) && !linux_encoder(self, key)
+        })
     }
 
     pub fn text(&self) -> String {
@@ -176,7 +183,7 @@ impl Config {
         // Only what changes is checked: a value the file already had (the
         // host reads it leniently) must not block every other save.
         let changed = |key: &str| object.contains_key(key) && next.values.contains_key(key);
-        catalog_gen::validate_changed(&next, &changed)?;
+        catalog_gen::validate_changed(&next, &|key| changed(key) && !linux_encoder(&next, key))?;
         extra_validate(&next, &changed)?;
         // A PyroWave share equal to Error correction is that share; deduplicate only after
         // validation so invalid values are rejected rather than silently erased.

@@ -293,6 +293,10 @@ pub struct Session<P = (), A = ()> {
     fec_split_full: AtomicU32,
     /// Capture timing locked to the client's display, from its 0x5530 reports.
     pub phase_sync: std::sync::Mutex<butterpollo_media_policy::phase_sync::PhaseSync>,
+    /// Measures the client's display refresh from the same reports. Linux only.
+    pub client_refresh: butterpollo_media_policy::client_refresh::ClientRefresh,
+    /// Steers the game's frame limit to the client's latch. Linux only.
+    pub limit_phase: std::sync::Mutex<butterpollo_media_policy::limit_phase::LimitPhase>,
     /// The stream's current mode and the client's 0x5532 requests to change it.
     pub reconfigure: std::sync::Mutex<butterpollo_media_policy::reconfigure::Reconfiguration>,
     /// Packed lock-free mirror of `reconfigure.applied()` (`(w<<48)|(h<<32)|fps_millihz`;
@@ -500,6 +504,8 @@ impl<P, A> Session<P, A> {
             fec_split_launch: AtomicU32::new(launch_share),
             fec_split_full: AtomicU32::new(0),
             phase_sync: Default::default(),
+            client_refresh: Default::default(),
+            limit_phase: Default::default(),
             reconfigure: std::sync::Mutex::new(reconfigure),
             applied_mode: AtomicU64::new(applied_mode),
             chacha20_key,

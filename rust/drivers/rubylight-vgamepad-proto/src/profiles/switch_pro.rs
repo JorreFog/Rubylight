@@ -265,42 +265,40 @@ const fn clamp_i16(value: i64) -> i16 {
     }
 }
 
+/// Copies the part of the flash block at `block` that a read of `out.len()` bytes at `address`
+/// covers. Drivers read a calibration in parts of their own: SDL both sticks at once, Linux's
+/// `hid-nintendo` each alone.
+fn overlay(out: &mut [u8], address: u32, block: u32, data: &[u8]) {
+    for (offset, byte) in out.iter_mut().enumerate() {
+        let at = (address as usize + offset).checked_sub(block as usize);
+        if let Some(value) = at.and_then(|at| data.get(at)) {
+            *byte = *value;
+        }
+    }
+}
+
 fn read_spi(address: u32, length: u8, out: &mut [u8]) {
     let n = usize::from(length).min(out.len());
-    out[..n].fill(0xFF);
+    let out = &mut out[..n];
+    out.fill(0xFF);
 
-    match address {
-        0x603D => {
-            if n < 18 {
-                return;
-            }
-            pack_stick(&mut out[0..3], STICK_RANGE as u16, STICK_RANGE as u16);
-            pack_stick(&mut out[3..6], STICK_CENTER as u16, STICK_CENTER as u16);
-            pack_stick(&mut out[6..9], STICK_RANGE as u16, STICK_RANGE as u16);
-            pack_stick(&mut out[9..12], STICK_CENTER as u16, STICK_CENTER as u16);
-            pack_stick(&mut out[12..15], STICK_RANGE as u16, STICK_RANGE as u16);
-            pack_stick(&mut out[15..18], STICK_RANGE as u16, STICK_RANGE as u16);
-        }
-        0x6020 => {
-            if n < 24 {
-                return;
-            }
-            out[..n].fill(0);
-            let accel_scale = (ACCEL_SENSITIVITY as u16).to_le_bytes();
-            let gyro_scale = (GYRO_SENSITIVITY as u16).to_le_bytes();
-            for axis in 0..3 {
-                out[6 + axis * 2..8 + axis * 2].copy_from_slice(&accel_scale);
-                out[18 + axis * 2..20 + axis * 2].copy_from_slice(&gyro_scale);
-            }
-        }
-        0x6050 => {
-            if n < 6 {
-                return;
-            }
-            out[..6].copy_from_slice(&[0x32, 0x32, 0x32, 0xE6, 0xE6, 0xE6]);
-        }
-        _ => {}
+    let (center, range) = (STICK_CENTER as u16, STICK_RANGE as u16);
+    let mut sticks = [0; 18];
+    for (index, value) in [range, center, range, center, range, range]
+        .into_iter()
+        .enumerate()
+    {
+        pack_stick(&mut sticks[index * 3..index * 3 + 3], value, value);
     }
+    overlay(out, address, 0x603D, &sticks);
+
+    let mut imu = [0; 24];
+    for axis in 0..3 {
+        imu[6 + axis * 2..8 + axis * 2].copy_from_slice(&(ACCEL_SENSITIVITY as u16).to_le_bytes());
+        imu[18 + axis * 2..20 + axis * 2].copy_from_slice(&(GYRO_SENSITIVITY as u16).to_le_bytes());
+    }
+    overlay(out, address, 0x6020, &imu);
+    overlay(out, address, 0x6050, &[0x32, 0x32, 0x32, 0xE6, 0xE6, 0xE6]);
 }
 
 pub fn encode_input(
@@ -690,6 +688,18 @@ mod tests {
         );
         assert_eq!(reply[13], 0x90);
         assert_eq!(u16::from_le_bytes([reply[26], reply[27]]), 16384);
+
+        // One stick's calibration read alone is the same bytes as in the block of both.
+        let read = |address, length| {
+            let mut out = [0u8; 32];
+            read_spi(address, length, &mut out);
+            out
+        };
+        let both = read(0x603D, 18);
+        assert_eq!(both[..9], read(0x603D, 9)[..9]);
+        assert_eq!(both[9..18], read(0x6046, 9)[..9]);
+        assert_eq!(both[3..6], [0x00, 0x08, 0x80]);
+        assert_eq!(read(0x8010, 4)[..4], [0xFF; 4]);
 
         let motion = MotionStateRequest {
             motion_type: MotionKind::Accelerometer as u8,
