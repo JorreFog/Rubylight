@@ -815,5 +815,8 @@ public final class HostActions {
         errorDialog = shown;
     }
 
+    /** Takes a failure off the screen that another request replaces, without what closing it by hand does. */
+    public void closeError() { keepError(null); }
+
     public boolean isShowingError() { return errorDialog != null && errorDialog.isShowing(); }
 }

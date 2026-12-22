@@ -938,6 +938,8 @@ public class AddComputerManually extends NightjarActivity {
         }
 
         hostInput.setError(null);
+        // A link confirmed over a failed pairing: that failure would come out again under this request's own.
+        hostActions.closeError();
         if (kept.accepted != null || kept.failed != null) {
             // Another link came while the message was up: its OK must not end this request.
             kept.accepted = null;

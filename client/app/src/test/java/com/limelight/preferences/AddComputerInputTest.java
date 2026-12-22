@@ -855,6 +855,28 @@ public class AddComputerInputTest {
         LinkGate.reset();
     }
 
+    /** Else it came out again, with Try again for the PC before, once the new link's own failure was closed. */
+    @Test public void aNewLinkTakesTheFailedPairingBeforeItOffTheScreen() {
+        LinkGate.reset();
+        try (var controller = Robolectric.buildActivity(Screen.class, fromLink()).setup()) {
+            Screen activity = controller.get();
+            ReflectionHelpers.callInstanceMethod(ReflectionHelpers.getField(activity, "hostActions"), "showPairingFailure",
+                    ReflectionHelpers.ClassParameter.from(CharSequence.class, "PIN rejected."),
+                    ReflectionHelpers.ClassParameter.from(Runnable.class, (Runnable) () -> { }));
+            org.robolectric.shadows.ShadowLooper.idleMainLooper();
+            android.app.Dialog failed = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+            assertTrue(failed.isShowing());
+            controller.pause().stop();
+            LinkGate.confirm(LINK);
+            controller.restart().resume();
+            org.robolectric.shadows.ShadowLooper.idleMainLooper();
+            assertFalse("the old failure is gone", failed.isShowing());
+            assertFalse("the form stays for the link", activity.isFinishing());
+            assertEquals(LINK, queue(activity).peek());
+        }
+        LinkGate.reset();
+    }
+
     @Test public void aPcThatIsPairedAlreadyOnlyClosesTheForm() {
         try (var controller = Robolectric.buildActivity(Screen.class).setup()) {
             Screen activity = controller.get();
