@@ -1362,7 +1362,7 @@ jobs:
 
   webos44:
     # Optional build for LG webOS 4.4 TVs (glibc 2.24, bundled libopus, legacy NDL v1).
-    # Keep it separate from the webOS 5+ cache and normal Homebrew Channel repository.
+    # Keep it separate from the webOS 5+ cache; its Homebrew Channel repository is webos44/repo.json.
     needs: preflight
     if: needs.preflight.outputs.promote_run == ''
     continue-on-error: true
@@ -2265,12 +2265,13 @@ jobs:
     secrets: inherit
 
   pages-repos:
-    # Generates the LG webOS Homebrew Channel repository (webos/repo.json + manifest.json),
+    # Generates the LG webOS Homebrew Channel repositories (webos/repo.json + manifest.json, and
+    # webos44/ for webOS 4 TVs when the release has their package),
     # the GitHub Pages Flatpak OSTree repository (flatpak/repo/ + nightjar.flatpakref/.flatpakrepo)
     # for SteamOS Discover / `flatpak update` auto-updates, and the Homebrew Cask definition
     # (Casks/nightjar.rb) for a self-hosted tap. Runs on dry runs too so packaging scripts stay
     # verified. Manual recovery on main uses the latest published stable release.
-    needs: [preflight, release]
+    needs: [preflight, release, webos44]
     if: >-
       ${{ !cancelled() && (
         (needs.preflight.result == 'success' && needs.release.result == 'success') ||
@@ -2304,7 +2305,7 @@ jobs:
           tag=$(jq -er 'select(.isDraft == false and .isPrerelease == false) | .tagName' release.json)
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           version=${tag#v}
-          mkdir webos linux macos
+          mkdir webos webos44 linux macos
           sums="SHA256SUMS-$version.txt"
           gh release download "$tag" -p "$sums"
           has() { jq -e --arg name "$1" 'any(.assets[]; .name == $name and .state == "uploaded")' release.json >/dev/null; }
@@ -2331,9 +2332,12 @@ jobs:
               skipped+="${skipped:+ }${feed%% *}"
             fi
           done
-          # Optional, as in a release: the Flatpak feed then keeps the ARM version it has.
-          flatpak="linux/nightjar-desktop-$version-aarch64.flatpak"
-          if has "${flatpak##*/}"; then fetch "$flatpak"; fi
+          # Optional, as in a release: the Flatpak feed then keeps the ARM version it has, and the
+          # repository for webOS 4 TVs stays as it is.
+          for target in "linux/nightjar-desktop-$version-aarch64.flatpak" \
+                        "webos44/com.butterpollo.nightjar_${version}_arm-webos44.ipk"; do
+            if has "${target##*/}"; then fetch "$target"; fi
+          done
           echo "SKIPPED_FEEDS=$skipped" >> "$GITHUB_ENV"
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - name: Fetch the webOS package
@@ -2342,6 +2346,12 @@ jobs:
         with:
           name: webos-release
           path: webos
+      - name: Fetch the optional webOS 4.4 package for its feed
+        if: ${{ !inputs.refresh_repositories && needs.preflight.outputs.promote_run == '' && needs.webos44.outputs.package_id != '' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: webos44-release
+          path: webos44
       - name: Fetch the Linux desktop packages
         if: ${{ !inputs.refresh_repositories && needs.preflight.outputs.promote_run == '' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -2414,11 +2424,12 @@ jobs:
           prov_artifacts = prov.get("artifacts") or {}
           targets = [
               ("webos-release", "webos", True),
+              ("webos44-release", "webos44", False),
               ("desktop-linux-x86_64", "linux", True),
               ("desktop-linux-aarch64", "linux", False),
               ("desktop-macos-universal", "macos", True),
           ]
-          for out_dir in ("webos", "linux", "macos"):
+          for out_dir in ("webos", "webos44", "linux", "macos"):
               Path(out_dir).mkdir(parents=True, exist_ok=True)
 
           for art_name, dest_dir, required in targets:
@@ -2465,10 +2476,31 @@ jobs:
             --ipk-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/com.butterpollo.nightjar_${VERSION}_arm.ipk" \
             --icon-url "${PAGES_BASE_URL}/webos/icon.png" \
             --manifest-url "${PAGES_BASE_URL}/webos/manifest.json" \
+            --note "For LG TVs with webOS 5 or later. On TVs from 2018 and 2019 (webOS 4), add ${PAGES_BASE_URL}/webos44/repo.json instead." \
             --out-dir pages-out/webos
           test -s pages-out/webos/repo.json
           test -s pages-out/webos/manifest.json
           test -s pages-out/webos/icon.png
+      - name: Generate the Homebrew Channel repository for webOS 4 TVs
+        run: |
+          ipk="webos44/com.butterpollo.nightjar_${VERSION}_arm-webos44.ipk"
+          if [[ ! -s "$ipk" ]]; then
+            echo "::notice::v$VERSION has no package for webOS 4.4: its repository keeps the version it has"
+            exit 0
+          fi
+          python3 scripts/gen_webos_repo.py \
+            --ipk "$ipk" \
+            --version "$VERSION" \
+            --max-glibc 2.24 \
+            --ipk-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/v${VERSION}/$(basename "$ipk")" \
+            --icon-url "${PAGES_BASE_URL}/webos44/icon.png" \
+            --manifest-url "${PAGES_BASE_URL}/webos44/manifest.json" \
+            --title "Nightjar (webOS 4)" \
+            --note "For LG TVs from 2018 and 2019 with webOS 4." \
+            --out-dir pages-out/webos44
+          test -s pages-out/webos44/repo.json
+          test -s pages-out/webos44/manifest.json
+          test -s pages-out/webos44/icon.png
       - name: Build the Flatpak OSTree repository and .flatpakref
         if: ${{ !contains(env.SKIPPED_FEEDS, 'Flatpak') }}
         env:
@@ -2614,7 +2646,7 @@ jobs:
           work="$RUNNER_TEMP/gh-pages-repos"
           # A skipped feed has no output here and stays as it is on gh-pages.
           feeds=()
-          for feed in webos flatpak; do
+          for feed in webos webos44 flatpak; do
             if [ -d "pages-out/$feed" ]; then feeds+=("$feed"); fi
           done
           if [ "${#feeds[@]}" = 0 ]; then echo "no feed to publish on gh-pages"; exit 0; fi

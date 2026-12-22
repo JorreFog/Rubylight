@@ -27,9 +27,9 @@ class GenWebosRepoTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def build_sample_ipk(self, version: str = "7.2.0") -> Path:
+    def build_sample_ipk(self, version: str = "7.2.0", binary: bytes = b"\x7fELFdummy-webos-binary") -> Path:
         dummy_bin = self.root / "nightjar"
-        dummy_bin.write_bytes(b"\x7fELFdummy-webos-binary")
+        dummy_bin.write_bytes(binary)
         out_dir = self.root / "pkg"
         subprocess.run(
             [
@@ -104,6 +104,33 @@ class GenWebosRepoTest(unittest.TestCase):
             (CLIENT_DIR / "protocol" / "webos" / "package" / "icon_large.png").read_bytes(),
         )
         self.assertNotIn("\r", repo_file.read_text(encoding="utf-8"))
+
+    def test_a_repository_for_older_tvs_says_so_and_refuses_a_newer_package(self):
+        def repo(binary: bytes, **options):
+            return gen_webos_repo.build_repo_payload(
+                ipk_path=self.build_sample_ipk(binary=binary),
+                ipk_url="https://example.com/app.ipk",
+                icon_url="https://example.com/icon.png",
+                manifest_url="https://example.com/manifest.json",
+                **options,
+            )
+
+        old, new = b"\x7fELF\0GLIBC_2.4\0GLIBC_2.24\0", b"\x7fELF\0GLIBC_2.4\0GLIBC_2.28\0"
+        catalog, manifest, _ = repo(old, max_glibc="2.24", title="Nightjar (webOS 4)", note="For webOS 4.")
+        entry = catalog["packages"][0]
+        self.assertEqual((entry["id"], entry["title"]), ("com.butterpollo.nightjar", "Nightjar (webOS 4)"))
+        # Homebrew Channel shows shortDescription on the package's page.
+        self.assertTrue(entry["shortDescription"].endswith("Moonlight hosts. For webOS 4."), entry["shortDescription"])
+        self.assertEqual(entry["manifest"], manifest)
+        self.assertEqual(manifest["title"], entry["title"])
+        with self.assertRaisesRegex(ValueError, "needs glibc 2.28, above 2.24"):
+            repo(new, max_glibc="2.24")
+        repo(new, max_glibc="2.28")
+        # 2.4 is older than 2.24, and a package that names none is not trusted.
+        with self.assertRaisesRegex(ValueError, "above 2.4"):
+            repo(old, max_glibc="2.4")
+        with self.assertRaisesRegex(ValueError, "names no glibc version"):
+            repo(b"\x7fELF", max_glibc="2.24")
 
     def test_rejects_version_mismatch_and_insecure_urls(self):
         ipk = self.build_sample_ipk("7.2.0")
