@@ -100,7 +100,7 @@ Native code beside the engines, in `app/src/main/jni/`: `pyrowave-renderer/`, `v
 
 ## The webOS app
 
-A native app for LG TVs on webOS 5 and later, built for the TV's 32-bit ARM userland (`armv7-unknown-linux-gnueabi`, linked with zig) by `protocol/build-webos.sh` and packaged as an `.ipk` by `scripts/package-webos.py`. It draws the desktop's interface (`nightjar-desktop-ui`) with the desktop's settings catalog (`nightjar-desktop-config`), and uses `nightjar-core`'s `HostManager`, pairing and launch flow as Android does.
+A native app for LG TVs on webOS 5 and later, built for the TV's 32-bit ARM userland (`armv7-unknown-linux-gnueabi`, linked with zig) by `protocol/build-webos.sh` and packaged as an `.ipk` by `scripts/package-webos.py`; `scripts/check_webos_package.py` checks the finished package. It draws the desktop's interface (`nightjar-desktop-ui`) with the desktop's settings catalog (`nightjar-desktop-config`), and uses `nightjar-core`'s `HostManager`, pairing and launch flow as Android does.
 
 | Part | Where (`protocol/webos/src/`) |
 | --- | --- |
