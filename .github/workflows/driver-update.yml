@@ -31,7 +31,7 @@ permissions:
 env:
   # A published release or pre-release with signed drivers. One without them is refused, as the
   # pre-releases main publishes by itself are: test those by the number of main's run.
-  PACKAGE_TAG: 'v8.0.1'
+  PACKAGE_TAG: 'v8.0.2'
   # Or a run of Rubylight Windows, whose drivers are unsigned: setup signs them on the PC.
   PACKAGE_RUN: ''
   # A run's number; empty builds the probe; any other word goes without it.
