@@ -183,6 +183,51 @@ public class GameRecoveryHandoffTest {
         }
     }
 
+    // A silent PC is named as such; only a missing route blames the network, and then stays.
+    @Test public void aReconnectNamesThePcWhileOnlyThePcIsSilent() throws Exception {
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(10));
+        Game game = establishedGame();
+        AtomicInteger checks = new AtomicInteger();
+        java.util.concurrent.atomic.AtomicReference<String> problem =
+                new java.util.concurrent.atomic.AtomicReference<>(NightjarJni.ROUTE_SILENT);
+        Game.RouteProbe probe = (host, port) -> {
+            // Counted first, so that every check counted after a change already sees it.
+            checks.incrementAndGet();
+            return problem.get();
+        };
+        ReflectionHelpers.setField(game.streamRecovery, "routeProbe", probe);
+        ReflectionHelpers.setField(game, "notificationOverlayView", new android.widget.TextView(game));
+        game.setIntent(new Intent().putExtra(Game.EXTRA_HOST, "pc.test"));
+        try {
+            game.streamNetworkLost();
+            org.robolectric.shadows.ShadowLooper.idleMainLooper();
+            game.streamNetworkReturned(MoonBridge.NETWORK_CANNOT_CONTINUE, false);
+            assertEquals(game.getString(R.string.party_audio_waiting), wordAfterTwoChecks(game, checks));
+            problem.set("ENETUNREACH (no address yet)");
+            assertEquals(game.getString(R.string.open_play_waiting_network), wordAfterTwoChecks(game, checks));
+            problem.set(NightjarJni.ROUTE_SILENT);
+            assertEquals(game.getString(R.string.open_play_waiting_network), wordAfterTwoChecks(game, checks));
+            problem.set(null);
+            assertEquals("pc.test", awaitStartedActivity(game).getStringExtra(Game.EXTRA_HOST));
+        } finally {
+            problem.set(null);
+            cleanupRecovery(game);
+        }
+    }
+
+    /** The connecting screen's word once the second route check from now began: the first one's word is posted. */
+    private static String wordAfterTwoChecks(Game game, AtomicInteger checks) throws InterruptedException {
+        int from = checks.get();
+        long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.MILLISECONDS.toNanos(HANG_GUARD_MS);
+        while (checks.get() < from + 2) {
+            if (System.nanoTime() > deadline) fail("the recovery stopped checking the route");
+            org.robolectric.shadows.ShadowLooper.idleMainLooper();
+            Thread.sleep(5);
+        }
+        org.robolectric.shadows.ShadowLooper.idleMainLooper();
+        return game.spinner.dialog().<android.widget.TextView>findViewById(R.id.conn_word).getText().toString();
+    }
+
     @Test
     @Config(shadows = RecoveryBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
     public void cancellationStopsAQueuedRetryBeforeTheNextActivityCanStart() throws Exception {

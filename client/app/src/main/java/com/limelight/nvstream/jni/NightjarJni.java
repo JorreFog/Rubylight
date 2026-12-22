@@ -156,6 +156,9 @@ public final class NightjarJni {
 
     public static native int hostLossWatchGoodbye(long handle, String host, int port, HostLossCallback callback);
 
+    /** nightjar_core::route::SILENT: what a route check says of a PC that answered before and is silent now. */
+    public static final String ROUTE_SILENT = "the PC does not answer";
+
     public static native String routeProblem(String host, int port);
 
     public static native void routeStreamStarted(String host, int port, boolean byPlayer);

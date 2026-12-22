@@ -578,7 +578,7 @@
     <string name="hub_sync_no_profiles">이 PC에 아직 저장된 동기화 프로필이 없습니다.</string>
     <string name="party_audio_title">파티 오디오</string>
     <string name="party_audio_loading">파티 오디오 불러오는 중…</string>
-    <string name="party_audio_waiting">PC 대기 중…</string>
+    <string name="party_audio_waiting">PC를 기다리는 중…</string>
     <string name="party_audio_game_volume">게임 볼륨</string>
     <string name="party_audio_voice_volume">음성 볼륨</string>
     <string name="party_audio_ducking">음성 덕킹</string>

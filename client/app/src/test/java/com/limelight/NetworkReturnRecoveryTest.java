@@ -102,7 +102,7 @@ public class NetworkReturnRecoveryTest {
         assertEquals(1, warns.size());
     }
 
-    // The text of nightjar_core::route::SILENT, which route checks pass through the callback.
+    // Any other text would wait for a route until the deadline, so this also ties ROUTE_SILENT to the core's.
     @Test public void routeWaitStartsAnywayAfterFiveSecondsOfSilence() {
         NightjarJni.ensureLibraryLoaded();
         long[] now = {0L};
@@ -111,7 +111,7 @@ public class NetworkReturnRecoveryTest {
             @Override public long nowMs() { return now[0]; }
             @Override public String probe(String host, int port) {
                 now[0] += 400L;
-                return "the PC does not answer";
+                return NightjarJni.ROUTE_SILENT;
             }
             @Override public boolean isCancelled() { return false; }
             @Override public boolean sleep(long ms) {

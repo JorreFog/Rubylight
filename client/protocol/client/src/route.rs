@@ -22,6 +22,7 @@ use crate::session::local_address_toward;
 
 /// [`route_problem`]'s answer for a PC that answered in time before and is silent now. A fixed
 /// text, so that it passes Android's callback unchanged and [`wait_for_route`] knows it again.
+/// `NightjarJni.ROUTE_SILENT` repeats it, to name the PC instead of the network.
 pub const SILENT: &str = "the PC does not answer";
 
 /// How often [`stream_started`] checks before it leaves the PC as one that never answered.
@@ -515,6 +516,17 @@ mod tests {
         lock(&known).forget("pc.test");
         assert_eq!(check(&network(HOME, &[(V4, TIMED_OUT)]), &known), None);
         assert!(lock(&known).knows("other.test", remote, answers.local));
+    }
+
+    #[test]
+    fn a_started_stream_forgets_only_when_the_player_started_it() {
+        // A name no lookup accepts: the check fails at once, and no other test shares its memory.
+        let (host, remote, local) = ("pc\0test", V4.parse().unwrap(), HOME.parse().unwrap());
+        lock(&ANSWERS).remember(host, remote, local);
+        stream_started(host, 47989, false);
+        assert!(lock(&ANSWERS).knows(host, remote, local));
+        stream_started(host, 47989, true);
+        assert!(!lock(&ANSWERS).knows(host, remote, local));
     }
 
     #[test]

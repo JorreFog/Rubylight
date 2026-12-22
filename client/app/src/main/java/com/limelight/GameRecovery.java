@@ -759,19 +759,26 @@ final class GameRecovery {
         if (host == null) return;
         NightjarJni.ensureLibraryLoaded();
         NightjarJni.routeWait(host, port, deadline, new NightjarJni.RouteWaitCallback() {
-            private boolean waiting;
+            private int shown;
             @Override public long nowMs() { return SystemClock.elapsedRealtime(); }
             @Override public String probe(String h, int p) {
                 String problem = routeProbe.problem(h, p);
-                if (!waiting && problem != null) {
-                    waiting = true;
-                    game.runOnUiThread(() -> {
-                        if (!isCancelled() && game.recoveryHandoffInProgress && game.spinner != null) {
-                            game.spinner.setWord(game.getString(R.string.open_play_waiting_network));
-                        }
-                    });
+                if (problem != null) {
+                    show(NightjarJni.ROUTE_SILENT.equals(problem)
+                            ? R.string.party_audio_waiting : R.string.open_play_waiting_network);
                 }
                 return problem;
+            }
+            // A missing route after silence changes the word, silence after a missing route does not: a PC
+            // that is off alternates between the two.
+            private void show(int word) {
+                if (shown == word || shown == R.string.open_play_waiting_network) return;
+                shown = word;
+                game.runOnUiThread(() -> {
+                    if (!isCancelled() && game.recoveryHandoffInProgress && game.spinner != null) {
+                        game.spinner.setWord(game.getString(word));
+                    }
+                });
             }
             @Override public boolean isCancelled() {
                 return recovery != recoveryGeneration || game.isFinishing() || game.isDestroyed();
