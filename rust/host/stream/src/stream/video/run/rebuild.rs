@@ -627,6 +627,19 @@ pub(super) fn apply_frame_cap(
             s.config.client_recv_buf_kib
         },
     );
+    let cap = if pacing_config.manual_pacing_kbps <= 0 && s.send_refusal.recent(now) {
+        butterpollo_media_policy::network_pacing::recovery_cap_after_refusal(
+            cap,
+            recovery_bps,
+            bitrate,
+            period,
+            recovery_packetizer.fec_percent,
+            recovery_packetizer.packet_size,
+            peer.ip().to_canonical().is_ipv6(),
+        )
+    } else {
+        cap
+    };
     let (cap, cut_limit) = if s.config.fec_gf16 {
         resolve_frame_cap(
             cap,

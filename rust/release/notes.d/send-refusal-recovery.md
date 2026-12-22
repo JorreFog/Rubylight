@@ -1,0 +1,1 @@
+- **Smoother recovery when the PC's network adapter falls behind.** When the adapter refused video packets, the repair picture followed at full speed into the same queue and could be refused as well. For a second after a refusal, repair pictures are now smaller and sent at half the speed.

@@ -527,6 +527,9 @@ pub(crate) fn recovery_pace_with(
         session.client_wireless(),
         session.remote_unknown_link(),
     );
+    if pacing.manual_pacing_kbps <= 0 && session.send_refusal.recent(Instant::now()) {
+        pace.bps = network_pacing::recovery_pace_after_refusal(pace.bps, pace.safe);
+    }
     pace
 }
 

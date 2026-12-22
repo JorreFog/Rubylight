@@ -97,6 +97,8 @@ impl<P, A> Session<P, A> {
         self.stats
             .send_loss_recoveries
             .fetch_add(1, Ordering::Relaxed);
+        // Before the keyframe is asked for, so that its size already follows.
+        self.send_refusal.refused(Instant::now());
         if self.config.codec != 3 {
             self.keyframe_loss.lock().unwrap().loss_keyframe();
             self.idr.store(true, Ordering::Release);

@@ -2,7 +2,11 @@
 use std::time::{Duration, Instant};
 
 mod recv_burst;
+mod refusal;
 pub use recv_burst::{RecvBurst, recv_burst_limit_bytes, recv_burst_suits};
+pub use refusal::{
+    REFUSAL_CARE, SendRefusal, recovery_cap_after_refusal, recovery_pace_after_refusal,
+};
 
 /// Whether to pace as a Wi-Fi route: the host's own route is wireless, or the
 /// client says its route to the host is (`x-rl-video[0].clientWireless:1`).

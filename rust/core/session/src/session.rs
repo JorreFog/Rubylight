@@ -236,6 +236,8 @@ pub struct Session<P = (), A = ()> {
         std::sync::Mutex<butterpollo_media_policy::adaptive_pacing::AdaptivePacing>,
     /// Whether `automatic_pacing` is enabled, set with it at stream start or on loss handoff.
     automatic_pacing_on: AtomicBool,
+    /// When this PC's adapter last refused part of a picture: recovery pictures go easy on it.
+    pub send_refusal: butterpollo_media_policy::network_pacing::SendRefusal,
     /// Whether the active `automatic_pacing` controller has produced at least one rate.
     automatic_pacing_seeded: AtomicBool,
     /// Whether sustained client-reported loss on a wired stream hands pacing over
@@ -477,6 +479,7 @@ impl<P, A> Session<P, A> {
             automatic_pacing: Default::default(),
             automatic_pacing_on: AtomicBool::new(false),
             automatic_pacing_seeded: AtomicBool::new(false),
+            send_refusal: Default::default(),
             adaptive_pacing_on_loss: AtomicBool::new(false),
             path_epoch: AtomicU64::new(0),
             keyframe_loss: Default::default(),

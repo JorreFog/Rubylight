@@ -1151,6 +1151,59 @@ fn a_lan_stream_still_follows_a_fast_client_link() {
     }
 }
 
+/// The keyframe after a picture this PC's adapter refused goes out at half the route's pace;
+/// ordinary pictures and a fixed `packet_pacing` keep theirs.
+#[test]
+fn a_keyframe_after_a_refused_picture_goes_easy_on_the_adapter() {
+    let fixture = crate::state::test_support::Fixture::new();
+    let packetizer = pacing_packetizer();
+    let period = Duration::from_secs_f64(1. / 60.);
+    let peer: SocketAddr = "198.51.100.20:47998".parse().unwrap();
+    let route = Link {
+        bps: 1_000_000_000,
+        wireless: false,
+        ..Default::default()
+    };
+    for (settings, before, after) in [
+        ("", 800_000_000, 400_000_000),
+        ("packet_pacing=300000", 300_000_000, 300_000_000),
+    ] {
+        let session = Session::new(
+            fixture.launch(fixture.client(0), Role::Stream),
+            butterpollo_media_policy::rtsp::Negotiated {
+                codec: 1,
+                bitrate_kbps: 40_000,
+                ..Default::default()
+            },
+        );
+        session
+            .bitrate
+            .store(40_000, std::sync::atomic::Ordering::Release);
+        let config = Config::parse(settings).unwrap();
+        let keyframe_loss = configure(&session, &config);
+        session.configure_keyframe_loss(keyframe_loss);
+        let recovery = || {
+            recovery_pace_with(
+                &session,
+                PacingConfig::from_config(&config, false),
+                &packetizer,
+                period,
+                peer,
+                route,
+            )
+            .bps
+        };
+        assert_eq!(recovery(), before, "{settings}");
+        session.send_refusal.refused(Instant::now());
+        assert_eq!(recovery(), after, "{settings}");
+        assert_eq!(
+            pace(&session, &config, &packetizer, period, peer, route).bps,
+            before,
+            "{settings}"
+        );
+    }
+}
+
 /// Fixed `packet_pacing` keeps its manual cap, and `off` keeps software pacing disabled.
 #[test]
 fn tunnelled_pacing_preserves_manual_caps_and_disabled_software_pacing() {

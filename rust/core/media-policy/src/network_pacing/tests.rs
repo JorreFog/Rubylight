@@ -846,3 +846,4 @@ fn zero_packet_size_and_zero_period_do_not_divide_by_zero() {
 mod high_hz;
 mod link_and_burst;
 mod recv_burst;
+mod refusal;

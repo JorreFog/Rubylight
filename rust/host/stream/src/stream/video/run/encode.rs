@@ -206,6 +206,7 @@ struct FrameCapKey {
     manual_pacing_kbps: i64,
     client_recv_buf_kib: u32,
     adaptive_pacing_bps: u64,
+    send_refused: bool,
 }
 
 const FRAME_CAP_REFRESH: Duration = Duration::from_millis(250);
@@ -529,6 +530,7 @@ pub(super) fn encode_frame(
             manual_pacing_kbps: inline_sender.pacing_config.manual_pacing_kbps,
             client_recv_buf_kib: s.config.client_recv_buf_kib,
             adaptive_pacing_bps: s.adaptive_pacing_bps(u64::MAX),
+            send_refused: s.send_refusal.recent(now),
         };
         let reuse_frame_cap = fast_repeat
             && FRAME_CAP_CACHE.with(|cache| {
