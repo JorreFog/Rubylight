@@ -6,7 +6,7 @@ name: Nightjar Windows
 on:
   push:
     # wip/** branches are a CI lane for work not yet on main (tools\dev.ps1 ci).
-    branches: [main, 'wip/**']
+    branches: [main, 'wip/**', '!wip/802-lane-update']
     paths: &paths
       - 'client/protocol/**'
       - 'client/scripts/build-pyrowave-sdk.ps1'

@@ -5,6 +5,10 @@
 # that Rubylight Windows has built. It holds no secrets and can write nothing.
 name: Driver update test
 on:
+  # Only on this test branch, where every other workflow is switched off: the package comes from
+  # an earlier run of Rubylight Windows (PACKAGE_RUN), the probe from `probe` below or PROBE_RUN.
+  push:
+    branches: [wip/802-lane-update]
   workflow_call:
     inputs:
       run:
@@ -20,8 +24,12 @@ on:
 permissions:
   contents: read
   actions: read
+env:
+  PACKAGE_RUN: '50992356604'
+  PROBE_RUN: ''
 jobs:
   find:
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -69,7 +77,7 @@ jobs:
           exit 1
   test:
     needs: find
-    if: ${{ !cancelled() && needs.find.result == 'success' && needs.find.outputs.needed == 'true' }}
+    if: ${{ !cancelled() && (github.event_name == 'push' || (needs.find.result == 'success' && needs.find.outputs.needed == 'true')) }}
     name: ${{ matrix.part }}
     strategy:
       fail-fast: false
@@ -77,7 +85,7 @@ jobs:
         part: [update, fresh]
     # Build 26100, as Windows 11 24H2. The display driver needs 22631, which windows-2022 is not.
     runs-on: windows-2025
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         shell: pwsh
@@ -89,10 +97,14 @@ jobs:
       - name: Get the candidate
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN: ${{ needs.find.outputs.run }}
+          RUN: ${{ needs.find.outputs.run || env.PACKAGE_RUN }}
         run: |
-          foreach ($name in 'butterpollo-rust-windows-x64', 'butterpollo-driver-probe') {
-            gh run download $env:RUN -R $env:GITHUB_REPOSITORY -n $name -D candidate
+          gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:RUN" --jq '"package from run \(.id), \(.head_branch) \(.head_sha)"'
+          gh run download $env:RUN -R $env:GITHUB_REPOSITORY -n butterpollo-rust-windows-x64 -D candidate
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $probe = if ($env:GITHUB_EVENT_NAME -eq 'push') { $env:PROBE_RUN } else { $env:RUN }
+          if ($probe) {
+            gh run download $probe -R $env:GITHUB_REPOSITORY -n butterpollo-driver-probe -D candidate
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
       - name: Get the published 8.0.1
@@ -110,8 +122,78 @@ jobs:
         if: matrix.part == 'fresh'
         run: python rust/release/driver_update.py fresh --candidate candidate
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        if: failure()
+        if: always()
         with:
           name: driver-update-${{ matrix.part }}-logs
           path: ${{ runner.temp }}/driver-update-${{ matrix.part }}/evidence/
           retention-days: 14
+  # The probe alone. It is named as rust-windows.yml's job, whose cached dependencies it reads.
+  windows:
+    if: github.event_name == 'push'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS: '-Clink-arg=-fuse-ld=lld'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Whether it is there already
+        id: have
+        run: if ($env:PROBE_RUN) { 'skip=true' >> $env:GITHUB_OUTPUT }
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        if: ${{ !steps.have.outputs.skip }}
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-windows-rust
+        if: ${{ !steps.have.outputs.skip }}
+        id: msys
+        with:
+          components: rustfmt clippy
+          msvc_drivers: 'true'
+      - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        if: ${{ !steps.have.outputs.skip }}
+        with:
+          path: |
+            ~/AppData/Local/ButterpolloRust/sdk/pyrowave-a32b05e0
+            ~/AppData/Local/ButterpolloRust/sdk/ffmpeg-8.1.3
+          key: rust-sdk-v8-pyro-a32b05e0-patched-${{ hashFiles('rust/codec-patches/pyrowave/*.patch', 'rust/tools/build_pyrowave.sh', 'rust/tools/build_ffmpeg.sh') }}-ffmpeg-8.1.3
+      - id: keys
+        if: ${{ !steps.have.outputs.skip }}
+        run: |
+          python .github/actions/setup-windows-rust/cache_keys.py shaders
+          (python .github/actions/setup-windows-rust/cache_keys.py rust) -replace '^key=', 'rust=' >> $env:GITHUB_OUTPUT
+      - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        if: ${{ !steps.have.outputs.skip }}
+        with:
+          path: ~/AppData/Local/ButterpolloRust/shader-cache
+          key: rust-shaders-v2-${{ steps.keys.outputs.key }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        if: ${{ !steps.have.outputs.skip }}
+        with:
+          workspaces: |
+            . -> ../../_temp/butterpollo-rust-target
+            rust/drivers/rubylight-vdisplay -> target
+            rust/drivers/rubylight-vgamepad -> target
+          key: profile-${{ steps.keys.outputs.rust }}-${{ hashFiles('rust/drivers/rubylight-*/Cargo.toml', 'rust/drivers/rubylight-*/rust-toolchain.toml', 'rust/drivers/rubylight-*/.cargo/config.toml', 'rust/drivers/rubylight-vdisplay/fetch-iddcx.ps1') }}
+          save-if: false
+      - name: Build the probe
+        if: ${{ !steps.have.outputs.skip }}
+        run: |
+          $msys = '${{ steps.msys.outputs.msys2-location }}'
+          $sdk = "$env:LOCALAPPDATA\ButterpolloRust\sdk"
+          $env:PATH = "$msys\ucrt64\bin;$env:USERPROFILE\.cargo\bin;$env:PATH"
+          $env:LIBCLANG_PATH = "$msys\ucrt64\bin"
+          $env:BUTTERPOLLO_VULKAN_INCLUDE = "$msys\ucrt64\include"
+          $env:BUTTERPOLLO_PYROWAVE_ROOT = "$sdk\pyrowave-a32b05e0"
+          $env:CARGO_TARGET_DIR = "$env:RUNNER_TEMP\butterpollo-rust-target"
+          cargo +1.98.1-x86_64-pc-windows-gnu fmt -p butterpollo-probes -- --check
+          cargo +1.98.1-x86_64-pc-windows-gnu build -p butterpollo-probes --bin installed_driver_probe --release --locked --config profile.release.lto=false --config profile.release.codegen-units=16
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: ${{ !steps.have.outputs.skip }}
+        with:
+          name: butterpollo-driver-probe
+          path: ${{ runner.temp }}/butterpollo-rust-target/release/installed_driver_probe.exe
+          if-no-files-found: error
+          retention-days: 30

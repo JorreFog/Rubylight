@@ -1,7 +1,7 @@
 name: Developer workflow checks
 on:
   push:
-    branches: [main, 'wip/**']
+    branches: [main, 'wip/**', '!wip/802-lane-update']
     paths: ['rust/**', '!rust/**/*.md', 'client/**', '!client/**/*.md', 'client/AGENTS.md', '!client/docs/**', '!client/fastlane/**', '!client/store-assets/**', '!client/LICENSE.txt', 'tests/**', '!tests/**/*.md', 'tools/**', 'AGENTS.md', '.agents/skills/**', 'Cargo.*', 'rust-toolchain.toml', '.cargo/**', 'clippy.toml', '.config/nextest.toml', '.github/workflows/*.yml', '.github/actions/**']
   pull_request:
     paths: ['rust/**', '!rust/**/*.md', 'client/**', '!client/**/*.md', 'client/AGENTS.md', '!client/docs/**', '!client/fastlane/**', '!client/store-assets/**', '!client/LICENSE.txt', 'tests/**', '!tests/**/*.md', 'tools/**', 'AGENTS.md', '.agents/skills/**', 'Cargo.*', 'rust-toolchain.toml', '.cargo/**', 'clippy.toml', '.config/nextest.toml', '.github/workflows/*.yml', '.github/actions/**']

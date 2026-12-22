@@ -5,7 +5,7 @@ name: Nightjar Android
 on:
   push:
     # wip/** branches are a CI lane for work not yet on main (tools\dev.ps1 ci).
-    branches: [main, 'wip/**']
+    branches: [main, 'wip/**', '!wip/802-lane-update']
     # Docs, store listing and artwork sources don't change the APK.
     paths: ['client/**', '!client/**/*.md', '!client/docs/**', '!client/fastlane/**', '!client/store-assets/**', '!client/LICENSE.txt', '!client/.github/**', '.config/nextest.toml', '.github/workflows/nightjar-android.yml']
   # Same paths as push, so a pull request is gated before it lands. Nothing here

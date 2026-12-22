@@ -6,7 +6,7 @@ name: Nightjar Windows ARM64
 # be scarce. No cache of its own: the repository's caches are at GitHub's size limit.
 on:
   push:
-    branches: [main, 'wip/**']
+    branches: [main, 'wip/**', '!wip/802-lane-update']
     paths: &paths
       - 'client/protocol/**'
       - 'client/app/build.gradle'

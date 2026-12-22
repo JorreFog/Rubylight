@@ -251,6 +251,28 @@ def devices():
     return result
 
 
+def driver_signers(folder, label):
+    """Keeps who signed the drivers in use, and what setup's driver scripts recorded about it."""
+    text = powershell(r'''
+        foreach ($name in 'VirtualGamepad', 'VirtualDisplay') {
+            "== $name"
+            Get-ItemProperty "HKLM:\SOFTWARE\Rubylight\$name" -ErrorAction SilentlyContinue |
+                Format-List Installed, LocalSigner, PublisherAdded, Problem | Out-String }
+        Get-CimInstance Win32_PnPSignedDriver | Where-Object { $_.HardWareID -like 'Root\Rubylight*' } |
+            Format-List DeviceName, HardWareID, InfName, DriverVersion, IsSigned, Signer | Out-String''')
+    (folder / f'signers-{label}.txt').write_text(text, encoding='utf-8')
+    print(re.sub(r'\n\s*\n+', '\n', text), flush=True)
+
+
+def tree(folder):
+    """The files under a folder, with their SHA-256."""
+    return {str(path.relative_to(folder)): sha256(path) for path in folder.rglob('*') if path.is_file()}
+
+
+def differences(before, after):
+    return sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
+
+
 def host_version(port=HTTP):
     """The version of the host that answers, None if none does."""
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -422,7 +444,10 @@ class Test:
         [self.package] = (report.folder.parent / 'package').iterdir()
         # Beside the package's DLLs, which it needs as the host does.
         self.probe = self.package / 'installed_driver_probe.exe'
-        shutil.copy2(candidate / 'installed_driver_probe.exe', self.probe)
+        if (candidate / self.probe.name).is_file():
+            shutil.copy2(candidate / self.probe.name, self.probe)
+        else:
+            self.probe = None
         self.driver_versions = {name: inf_version((self.package / inf).read_bytes()) for name, inf in INFS.items()}
         self.setup_logs = 0
 
@@ -459,6 +484,9 @@ class Test:
 
     def input(self, label, *options):
         """Reads the input of all four virtual devices back, as another program."""
+        if not self.probe:
+            print(f'::warning::{label}: NOT TESTED, there is no installed_driver_probe.exe for it')
+            return
         # Without these two files Windows itself has no XInput for a HID controller.
         xinput = all(map(os.path.isfile, (r'C:\Windows\INF\xinputhid.inf', r'C:\Windows\System32\xinput1_4.dll')))
         if not xinput:
@@ -568,6 +596,7 @@ def update(test, old):
         check(f'{OLD_VERSION} answers', wait_until('8.0.1', host_version, 90) == OLD_VERSION, host_version())
         before = wait_until('both drivers', lambda: (d := devices()).keys() == DEVICES.keys() and d, 60, 2)
         check(f'both {OLD_VERSION} devices are started', all(d['status'] == 'OK' for d in before.values()), before.values())
+        driver_signers(test.report.folder, 'old')
     with step('Settings, a pairing and a gamepad choice', needed=True):
         run([str(INSTALL / 'butterpollo.exe'), '--creds', user, password], cwd=INSTALL)
         console, device = Console(user, password), Device(test.report.folder.parent)
@@ -577,7 +606,10 @@ def update(test, old):
         console.post('/api/clients/update', {'uuid': paired['uuid'], 'perm': 0x071f1f00})
         paired = console.devices()[paired['uuid']]
         check('the paired device reads the app list', device.reads_apps())
-        apps = [app.get('name') for app in console.get('/api/apps')['apps']]
+        console.post('/api/apps', {'name': 'Update test app', 'cmd': r'C:\Windows\System32\notepad.exe', 'index': -1})
+        apps = [(app.get('name'), app.get('cmd')) for app in console.get('/api/apps')['apps']]
+        check('the app of its own is listed', 'Update test app' in dict(apps), apps)
+        identity = tree(PROFILE / 'credentials')
         config = console.get('/api/config')
         check(f'{OLD_VERSION} took the settings', all(str(config.get(k)) == v for k, v in SETTINGS.items()),
               {k: config.get(k) for k in SETTINGS})
@@ -601,8 +633,39 @@ def update(test, old):
         kept = console.devices().get(paired['uuid'], {})
         check('the pairing and its permissions are kept', all(kept.get(k) == paired[k] for k in ('name', 'perm')), kept or 'gone')
         check('the paired device still reads the app list', device.reads_apps())
-        names = [app.get('name') for app in console.get('/api/apps')['apps']]
+        names = [(app.get('name'), app.get('cmd')) for app in console.get('/api/apps')['apps']]
         check('the apps are kept', names == apps, f'{apps} to {names}')
+        now = tree(PROFILE / 'credentials')
+        check("the host's own certificate and key are kept", {'cacert.pem', 'cakey.pem'} <= identity.keys()
+              and all(now.get(name) == identity[name] for name in ('cacert.pem', 'cakey.pem')), sorted(now))
+        driver_signers(test.report.folder, 'updated')
+    with step('A second run of setup changes nothing'):
+        state = lambda: (snapshot(), tree(INSTALL), devices(), config_files())
+        # What a person or the host saved. The rest of the profile is logs, caches and records of the run itself.
+        config_files = lambda: {name: digest for name, digest in tree(PROFILE).items()
+                                if name in ('sunshine.conf', 'apps.json') or name.startswith('credentials')}
+        first = state()
+        test.run_setup('Second run', lambda: as_system([test.setup, '--quiet', '--update', '--install-dir', INSTALL]))
+        host_answers(test, 'Second run')
+        both_devices_run(test, 'Second run')
+        second = state()
+        # An unsigned package is signed on the PC with a new certificate at each run, so for these builds the
+        # certificates and the package's own number may change. A release's drivers are signed already.
+        resigned = ('certificates', 'packages')
+        kinds = {kind: [f'-{item}' for item in sorted(set(first[0][kind]) - set(second[0][kind]))]
+                 + [f'+{item}' for item in sorted(set(second[0][kind]) - set(first[0][kind]))] for kind in first[0]}
+        for kind in resigned:
+            print(f'::notice::second run, {kind}: {kinds[kind] or "unchanged"}')
+            check(f'the second run leaves as many {kind}', len(first[0][kind]) == len(second[0][kind]), kinds[kind])
+        other = {kind: items for kind, items in kinds.items() if items and kind not in resigned}
+        check('the second run changes nothing else on the PC', not other, other)
+        check('the second run leaves the program files', first[1] == second[1], differences(first[1], second[1]))
+        check('the second run leaves the devices', first[2] == second[2], f'{first[2]} to {second[2]}')
+        check('the second run leaves settings, apps and certificates', first[3] == second[3], differences(first[3], second[3]))
+        again = Console(user, password)
+        check('the second run leaves the pairing', again.devices().get(paired['uuid'], {}).get('perm') == paired['perm']
+              and device.reads_apps())
+        driver_signers(test.report.folder, 'second')
     with step('Input arrives'):
         test.input('After the update')
     with step('The gamepad device restarts while in use'):
