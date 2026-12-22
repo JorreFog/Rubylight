@@ -89,6 +89,38 @@ pub(crate) enum Guide {
 /// (moonlight-android's minimum is 25 ms).
 pub(crate) const GUIDE_TAP: std::time::Duration = std::time::Duration::from_millis(50);
 
+/// How far a stick or trigger is out before it counts as held: beyond what a worn one rests at, near
+/// XInput's own dead zones (a quarter of a stick's way, 30 of a trigger's 255 steps).
+const STICK_HELD: i32 = 8192;
+const TRIGGER_HELD: i32 = 3855;
+
+/// Whether a controller in this physical state is in use though it sends nothing new: a button down,
+/// a stick or trigger held out.
+fn held(any_button: bool, axes: [i16; 6]) -> bool {
+    let out = |axis: i16, from: i32| i32::from(axis).abs() > from;
+    any_button
+        || axes[..4].iter().any(|axis| out(*axis, STICK_HELD))
+        || axes[4..].iter().any(|axis| out(*axis, TRIGGER_HELD))
+}
+
+impl super::Gamepads {
+    /// Whether any controller is held as it is ([`held`]), so its next change is read at the pace of
+    /// one in use. The mapping does not matter: the read finds the change before it is mapped.
+    pub fn held(&self) -> bool {
+        self.pads.iter().any(|pad| {
+            // SAFETY: open gamepad handles on the UI thread; a null one reads as nothing pressed.
+            unsafe {
+                let button = (0..SDL_GAMEPAD_BUTTON_COUNT.0)
+                    .any(|i| SDL_GetGamepadButton(pad.handle, SDL_GamepadButton(i)));
+                let axes = std::array::from_fn(|i| {
+                    SDL_GetGamepadAxis(pad.handle, SDL_GamepadAxis(i as i32))
+                });
+                held(button, axes)
+            }
+        })
+    }
+}
+
 impl Pad {
     /// Physical `(buttons, axes)` as SDL reports them right now (must run on the UI thread).
     pub fn raw_physical(&self) -> (u32, [i16; 6]) {
@@ -281,5 +313,32 @@ impl Pad {
                 );
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_held_button_stick_or_trigger_counts_and_a_worn_stick_at_rest_does_not() {
+        assert!(!held(false, [0; 6]), "at rest");
+        assert!(held(true, [0; 6]), "a button down");
+        for axis in 0..4 {
+            for out in [i16::MIN, -9000, 9000, i16::MAX] {
+                let mut axes = [0; 6];
+                axes[axis] = out;
+                assert!(held(false, axes), "stick axis {axis} at {out}");
+            }
+        }
+        for axis in 4..6 {
+            let mut axes = [0; 6];
+            axes[axis] = 4000;
+            assert!(held(false, axes), "trigger {axis}, eighth of its way");
+        }
+        // A worn stick rests up to about a fifth out, a worn trigger a few steps in: with those a
+        // controller lying on the table would be read every millisecond for good.
+        assert!(!held(false, [6500, -6500, 6500, -6500, 1500, 1500]));
+        assert!(!super::super::Gamepads::default().held(), "no controller");
     }
 }

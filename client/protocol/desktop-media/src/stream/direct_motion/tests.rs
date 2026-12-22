@@ -568,6 +568,39 @@ fn controller_poller_relaxes_when_idle_and_speeds_up_on_input() {
     );
 }
 
+#[test]
+fn a_controller_held_still_stays_on_the_pace_in_use_until_a_second_after_its_release() {
+    let shared = test_shared(true);
+    let last = || shared.last_pad_activity_us.load(Ordering::Relaxed);
+    let sleep = |now_us: u64| poller_sleep_ns(now_us, last());
+    // A press at 1 s, then nothing: the trigger stays where it is for a minute.
+    shared
+        .last_pad_activity_us
+        .store(1_000_000, Ordering::Relaxed);
+    let mut now_us = 1_000_000;
+    while now_us < 61_000_000 {
+        now_us += 16_667;
+        shared.keep_pads_in_use(now_us, || true);
+        assert_eq!(sleep(now_us), POLL_ACTIVE_NS, "held for {now_us} us");
+    }
+    // Let go: idle after the usual second.
+    let released = last();
+    shared.keep_pads_in_use(now_us + 900_000, || false);
+    assert_eq!(last(), released);
+    assert_eq!(sleep(released + POLL_ACTIVE_HOLD_US - 1), POLL_ACTIVE_NS);
+    assert_eq!(sleep(released + POLL_ACTIVE_HOLD_US), POLL_IDLE_NS);
+    // Input just now: the controllers are not asked.
+    shared
+        .last_pad_activity_us
+        .store(90_000_000, Ordering::Relaxed);
+    shared.keep_pads_in_use(90_100_000, || panic!("asked for nothing"));
+    assert_eq!(last(), 90_000_000);
+    // One lying on the table since the stream began is never in use.
+    shared.last_pad_activity_us.store(0, Ordering::Relaxed);
+    shared.keep_pads_in_use(95_000_000, || false);
+    assert_eq!(sleep(95_000_000), POLL_IDLE_NS);
+}
+
 mod pad_jitter_tests {
     use super::super::*;
 

@@ -63,7 +63,7 @@ const ACTIONS: [Action; 4] = [
     Action::Mouse(true),
 ];
 /// How often controllers are read while the main loop waits in the present: 1 ms (1000 Hz) while
-/// the controller is actively producing input, relaxing to 4 ms (250 Hz) once idle for a second.
+/// the controller is actively producing input or held, relaxing to 4 ms (250 Hz) once idle for a second.
 const POLL_ACTIVE_NS: u64 = 1_000_000;
 const POLL_IDLE_NS: u64 = 4_000_000;
 const POLL_ACTIVE_HOLD_US: u64 = 1_000_000;
@@ -557,7 +557,8 @@ struct Shared<I = InputHandle> {
     sent_queued: AtomicU64,
     /// Keys, clicks, wheel turns and controller events that left from the filter.
     sent_input: AtomicU64,
-    /// Monotonic session timestamp (µs) of the most recent active controller input seen by the filter.
+    /// Monotonic session timestamp (µs) of the most recent active controller input seen by the filter,
+    /// or of the main loop finding a controller held ([`Shared::keep_pads_in_use`]).
     last_pad_activity_us: Arc<AtomicU64>,
     /// Lock-free epoch bumped with `Release` ordering whenever real physical human input arrives.
     human_input_epoch: AtomicU64,
@@ -580,6 +581,16 @@ impl<I: InputSink> Shared<I> {
 }
 
 impl<I> Shared<I> {
+    /// Keeps the controllers read at the pace in use while one is held as it is: it sends nothing, but
+    /// its release or next move is no first input after a pause. Asks `held` only once the last input
+    /// is old enough to matter.
+    fn keep_pads_in_use(&self, now_us: u64, held: impl FnOnce() -> bool) {
+        let last = self.last_pad_activity_us.load(Ordering::Relaxed);
+        if now_us.saturating_sub(last) >= POLL_ACTIVE_HOLD_US / 2 && held() {
+            self.last_pad_activity_us.store(now_us, Ordering::Relaxed);
+        }
+    }
+
     /// Runs `send` with what the main loop lent for its present; None while it lends nothing or
     /// holds the lock. Never waits: the filter may run under SDL's joystick lock, which the main
     /// loop may take while it holds this one.
@@ -1669,9 +1680,17 @@ impl DirectMotion {
         self.shared.sent_input.load(Ordering::Relaxed)
     }
 
-    /// Monotonic session timestamp (µs) of the last active controller input seen by the filter (0 if none).
+    /// Monotonic session timestamp (µs) of the last active controller input seen by the filter, or of
+    /// the main loop finding one held (0 if none).
     pub fn last_pad_activity_us(&self) -> u64 {
         self.shared.last_pad_activity_us.load(Ordering::Relaxed)
+    }
+
+    /// Once per main loop pass: a held button, stick or trigger (`held`) keeps the controllers at the
+    /// pace in use, here and through [`Self::last_pad_activity_us`] on the main loop.
+    pub fn keep_pads_in_use(&self, held: impl FnOnce() -> bool) {
+        self.shared
+            .keep_pads_in_use(nightjar_core::session::now_us(), held);
     }
 
     /// Monotonic epoch bumped whenever real physical human input passes through `DirectMotion`

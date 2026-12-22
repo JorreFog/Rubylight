@@ -1171,6 +1171,12 @@ impl App {
             radial_enabled
                 || self.overlay.radial_wheel.phase() != nightjar_policy::radial_wheel::Phase::Idle,
         );
+        if pad_active {
+            // A controller that only holds a button or stick sends nothing, yet it is in use.
+            streaming
+                .direct_motion
+                .keep_pads_in_use(|| self.pads.held());
+        }
         let direct_pad_us = streaming.direct_motion.last_pad_activity_us();
         // The launch curtain's ring turns as the menu animates; PC keyboard, radial wheel, and MCP
         // agent banner also drive interactive local UI.
