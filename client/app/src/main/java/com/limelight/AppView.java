@@ -9,6 +9,7 @@ import java.util.Set;
 import com.limelight.computers.ComputerManagerListener;
 import com.limelight.computers.ComputerManagerService;
 import com.limelight.computers.GameAction;
+import com.limelight.computers.RelaySender;
 import com.limelight.console.HomeView;
 import com.limelight.console.HomeWake;
 import com.limelight.console.HostWaker;
@@ -71,7 +72,7 @@ public class AppView extends NightjarActivity implements AdapterFragmentCallback
     private static final long REFRESH_TIMEOUT_MS = 15_000L;
     private final Runnable refreshTimeout = this::onRefreshTimeout;
     private final HomeWake wake = new HomeWake(this, mainHandler, this::wakeTarget,
-            this::sendWake, this::refreshLibrary);
+            new RelaySender(this, this::sendWake), this::refreshLibrary);
 
     private ComputerDetails wakeTarget(String uuid) {
         if (!inForeground || isFinishing() || isDestroyed() || managerBinder == null

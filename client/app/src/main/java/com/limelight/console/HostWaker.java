@@ -20,6 +20,14 @@ import java.util.function.Supplier;
 public final class HostWaker {
     public interface Sender {
         void send(ComputerDetails host) throws IOException;
+
+        /** A wait begins, whose packets {@link #send} is asked for. */
+        default void began() {
+        }
+
+        /** That wait is over: the PC answered, the time ran out, no packet went out or it was cancelled. */
+        default void ended() {
+        }
     }
 
     public interface Listener {
@@ -70,6 +78,7 @@ public final class HostWaker {
             return false;
         }
         plan = new WakeLaunch(clock.getAsLong());
+        sender.began();
         tick(++run);
         return true;
     }
@@ -83,6 +92,7 @@ public final class HostWaker {
         if (plan != null) {
             plan.close();
             plan = null;
+            sender.ended();
         }
     }
 

@@ -11,6 +11,7 @@ import androidx.annotation.VisibleForTesting;
 
 import com.limelight.R;
 import com.limelight.computers.GameAction;
+import com.limelight.computers.RelaySender;
 import com.limelight.nativeapi.ConsoleRepository;
 import com.limelight.nativeapi.ConsoleSnapshot;
 import com.limelight.nativeapi.NativeCapabilities;
@@ -599,7 +600,7 @@ public class GameDetailActivity extends NightjarActivity implements HostFeed.Lis
             return;
         }
         if (waker == null) {
-            waker = new HostWaker(handler, r -> new Thread(r, "console-wake").start(), this::sendWake,
+            waker = new HostWaker(handler, r -> new Thread(r, "console-wake").start(), new RelaySender(this, this::sendWake),
                     () -> feed.host(hostUuid), SystemClock::elapsedRealtime, new HostWaker.Listener() {
                 @Override
                 public void onOnline() {
