@@ -389,6 +389,25 @@ pub(super) fn hdr_properties(
     }
 }
 
+/// The peak taken for a PQ picture whose stream names none: what most HDR10 is mastered for.
+const UNNAMED_PEAK_NITS: f32 = 1000.0;
+
+/// The headroom of a PQ picture on an output without HDR whose stream names no peak
+/// (`metadata`). Without one SDL has nothing to tone map from and cuts off all that is brighter
+/// than SDR white. None where the stream names a peak ([`hdr_properties`]) and on HDR output,
+/// which shows the picture as it is.
+pub(super) fn unnamed_headroom(
+    output_hdr: bool,
+    white_level: f32,
+    metadata: Option<nightjar_core::control::HdrMetadata>,
+) -> Option<f32> {
+    let named = hdr_properties(true, white_level, metadata);
+    named
+        .white_point
+        .filter(|_| !output_hdr && named.headroom.is_none())
+        .map(|white_nits| UNNAMED_PEAK_NITS / white_nits)
+}
+
 pub(super) fn pixel_format_name(format: SDL_PixelFormat) -> String {
     let name = SDL_GetPixelFormatName(format);
     if name.is_null() {

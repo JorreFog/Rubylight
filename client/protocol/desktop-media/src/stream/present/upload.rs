@@ -281,7 +281,8 @@ impl VideoTexture {
     }
 
     /// `ensure` for a texture with an HDR headroom of its own (an HLG picture's), which SDL tone
-    /// maps down to an output with less.
+    /// maps down to an output with less. A PQ picture without a peak gets one on an output without
+    /// HDR (`unnamed_headroom`).
     #[allow(clippy::too_many_arguments)]
     pub(super) fn ensure_with(
         &mut self,
@@ -294,6 +295,14 @@ impl VideoTexture {
         texture_headroom: Option<f32>,
         pixel_buffer: *mut c_void,
     ) -> bool {
+        let metadata = self.hdr_metadata.filter(|_| self.hdr_mode == Some(true));
+        let texture_headroom = texture_headroom.or_else(|| {
+            self.hdr_frame
+                .then(|| {
+                    unnamed_headroom(crate::sdl::hdr_available(renderer), white_level, metadata)
+                })
+                .flatten()
+        });
         if self.can_reuse(
             format,
             (width, height),
@@ -352,7 +361,6 @@ impl VideoTexture {
                 SDL_PROP_TEXTURE_CREATE_COLORSPACE_NUMBER,
                 i64::from(space.0),
             );
-            let metadata = self.hdr_metadata.filter(|_| self.hdr_mode == Some(true));
             // SRGB_LINEAR is the float target of the PyroWave and packed paths, never a PQ picture.
             let hdr = hdr_properties(
                 self.hdr_frame && space != SDL_COLORSPACE_SRGB_LINEAR,

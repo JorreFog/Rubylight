@@ -411,6 +411,12 @@ fn the_texture_gets_the_display_white_and_the_peak_as_headroom() {
     assert_eq!(hdr_properties(true, 1.0, None).headroom, None);
     let empty = nightjar_core::control::HdrMetadata::default();
     assert_eq!(hdr_properties(true, 1.0, Some(empty)).headroom, None);
+    // On an output without HDR SDL needs one to tone map from.
+    assert_eq!(unnamed_headroom(false, 1.0, None), Some(12.5));
+    assert_eq!(unnamed_headroom(false, 2.5, Some(empty)), Some(5.0));
+    assert_eq!(unnamed_headroom(false, 1.0, Some(metadata)), None, "named");
+    assert_eq!(unnamed_headroom(true, 1.0, None), None, "HDR output");
+    assert_eq!(unnamed_headroom(false, f32::NAN, None), None);
 }
 
 /// HDR turned off in the desktop, or the window moved to an SDR monitor, in an HDR stream: its
@@ -455,6 +461,54 @@ fn an_hdr10_plane_picture_is_drawn_on_an_output_without_hdr() {
             0.0,
         );
         assert_eq!(headroom, 12.5, "1000 nits over the 80-nit white of SDR");
+        video.destroy();
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroySurface(surface);
+    }
+}
+
+/// A PC that sends no peak with its HDR10 stream, on an output without HDR: everything above SDR
+/// white was cut off instead of tone mapped.
+#[test]
+fn an_hdr10_picture_without_a_peak_is_tone_mapped_on_an_output_without_hdr() {
+    // SAFETY: SDL calls on a surface and renderer made and used on this thread.
+    unsafe {
+        let surface = SDL_CreateSurface(64, 64, SDL_PIXELFORMAT_RGBA32);
+        assert!(!surface.is_null(), "{}", crate::sdl::error());
+        let renderer = SDL_CreateSoftwareRenderer(surface);
+        assert!(!renderer.is_null(), "{}", crate::sdl::error());
+        let headroom = |video: &VideoTexture| {
+            SDL_GetFloatProperty(
+                SDL_GetTextureProperties(video.texture),
+                SDL_PROP_TEXTURE_HDR_HEADROOM_FLOAT,
+                0.0,
+            )
+        };
+        let mut video = VideoTexture {
+            hdr_mode: Some(true),
+            hdr_frame: true,
+            ..Default::default()
+        };
+        let ensure = |video: &mut VideoTexture| {
+            video.ensure(
+                renderer,
+                SDL_PIXELFORMAT_RGBA64_FLOAT,
+                64,
+                64,
+                SDL_COLORSPACE_SRGB_LINEAR,
+                1.0,
+            )
+        };
+        assert!(ensure(&mut video), "{:?}", video.failure);
+        assert_eq!(headroom(&video), 12.5, "1000 nits over the 80-nit white");
+        let made = video.texture;
+        assert!(ensure(&mut video));
+        assert_eq!(video.texture, made, "made once, not for every picture");
+        // An SDR picture has nothing above white.
+        video.destroy();
+        video.hdr_frame = false;
+        assert!(ensure(&mut video));
+        assert!(headroom(&video) <= 1.0, "{}", headroom(&video));
         video.destroy();
         SDL_DestroyRenderer(renderer);
         SDL_DestroySurface(surface);
