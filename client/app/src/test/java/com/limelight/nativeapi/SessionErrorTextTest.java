@@ -37,6 +37,13 @@ public class SessionErrorTextTest {
     }
 
     @Test
+    public void aMissingPermissionIsNamedByThePc() {
+        String words = "Turn on Launch apps for this device in the Rubylight console.";
+        assertEquals(context.getString(R.string.session_error_permission) + "\n\n" + words, text("permission_required", words));
+        assertEquals(context.getString(R.string.session_error_permission), text("permission_required", null));
+    }
+
+    @Test
     public void whatOnlyThePcCanSayStaysInItsWords() {
         assertEquals("The display driver did not start.", text("host_in_use", "The display driver did not start."));
         assertEquals("Something new.", text("a_code_of_a_newer_host", "Something new."));

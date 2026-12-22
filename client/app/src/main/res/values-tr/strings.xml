@@ -438,7 +438,7 @@
     <string name="tag_unused_refresh_switched">Kullanılmıyor: yayınların bu ekranı geçirdiği %1$d Hz kare hızının 2 ila 4 katı değil</string>
     <string name="tag_unused_with">%1$s ile kullanılmıyor</string>
     <string name="scut_outdated_title">Kısayol güncel değil</string>
-    <string name="scut_pc_gone">Bu kısayolun bilgisayarı artık bilgisayarlarınız arasında değil. Bilgisayarlar’dan yeniden ekleyin.</string>
+    <string name="scut_pc_gone">Bu kısayolun bilgisayarı artık listenizde yok. Bilgisayarlar’dan yeniden ekleyin.</string>
     <string name="scut_pc_unpaired">Bu cihaz artık bu kısayolun bilgisayarıyla eşleştirilmiş değil. Bilgisayarlar’dan yeniden eşleştirin.</string>
     <string name="scut_game_gone">Nightjar bu oyunu bilgisayarın oyunları arasında bulamıyor. Yeniden seçmek için kitaplığı açın.</string>
     <string name="scut_unreadable">Bu kısayol okunamıyor. Oyunu bunun yerine Bilgisayarlar’dan başlatın.</string>
@@ -1129,4 +1129,7 @@
     <string name="applist_quit_screen_left">Bilgisayar yanıt vermeden ekrandan ayrıldın, bu yüzden %1$s oyunundan çıkılmadı.</string>
     <string name="away_ready_address_chosen">Henüz hazır değil: Nightjar yalnızca bu bilgisayar için seçtiğiniz adresi dener ve o adres yalnızca evde çalışır. “Bağlantı adresi” ayarını “Otomatik” yapın.</string>
     <string name="conn_metered_cap">Ayarlar’daki “%1$s” kullanımı sınırlar.</string>
+    <string name="widget_wake_away">Evdeki birinden %1$s bilgisayarını açmasını isteyin: buradan sinyal nadiren ulaşır.</string>
+    <string name="widget_wake_no_mac">Bilgisayarı açıp Nightjar’ı bir kez açın. Sonrasında bu düğme onu uyandırabilir.</string>
+    <string name="widget_wake_failed">Uyandırma sinyali gönderilemedi. Bu cihazın ev ağınızda olduğunu kontrol edin.</string>
 </resources>

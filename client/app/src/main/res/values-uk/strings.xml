@@ -1133,4 +1133,7 @@
     <string name="applist_quit_screen_left">Ви залишили екран до відповіді ПК, тому гру %1$s не закрито.</string>
     <string name="away_ready_address_chosen">Ще не готово: Nightjar пробує лише адресу, вибрану для цього ПК, а вона працює тільки вдома. Установіть для параметра «Адреса підключення» значення «Автоматично».</string>
     <string name="conn_metered_cap">Витрату обмежує «%1$s» у налаштуваннях.</string>
+    <string name="widget_wake_away">Попросіть когось удома ввімкнути %1$s: сигнал звідси зазвичай не доходить.</string>
+    <string name="widget_wake_no_mac">Увімкніть ПК і один раз відкрийте Nightjar. Після цього кнопка зможе його розбудити.</string>
+    <string name="widget_wake_failed">Сигнал не надіслано. Перевірте, чи цей пристрій у домашній мережі.</string>
 </resources>

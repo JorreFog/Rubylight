@@ -170,7 +170,7 @@ public class HomeShellOfflineWakeTest extends HomeShellCase {
             HomeShellTest.Home home = controller.get();
             ComputerDetails attic = nativeHost("attic", "Attic", false);
             attic.macAddress = "aa:bb:cc:dd:ee:ff";
-            attic.awayAdvice = com.limelight.computers.Away.SET_UP_AT_HOME;
+            attic.fromAway = true;
             showHosts(home, attic);
             assertTrue(hostCard(home, "attic").performClick());
             await(() -> home.woken.size() == 1);

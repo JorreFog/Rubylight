@@ -135,6 +135,8 @@ public class ComputerDetails {
     public boolean internetKey;
     /** The PC has an address outside its network that the player gave it, such as a VPN's (away.rs). Not saved here. */
     public boolean ownWay;
+    /** The last poll found this PC offline, from another network than the PC's own. Not saved. */
+    public boolean fromAway;
     /** What to do about an offline PC from another network, for Away.adviceText; Away.NONE for nothing. Not saved. */
     public int awayAdvice = -1;
     /**
@@ -260,6 +262,7 @@ public class ComputerDetails {
         this.unreachable = details.unreachable;
         this.internetKey = details.internetKey;
         this.ownWay = details.ownWay;
+        this.fromAway = details.fromAway;
         this.awayAdvice = details.awayAdvice;
         this.anotherCertificate = details.anotherCertificate;
         this.name = details.name;
@@ -341,7 +344,7 @@ public class ComputerDetails {
                 virtualDisplayFrameLimiterEnabled, frameLimiterFpsLimitMilliHz, pyroWaveHostLinkMbps,
                 pyroWaveBandwidthProbeBytes, pyroWaveBurstProbe, pyroWaveCriticalFecPercentage,
                 pyroWaveMinParityShards, packed444Modes, hostPlatform, hostLastFailure, internetPath, unreachable,
-                anotherCertificate, internetKey, ownWay, awayAdvice,
+                anotherCertificate, internetKey, ownWay, fromAway, awayAdvice,
         };
     }
 

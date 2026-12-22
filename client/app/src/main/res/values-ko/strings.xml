@@ -1127,4 +1127,7 @@
     <string name="applist_quit_screen_left">PC가 응답하기 전에 화면을 벗어나서 %1$s을(를) 종료하지 않았습니다.</string>
     <string name="away_ready_address_chosen">아직 준비되지 않았습니다. Nightjar는 이 PC에 대해 선택한 주소만 시도하는데, 그 주소는 집에서만 작동합니다. ‘연결 주소’를 ‘자동’으로 설정하세요.</string>
     <string name="conn_metered_cap">설정의 “%1$s”(으)로 사용량을 제한할 수 있습니다.</string>
+    <string name="widget_wake_away">집에 있는 사람에게 %1$s 전원을 켜 달라고 하세요. 여기서 보낸 신호는 대개 닿지 않습니다.</string>
+    <string name="widget_wake_no_mac">PC를 켜고 Nightjar를 한 번 여세요. 그다음부터는 이 버튼으로 깨울 수 있습니다.</string>
+    <string name="widget_wake_failed">깨우기 신호를 보내지 못했습니다. 이 기기가 홈 네트워크에 있는지 확인하세요.</string>
 </resources>

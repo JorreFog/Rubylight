@@ -203,8 +203,8 @@ public class ComputerManagerService extends Service {
         return idManager;
     }
 
-    /** {@link Away#advice} of each PC's last poll, by UUID. */
-    private final ConcurrentHashMap<String, Integer> awayAdvice = new ConcurrentHashMap<>();
+    /** What each PC's last poll said about being away, by UUID. */
+    private final ConcurrentHashMap<String, Away.Polled> polledAway = new ConcurrentHashMap<>();
 
     @VisibleForTesting
     boolean pollComputer(ComputerDetails details) {
@@ -391,7 +391,7 @@ public class ComputerManagerService extends Service {
                 }
             }
             ComputerDetails polled = getComputer(uuid);
-            if (polled != null) adviseAway(polled);
+            if (polled != null) noteAway(polled);
             return polled;
         }
 
@@ -851,7 +851,7 @@ public class ComputerManagerService extends Service {
                 Json.Obj snap = Json.parseObject(raw);
                 ComputerDetails details = snapshotToDetails(snap);
                 if (details == null) continue;
-                adviseAway(details);
+                noteAway(details);
                 RedactedLog.addComputerSecrets(details);
                 if (details.uuid != null && details.caps != null) HostCapabilityCache.save(this, details.uuid, details.caps);
                 if (snap.optBoolean("needs_vpn_stun", false) && details.uuid != null) {
@@ -1056,16 +1056,17 @@ public class ComputerManagerService extends Service {
         target.internetKey = snap.optBoolean("internet_key", false);
         target.ownWay = snap.optBoolean("own_way", false);
         // As last polled: a snapshot is also read on the main thread, where the network interfaces are not.
-        Integer advice = !applyReachState || target.uuid == null || target.state != ComputerDetails.State.OFFLINE
-                ? null : awayAdvice.get(target.uuid);
-        target.awayAdvice = advice != null ? advice : Away.NONE;
+        Away.Polled away = !applyReachState || target.uuid == null || target.state != ComputerDetails.State.OFFLINE
+                ? null : polledAway.get(target.uuid);
+        (away != null ? away : Away.Polled.NOTHING).noteOn(target);
     }
 
-    /** Works the advice for a PC just polled out again. Reads the network interfaces: call it off the main thread. */
-    private void adviseAway(ComputerDetails polled) {
+    /** Works out what a PC just polled says about being away. Reads the network interfaces: call it off the main thread. */
+    private void noteAway(ComputerDetails polled) {
         if (polled.uuid == null) return;
-        polled.awayAdvice = Away.advice(this, polled);
-        awayAdvice.put(polled.uuid, polled.awayAdvice);
+        Away.Polled away = Away.polled(this, polled);
+        polledAway.put(polled.uuid, away);
+        away.noteOn(polled);
     }
 
     private static Json.Obj detailsToDto(ComputerDetails d, String internetPlay) {

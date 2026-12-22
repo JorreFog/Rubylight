@@ -1127,4 +1127,7 @@
     <string name="applist_quit_screen_left">你在电脑响应之前离开了此屏幕，因此未退出 %1$s。</string>
     <string name="away_ready_address_chosen">尚未就绪：Nightjar 只会尝试你为这台电脑选择的地址，而该地址只在家中有效。请将“连接地址”设为“自动”。</string>
     <string name="conn_metered_cap">设置中的“%1$s”可限制用量。</string>
+    <string name="widget_wake_away">请让家里的人打开 %1$s：从这里发出的唤醒信号通常无法到达。</string>
+    <string name="widget_wake_no_mac">请打开电脑并运行一次 Nightjar，之后就能用此按钮唤醒它。</string>
+    <string name="widget_wake_failed">唤醒信号未发送。请检查此设备是否已连接到家庭网络。</string>
 </resources>

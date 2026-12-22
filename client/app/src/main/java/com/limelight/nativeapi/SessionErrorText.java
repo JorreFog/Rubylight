@@ -19,6 +19,10 @@ public final class SessionErrorText {
 
     public static String of(Context context, NativeApiException error) {
         int known = known(error);
+        if (known == R.string.session_error_permission && error.getMessage() != null && !error.getMessage().isEmpty()) {
+            // Only the PC names the switch to turn on.
+            return context.getString(known) + "\n\n" + error.getMessage();
+        }
         if (known != 0) return context.getString(known);
         String words = HostErrorText.of(context.getResources(), error);
         return words == null || words.isEmpty() ? context.getString(R.string.native_error_generic) : words;

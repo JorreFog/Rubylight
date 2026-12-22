@@ -271,6 +271,24 @@ public class TranslationResourcesTest {
         assertTrue(String.join("\n", problems), problems.isEmpty());
     }
 
+    /** The widget has only toasts, and Android 12 and later cut one after two lines, about this many columns on a phone. */
+    @Test
+    public void whatTheWidgetSaysFitsATwoLineToastInEveryLanguage() throws Exception {
+        List<File> dirs = new ArrayList<>(java.util.Arrays.asList(translatedDirs()));
+        dirs.add(new File("src/main/res/values"));
+        for (File dir : dirs) {
+            Map<String, Entry> strings = load(dir);
+            for (String name : new String[] {"widget_wake_away", "widget_wake_no_mac", "widget_wake_failed", "widget_wake_sent",
+                    "scut_pc_gone", "wol_disabled"}) {
+                Entry entry = strings.get(name);
+                assertNotNull(dir.getName() + ": " + name, entry);
+                for (String text : entry.values.values()) {
+                    assertTrue(dir.getName() + ": " + name, width(text.replace("%1$s", "")) <= 90);
+                }
+            }
+        }
+    }
+
     @Test
     public void tightLabelsExistInTheDefaultStrings() throws Exception {
         Map<String, Entry> defaults = load(new File("src/main/res/values"));

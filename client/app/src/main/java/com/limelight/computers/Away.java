@@ -29,14 +29,34 @@ public final class Away {
                 .getBoolean(PreferenceConfiguration.INTERNET_PLAY_PREF_STRING, true);
     }
 
-    /** The advice ({@link ComputerDetails#awayAdvice}) for a PC as last polled. Reads the network interfaces. */
-    static int advice(Context context, ComputerDetails computer) {
-        // A pinned address is the only one tried, wherever this device is.
-        if (computer.state != ComputerDetails.State.OFFLINE || computer.serverCert == null
-                || computer.pinnedAddress != null || computer.anotherCertificate) {
-            return NONE;
+    /** What a poll of a PC says about being away: {@link ComputerDetails#fromAway} and {@link ComputerDetails#awayAdvice}. */
+    static final class Polled {
+        static final Polled NOTHING = new Polled(false, NONE);
+        private final boolean fromAway;
+        private final int advice;
+
+        private Polled(boolean fromAway, int advice) {
+            this.fromAway = fromAway;
+            this.advice = advice;
         }
-        return NightjarPolicyJni.awayAdvice(AwayWake.isAway(context, computer), computer.ownWay, onHere(context),
+
+        void noteOn(ComputerDetails computer) {
+            computer.fromAway = fromAway;
+            computer.awayAdvice = advice;
+        }
+    }
+
+    /** For a PC just polled. Reads the network interfaces. */
+    static Polled polled(Context context, ComputerDetails computer) {
+        if (computer.state != ComputerDetails.State.OFFLINE) return Polled.NOTHING;
+        boolean away = AwayWake.isAway(context, computer);
+        return new Polled(away, advice(context, computer, away));
+    }
+
+    private static int advice(Context context, ComputerDetails computer, boolean away) {
+        // A pinned address is the only one tried, wherever this device is.
+        if (computer.serverCert == null || computer.pinnedAddress != null || computer.anotherCertificate) return NONE;
+        return NightjarPolicyJni.awayAdvice(away, computer.ownWay, onHere(context),
                 computer.caps.internetPlayVersion(), computer.internetKey, computer.unreachable);
     }
 
@@ -63,9 +83,12 @@ public final class Away {
         }
     }
 
-    /** Whether {@code computer} was last seen from another network than its own. */
+    /**
+     * Whether {@code computer} was last seen from another network than its own. There may be no advice there yet: why the
+     * way over the internet failed is known only some polls later, and a chosen address gets none at all.
+     */
     private static boolean seenFromAway(ComputerDetails computer) {
-        return computer != null && computer.state == ComputerDetails.State.OFFLINE && computer.awayAdvice != NONE;
+        return computer != null && computer.state == ComputerDetails.State.OFFLINE && computer.fromAway;
     }
 
     /** Whether waking {@code computer} from here takes one of its wake relays, which {@link HostActions#wake} asks. */
@@ -83,9 +106,12 @@ public final class Away {
         return seenFromAway(computer) ? wakeAdvice(context, computer) : null;
     }
 
-    /** {@link #wakeHint} for a saved PC nothing has polled, as the widget has it. Reads the network interfaces. */
-    public static String wakeHintUnpolled(Context context, ComputerDetails computer) {
-        return AwayWake.isAway(context, computer) ? wakeAdvice(context, computer) : null;
+    /**
+     * Whether a wake signal from here usually doesn't reach a saved PC nothing has polled, as the widget has it, which
+     * asks no relay. Reads the network interfaces.
+     */
+    public static boolean wakeRarelyArrives(Context context, ComputerDetails computer) {
+        return AwayWake.isAway(context, computer);
     }
 
     private static String wakeAdvice(Context context, ComputerDetails computer) {

@@ -365,7 +365,7 @@ public final class HostActions {
     /**
      * Today's wake: the magic packets until the PC answers or the wait ends. Should it end with the PC still away,
      * {@code askRelay} runs next when there is one, else the failure ends with {@code noRelay} when there is one.
-     * {@code sayNow} shows {@code noRelay} as the wait starts instead; a wait that then fails has nothing to add.
+     * {@code sayNow} shows {@code noRelay} as the wait starts instead; a wait that then runs out has nothing to add.
      */
     private void startWake(final ComputerDetails computer, HostWaker.Sender sender, Executor io, LongSupplier clock,
                            Runnable askRelay, String noRelay, boolean sayNow) {
@@ -419,9 +419,9 @@ public final class HostActions {
                     askRelay.run();
                     return;
                 }
-                if (sayNow) return;
-                showError(R.string.pcview_menu_send_wol, withHint(activity.getString(R.string.wol_fail), noRelay),
-                        retry);
+                // Said even where the first words were about being away: no signal went out at all.
+                showError(R.string.pcview_menu_send_wol,
+                        withHint(activity.getString(R.string.wol_fail), sayNow ? null : noRelay), retry);
             }
         });
         callbacks.onWakeSent(computer);

@@ -1129,4 +1129,7 @@
     <string name="applist_quit_screen_left">Vous avez quitté l’écran avant la réponse du PC : %1$s n’a pas été quitté.</string>
     <string name="away_ready_address_chosen">Pas encore prêt : Nightjar n’essaie que l’adresse que vous avez choisie pour ce PC, et elle ne fonctionne que chez vous. Réglez « Adresse de connexion » sur « Automatique ».</string>
     <string name="conn_metered_cap">« %1$s » dans les réglages limite la consommation.</string>
+    <string name="widget_wake_away">Demandez à quelqu’un sur place d’allumer %1$s : d’ici, le signal arrive rarement.</string>
+    <string name="widget_wake_no_mac">Allumez le PC et ouvrez Nightjar une fois. Ensuite, ce bouton pourra le réveiller.</string>
+    <string name="widget_wake_failed">Aucun signal envoyé. Vérifiez que cet appareil est sur votre réseau domestique.</string>
 </resources>

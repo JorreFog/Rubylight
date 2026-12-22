@@ -438,7 +438,7 @@
     <string name="tag_unused_refresh_switched">Nie używane przy %1$d Hz, na które strumienie przełączają ten ekran: to nie jest 2–4 razy liczba klatek na sekundę</string>
     <string name="tag_unused_with">Nie używane z %1$s</string>
     <string name="scut_outdated_title">Nieaktualny skrót</string>
-    <string name="scut_pc_gone">Komputera z tego skrótu nie ma już wśród twoich komputerów. Dodaj go ponownie w sekcji Komputery.</string>
+    <string name="scut_pc_gone">Komputera z tego skrótu nie ma już na liście. Dodaj go ponownie w sekcji Komputery.</string>
     <string name="scut_pc_unpaired">To urządzenie nie jest już sparowane z komputerem z tego skrótu. Sparuj je ponownie w sekcji Komputery.</string>
     <string name="scut_game_gone">Nightjar nie może znaleźć tej gry wśród gier komputera. Otwórz bibliotekę, aby wybrać ją ponownie.</string>
     <string name="scut_unreadable">Nie można odczytać tego skrótu. Uruchom grę z sekcji Komputery.</string>
@@ -1133,4 +1133,7 @@
     <string name="applist_quit_screen_left">Ekran został opuszczony, zanim komputer odpowiedział, więc gra %1$s nie została zamknięta.</string>
     <string name="away_ready_address_chosen">Jeszcze niegotowe: Nightjar próbuje tylko adresu wybranego dla tego komputera, a ten działa wyłącznie w domu. Ustaw „Adres połączenia” na „Automatycznie”.</string>
     <string name="conn_metered_cap">„%1$s” w Ustawieniach ogranicza zużycie.</string>
+    <string name="widget_wake_away">Poproś kogoś w domu o włączenie %1$s: sygnał wysłany stąd rzadko dociera.</string>
+    <string name="widget_wake_no_mac">Włącz komputer i otwórz raz Nightjar. Potem ten przycisk będzie mógł go wybudzić.</string>
+    <string name="widget_wake_failed">Nie wysłano sygnału. Sprawdź, czy to urządzenie jest w sieci domowej.</string>
 </resources>

@@ -127,12 +127,6 @@ final class StreamGuests {
         return game.foreground && !game.isFinishing() && !game.isDestroyed();
     }
 
-    /** A failure through the stream's messages; with warnings off it stays on the status line. */
-    private void warn(String text, int duration) {
-        if (game.prefConfig != null && game.prefConfig.disableWarnings) game.messages.note(text);
-        else game.messages.alert(text, duration);
-    }
-
     private void show(NativeGuests read) {
         game.runOnUiThread(() -> {
             if (polling == null || !canShowUi()) return;
@@ -319,7 +313,10 @@ final class StreamGuests {
                     // An answer that did not reach the host asks again while the host still waits.
                     if (answers(action)) asked.remove(id);
                     if (!canShowUi()) return;
-                    warn(failureText(game, e), Toast.LENGTH_LONG);
+                    // The answer to the player's own press: no warning that a setting turns off.
+                    game.menuActions.showStreamDialog(new NavigationDialogBuilder(game)
+                            .setMessage(failureText(game, e))
+                            .setPositiveButton(android.R.string.ok, null).create());
                 });
             }
         }, "Guest action").start();
@@ -339,7 +336,9 @@ final class StreamGuests {
                 LimeLog.warning("Invite failed: " + e.getMessage());
                 game.runOnUiThread(() -> {
                     if (!canShowUi()) return;
-                    warn(game.getString(R.string.invite_make_failed_generic), Toast.LENGTH_LONG);
+                    game.menuActions.showStreamDialog(new NavigationDialogBuilder(game)
+                            .setMessage(R.string.invite_make_failed_generic)
+                            .setPositiveButton(android.R.string.ok, null).create());
                 });
             }
         }, "Guest invite").start();

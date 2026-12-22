@@ -457,7 +457,8 @@ public class AwayWakeTest {
 
     @Test
     public void aWakeKnownToComeFromAwaySaysAtOnceThatItRarelyArrivesAndStillTries() {
-        pc.awayAdvice = Away.SET_UP_AT_HOME;
+        // As at the first poll of a PC with Play over the internet: away, and no advice yet.
+        pc.fromAway = true;
         for (WakeRelayKeys.Kept kept : new WakeRelayKeys.Kept[] {WakeRelayKeys.Kept.parse(""), null}) {
             sent.clear();
             if (kept != null) new WakeRelayKeys(controller.get()).store("pc", null);
@@ -475,6 +476,14 @@ public class AwayWakeTest {
             assertTrue("said once", ShadowDialog.getLatestDialog() == said);
             actions.destroy();
         }
+        // No signal went out at all: that is said, with Try again.
+        sendError = new IOException("no route");
+        wake(null, false);
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        assertEquals(string(R.string.wol_fail), message(latestDialog()));
+        latestDialog().dismiss();
+        sendError = null;
+        actions.destroy();
         // The same words are kept back at home, and once the PC answers.
         wake(null, true);
         assertFalse(actions.isShowingError());
@@ -487,7 +496,7 @@ public class AwayWakeTest {
     public void aKeptRelayIsTheWayFromAwaySoNothingSpeaksAgainstTheWake() {
         new WakeRelayKeys(controller.get()).store("pc", BUNDLE);
         assertFalse("at home, or not known", Away.wakesThroughRelay(controller.get(), pc));
-        pc.awayAdvice = Away.SET_UP_AT_HOME;
+        pc.fromAway = true;
         assertTrue(Away.wakesThroughRelay(controller.get(), pc));
         assertNull(Away.wakeHint(controller.get(), pc));
     }

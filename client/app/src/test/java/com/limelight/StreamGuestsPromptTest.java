@@ -88,4 +88,33 @@ public class StreamGuestsPromptTest {
         assertEquals(1, requests.size());
         assertTrue(requests.get(0).contains("deny"));
     }
+
+    /** Stream warnings are off by default. The answer to the player's own press is no warning. */
+    @Test
+    public void aRefusedAnswerSaysWhyWithStreamWarningsOff() throws Exception {
+        Game game = Robolectric.buildActivity(Game.class).get();
+        game.setTheme(androidx.appcompat.R.style.Theme_AppCompat);
+        game.foreground = true;
+        game.prefConfig = new com.limelight.preferences.PreferenceConfiguration();
+        game.prefConfig.disableWarnings = true;
+        CountDownLatch asked = new CountDownLatch(1);
+        NativeApiClient api = new NativeApiClient((host, op, arg) -> {
+            asked.countDown();
+            return "{\"error\":{\"kind\":\"api\",\"message\":\"That guest or request is no longer there.\","
+                    + "\"http_status\":404,\"code\":\"not_found\"}}";
+        }, null);
+        StreamGuests guests = new StreamGuests(game, api);
+        ReflectionHelpers.callInstanceMethod(guests, "act", ReflectionHelpers.ClassParameter.from(String.class, "approve"),
+                ReflectionHelpers.ClassParameter.from(int.class, 7), ReflectionHelpers.ClassParameter.from(String.class, null));
+        assertTrue(asked.await(3, TimeUnit.SECONDS));
+        AlertDialog said = null;
+        for (int i = 0; i < 200 && said == null; i++) {
+            ShadowLooper.idleMainLooper();
+            said = (AlertDialog) org.robolectric.shadows.ShadowDialog.getLatestDialog();
+            if (said == null) Thread.sleep(10);
+        }
+        assertNotNull("said on screen", said);
+        assertEquals(game.getString(R.string.guests_failed) + ": " + game.getString(R.string.guests_failed_gone),
+                String.valueOf(said.<android.widget.TextView>findViewById(android.R.id.message).getText()));
+    }
 }

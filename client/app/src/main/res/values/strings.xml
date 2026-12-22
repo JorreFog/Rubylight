@@ -1184,4 +1184,7 @@
     <string name="applist_quit_screen_left">You left the screen before the PC answered, so %1$s was not quit.</string>
     <string name="away_ready_address_chosen">Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.</string>
     <string name="conn_metered_cap">“%1$s” in Settings limits how much.</string>
+    <string name="widget_wake_away">Ask someone at home to turn on %1$s: a wake signal from here rarely arrives.</string>
+    <string name="widget_wake_no_mac">Turn the PC on and open Nightjar once. After that, this button can wake it.</string>
+    <string name="widget_wake_failed">No wake signal was sent. Check that this device is on your home network.</string>
 </resources>

@@ -1127,4 +1127,7 @@
     <string name="applist_quit_screen_left">Bạn đã rời màn hình trước khi PC trả lời nên %1$s chưa được thoát.</string>
     <string name="away_ready_address_chosen">Chưa sẵn sàng: Nightjar chỉ thử địa chỉ bạn đã chọn cho PC này, và địa chỉ đó chỉ hoạt động ở nhà. Hãy đặt “Địa chỉ kết nối” thành “Tự động”.</string>
     <string name="conn_metered_cap">“%1$s” trong Cài đặt giúp giới hạn mức dùng.</string>
+    <string name="widget_wake_away">Hãy nhờ người ở nhà bật %1$s: tín hiệu gửi từ đây thường không đến được.</string>
+    <string name="widget_wake_no_mac">Hãy bật PC và mở Nightjar một lần. Sau đó, nút này có thể đánh thức PC.</string>
+    <string name="widget_wake_failed">Chưa gửi được tín hiệu. Hãy kiểm tra xem thiết bị này có ở mạng gia đình không.</string>
 </resources>

@@ -438,7 +438,7 @@
     <string name="tag_unused_refresh_switched">Nicht verwendet bei den %1$d Hz, auf die Streams diesen Bildschirm umschalten: Das ist nicht das 2- bis 4-Fache der Bildrate</string>
     <string name="tag_unused_with">Nicht mit %1$s verwendbar</string>
     <string name="scut_outdated_title">Verknüpfung veraltet</string>
-    <string name="scut_pc_gone">Der PC dieser Verknüpfung ist nicht mehr unter deinen PCs. Füge ihn über deine PCs erneut hinzu.</string>
+    <string name="scut_pc_gone">Der PC dieser Verknüpfung ist nicht mehr in deiner Liste. Füge ihn dort neu hinzu.</string>
     <string name="scut_pc_unpaired">Dieses Gerät ist nicht mehr mit dem PC dieser Verknüpfung gekoppelt. Kopple es über deine PCs erneut.</string>
     <string name="scut_game_gone">Nightjar findet dieses Spiel nicht unter den Spielen des PCs. Öffne die Bibliothek, um es erneut auszuwählen.</string>
     <string name="scut_unreadable">Diese Verknüpfung kann nicht gelesen werden. Starte das Spiel stattdessen über deine PCs.</string>
@@ -1129,4 +1129,7 @@
     <string name="applist_quit_screen_left">Du hast den Bildschirm verlassen, bevor der PC geantwortet hat. %1$s wurde deshalb nicht beendet.</string>
     <string name="away_ready_address_chosen">Noch nicht bereit: Nightjar versucht nur die Adresse, die du für diesen PC ausgewählt hast, und die funktioniert nur zu Hause. Stelle „Verbindungsadresse“ auf „Automatisch“.</string>
     <string name="conn_metered_cap">„%1$s“ in den Einstellungen begrenzt den Verbrauch.</string>
+    <string name="widget_wake_away">Bitte jemanden zu Hause, %1$s einzuschalten: Das Wecksignal kommt von hier selten an.</string>
+    <string name="widget_wake_no_mac">Schalte den PC ein und öffne Nightjar einmal. Danach kann diese Taste ihn wecken.</string>
+    <string name="widget_wake_failed">Kein Wecksignal gesendet. Prüfe, ob dieses Gerät mit deinem Heimnetz verbunden ist.</string>
 </resources>

@@ -1127,4 +1127,7 @@
     <string name="applist_quit_screen_left">PC が応答する前に画面を離れたため、%1$s は終了されませんでした。</string>
     <string name="away_ready_address_chosen">まだ準備ができていません。Nightjar はこの PC 用に選んだアドレスだけを試しますが、それは自宅でしか使えません。「接続先アドレス」を「自動」にしてください。</string>
     <string name="conn_metered_cap">設定の「%1$s」で使用量を抑えられます。</string>
+    <string name="widget_wake_away">家にいる人に %1$s の電源を入れてもらってください。ここからの信号は通常届きません。</string>
+    <string name="widget_wake_no_mac">PC の電源を入れて Nightjar を一度開くと、このボタンでウェイクできるようになります。</string>
+    <string name="widget_wake_failed">ウェイク信号を送信できませんでした。ホームネットワークへの接続を確認してください。</string>
 </resources>

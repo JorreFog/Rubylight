@@ -1129,4 +1129,7 @@
     <string name="applist_quit_screen_left">Saliste de la pantalla antes de que el PC respondiera, así que %1$s no se cerró.</string>
     <string name="away_ready_address_chosen">Aún no está listo: Nightjar solo prueba la dirección que elegiste para este PC, y esa solo funciona en casa. Pon «Dirección de conexión» en «Automática».</string>
     <string name="conn_metered_cap">«%1$s» en Ajustes limita el consumo.</string>
+    <string name="widget_wake_away">Pide a alguien en casa que encienda %1$s: la señal enviada desde aquí casi nunca llega.</string>
+    <string name="widget_wake_no_mac">Enciende el PC y abre Nightjar una vez. Después, este botón podrá activarlo.</string>
+    <string name="widget_wake_failed">No se envió la señal. Comprueba que este dispositivo esté en tu red doméstica.</string>
 </resources>
