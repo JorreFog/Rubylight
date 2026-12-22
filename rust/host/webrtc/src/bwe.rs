@@ -442,7 +442,13 @@ impl WebRtcBwe {
         let delta_packets = packets_total.saturating_sub(self.last_packets);
         self.last_packets = packets_total;
 
-        let rr_loss = rr_loss.filter(|l| l.is_finite() && *l >= 0.0);
+        // Transport feedback already covers every packet, sound included. The receiver's own
+        // report is about the video alone: of a still picture's two packets a second, one lost
+        // reads as half.
+        let twcc_active = self
+            .last_twcc_at
+            .is_some_and(|at| now.saturating_duration_since(at) < Duration::from_secs(10));
+        let rr_loss = rr_loss.filter(|l| !twcc_active && l.is_finite() && *l >= 0.0);
         if rr_loss.is_some_and(|l| l >= SEVERE_LOSS_FRACTION) {
             self.severe_nack_streak = 0;
             self.last_severe_nack = None;
@@ -507,9 +513,6 @@ impl WebRtcBwe {
         // independent of TWCC loss feedback timestamps, so loss-only RR recovery is not frozen
         // forever by an old path.
         self.expire_stale_estimate(now);
-        let twcc_active = self
-            .last_twcc_at
-            .is_some_and(|at| now.saturating_duration_since(at) < Duration::from_secs(10));
         if twcc_active {
             return None;
         }
@@ -733,6 +736,26 @@ mod tests {
             .on_egress_stats(t_clean + STEP_UP_HOLD, 102, 1_000, Some(0.0))
             .expect("non-TWCC peer must recover after clean hold");
         assert!(recovered > 15_000 && recovered <= 20_000, "{recovered}");
+    }
+
+    #[test]
+    fn a_lost_packet_of_a_still_picture_is_no_congestion() {
+        let start = Instant::now();
+        let mut bwe = WebRtcBwe::new(20_000);
+        // Two video packets a second next to 200 of sound. One in four is
+        // lost: half the video in the receiver's report, 0.5 % of everything.
+        for tick in 0..240u32 {
+            let at = start + STATS_INTERVAL * tick;
+            let lost = tick % 8 < 4;
+            let all = Some(if lost { 0.005 } else { 0.0 });
+            assert_eq!(bwe.on_twcc_stats(at, all, None), None);
+            let (nacks, packets) = (u64::from(tick / 8), u64::from(tick / 2));
+            let video = Some(if lost { 0.5 } else { 0.0 });
+            assert_eq!(bwe.on_egress_stats(at, nacks, packets, video), None);
+        }
+        // Without feedback on every packet the report is all there is.
+        let mut bwe = WebRtcBwe::new(20_000);
+        assert_eq!(bwe.on_egress_stats(start, 0, 200, Some(0.08)), Some(15_000));
     }
 
     #[test]

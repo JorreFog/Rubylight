@@ -347,6 +347,36 @@ fn no_frame_but_a_keyframe_leaves_before_the_first_one() {
 }
 
 #[test]
+fn a_connected_transport_asks_for_its_keyframe_until_it_has_one() {
+    let mut link = Link::connected(spec(VideoCodec::H264, false));
+    let (handle, rx, idr) = detached(TransportOptions::default());
+    let shared = &handle.shared;
+    let asked = || std::mem::take(&mut *idr.lock().unwrap()).len();
+    let at = |ms| shared.epoch + Duration::from_millis(ms);
+    // A guest is sent frames before its connection is up: none of them asks,
+    // or the keyframe the guests share would be gone before it could be sent.
+    for ms in [300, 600, 900] {
+        assert_eq!(handle.submit_video(frame(false)), Submit::Dropped);
+        assert_eq!(retry_keyframe(shared, false, at(ms)), None);
+    }
+    assert_eq!(asked(), 0);
+    // Connected, and the request was refused: it asks four times a second,
+    // whether frames come or not.
+    shared.request_idr(IdrReason::Connected, at(1_000));
+    for ms in [1_000, 1_100, 1_249, 1_250, 1_400, 1_499, 1_500] {
+        let next = retry_keyframe(shared, true, at(ms));
+        assert_eq!(next, Some(at((ms / 250 + 1) * 250)), "at {ms} ms");
+    }
+    assert_eq!(asked(), 3);
+    // The keyframe went out.
+    let video = frame_of(h264_frame(true, 800), true);
+    assert_eq!(handle.submit_video(video), Submit::Queued);
+    handle_command(&mut link.host, shared, rx.try_recv().unwrap());
+    assert_eq!(retry_keyframe(shared, true, at(5_000)), None);
+    assert_eq!(asked(), 0);
+}
+
+#[test]
 fn stale_deltas_after_a_drop_are_discarded_by_the_thread() {
     let mut link = Link::connected(spec(VideoCodec::H264, false));
     let (handle, _rx, _idr) = detached(TransportOptions::default());

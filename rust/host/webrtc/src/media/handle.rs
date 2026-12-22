@@ -1,8 +1,8 @@
 //! Running WebRTC transport handles, shared counters, audio/control senders and guest fan-out.
 
 use super::{
-    AudioPacket, Engine, FrameData, Hooks, IDR_REQUEST_INTERVAL, IdrReason, SendQueue, Session,
-    Submit, TransportOptions, TransportStats, VideoFrame, WebRtcAudioSink,
+    AudioPacket, Engine, FrameData, Hooks, IdrReason, SendQueue, Session, Submit, TransportOptions,
+    TransportStats, VideoFrame, WebRtcAudioSink,
     worker::{DatagramPool, media_loop, receive_loop, start_threads},
 };
 use crate::sdp::VideoCodec;
@@ -74,7 +74,9 @@ pub(super) struct Shared {
 }
 
 impl Shared {
-    pub(super) fn request_idr(&self, reason: IdrReason) {
+    pub(super) fn request_idr(&self, reason: IdrReason, now: Instant) {
+        let at = now.saturating_duration_since(self.epoch).as_millis() as u64;
+        self.last_idr_ms.store(at, Ordering::Relaxed);
         self.counters.idr_requests.fetch_add(1, Ordering::Relaxed);
         (self.hooks.idr)(reason);
     }
@@ -89,7 +91,7 @@ impl Shared {
         self.drop_epoch.fetch_add(1, Ordering::AcqRel) + 1
     }
 
-    #[cfg(test)]
+    /// Nothing but a keyframe can go out.
     pub(super) fn need_keyframe(&self) -> bool {
         self.worker_epoch.load(Ordering::Acquire) < self.drop_epoch.load(Ordering::Acquire)
     }
@@ -109,9 +111,7 @@ impl Shared {
     pub(super) fn drop_video(&self, reason: IdrReason) -> Submit {
         self.counters.video_dropped.fetch_add(1, Ordering::Relaxed);
         self.mark_drop();
-        self.last_idr_ms
-            .store(self.epoch.elapsed().as_millis() as u64, Ordering::Relaxed);
-        self.request_idr(reason);
+        self.request_idr(reason, Instant::now());
         Submit::Dropped
     }
 }
@@ -377,7 +377,8 @@ fn queue_audio_followed(
 }
 
 /// Never blocks. A full queue drops the frame and requests an IDR, and until a keyframe goes
-/// through nothing else is queued: it would reference the dropped frame.
+/// through nothing else is queued: it would reference the dropped frame. The media thread asks
+/// for that keyframe again (`retry_keyframe`).
 fn queue_video(shared: &Shared, tx: &Sender<Command>, frame: VideoFrame) -> Submit {
     let drop_epoch = shared.drop_epoch.load(Ordering::Acquire);
     if !frame.keyframe && shared.producer_epoch.load(Ordering::Acquire) < drop_epoch {
@@ -385,16 +386,6 @@ fn queue_video(shared: &Shared, tx: &Sender<Command>, frame: VideoFrame) -> Subm
             .counters
             .video_dropped
             .fetch_add(1, Ordering::Relaxed);
-        let now_ms = shared.epoch.elapsed().as_millis() as u64;
-        let last = shared.last_idr_ms.load(Ordering::Relaxed);
-        if now_ms.saturating_sub(last) >= IDR_REQUEST_INTERVAL.as_millis() as u64
-            && shared
-                .last_idr_ms
-                .compare_exchange(last, now_ms, Ordering::Relaxed, Ordering::Relaxed)
-                .is_ok()
-        {
-            shared.request_idr(IdrReason::WaitingForKeyframe);
-        }
         return Submit::Dropped;
     }
     if shared.pending_video.fetch_add(1, Ordering::AcqRel) >= shared.options.video_queue {

@@ -1,7 +1,8 @@
 //! Media transport receive/send threads, pacing loop and command dispatch.
 
 use super::{
-    Batch, EARLY_SEND, Engine, IdrReason, RECV_DATAGRAM_BYTES, SendQueue, TransportEvent,
+    Batch, EARLY_SEND, Engine, IDR_REQUEST_INTERVAL, IdrReason, RECV_DATAGRAM_BYTES, SendQueue,
+    TransportEvent,
     handle::{Command, Shared},
 };
 use anyhow::{Context, Result};
@@ -226,6 +227,8 @@ pub(super) fn media_loop(
             if engine.is_closed() {
                 return Ok(());
             }
+            let retry = retry_keyframe(&shared, engine.is_connected(), Instant::now());
+            let timeout = retry.map_or(timeout, |retry| retry.min(timeout));
             send_due(&socket, &mut queue, &mut batch, &shared, &mut last_peer);
             let (rejected, failed) = engine.dropped_datagrams();
             shared
@@ -311,8 +314,25 @@ pub(super) fn enforce_backlog(queue: &mut SendQueue, shared: &Shared) -> bool {
         "webrtc: the pacer fell behind, dropped {dropped} packets ({total} so far), asking for a keyframe"
     );
     shared.mark_drop();
-    shared.request_idr(IdrReason::PacerBacklog);
+    shared.request_idr(IdrReason::PacerBacklog, Instant::now());
     true
+}
+
+/// Asks for the keyframe a connected transport is waiting for again, [`IDR_REQUEST_INTERVAL`]
+/// after any request, and returns when to ask next. Not when a frame arrives that has to be
+/// dropped: before the connection that used up the keyframe the guests share, and a guest whose
+/// request was refused saw nothing of a still picture until its next resend.
+pub(super) fn retry_keyframe(shared: &Shared, connected: bool, now: Instant) -> Option<Instant> {
+    if !connected || !shared.need_keyframe() {
+        return None;
+    }
+    let last = Duration::from_millis(shared.last_idr_ms.load(Ordering::Relaxed));
+    let due = shared.epoch + last + IDR_REQUEST_INTERVAL;
+    if now < due {
+        return Some(due);
+    }
+    shared.request_idr(IdrReason::WaitingForKeyframe, now);
+    Some(now + IDR_REQUEST_INTERVAL)
 }
 
 pub(super) fn handle_command(engine: &mut Engine, shared: &Shared, command: Command) {
@@ -353,7 +373,7 @@ pub(super) fn handle_command(engine: &mut Engine, shared: &Shared, command: Comm
                     tracing::error!("webrtc: {e:#}");
                     counters.video_dropped.fetch_add(1, Ordering::Relaxed);
                     shared.mark_drop();
-                    shared.request_idr(IdrReason::WriteFailed);
+                    shared.request_idr(IdrReason::WriteFailed, Instant::now());
                 }
             }
         }
@@ -423,7 +443,7 @@ pub(super) fn note_channel_send(shared: &Shared, channel: &str, sent: Result<boo
 
 fn dispatch(engine: &mut Engine, shared: &Shared) {
     for reason in engine.take_idr_requests() {
-        shared.request_idr(reason);
+        shared.request_idr(reason, Instant::now());
     }
     for event in engine.take_events() {
         (shared.hooks.event)(event);
