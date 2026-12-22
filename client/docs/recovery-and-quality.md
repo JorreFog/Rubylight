@@ -10,7 +10,7 @@ Nightjar keeps a stream running through transient failures and adapts its qualit
 
 | Rule | Value |
 | --- | --- |
-| Attempts | Up to five: the first at once, the next after 2, 4, 8 and 13 seconds. Each also waits until the network has a route to the PC. An attempt that finds the PC still closing the previous stream, or an older Sunshine (0.20 to 0.23.1) still counting it, counts as one of the five, and the next one follows. |
+| Attempts | Up to five: the first at once, the next after 2, 4, 8 and 13 seconds. Each also waits until the network has a route to the PC, and up to 5 seconds for a PC that answered before on this network and is silent now. An attempt that finds the PC still closing the previous stream, or an older Sunshine (0.20 to 0.23.1) still counting it, counts as one of the five, and the next one follows. |
 | Budget | One minute, including connection startup |
 | Fresh budget | After the connection has stayed up for 30 seconds |
 | Cancel | Back in the progress dialog, or leaving the stream |
@@ -29,7 +29,7 @@ When the network disappears (Wi-Fi turned off or dropped), the stream shows "Net
 
 When a network returns, the stream continues in place where it can: after a [client roam](protocol/client-roaming.md), on the same address, or while there is no route yet, in which case the connection's own timeout decides. If the route to the PC now leaves from a different address that the connection cannot continue on, Nightjar reconnects to the same game immediately rather than waiting for the timeout; the immediate attempt still counts toward the budget. A network whose address arrives late, such as IPv6 before DHCP, is checked again each time its addresses change, up to the 10-second timeout.
 
-Immediate reconnects do not happen on mobile data unless **Keep streaming when the network changes** is on **Any network**, or when **Wait through network dropouts** is set above the 10-second timeout, since the tolerance then decides. Every attempt first waits while the PC has no route, checking every half second, instead of failing and backing off. If the minute ends without a route, the reconnect dialog says so.
+Immediate reconnects do not happen on mobile data unless **Keep streaming when the network changes** is on **Any network**, or when **Wait through network dropouts** is set above the 10-second timeout, since the tolerance then decides. Every attempt first waits while the PC has no route, checking every half second, instead of failing and backing off. The link can also be up and pass nothing. If the PC answered such a check within 400 ms when the stream started, or at a reconnect since, on the network the device is on now, an attempt keeps checking for up to 5 seconds and starts as soon as the PC answers, or after the 5 seconds anyway. A PC that never answered in time, because its HTTP port is blocked or the link is slow like a satellite's, is not waited for. Nightjar forgets this when you start a stream yourself and when it closes. If the minute ends without a route, the reconnect dialog says so.
 
 Nightjar for Windows and Linux follows the same rules, checking the route to the PC once a second. With **Wait through network dropouts** at its default, Off, it also reconnects immediately, while its window is not minimized.
 

@@ -325,6 +325,11 @@ pub const ROUTE_RETRY_MS: u64 = 500;
 /// One route check's connect timeout: below [`ROUTE_RETRY_MS`], so checks keep their pace.
 pub const ROUTE_PROBE_TIMEOUT_MS: u64 = 400;
 
+/// How long one wait keeps checking a PC that answered in time before and is silent now, before
+/// the attempt starts anyway: a link that is up but passes nothing would cost that attempt its
+/// connect timeout and the next one a longer delay.
+pub const SILENT_HOLD_MS: u64 = 5_000;
+
 /// The connection's own timeout without a network drop tolerance (the engine's
 /// `CONTROL_PEER_TIMEOUT`): a tolerance up to it changes nothing.
 pub const PEER_TIMEOUT_MS: u32 = 10_000;
@@ -387,6 +392,7 @@ pub fn reconnects_at_once(
 pub struct RouteWait {
     deadline_ms: u64,
     unreachable: u32,
+    silent_ms: u64,
 }
 
 impl RouteWait {
@@ -395,6 +401,7 @@ impl RouteWait {
         Self {
             deadline_ms,
             unreachable: 0,
+            silent_ms: 0,
         }
     }
 
@@ -409,6 +416,19 @@ impl RouteWait {
             return None;
         }
         Some(ROUTE_RETRY_MS.min(self.deadline_ms - now_ms))
+    }
+
+    /// After a check from `checked_at_ms` to `now_ms` that a PC which answered in time before left
+    /// unanswered: as [`Self::next`], but `Some(0)` once this wait spent [`SILENT_HOLD_MS`] on
+    /// silence. "No route" answers in between do not renew it: the checks of a PC that is off
+    /// alternate between the two.
+    pub fn next_silent(&mut self, checked_at_ms: u64, now_ms: u64) -> Option<u64> {
+        if self.silent_ms >= SILENT_HOLD_MS {
+            return Some(0);
+        }
+        let delay = self.next(now_ms, false)?;
+        self.silent_ms += delay.max(now_ms.saturating_sub(checked_at_ms));
+        Some(delay)
     }
 
     /// Route checks that found the PC unreachable so far.
@@ -608,6 +628,10 @@ impl Subject for TracedRouteWait {
             "next" => {
                 let a = Args::new(args, 2)?;
                 Ok(trace::optional_ms(wait.next(a.int(0)?, a.flag(1)?)))
+            }
+            "next_silent" => {
+                let a = Args::new(args, 2)?;
+                Ok(trace::optional_ms(wait.next_silent(a.int(0)?, a.int(1)?)))
             }
             "unreachable_checks" => Args::new(args, 0).map(|_| wait.unreachable_checks().into()),
             _ => Err(format!("unknown method {method}")),

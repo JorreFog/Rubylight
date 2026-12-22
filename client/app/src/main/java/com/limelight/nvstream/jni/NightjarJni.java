@@ -158,6 +158,8 @@ public final class NightjarJni {
 
     public static native String routeProblem(String host, int port);
 
+    public static native void routeStreamStarted(String host, int port, boolean byPlayer);
+
     public static native int routeWait(String host, int port, long deadlineMs, RouteWaitCallback callback);
 
     public static native void sendMouseMove(short deltaX, short deltaY);

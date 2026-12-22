@@ -9,7 +9,7 @@ use jni::JNIEnv;
 use jni::objects::{JClass, JObject, JString, JValue};
 use jni::sys::{JNI_FALSE, jboolean, jint, jlong, jstring};
 use nightjar_core::host_loss::{Goodbye, watch_goodbye};
-use nightjar_core::route::{RouteWaitOutcome, route_problem, wait_for_route};
+use nightjar_core::route::{RouteWaitOutcome, route_problem, stream_started, wait_for_route};
 use nightjar_policy::recovery::reconnects_at_once;
 use nightjar_policy::roaming::{AddressesStep, CapabilitiesStep, RoamingTracker};
 
@@ -176,6 +176,21 @@ pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarJni_routeProblem(
         Some(msg) => new_jstring(&env, &msg),
         None => std::ptr::null_mut(),
     }
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarJni_routeStreamStarted(
+    mut env: JNIEnv,
+    _: JClass,
+    host: JString,
+    port: jint,
+    by_player: jboolean,
+) {
+    let Some(host) = native_api::string(&mut env, &host) else {
+        return;
+    };
+    let port = u16::try_from(port).unwrap_or(47989);
+    stream_started(&host, port, by_player != JNI_FALSE);
 }
 
 #[unsafe(no_mangle)]

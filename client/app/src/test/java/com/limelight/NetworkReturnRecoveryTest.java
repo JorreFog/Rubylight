@@ -102,6 +102,30 @@ public class NetworkReturnRecoveryTest {
         assertEquals(1, warns.size());
     }
 
+    // The text of nightjar_core::route::SILENT, which route checks pass through the callback.
+    @Test public void routeWaitStartsAnywayAfterFiveSecondsOfSilence() {
+        NightjarJni.ensureLibraryLoaded();
+        long[] now = {0L};
+        List<String> warns = new ArrayList<>();
+        int outcome = NightjarJni.routeWait("192.168.1.50", 47989, 60000L, new NightjarJni.RouteWaitCallback() {
+            @Override public long nowMs() { return now[0]; }
+            @Override public String probe(String host, int port) {
+                now[0] += 400L;
+                return "the PC does not answer";
+            }
+            @Override public boolean isCancelled() { return false; }
+            @Override public boolean sleep(long ms) {
+                now[0] += ms;
+                return true;
+            }
+            @Override public void logInfo(String line) {}
+            @Override public void logWarn(String line) { warns.add(line); }
+        });
+        assertEquals(0, outcome);
+        assertEquals(5400L, now[0]);
+        assertTrue(warns.isEmpty());
+    }
+
     @Test public void routeWaitReturnsCancelledOnCancelOrInterruptedSleep() {
         NightjarJni.ensureLibraryLoaded();
         int cancelledBeforeProbe = NightjarJni.routeWait("192.168.1.50", 47989, 60000L, new NightjarJni.RouteWaitCallback() {

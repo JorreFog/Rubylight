@@ -386,6 +386,12 @@ final class GameRecovery {
     void onStreamConnected(long now) {
         connectedAt = now - connectedBeforeTrip;
         game.bitrateHandler.removeCallbacks(game.recoveryTimeout);
+        String host = game.getIntent().getStringExtra(Game.EXTRA_HOST);
+        if (host == null) return;
+        // Whether the PC answers a route check in time here, which decides if a recovery waits for a silent one.
+        NightjarJni.ensureLibraryLoaded();
+        NightjarJni.routeStreamStarted(host, game.getIntent().getIntExtra(Game.EXTRA_PORT, NvHTTP.DEFAULT_HTTP_PORT),
+                !isRecoveryAttempt());
     }
 
     // Without stream recovery, leaving the stream (Home, closing PiP) ends it, as it always did.

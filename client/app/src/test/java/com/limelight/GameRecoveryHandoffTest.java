@@ -329,6 +329,20 @@ public class GameRecoveryHandoffTest {
         }
     }
 
+    // A started stream asks in the background whether the PC answers a route check here.
+    @Test public void aStartedStreamChecksTheRouteToItsPc() throws Exception {
+        Game game = establishedGame();
+        try (java.net.ServerSocket listener = new java.net.ServerSocket(0, 1, java.net.InetAddress.getLoopbackAddress())) {
+            listener.setSoTimeout(10_000);
+            game.setIntent(new Intent().putExtra(Game.EXTRA_HOST, listener.getInetAddress().getHostAddress())
+                    .putExtra(Game.EXTRA_PORT, listener.getLocalPort()));
+            game.streamRecovery.onStreamConnected(android.os.SystemClock.elapsedRealtime());
+            listener.accept().close();
+        } finally {
+            cleanupRecovery(game);
+        }
+    }
+
     @Test public void recoveryQueuesOneAttemptAndStoppingCancelsIt() {
         Game game = recoveryGame();
         try {
