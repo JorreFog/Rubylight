@@ -225,9 +225,9 @@ impl Streaming {
                 safe_insets,
                 &self.settings,
             );
-            self.mobile.last_video_rect = Some((dst, (w, h)));
             let output = (dst.w as i32, dst.h as i32);
             let input = self.texture.size();
+            self.mobile.keep_video_rect(input, dst, (w, h));
             // An OS cursor is made at the size the picture draws it, and made again when a
             // resize or scaling change moves that scale.
             self.cursor.set_picture(&dst, input, density);

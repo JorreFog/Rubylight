@@ -399,6 +399,19 @@ impl MobileRuntime {
         dst
     }
 
+    /// Keeps where a frame placed its picture, for touches and the pen. A frame drawn without one
+    /// is laid out over the whole window and keeps nothing: the frames before the first picture
+    /// are the last the renderer draws when video planes show the stream, and every touch would
+    /// land beside a letterboxed picture. Without a kept place, touches work it out themselves.
+    pub(super) fn keep_video_rect(
+        &mut self,
+        picture: (i32, i32),
+        rect: SDL_FRect,
+        area: (i32, i32),
+    ) {
+        self.last_video_rect = (picture.0 > 0 && picture.1 > 0).then_some((rect, area));
+    }
+
     /// SDL rotates the picture about its own centre. On a half-open phone the window
     /// centre is on the fold, so mirroring about it would send touches into the gamepad.
     pub(super) fn flipped_touch(&self, vp: VideoViewport, x: f32, y: f32) -> (f32, f32) {
@@ -866,6 +879,27 @@ mod tests {
             mobile.flipped_touch(VideoViewport::default(), 0.25, 0.5),
             (0.75, 0.5)
         );
+    }
+
+    /// On video planes the renderer draws only the frames before the first picture. Their place,
+    /// the whole window, was once kept for the stream, and touches missed a letterboxed picture.
+    #[test]
+    fn a_frame_without_a_picture_keeps_no_place_for_touches() {
+        let mut mobile = MobileRuntime::new();
+        let area = (1280, 800);
+        let settings = Settings::default();
+        let empty = mobile.video_rect((0, 0), area, 1.0, SafeInsets::default(), &settings);
+        assert_eq!((empty.w, empty.h), (1280.0, 800.0));
+        mobile.keep_video_rect((0, 0), empty, area);
+        // A touch then works out the letterboxed picture's place itself.
+        let rect = mobile.video_rect((1920, 1080), area, 1.0, SafeInsets::default(), &settings);
+        let shown = mobile.video_viewport(Some((rect, area)), (1280.0, 800.0));
+        assert_eq!((shown.y, shown.h), (0.05, 0.9));
+        // A drawn picture's place is kept, and goes with the picture.
+        mobile.keep_video_rect((1920, 1080), rect, area);
+        assert_eq!(shown, mobile.video_viewport(None, (1280.0, 800.0)));
+        mobile.keep_video_rect((0, 0), empty, area);
+        assert!(mobile.last_video_rect.is_none());
     }
 
     #[test]
