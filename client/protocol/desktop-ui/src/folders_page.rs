@@ -280,7 +280,15 @@ impl SharedFolders {
                       stop: &TransferCancel| {
                     source
                         .save(&folder.id, &remote, size, &dir, progress, stop)
-                        .map(|saved| (trf("Saved to {}", &[&saved.display()]), false))
+                        .map(|saved| {
+                            (
+                                trf(
+                                    "Saved to {}",
+                                    &[&nightjar_desktop_config::shown_path(&saved)],
+                                ),
+                                false,
+                            )
+                        })
                 },
             ),
         );

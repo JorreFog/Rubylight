@@ -2143,7 +2143,6 @@
 ["Applied to SDR streams, 10-bit SDR, and HDR streams tone-mapped to SDR.", "Застосовується до потоків SDR, 10-бітного SDR та HDR із тональним відображенням у SDR."]
 ["HDR10 color LUT (PQ)", "Колірна LUT HDR10 (PQ)"]
 ["Applied to HDR10 (PQ) streams. HLG and Dolby Vision streams are bypassed.", "Застосовується до потоків HDR10 (PQ). Потоки HLG та Dolby Vision пропускаються."]
-["Importing .cube files is not yet supported on iOS.", "Імпорт файлів .cube поки що не підтримується на iOS."]
 ["Enabled", "Увімкнено"]
 ["File missing — re-import or remove.", "Файл відсутній — імпортуйте знову або видаліть."]
 ["Display: {}", "Екран: {}"]

@@ -141,7 +141,47 @@ unsafe fn chosen_path(files: *const *const c_char) -> Result<Option<std::path::P
     }
 }
 
+/// One file from iOS's own picker: SDL has no file dialog there. `extension` as for
+/// [`crate::ios_bridge::pick_files`].
+fn choose_on_ios(extension: Option<&CStr>) -> FileChoice {
+    let (sender, receiver) = std::sync::mpsc::channel();
+    crate::ios_bridge::pick_files(
+        extension,
+        false,
+        Box::new(move |chosen| {
+            let _ = sender.send(chosen.map(|files| files.into_iter().next()));
+        }),
+    );
+    receiver
+}
+
+/// Where an iPhone or iPad saves without asking: `name` in Nightjar's folder of the Files app, or
+/// that folder.
+fn save_on_ios(name: Option<&str>) -> FileChoice {
+    let (sender, receiver) = std::sync::mpsc::channel();
+    let _ = sender.send(in_folder(nightjar_desktop_config::downloads_dir(), name));
+    receiver
+}
+
+fn in_folder(folder: Option<PathBuf>, name: Option<&str>) -> Result<Option<PathBuf>, String> {
+    let folder = folder.ok_or("This app has no folder to save files in.")?;
+    Ok(Some(match name {
+        Some(name) => folder.join(name),
+        None => folder,
+    }))
+}
+
+/// The name an export of the shortcuts is offered or saved under.
+const SHORTCUTS_FILE: &CStr = c"nightjar-shortcuts.json";
+
 pub fn choose_json_file(window: *mut SDL_Window, save: bool) -> FileChoice {
+    if cfg!(target_os = "ios") {
+        return if save {
+            save_on_ios(SHORTCUTS_FILE.to_str().ok())
+        } else {
+            choose_on_ios(Some(c"json"))
+        };
+    }
     struct Request {
         sender: std::sync::mpsc::Sender<Result<Option<std::path::PathBuf>, String>>,
         filter: SDL_DialogFileFilter,
@@ -172,7 +212,7 @@ pub fn choose_json_file(window: *mut SDL_Window, save: bool) -> FileChoice {
                 window,
                 &(*request).filter,
                 1,
-                c"nightjar-shortcuts.json".as_ptr(),
+                SHORTCUTS_FILE.as_ptr(),
             );
         } else {
             SDL_ShowOpenFileDialog(
@@ -192,6 +232,9 @@ pub fn choose_json_file(window: *mut SDL_Window, save: bool) -> FileChoice {
 /// Where to save the latency CSV (Settings → Advanced → Export latency CSV), Android's
 /// `nightjar-latency.csv` offered by name.
 pub fn choose_csv_file(window: *mut SDL_Window) -> FileChoice {
+    if cfg!(target_os = "ios") {
+        return save_on_ios(Some("nightjar-latency.csv"));
+    }
     struct Request {
         sender: std::sync::mpsc::Sender<Result<Option<std::path::PathBuf>, String>>,
         filter: SDL_DialogFileFilter,
@@ -230,6 +273,9 @@ pub fn choose_csv_file(window: *mut SDL_Window) -> FileChoice {
 /// Opens a system file picker filtered to Adobe `.cube` 3D LUT files (`pattern = "cube"`,
 /// matching SDL's extension-only filter syntax without wildcards).
 pub fn choose_cube_file(window: *mut SDL_Window) -> FileChoice {
+    if cfg!(target_os = "ios") {
+        return choose_on_ios(Some(c"cube"));
+    }
     struct Request {
         sender: std::sync::mpsc::Sender<Result<Option<std::path::PathBuf>, String>>,
         filter: SDL_DialogFileFilter,
@@ -266,8 +312,16 @@ pub fn choose_cube_file(window: *mut SDL_Window) -> FileChoice {
     receiver
 }
 
-/// A folder (`folder`) or a file of any type, to open.
+/// A folder (`folder`) or a file of any type, to open. On iPhone and iPad the folder is Nightjar's
+/// own in the Files app: another app's is not Nightjar's to write to later.
 pub fn choose_path(window: *mut SDL_Window, folder: bool) -> FileChoice {
+    if cfg!(target_os = "ios") {
+        return if folder {
+            save_on_ios(None)
+        } else {
+            choose_on_ios(None)
+        };
+    }
     type Sender = std::sync::mpsc::Sender<Result<Option<std::path::PathBuf>, String>>;
     unsafe extern "C" fn chosen(
         userdata: *mut std::ffi::c_void,
@@ -311,6 +365,10 @@ pub type FilesChosen = Box<dyn FnOnce(Result<Vec<std::path::PathBuf>, String>) +
 /// Shows the system's dialog to open any number of files of any type. `done` gets them, on
 /// whatever thread SDL calls back on.
 pub fn choose_files(window: *mut SDL_Window, done: FilesChosen) {
+    if cfg!(target_os = "ios") {
+        crate::ios_bridge::pick_files(None, true, done);
+        return;
+    }
     unsafe extern "C" fn chosen(
         userdata: *mut std::ffi::c_void,
         files: *const *const c_char,

@@ -1,7 +1,7 @@
 // Native iOS / iPadOS and tvOS platform bridge for Nightjar:
 // display/ProMotion/EDR/safe-area, orientation, AVAudioSession, CoreHaptics, CoreMotion,
 // NWPathMonitor, UIPasteboard (changeCount + PNG), battery, keyboard inset,
-// Apple Pencil interaction, UIActivityViewController share sheet, and QR scanner.
+// Apple Pencil interaction, UIActivityViewController share sheet, file picker, and QR scanner.
 // Compiled with `-fobjc-arc -Wall -Werror -miphoneos-version-min=16.0` (or the simulator's, or
 // tvOS's `-mtvos-version-min`). What tvOS doesn't have (device motion, screen brightness,
 // rotation, the microphone, the pasteboard, battery, share sheet, Pencil) answers "unavailable"
@@ -1376,6 +1376,114 @@ bool nj_ios_share_file(void *ui_window, const char *path) {
         }
     });
     return true;
+}
+
+// ---------------------------------------------------------------------------
+// File picker: SDL has no file dialog on iOS
+// ---------------------------------------------------------------------------
+
+// Called once, on the main thread: the chosen files (a list without entries when the player closed
+// the picker), or NULL when it could not open. The list lives until the call returns.
+typedef void (*NJIosFilesPicked)(void *userdata, const char *const *paths, size_t count);
+
+@interface NJFilePicker : NSObject <UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate>
+@property (nonatomic, assign) NJIosFilesPicked done;
+@property (nonatomic, assign) void *userdata;
+@property (nonatomic, weak) UIDocumentPickerViewController *picker;
+- (void)finishWith:(NSArray<NSURL *> *)urls;
+@end
+
+// UIKit keeps its delegates weakly.
+static NJFilePicker *g_file_picker = nil;
+
+@implementation NJFilePicker
+
+- (void)finishWith:(NSArray<NSURL *> *)urls {
+    NJIosFilesPicked done = self.done;
+    if (!done) {
+        return;
+    }
+    self.done = NULL;
+    const char **paths = calloc(urls.count + 1, sizeof(*paths));
+    size_t count = 0;
+    for (NSURL *url in urls) {
+        const char *path = url.isFileURL ? url.path.UTF8String : NULL;
+        if (paths && path && path[0] != '\0') {
+            // The string belongs to a temporary object: keep a copy for the call.
+            char *copy = strdup(path);
+            if (copy) {
+                paths[count++] = copy;
+            }
+        }
+    }
+    done(self.userdata, paths, count);
+    for (size_t i = 0; i < count; i++) {
+        free((void *)paths[i]);
+    }
+    free(paths);
+    if (g_file_picker == self) {
+        g_file_picker = nil;
+    }
+}
+
+- (void)documentPicker:(UIDocumentPickerViewController *)controller
+    didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls {
+    (void)controller;
+    [self finishWith:urls];
+}
+
+- (void)documentPickerWasCancelled:(UIDocumentPickerViewController *)controller {
+    (void)controller;
+    [self finishWith:@[]];
+}
+
+// Swiped away.
+- (void)presentationControllerDidDismiss:(UIPresentationController *)presentationController {
+    (void)presentationController;
+    [self finishWith:@[]];
+}
+
+@end
+
+// Shows the system's file picker. `extension` limits it to that kind of file; NULL offers all. The
+// picker copies what is chosen into the app's temporary folder, so the paths need no further access.
+void nj_ios_pick_files(const char *extension, bool many, NJIosFilesPicked done, void *userdata) {
+    NSString *wanted = extension ? [NSString stringWithUTF8String:extension] : nil;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        @autoreleasepool {
+            NJFilePicker *before = g_file_picker;
+            if (before.picker.presentingViewController) {
+                done(userdata, NULL, 0);
+                return;
+            }
+            // Gone without a word to its delegate: its asker still gets an answer.
+            [before finishWith:@[]];
+            UIViewController *vc = nj_ios_active_window(NULL).rootViewController;
+            while (vc.presentedViewController) {
+                vc = vc.presentedViewController;
+            }
+            if (!vc) {
+                done(userdata, NULL, 0);
+                return;
+            }
+            UTType *type = wanted ? [UTType typeWithFilenameExtension:wanted] : nil;
+            // The system may not match a kind of file nobody declared (.cube): offer every file.
+            if (!type || type.isDynamic) {
+                type = UTTypeData;
+            }
+            UIDocumentPickerViewController *picker =
+                [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[type] asCopy:YES];
+            NJFilePicker *owner = [NJFilePicker new];
+            owner.done = done;
+            owner.userdata = userdata;
+            owner.picker = picker;
+            g_file_picker = owner;
+            picker.allowsMultipleSelection = many;
+            picker.delegate = owner;
+            picker.presentationController.delegate = owner;
+            [vc presentViewController:picker animated:YES completion:nil];
+        }
+    });
 }
 
 // ---------------------------------------------------------------------------

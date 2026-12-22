@@ -2143,7 +2143,6 @@
 ["Applied to SDR streams, 10-bit SDR, and HDR streams tone-mapped to SDR.", "套用於 SDR、10-bit SDR 以及色調對應為 SDR 的 HDR 串流。"]
 ["HDR10 color LUT (PQ)", "HDR10 色彩 LUT（PQ）"]
 ["Applied to HDR10 (PQ) streams. HLG and Dolby Vision streams are bypassed.", "套用於 HDR10（PQ）串流。HLG 與 Dolby Vision 串流會被略過。"]
-["Importing .cube files is not yet supported on iOS.", "iOS 尚未支援匯入 .cube 檔案。"]
 ["Enabled", "已啟用"]
 ["File missing — re-import or remove.", "檔案遺失 — 請重新匯入或移除。"]
 ["Display: {}", "顯示器：{}"]

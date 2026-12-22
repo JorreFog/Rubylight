@@ -23,9 +23,7 @@ pub mod version_name;
 pub mod window_place_types;
 pub mod wol_types;
 
-#[cfg(not(any(target_os = "ios", target_os = "tvos")))]
-use std::path::Path;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// The platform Downloads folder (or `$HOME/Documents` on iOS, exposed via the Files app; tvOS has
 /// no Documents, only `Library/Caches`).
@@ -45,6 +43,24 @@ pub fn downloads_dir() -> Option<PathBuf> {
     directories::UserDirs::new()
         .and_then(|dirs| dirs.download_dir().map(Path::to_path_buf))
         .or_else(platform_downloads_fallback)
+}
+
+/// Where a saved file is, in words the player can follow: its path, or on iPhone and iPad its place
+/// in the Files app, which shows the app's folder as "Nightjar".
+pub fn shown_path(path: &Path) -> String {
+    let app_folder = if cfg!(target_os = "ios") {
+        downloads_dir()
+    } else {
+        None
+    };
+    shown_path_in(path, app_folder.as_deref())
+}
+
+fn shown_path_in(path: &Path, app_folder: Option<&Path>) -> String {
+    match app_folder.and_then(|folder| path.strip_prefix(folder).ok()) {
+        Some(inside) => Path::new("Nightjar").join(inside).display().to_string(),
+        None => path.display().to_string(),
+    }
 }
 
 #[cfg(not(any(target_os = "ios", target_os = "tvos")))]
@@ -107,9 +123,25 @@ impl From<config::HostDisplay> for nightjar_policy::http::HostDisplay {
 #[cfg(test)]
 mod tests {
     use std::ffi::OsStr;
-    use std::path::PathBuf;
+    use std::path::{Path, PathBuf};
 
-    use super::unix_downloads_fallback;
+    use super::{shown_path_in, unix_downloads_fallback};
+
+    #[test]
+    fn a_file_in_the_apps_folder_is_shown_as_the_files_app_shows_it() {
+        let folder = Path::new("/var/mobile/Containers/Data/Application/0A1B/Documents");
+        assert_eq!(
+            PathBuf::from(shown_path_in(&folder.join("report.txt"), Some(folder))),
+            Path::new("Nightjar").join("report.txt")
+        );
+        let elsewhere = Path::new("/home/deck/Downloads/report.txt");
+        for app_folder in [Some(folder), None] {
+            assert_eq!(
+                shown_path_in(elsewhere, app_folder),
+                "/home/deck/Downloads/report.txt"
+            );
+        }
+    }
 
     #[test]
     fn unix_downloads_fallback_uses_xdg_or_home_downloads() {

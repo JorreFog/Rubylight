@@ -2,6 +2,34 @@
 
 use super::*;
 
+/// SDL answers every file dialog on iOS with "not supported": none may be asked for there.
+#[test]
+fn every_file_dialog_has_its_ios_counterpart() {
+    let source = include_str!("../sdl.rs");
+    let mut dialogs = 0;
+    for function in source.split("\npub fn ").skip(1) {
+        let body = function.split("\n}").next().unwrap_or(function);
+        if !body.contains("SDL_ShowOpen") && !body.contains("SDL_ShowSave") {
+            continue;
+        }
+        dialogs += 1;
+        let name = body.split('(').next().unwrap_or(body);
+        assert!(body.contains("cfg!(target_os = \"ios\")"), "{name}");
+    }
+    assert_eq!(dialogs, 5);
+}
+
+#[test]
+fn an_ios_save_goes_into_the_apps_folder_or_says_that_there_is_none() {
+    let folder = PathBuf::from("Documents");
+    assert_eq!(
+        in_folder(Some(folder.clone()), Some("nightjar-shortcuts.json")),
+        Ok(Some(folder.join("nightjar-shortcuts.json")))
+    );
+    assert_eq!(in_folder(Some(folder.clone()), None), Ok(Some(folder)));
+    assert!(in_folder(None, None).is_err());
+}
+
 #[test]
 fn a_wheel_turn_keeps_sdls_values_on_every_platform() {
     // SAFETY: an all-zero SDL_MouseWheelEvent is a valid value.

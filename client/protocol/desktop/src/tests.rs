@@ -1449,6 +1449,20 @@ fn macos_fullscreen_leaves_spaces_for_the_notch() {
 }
 
 #[test]
+fn copies_of_picked_files_go_at_the_next_start_and_nothing_else_does() {
+    let temp = std::env::temp_dir().join(format!("nightjar-picked-{}", std::process::id()));
+    let inbox = temp.join("io.github.ramazankara.nightjar.ios-Inbox");
+    std::fs::create_dir_all(&inbox).unwrap();
+    std::fs::write(inbox.join("clip.mp4"), b"video").unwrap();
+    std::fs::write(temp.join("notes.txt"), b"kept").unwrap();
+    startup::clear_picked_copies(&temp);
+    assert!(!inbox.exists());
+    assert!(temp.join("notes.txt").is_file());
+    std::fs::remove_dir_all(&temp).unwrap();
+    startup::clear_picked_copies(&temp);
+}
+
+#[test]
 fn macos_relaunch_detects_app_bundle_and_bounds_wait() {
     use std::path::Path;
     assert_eq!(

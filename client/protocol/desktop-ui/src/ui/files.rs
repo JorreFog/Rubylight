@@ -725,7 +725,10 @@ pub fn status(transfer: &Transfer, folder: Option<&Path>) -> String {
         State::Done { name, .. } if upload && *name == transfer.name => tr("Sent").to_owned(),
         State::Done { name, .. } if upload => trf("Sent as {}", &[name]),
         State::Done { name, .. } => match folder {
-            Some(folder) => trf("Saved to {}", &[&folder.join(name).display()]),
+            Some(folder) => trf(
+                "Saved to {}",
+                &[&nightjar_desktop_config::shown_path(&folder.join(name))],
+            ),
             None => tr("Saved").to_owned(),
         },
         State::Failed { problem, .. } => tr(problem_text(*problem)).to_owned(),

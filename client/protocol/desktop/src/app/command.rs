@@ -658,7 +658,7 @@ Redacted logs, oldest line first; addresses, PC names, user folders, PINs and cr
                 display_name,
                 kind,
             } => {
-                if !cfg!(any(target_os = "ios", target_os = "tvos"))
+                if !cfg!(target_os = "tvos")
                     && self.color_lut_file.is_none()
                     && !display_id.trim().is_empty()
                 {

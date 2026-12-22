@@ -1138,7 +1138,12 @@ impl App {
             match result {
                 Ok(Some(path)) if export => {
                     match std::fs::write(&path, self.launcher.shortcuts.encode()) {
-                        Ok(()) => self.launcher.toast(tr("Shortcuts exported")),
+                        Ok(()) => {
+                            self.launcher.toast(tr("Shortcuts exported"));
+                            // Saved in Nightjar's own folder there: offer to pass it on.
+                            #[cfg(target_os = "ios")]
+                            ios_bridge::share_file(std::ptr::null_mut(), &path);
+                        }
                         Err(e) => self
                             .launcher
                             .message(tr("Could not export shortcuts"), e.to_string()),
