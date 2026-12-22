@@ -14,6 +14,26 @@ No. The game runs on the PC. Nightjar shows its video, plays its audio and sends
 
 Yes. Nightjar works with any Moonlight-compatible host and enables each feature from what the host reports. Some features need host extensions that Rubylight 3.0 provides, such as Home, sharing and co-op; [host feature support](PARITY-MATRIX.md) lists what each feature needs.
 
+## I use Sunshine. Do I have to pair again after moving to Rubylight?
+
+No. Rubylight's installer brings the settings and paired devices of Sunshine, Apollo or Vibepollo along when it replaces them, so your devices stay paired. [Coming from another host](https://github.com/RamazanKara/Rubylight/blob/main/docs/getting-started.md#coming-from-another-host)
+
+## Can I copy and paste between the PC and this device?
+
+Yes, on a PC whose host offers it, such as Rubylight. Turn on **Clipboard sync** in Nightjar's settings (off by default) and allow the clipboard for this device on the PC. [Clipboard](sharing.md#clipboard)
+
+## Can my phone be the controller's gyro?
+
+Yes, on Android, iPhone and iPad. Turn on **Use device motion sensors** for a controller that has none. [Your phone as the gyro](controls.md#your-phone-as-the-gyro)
+
+## Will the PC use my screen's resolution, also on an ultrawide?
+
+Nightjar asks for this screen's own resolution by default. A PC with virtual displays makes one to match and goes back after the stream. On Rubylight that needs Windows 11 23H2 or later.
+
+## Can I use this device only as a controller, without the picture?
+
+Yes. Start the PC's **Remote Input** or **Input-only** entry, or turn on **Input-only on any PC** for a PC without one. [Input-only](controls.md#input-only-on-any-pc)
+
 ## Can I keep Moonlight installed?
 
 Yes. Nightjar has its own application ID and pairs separately, so it installs beside Moonlight and other clients. It can import Artemis on-screen keyboard layouts and Custom Keys files ([import from Artemis](controls.md#import-from-artemis)).
