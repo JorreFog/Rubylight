@@ -51,7 +51,9 @@ requests, the control for --recovery.
 --strip-behind EVERY_MS:BURST:GAP_MS: with --motion-at-rate, a window repainted in bursts of BURST repaints GAP_MS
 apart every EVERY_MS holds the foreground in front of the strip (a terminal printing); the case fails when that
 window was seen behind another. The strip must stream as without it: the host once held each of its frames 50 ms
-behind such a window. --beside HZ: a window beside the strip, repainted HZ times a second, never in front. BUTTERPOLLO_E2E_RUST_LOG replaces the
+behind such a window. --beside HZ: a window beside the strip, repainted HZ times a second, never in front.
+--on-top HZ: that window on top of a strip as high as the display (--noise-height), as a video on top of a
+full-screen game; the host's log has each composition's rectangles and label (pacing: regions). BUTTERPOLLO_E2E_RUST_LOG replaces the
 host's RUST_LOG; without pacing=trace in it the claim check is reported as
 not measured (host_claims null) instead of failing.
 
@@ -244,6 +246,7 @@ parser.add_argument('--recovery', type=int, default=0, metavar='N', help='keyfra
 parser.add_argument('--motion-at-rate', action='store_true', help='the strip at the stream rate without requests: the control for --recovery')
 parser.add_argument('--strip-behind', metavar='EVERY_MS:BURST:GAP_MS', help='a window repainted in bursts holds the foreground in front of the strip')
 parser.add_argument('--beside', type=int, metavar='HZ', help='a window beside the strip repainted HZ times a second')
+parser.add_argument('--on-top', type=int, metavar='HZ', help='the same window on top of a strip that covers the display (--noise-height)')
 parser.add_argument('--name', help='the case name, e.g. hevc-120; defaults to the codec and options')
 parser.add_argument('--hw-decoder', metavar='TYPE', help="the receiver decodes on the GPU, e.g. d3d11va; FFmpeg's software HEVC decoder takes about 14 ms a 1440p frame")
 parser.add_argument('--launch-fps', metavar='FPS', help="launch at this rate and ask for the mode's in the stream request, as Artemis's Warp frame pacing does")
@@ -275,8 +278,9 @@ quiet_wait = json.loads(args.quiet_wait.read_text()) if args.quiet_wait else Non
 RECOVERY_INTERVAL_MS = 500
 MOTION_SCRIPT_EXTRA = 30  # seconds the strip runs beyond the stream when a script is set
 at_rate = bool(args.recovery) or args.motion_at_rate
-assert at_rate or not (args.strip_behind or args.beside), '--strip-behind and --beside need --motion-at-rate or --recovery'
-assert not (args.strip_behind and args.beside), 'one repainted window at a time'
+assert at_rate or not (args.strip_behind or args.beside or args.on_top), '--strip-behind, --beside and --on-top need --motion-at-rate or --recovery'
+assert sum(map(bool, (args.strip_behind, args.beside, args.on_top))) <= 1, 'one repainted window at a time'
+assert not args.on_top or args.noise_height, '--on-top needs a strip as high as the display: --noise-height'
 assert not (args.content and args.window_capture), '--content already uses window capture'
 if at_rate:
     # The default an unconfigured host has; the release streams resend at the
@@ -348,6 +352,8 @@ try:
         motion_env['BUTTERPOLLO_TEST_MOTION_REPAINTER'] = args.strip_behind
     elif args.beside:
         motion_env['BUTTERPOLLO_TEST_MOTION_REPAINTER'] = f'beside:{args.beside}'
+    elif args.on_top:
+        motion_env['BUTTERPOLLO_TEST_MOTION_REPAINTER'] = f'on-top:{args.on_top}'
 
     motion = None
     if args.content:
@@ -560,8 +566,8 @@ if at_rate:
         else ''
     )
     behind = not_in_front(motion_log, 'repainter', 'the repainted window') if args.strip_behind else strip_behind(motion_log)
-    if args.strip_behind or args.beside:
-        result['repainted'] = args.strip_behind or f'beside:{args.beside}'
+    if args.strip_behind or args.beside or args.on_top:
+        result['repainted'] = args.strip_behind or (f'beside:{args.beside}' if args.beside else f'on-top:{args.on_top}')
     if behind:
         result['failures'].append(behind)
         result['passed'] = False

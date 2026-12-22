@@ -138,31 +138,42 @@ impl Drop for Front {
 /// lost 3.5 fps to 50 ms holds behind such a window: rust/PERFORMANCE.md,
 /// November 20). `beside:HZ`: a window beside the strip repainted HZ times
 /// a second that never takes the foreground (an app animating next to a
-/// game), whose updates must not cost the strip a frame.
+/// game), whose updates must not cost the strip a frame. `on-top:HZ`: the
+/// same window kept on top of the strip, which has to be as high as the
+/// display then: a video on top of a full-screen game.
 pub(crate) enum Paint {
     Bursts {
         every: Duration,
         burst: u32,
         gap: Duration,
     },
-    Beside(Duration),
+    Beside {
+        interval: Duration,
+        on_top: bool,
+    },
 }
 impl Paint {
     pub(crate) fn parse(text: &str) -> Result<Self> {
-        if let Some(hz) = text.strip_prefix("beside:") {
-            let hz: u32 = hz.parse().context("beside:HZ needs a whole number")?;
+        for (place, on_top) in [("beside:", false), ("on-top:", true)] {
+            let Some(hz) = text.strip_prefix(place) else {
+                continue;
+            };
+            let hz: u32 = hz
+                .parse()
+                .with_context(|| format!("{place}HZ needs a whole number"))?;
             if !(1..=1000).contains(&hz) {
-                bail!("beside:HZ must be 1..1000");
+                bail!("{place}HZ must be 1..1000");
             }
-            return Ok(Self::Beside(Duration::from_secs(1) / hz));
+            let interval = Duration::from_secs(1) / hz;
+            return Ok(Self::Beside { interval, on_top });
         }
         let parts: Vec<u64> = text
             .split(':')
             .map(str::parse)
             .collect::<Result<_, _>>()
-            .context("expected EVERY_MS:BURST:GAP_MS or beside:HZ")?;
+            .context("expected EVERY_MS:BURST:GAP_MS, beside:HZ or on-top:HZ")?;
         let [every, burst, gap] = parts[..] else {
-            bail!("expected EVERY_MS:BURST:GAP_MS or beside:HZ");
+            bail!("expected EVERY_MS:BURST:GAP_MS, beside:HZ or on-top:HZ");
         };
         if burst == 0 || burst > 1000 || gap == 0 || every <= (burst - 1) * gap {
             bail!("a burst must fit in EVERY_MS");
@@ -186,7 +197,7 @@ impl Paint {
                     every - gap * (burst - 1)
                 }
             }
-            Self::Beside(interval) => interval,
+            Self::Beside { interval, .. } => interval,
         }
     }
 }
@@ -219,7 +230,7 @@ unsafe extern "system" fn painted(
 }
 
 /// The thread of the repainted window: it creates the window, holds the
-/// foreground in front of the strip or stays beside it, and repaints it
+/// foreground in front of the strip or leaves it to the strip, and repaints it
 /// on the schedule until `stop`.
 pub(crate) fn paint(x: i32, y: i32, schedule: Paint, stop: Arc<AtomicBool>) -> Result<()> {
     // SAFETY: the window belongs to this thread, which pumps its messages
@@ -235,10 +246,15 @@ pub(crate) fn paint(x: i32, y: i32, schedule: Paint, stop: Arc<AtomicBool>) -> R
         if RegisterClassW(&class) == 0 {
             bail!("cannot register the repainted window");
         }
-        let style = if schedule.in_front() {
-            WS_EX_TOOLWINDOW
-        } else {
-            WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW
+        // The strip is a topmost window: one created after it as topmost is
+        // above it, any other below.
+        let (style, place) = match schedule {
+            Paint::Bursts { .. } => (WS_EX_TOOLWINDOW, "in-front"),
+            Paint::Beside { on_top: false, .. } => (WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, "beside"),
+            Paint::Beside { on_top: true, .. } => (
+                WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
+                "on-top",
+            ),
         };
         let window = Window(CreateWindowExW(
             style,
@@ -254,11 +270,6 @@ pub(crate) fn paint(x: i32, y: i32, schedule: Paint, stop: Arc<AtomicBool>) -> R
             Some(HINSTANCE(module.0)),
             None,
         )?);
-        let place = if schedule.in_front() {
-            "in-front"
-        } else {
-            "beside"
-        };
         println!("MOTION stage=repainted place={place}");
         let mut front = schedule
             .in_front()
