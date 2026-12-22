@@ -366,6 +366,7 @@ class NightjarNotes(unittest.TestCase):
         cases = {
             'needs a list': '## de\n- Nur Deutsch.\n',
             'unknown section': '## en\n- A.\n## fr\n- B.\n',
+            'inside the comment': '<!-- Held back until the fix is in. -->\n## en\n- A.\n',
             "Google Play's 500": '## en\n' + '- A long sentence about streaming.\n' * 20,
         }
         for message, text in cases.items():

@@ -39,7 +39,12 @@ def read(directory):
     files = sorted(p for p in pathlib.Path(directory).glob('*.md') if p.name.lower() != 'readme.md')
     bullets = {section: [] for section in (*LANGUAGES, DESKTOP)}
     for path in files:
-        text = re.sub(r'(?s)<!--.*?-->', '', path.read_text(encoding='utf-8'))
+        text = path.read_text(encoding='utf-8')
+        # Only what stands inside the comment is held back; a comment above the bullets holds nothing.
+        for comment in re.findall(r'(?s)<!--(.*?)-->', text):
+            if 'held back' in comment.lower() and not re.search(r'(?m)^- ', comment):
+                raise SystemExit(f'{path}: put the held back bullets inside the comment')
+        text = re.sub(r'(?s)<!--.*?-->', '', text)
         sections = dict(re.findall(r'(?ms)^## (\w+)\s*\n(.*?)(?=^## |\Z)', text))
         unknown = set(sections) - set(LANGUAGES) - IGNORED - {DESKTOP}
         if unknown:
