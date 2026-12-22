@@ -454,6 +454,7 @@ fn a_stopped_launch_whose_command_would_not_end_says_stopped_not_timed_out() {
     );
 }
 
+#[cfg(windows)] // The commands are PowerShell's.
 #[test]
 fn a_stopped_launch_ends_its_running_preparation_command_and_undoes_the_finished_ones() {
     let elevated = butterpollo_win_io::process::user_environment().is_err();
@@ -520,6 +521,7 @@ fn a_stopped_launch_ends_its_running_preparation_command_and_undoes_the_finished
 
 /// A command that starts a hidden `ping` (a helper that outlives the command), writes its pid
 /// and creation time (100 ns since 1601) to `pid` and exits 0.
+#[cfg(windows)]
 fn starts_helper(pid: &std::path::Path) -> String {
     format!(
         "powershell -NoProfile -NonInteractive -Command \"$p = Start-Process -FilePath ping.exe -ArgumentList '-n','60','127.0.0.1' -WindowStyle Hidden -PassThru; '{{0}} {{1}}' -f $p.Id, $p.StartTime.ToFileTimeUtc() | Set-Content -Encoding ascii -LiteralPath '{}'\"",
@@ -529,12 +531,15 @@ fn starts_helper(pid: &std::path::Path) -> String {
 /// The helper `starts_helper` started, ended when the test is done whatever its outcome. It is
 /// opened by its pid and creation time together, so a process that was given the pid after the
 /// helper ended is never taken for it, nor ended.
+#[cfg(windows)]
 struct Helper {
     handle: Option<windows::Win32::Foundation::HANDLE>,
     created: u64,
 }
+#[cfg(windows)]
 // SAFETY: a process handle may be used and closed from any thread.
 unsafe impl Send for Helper {}
+#[cfg(windows)]
 impl Helper {
     fn from(pid: &std::path::Path) -> Self {
         use windows::Win32::{
@@ -579,6 +584,7 @@ impl Helper {
         })
     }
 }
+#[cfg(windows)]
 impl Drop for Helper {
     fn drop(&mut self) {
         use windows::Win32::{
@@ -596,6 +602,7 @@ impl Drop for Helper {
     }
 }
 
+#[cfg(windows)] // The commands are PowerShell's.
 #[test]
 fn a_program_a_preparation_command_left_running_is_never_taken_for_the_game() {
     // The helper is a fullscreen window on the stream's display, created after the launch
@@ -628,6 +635,7 @@ fn a_program_a_preparation_command_left_running_is_never_taken_for_the_game() {
     );
     assert_eq!(verdict, ForegroundVerdict::NotForeign);
 }
+#[cfg(windows)] // The commands are PowerShell's.
 #[test]
 fn what_a_finished_preparation_command_started_keeps_running() {
     // Issue 135: a boot-screen helper the preparation command started must still run when the
@@ -647,6 +655,7 @@ fn what_a_finished_preparation_command_started_keeps_running() {
     assert!(!helper.ends_within(Duration::from_millis(500)));
 }
 
+#[cfg(windows)] // The commands are PowerShell's.
 #[test]
 fn what_a_failed_preparation_command_started_is_ended_with_it() {
     // Only a command that ended with exit code 0 leaves its programs running: a failed one
@@ -670,6 +679,7 @@ fn what_a_failed_preparation_command_started_is_ended_with_it() {
     assert!(helper.ends_within(Duration::from_secs(5)));
 }
 
+#[cfg(windows)] // The commands are PowerShell's.
 #[test]
 fn what_a_finished_undo_command_started_keeps_running() {
     // `undo: start "" app.exe` brings a program back after the stream.
@@ -857,7 +867,7 @@ fn connection_commands_report_the_display_size_not_the_capped_picture() {
 
 #[test]
 fn natural_exit_leaves_foreign_game_running_while_explicit_stop_closes_it() {
-    use std::os::windows::process::CommandExt;
+    use butterpollo_win_io::os::process::CommandExt;
     use std::process::{Command, Stdio};
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 

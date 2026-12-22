@@ -121,6 +121,7 @@ pub struct Args {
 
 pub fn run() -> Result<()> {
     butterpollo_win_graphics::capture::enable_dpi_awareness();
+    #[cfg(windows)]
     butterpollo_win_io::workstation::webauthn::set_companion(include_bytes!(concat!(
         env!("OUT_DIR"),
         "/workstation_dvc.dll"
@@ -268,11 +269,20 @@ pub fn run() -> Result<()> {
         return Ok(());
     }
     let assets = args.assets.clone().unwrap_or_else(|| {
-        std::env::current_exe()
+        let beside = std::env::current_exe()
             .unwrap()
             .parent()
             .unwrap()
-            .join("assets/web")
+            .join("assets/web");
+        // A Linux package keeps programs and their data in separate trees: /usr/bin has its
+        // console in /usr/share/rubylight/assets/web.
+        #[cfg(target_os = "linux")]
+        let beside = if beside.join("index.html").is_file() {
+            beside
+        } else {
+            PathBuf::from("/usr/share/rubylight/assets/web")
+        };
+        beside
     });
     let workers = tokio_worker_threads(
         std::thread::available_parallelism()

@@ -272,6 +272,8 @@ pub fn start(h: Shared, connection: Connection, args: Args, resume: bool) -> Res
             resolve_launch_app(&h, &args, &client, requested, control, owner, resume)
         })?;
         if role != Role::InputOnly {
+            #[cfg(target_os = "linux")]
+            butterpollo_win_graphics::encoder::prepare(&h.config.read().unwrap());
             timed("codec wait", || {
                 h.wait_for_startup_codecs_blocking(STARTUP_CODEC_WAIT)
             });

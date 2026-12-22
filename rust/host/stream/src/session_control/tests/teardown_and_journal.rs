@@ -504,7 +504,7 @@ fn a_journal_that_survived_a_crash_is_cleared_once_at_the_next_start() {
 
 #[test]
 fn a_journal_recovery_could_not_delete_is_deleted_by_the_writer_later() {
-    use std::os::windows::fs::OpenOptionsExt;
+    use butterpollo_win_io::os::fs::OpenOptionsExt;
     let crashed = Setup::new("");
     let _session = crashed.streaming();
     crashed.host().session_flush();
@@ -566,7 +566,7 @@ fn a_clean_shutdown_leaves_no_journal_to_recover() {
 
 #[test]
 fn a_journal_that_could_not_be_deleted_is_deleted_by_a_later_try() {
-    use std::os::windows::fs::OpenOptionsExt;
+    use butterpollo_win_io::os::fs::OpenOptionsExt;
     // A stale journal another program holds open without sharing it cannot be
     // deleted. (A directory in its place, swapped for a file, left a moment
     // with nothing there: a try in that moment found nothing to delete and

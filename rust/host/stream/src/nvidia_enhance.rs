@@ -80,8 +80,9 @@ fn extract_probe_line(lines: impl Iterator<Item = std::io::Result<String>>) -> O
 
 /// Runs NVIDIA's check in its own process, as this host's user.
 fn probe_child(profile: &std::path::Path) -> nvidia_enhance::Offer {
+    use butterpollo_win_io::os::process::CommandExt;
     use nvidia_enhance::{PROBE_TIMEOUT_SECS, ProbeEnd, probe_failed, read_probe};
-    use std::{io::BufRead, os::windows::process::CommandExt, process::Stdio, time::Instant};
+    use std::{io::BufRead, process::Stdio, time::Instant};
     let spawned = std::env::current_exe().and_then(|program| {
         std::process::Command::new(program)
             .arg("--nvidia-probe")

@@ -275,7 +275,7 @@ fn room_making_rechecks_after_eviction_instead_of_trusting_the_plan() {
     // a read-only attribute does not reliably block deletion, so it cannot stand in for an
     // undeletable clip. The plan counts its bytes freed, the re-list after evicting must
     // not — 400 manual + 400 stuck + 300 incoming exceeds 1000.
-    use std::os::windows::fs::OpenOptionsExt;
+    use butterpollo_win_io::os::fs::OpenOptionsExt;
     let stuck = video_path(dir, "20260101-100000-replay-0001");
     let held = std::fs::OpenOptions::new()
         .read(true)

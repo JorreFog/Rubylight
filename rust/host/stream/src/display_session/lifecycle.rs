@@ -1408,8 +1408,13 @@ pub fn retime(
     let display = preparation.display.clone();
     let launch_rate = display.effective_rate.load(Ordering::Acquire);
     if !display.resumes(stream, config) {
+        // Inside the macro `display` is one of its own functions.
+        let (mode, hdr) = (display.mode, *display.display_hdr.lock().unwrap());
         tracing::info!(
             client = %launch.client.name,
+            prepared = ?mode,
+            stream = ?stream_mode(stream),
+            hdr,
             "the stream asks for another size, HDR or VRR than its display has; it gets a new display"
         );
         return Ok(Err(preparation));

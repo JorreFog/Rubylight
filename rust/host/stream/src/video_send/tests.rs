@@ -2,6 +2,8 @@
 
 mod benchmark_and_mtu;
 mod early_blocks_and_pool;
+#[cfg(target_os = "linux")]
+mod opening_burst;
 mod slab_handoff;
 mod slot_and_capacity;
 mod streamed_delivery;

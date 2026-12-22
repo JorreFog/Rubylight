@@ -595,7 +595,7 @@ fn poll_with(h: &Shared, hashed: Option<Hashed>, hash: &dyn Fn(&std::path::Path)
             let update_lock = open_update_lock(&h.directory)?;
             let download = path.parent().map(Path::to_path_buf);
             let mut command = std::process::Command::new(path);
-            use std::os::windows::process::CommandExt;
+            use butterpollo_win_io::os::process::CommandExt;
             // The installer must survive the service stopping its host job.
             command
                 .creation_flags(0x01000000 | 0x08000000)
@@ -651,7 +651,7 @@ fn poll_with(h: &Shared, hashed: Option<Hashed>, hash: &dyn Fn(&std::path::Path)
 /// recovery cannot mark the update failed while setup is still starting. Setup's
 /// `open_lock` retries `ERROR_SHARING_VIOLATION` briefly until this handle drops.
 fn open_update_lock(profile: &Path) -> Result<std::fs::File> {
-    use std::os::windows::fs::OpenOptionsExt;
+    use butterpollo_win_io::os::fs::OpenOptionsExt;
     std::fs::OpenOptions::new()
         .create(true)
         .truncate(false)

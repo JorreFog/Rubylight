@@ -653,7 +653,7 @@ pub(super) fn frame_policy(
         });
     let mut framegen = Policy::resolve(
         config,
-        Rate(stream.fps_millihz()),
+        crate::stream::client_refresh::game_rate(&launch.client, stream),
         virtual_mode,
         generation,
         generation_enabled,

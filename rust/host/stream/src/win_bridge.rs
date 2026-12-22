@@ -4,17 +4,11 @@ use butterpollo_config::config::Config;
 use butterpollo_media_policy::{WarningSink, rtsp::Negotiated};
 use butterpollo_session::session::Warnings;
 use butterpollo_win_display::{
-    display::{
-        self, RenderAdapter,
-        rubylight_vdd::{self, MonitorStatus, SetFenceRingRequest, SetHardwareCursorRequest},
-    },
+    display::{self, RenderAdapter},
     display_recovery::{self, RecoveryHooks},
 };
 use butterpollo_win_graphics::{
-    capture::{
-        self, Capture, CaptureEnv, GpuImage,
-        idd_push::{VddBridge, VddControl, VddOwned},
-    },
+    capture::{self, Capture, CaptureEnv, GpuImage},
     encoder::Encoder,
     timing::StreamingScope,
     user_helper::{HelperPipe, PipedUserChild, UserChild, UserLauncher},
@@ -24,13 +18,14 @@ use butterpollo_win_io::{
     input::{self, RectHooks},
     ipc::Pipe,
     limiter,
+    os::io::OwnedHandle,
     process::{self, Process, Target},
     wifi_scan,
 };
-use std::{
-    collections::BTreeMap, ffi::OsString, os::windows::io::OwnedHandle, path::Path, sync::Arc,
-    time::Duration,
-};
+use std::{collections::BTreeMap, ffi::OsString, path::Path, sync::Arc, time::Duration};
+
+#[cfg(windows)]
+mod vdd;
 
 struct HostPipe(Pipe);
 impl HelperPipe for HostPipe {
@@ -100,58 +95,14 @@ impl UserLauncher for HostUserLauncher {
     }
 }
 
-struct HostVddControl(rubylight_vdd::Control);
-impl VddControl for HostVddControl {
-    fn caps(&self) -> u32 {
-        self.0.info.caps
-    }
-    fn query(&self, session_id: u64) -> Result<MonitorStatus> {
-        self.0.query(session_id)
-    }
-    fn set_fence_ring(&self, request: &SetFenceRingRequest) -> Result<()> {
-        self.0.set_fence_ring(request)
-    }
-    fn clear_frame_ring(&self, session_id: u64) -> Result<()> {
-        self.0.clear_frame_ring(session_id)
-    }
-    fn clear_frame_ring_generation(&self, session_id: u64, generation: u32) -> Result<()> {
-        self.0.clear_frame_ring_generation(session_id, generation)
-    }
-    fn set_hardware_cursor(&self, request: &SetHardwareCursorRequest) -> Result<()> {
-        self.0.set_hardware_cursor(request)
-    }
-    fn clear_hardware_cursor(&self, session_id: u64, generation: u32) -> Result<()> {
-        self.0.clear_hardware_cursor(session_id, generation)
-    }
-}
-
-pub(crate) struct HostVddBridge;
-impl VddBridge for HostVddBridge {
-    fn owned_display(&self, name: &str) -> Result<Option<VddOwned>> {
-        Ok(rubylight_vdd::owned_display(name)?.map(|owned| VddOwned {
-            session_id: owned.session_id,
-            adapter: owned.adapter,
-            target: owned.target,
-            wudf_pid: owned.wudf_pid,
-            registration: owned.registration,
-        }))
-    }
-    fn open_control(&self) -> Result<Box<dyn VddControl>> {
-        Ok(Box::new(HostVddControl(rubylight_vdd::Control::open()?)))
-    }
-}
-
 pub(crate) fn user_launcher() -> Arc<dyn UserLauncher> {
     Arc::new(HostUserLauncher)
 }
 
-pub(crate) fn vdd_bridge() -> Arc<dyn VddBridge> {
-    Arc::new(HostVddBridge)
-}
-
 pub(crate) fn capture_env() -> CaptureEnv {
     CaptureEnv {
-        vdd: Some(vdd_bridge()),
+        #[cfg(windows)]
+        vdd: Some(vdd::bridge()),
         user_launcher: Some(user_launcher()),
     }
 }
@@ -233,7 +184,18 @@ pub(crate) fn probe_packed(
     stream: &Negotiated,
     stop: &dyn Fn() -> bool,
 ) -> Result<()> {
-    butterpollo_win_graphics::codec_probe::packed_with(config, stream, stop, &HostUserLauncher)
+    // Nothing encodes these modes on Linux; four probes that open an encoder held up the start.
+    #[cfg(target_os = "linux")]
+    let result = {
+        let _ = (config, stream, stop);
+        Err(anyhow::anyhow!(
+            "4:4:4 packed into 4:2:0 needs a Windows host"
+        ))
+    };
+    #[cfg(not(target_os = "linux"))]
+    let result =
+        butterpollo_win_graphics::codec_probe::packed_with(config, stream, stop, &HostUserLauncher);
+    result
 }
 
 pub(crate) fn probe_pyrowave(config: &Config, stop: &dyn Fn() -> bool) -> Result<u32> {
@@ -258,7 +220,14 @@ pub(crate) fn switch_capture(
     config: &Config,
     warnings: Arc<Warnings>,
 ) -> Option<Result<Capture>> {
-    capture.switch_on_device_with_vdd(target, kind, hdr, config, warnings, Some(&HostVddBridge))
+    #[cfg(windows)]
+    let switched = {
+        let bridge = Some(&vdd::HostVddBridge as &dyn capture::idd_push::VddBridge);
+        capture.switch_on_device_with_vdd(target, kind, hdr, config, warnings, bridge)
+    };
+    #[cfg(not(windows))]
+    let switched = capture.switch_on_device(target, kind, hdr, config, warnings);
+    switched
 }
 
 pub(crate) fn new_encoder_gpu(

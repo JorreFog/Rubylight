@@ -97,13 +97,26 @@ pub(super) fn handle_qos_packet(
                 tracing::debug!("phase lock released by client");
             } else {
                 match sync.on_payload(Instant::now(), payload) {
-                    Some(report) => tracing::debug!(
-                        lead_ns = report.lead_ns,
-                        spread_ns = report.spread_ns,
-                        period_ns = report.period_ns,
-                        frames = report.frames,
-                        "phase lock report"
-                    ),
+                    Some(report) => {
+                        #[cfg(target_os = "linux")]
+                        s.client_refresh.report(&report);
+                        // Otherwise the lock itself places the pictures, and the game's
+                        // limit has no say in when they arrive.
+                        #[cfg(target_os = "linux")]
+                        if sync.standing_aside() {
+                            s.limit_phase
+                                .lock()
+                                .unwrap()
+                                .report(&report, Instant::now());
+                        }
+                        tracing::debug!(
+                            lead_ns = report.lead_ns,
+                            spread_ns = report.spread_ns,
+                            period_ns = report.period_ns,
+                            frames = report.frames,
+                            "phase lock report"
+                        );
+                    }
                     None => tracing::debug!(len = payload.len(), "invalid phase lock report"),
                 }
             }

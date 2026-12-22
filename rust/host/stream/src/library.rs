@@ -1059,6 +1059,7 @@ fn steam_moved(directory: &Path, stamp: u64) -> bool {
 }
 #[cfg(not(any(test, feature = "test-support")))]
 fn steam_stamp(roots: &crate::steam::Roots) -> u64 {
+    let roots = roots.as_slice();
     butterpollo_win_io::library::in_background(|| butterpollo_session::steam::library_stamp(roots))
 }
 /// Tests never read the registry and the launchers' folders.

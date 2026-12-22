@@ -190,7 +190,7 @@ impl Receiver {
         }
     }
     fn run(mut self, socket: &UdpSocket, wake: Option<&UdpSocket>, stop_flag: Option<&AtomicBool>) {
-        use std::os::windows::io::AsRawSocket;
+        use butterpollo_win_io::os::io::AsRawSocket;
         let mut datagram = [0; 2048];
         let mut failures = 0u32;
         let raw_socket = socket.as_raw_socket();

@@ -108,7 +108,7 @@ fn has_no_reparse_points(path: &Path) -> bool {
 fn verify_real_dir_pinned(path: &Path) -> io::Result<Option<fs::File>> {
     #[cfg(windows)]
     {
-        use std::os::windows::fs::OpenOptionsExt;
+        use butterpollo_win_io::os::fs::OpenOptionsExt;
         let handle = fs::OpenOptions::new()
             .read(true)
             .share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE)
@@ -143,7 +143,7 @@ fn open_plain_file_no_reparse(path: &Path) -> io::Result<fs::File> {
     opts.read(true);
     #[cfg(windows)]
     {
-        use std::os::windows::fs::OpenOptionsExt;
+        use butterpollo_win_io::os::fs::OpenOptionsExt;
         opts.share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE)
             .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS);
     }
@@ -862,7 +862,7 @@ impl StagingGuard {
             opts.write(true).create_new(true);
             #[cfg(windows)]
             {
-                use std::os::windows::fs::OpenOptionsExt;
+                use butterpollo_win_io::os::fs::OpenOptionsExt;
                 opts.share_mode(FILE_SHARE_READ)
                     .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT);
             }
@@ -942,7 +942,7 @@ pub(crate) fn is_reparse_or_symlink(meta: &fs::Metadata) -> bool {
     }
     #[cfg(windows)]
     {
-        use std::os::windows::fs::MetadataExt;
+        use butterpollo_win_io::os::fs::MetadataExt;
         if (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
             return true;
         }

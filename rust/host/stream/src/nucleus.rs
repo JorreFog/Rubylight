@@ -398,5 +398,5 @@ pub use stream::{end_without_window, first_window, warn_audio};
 #[cfg(any(test, feature = "test-support"))]
 pub mod fake;
 
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod capture_tests;

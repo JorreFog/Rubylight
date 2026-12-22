@@ -1,6 +1,7 @@
 //! One-way removal of game-folder files recorded by earlier host versions.
 use anyhow::{Context, Result, bail, ensure};
 use butterpollo_session::network_path;
+use butterpollo_win_io::os::fs::MetadataExt;
 use butterpollo_win_io::{files, process::open_unfollowed, user_folder};
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -9,7 +10,6 @@ use std::{
     collections::BTreeMap,
     fs::File,
     io::{self, Read},
-    os::windows::fs::MetadataExt,
     path::{Path, PathBuf},
     time::Duration,
 };

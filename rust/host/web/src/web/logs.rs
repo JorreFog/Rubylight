@@ -37,7 +37,7 @@ pub(super) fn handle(
 pub(super) async fn export_crash(h: &Shared, include_dump: bool) -> Response {
     let h = h.clone();
     let result = tokio::task::spawn_blocking(move || -> anyhow::Result<std::fs::File> {
-        use std::os::windows::fs::OpenOptionsExt;
+        use butterpollo_win_io::os::fs::OpenOptionsExt;
         let path = butterpollo_stream::maintenance::bundle(&h, include_dump)?;
         match std::fs::OpenOptions::new()
             .access_mode(0x80000000 | 0x00010000)

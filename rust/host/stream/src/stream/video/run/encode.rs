@@ -683,11 +683,10 @@ pub(super) fn encode_frame(
             }
         }
         Err(error) => {
-            if let Some(loss) = active
-                .device_removed()
-                .or_else(|| DeviceLost::d3d11(&image.gpu.device))
-                .or_else(|| DeviceLost::from_error(&error))
-            {
+            let loss = active.device_removed();
+            #[cfg(windows)]
+            let loss = loss.or_else(|| DeviceLost::d3d11(&image.gpu.device));
+            if let Some(loss) = loss.or_else(|| DeviceLost::from_error(&error)) {
                 recovery.device_loss = Some(loss);
                 recovery.record_failure(Instant::now());
                 counted_failures.device_loss(recovery.failure_epoch);

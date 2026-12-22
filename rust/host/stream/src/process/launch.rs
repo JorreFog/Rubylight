@@ -304,6 +304,10 @@ pub(super) fn launch_with_environment(
         let rate = crate::nvhttp::launch_steps::parse_launch_mode_rate(rate)?;
         environment.insert("SUNSHINE_CLIENT_FPS".into(), rate.to_string());
     }
+    #[cfg(target_os = "linux")]
+    for (name, value) in butterpollo_win_io::limiter::game_environment(environment.keys()) {
+        environment.insert(name.into(), value);
+    }
     for (key, value) in args {
         let name = match key.as_str() {
             "clientName" => Some("NAME"),

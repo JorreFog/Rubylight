@@ -177,7 +177,7 @@ fn follow_rate_change(
         .and_then(butterpollo_media_policy::display_policy::parse_display_mode);
     let Ok(mut framegen) = Policy::resolve(
         runtime_config,
-        Rate(stream.fps_millihz()),
+        crate::stream::client_refresh::current_game_rate(thread.h, s, stream),
         is_virtual,
         generation,
         generation_enabled,
@@ -514,9 +514,11 @@ pub(super) fn rebuild_encoder_now(
             focus.encoder_recreated();
         }
         Err(error) => {
-            if let Some(loss) =
-                DeviceLost::d3d11(&image.gpu.device).or_else(|| DeviceLost::from_error(&error))
-            {
+            #[cfg(windows)]
+            let loss = DeviceLost::d3d11(&image.gpu.device);
+            #[cfg(not(windows))]
+            let loss = None;
+            if let Some(loss) = loss.or_else(|| DeviceLost::from_error(&error)) {
                 recovery.device_loss = Some(loss);
                 recovery.record_failure(Instant::now());
                 counted_failures.device_loss(recovery.failure_epoch);

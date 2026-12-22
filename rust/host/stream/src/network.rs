@@ -471,6 +471,12 @@ fn socket(address: SocketAddr, kind: Type) -> Result<Socket> {
         let only_v6 = address.ip().is_unspecified() && ONLY_V6.load(Ordering::Acquire);
         socket.set_only_v6(only_v6)?;
     }
+    // Windows lets a restarted host listen at once; Linux otherwise waits a minute for the
+    // connections of the one before. Two live hosts still cannot share a port.
+    #[cfg(unix)]
+    if kind == Type::STREAM {
+        socket.set_reuse_address(true)?;
+    }
     socket.bind(&address.into())?;
     socket.set_nonblocking(true)?;
     Ok(socket)

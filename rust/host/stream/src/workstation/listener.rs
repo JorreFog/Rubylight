@@ -20,6 +20,7 @@ use butterpollo_session::workstation::{
     supervisor::{SupervisedDesktop, VideoLauncher},
     transfer::service,
 };
+use butterpollo_win_io::os::io::AsRawSocket;
 use rubylight_wire::work_bind::{self, transport::ServerTransport};
 use rubylight_wire::work_webauthn::CancelReason;
 use rustls::{ServerConnection, StreamOwned};
@@ -27,7 +28,6 @@ use std::{
     cell::Cell,
     collections::VecDeque,
     net::{TcpListener, TcpStream},
-    os::windows::io::AsRawSocket,
     sync::{
         Arc, Mutex,
         atomic::{AtomicU64, Ordering},

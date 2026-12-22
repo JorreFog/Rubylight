@@ -76,7 +76,12 @@ impl PhysicalWgcStall {
         backend: &str,
         automatic: bool,
     ) -> (Option<PhysicalWgcDiag>, PhysicalWgcRecovery) {
-        if !is_physical_display || backend != "wgc" || self.frames_since_open > 2 {
+        // A Linux compositor announces every change, so no news is a still desktop.
+        if cfg!(all(target_os = "linux", not(test)))
+            || !is_physical_display
+            || backend != "wgc"
+            || self.frames_since_open > 2
+        {
             return (None, PhysicalWgcRecovery::None);
         }
         self.empty_polls = self.empty_polls.saturating_add(1);

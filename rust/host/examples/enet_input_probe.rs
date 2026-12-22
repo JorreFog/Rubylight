@@ -3,10 +3,10 @@
 //! wait_readable(1 ms)) records when each packet reaches the apply step.
 //! Usage: enet_input_probe [SAMPLES] [defer]. With `defer` the server holds
 //! what ENet sends until after the apply step, as ControlSocket does.
+use butterpollo_win_io::os::io::AsRawSocket;
 use rusty_enet::{Event, Host, HostSettings, Packet};
 use std::{
     net::UdpSocket,
-    os::windows::io::AsRawSocket,
     sync::{
         Arc, Mutex,
         atomic::{AtomicBool, Ordering},

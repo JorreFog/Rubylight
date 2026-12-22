@@ -154,6 +154,8 @@ impl SessionThread<'_> {
             use butterpollo_media_policy::stream_policy::{Pacer, StillRefresh};
             Pacer::new(Instant::now(), period)
                 .with_hold(StillRefresh::late(period))
+                // Measured on Linux only.
+                .with_leaving_out(cfg!(target_os = "linux"))
                 .with_prediction(config::frame_pacing_predictive(cfg))
                 .with_fixed_refresh(!vrr)
                 .with_prediction_floor(if vrr {
@@ -326,6 +328,8 @@ impl SessionThread<'_> {
                     .device_lost(loss, &latest.warnings, Instant::now())?;
                 *encoder = None;
             }
+            #[cfg(target_os = "linux")]
+            crate::stream::client_refresh::steer(h, s, &stream);
             if Instant::now() >= live_at {
                 live_at = Instant::now() + Duration::from_millis(250);
                 // Release retained GPU work whose fences completed since
@@ -363,6 +367,8 @@ impl SessionThread<'_> {
                     &mut last_cursor_policy,
                 );
                 sync_stream_output(s, &prepared, latest, &mut output);
+                #[cfg(target_os = "linux")]
+                crate::stream::client_refresh::follow(h, s, &runtime_config, &stream);
                 timings.live_tick(
                     h,
                     s,

@@ -10,6 +10,7 @@ mod background;
 mod capture;
 mod capture_worker;
 use capture_worker::finish_worker;
+pub(crate) mod client_refresh;
 pub mod clipboard_blobs;
 pub mod clipboard_sync;
 mod config;
@@ -902,7 +903,7 @@ impl Media {
             thread::Builder::new()
                 .name("media-ping".into())
                 .spawn(move || {
-                    use std::os::windows::io::AsRawSocket;
+                    use butterpollo_win_io::os::io::AsRawSocket;
                     let mut b = [0; 2048];
                     let raws = [
                         video.as_raw_socket(),

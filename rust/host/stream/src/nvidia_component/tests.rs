@@ -563,7 +563,7 @@ fn a_checked_component_holds_its_folders_in_place() {
 /// for the next free name, so a download after a removal still installs.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_folder_still_in_use_is_passed_over() {
-    use std::os::windows::fs::OpenOptionsExt;
+    use butterpollo_win_io::os::fs::OpenOptionsExt;
     let f = crate::state::test_support::Fixture::new();
     let h = &f.host;
     let root = root(h);

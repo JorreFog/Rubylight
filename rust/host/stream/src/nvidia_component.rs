@@ -113,10 +113,10 @@ fn data_root(root: &Path) -> Result<&Path> {
 /// above the component root (not `whole`) move or delete it or what it holds.
 fn administrators_hold(path: &Path, whole: bool) -> Result<(), String> {
     use butterpollo_session::acl::{Security, security_verdict};
+    use butterpollo_win_io::os::fs::MetadataExt;
     use butterpollo_win_io::process::{
         account_name, open_file_movers, open_file_owner, open_file_writers, open_unfollowed,
     };
-    use std::os::windows::fs::MetadataExt;
 
     const LINK: u32 = 0x400;
     let security = (|| -> anyhow::Result<Security> {
@@ -157,7 +157,7 @@ fn trusted_with(
     elevated: bool,
     hold: impl Fn(&Path, bool) -> Result<(), String>,
 ) -> Result<()> {
-    use std::os::windows::fs::MetadataExt;
+    use butterpollo_win_io::os::fs::MetadataExt;
     ensure!(
         folder.starts_with(data_root),
         "{} is not in this host's own folder {}",
@@ -589,7 +589,7 @@ fn clean(root: &Path, keep: Option<&str>) -> Result<()> {
 }
 
 fn clean_trusted(root: &Path, keep: Option<&str>) -> Result<()> {
-    use std::os::windows::fs::MetadataExt;
+    use butterpollo_win_io::os::fs::MetadataExt;
     for entry in std::fs::read_dir(root)?.flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
         if Some(name.as_str()) == keep || name == NGX_DATA || name == RECORD {

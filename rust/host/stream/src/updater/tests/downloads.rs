@@ -154,10 +154,15 @@ fn a_failed_automatic_install_warns_once_also_after_setup_restarted_the_host() -
 }
 #[test]
 fn a_setup_that_stops_early_reports_its_recorded_reason() -> Result<()> {
-    use std::os::windows::process::ExitStatusExt;
+    #[cfg(windows)]
+    use butterpollo_win_io::os::process::ExitStatusExt;
+    #[cfg(unix)]
+    use std::os::unix::process::ExitStatusExt;
+    // Unix keeps the exit code in the second byte.
+    const ENDED_WITH_1: u32 = if cfg!(unix) { 1 << 8 } else { 1 };
     let f = Fixture::new();
     let path = f.directory.join("update-result.json");
-    let exited = || Ok(std::process::ExitStatus::from_raw(1));
+    let exited = || Ok(std::process::ExitStatus::from_raw(ENDED_WITH_1 as _));
     // What this host writes before it starts setup.
     butterpollo_session::state::write_json(
         &path,
@@ -463,7 +468,7 @@ fn a_link_at_or_in_the_staging_folder_is_refused_not_followed() -> Result<()> {
         if let Some(parent) = link.parent() {
             std::fs::create_dir_all(parent)?;
         }
-        std::os::windows::fs::symlink_dir(&outside, &link)?;
+        butterpollo_win_io::os::fs::symlink_dir(&outside, &link)?;
         let error = prepare_download(&install, &uuid::Uuid::new_v4().to_string())
             .err()
             .context("a link was followed")?;
@@ -475,7 +480,7 @@ fn a_link_at_or_in_the_staging_folder_is_refused_not_followed() -> Result<()> {
 }
 #[test]
 fn a_download_a_setup_still_runs_from_is_left_for_later() -> Result<()> {
-    use std::os::windows::fs::OpenOptionsExt;
+    use butterpollo_win_io::os::fs::OpenOptionsExt;
     let staging = Temporary::new();
     let running = staging.0.join(format!("download-{}", uuid::Uuid::new_v4()));
     let done = staging.0.join(format!("download-{}", uuid::Uuid::new_v4()));
@@ -538,7 +543,7 @@ fn downloads_left_in_the_profile_are_removed() -> Result<()> {
         std::fs::create_dir_all(&updates)?;
         std::fs::create_dir(&outside)?;
         std::fs::write(outside.join("file"), b"unchanged")?;
-        std::os::windows::fs::symlink_dir(&outside, &download)?;
+        butterpollo_win_io::os::fs::symlink_dir(&outside, &download)?;
         remove_legacy_downloads(&updates);
         assert!(std::fs::symlink_metadata(&download).is_err());
         assert_eq!(std::fs::read(outside.join("file"))?, b"unchanged");

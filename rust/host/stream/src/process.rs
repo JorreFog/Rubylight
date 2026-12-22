@@ -681,8 +681,10 @@ impl RunningApp {
                 if output.contains(['\0', '\r', '\n', '"', '%', '!']) {
                     bail!("application output path contains shell metacharacters");
                 }
-                let output = if output == "null" { "NUL" } else { output };
-                if output != "NUL"
+                // Where a program's output goes to be dropped.
+                const NOWHERE: &str = if cfg!(windows) { "NUL" } else { "/dev/null" };
+                let output = if output == "null" { NOWHERE } else { output };
+                if output != NOWHERE
                     && let Some(parent) = Path::new(output)
                         .parent()
                         .filter(|p| !p.as_os_str().is_empty())

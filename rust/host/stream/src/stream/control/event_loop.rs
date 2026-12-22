@@ -41,8 +41,9 @@ impl Media {
         if let Err(error) = socket2::SockRef::from(&*socket).set_recv_buffer_size(1 << 20) {
             tracing::warn!(%error, "control socket receive buffer unchanged");
         }
-        let raw_socket = std::os::windows::io::AsRawSocket::as_raw_socket(&*socket);
-        let raw_wake = std::os::windows::io::AsRawSocket::as_raw_socket(control_wake_receiver);
+        let raw_socket = butterpollo_win_io::os::io::AsRawSocket::as_raw_socket(&*socket);
+        let raw_wake =
+            butterpollo_win_io::os::io::AsRawSocket::as_raw_socket(control_wake_receiver);
         let mut control_socket = ControlSocket::new(socket.clone());
         control_socket.roaming = roaming::Roaming::remembering(roam_seqs);
         let mut host = Host::new(
