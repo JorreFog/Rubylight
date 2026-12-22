@@ -99,7 +99,7 @@ pub(super) fn rung_eligible(
 /// ([`super::pool_waiting`]), within the outputs one session makes.
 fn output_waiting(host_times: bool, queue_limit: usize, fps: i32) -> usize {
     super::pool_waiting(host_times, queue_limit, fps.max(1) as u32)
-        .min(MAX_TRANSIENT_OUTPUTS - HELD_BEYOND_WAITING)
+        .min(MAX_TRANSIENT_OUTPUTS - HELD_BEYOND_WAITING - 1)
 }
 
 /// The size of the session's textures while it decodes `parsed`. AV1 pictures may be smaller
@@ -755,7 +755,7 @@ mod tests {
             assert_eq!(output_waiting(true, 8, fps), waiting, "{fps} FPS");
         }
         assert_eq!(
-            output_waiting(true, 8, 1000) + HELD_BEYOND_WAITING,
+            output_waiting(true, 8, 1000) + HELD_BEYOND_WAITING + 1,
             MAX_TRANSIENT_OUTPUTS,
             "within what one session makes"
         );

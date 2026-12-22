@@ -172,7 +172,8 @@ fn transient_ring_has_an_output_for_every_picture_the_pacer_holds() {
     for waiting in [13, 16, 22, 28] {
         assert_eq!(
             transient_output_limit(2, waiting),
-            waiting + crate::media::HELD_BEYOND_WAITING
+            waiting + crate::media::HELD_BEYOND_WAITING + 1,
+            "and one to decode into while they are all held"
         );
     }
     assert_eq!(

@@ -2293,12 +2293,13 @@ fn transient_output_count(dpb_slots: usize) -> usize {
 pub(crate) const MAX_TRANSIENT_OUTPUTS: usize = 32;
 
 /// How far the transient ring may grow for `waiting` pictures waiting to be shown
-/// (`pipeline::pool_waiting`), plus the ones held beyond them. Pacing by the PC's frame times
-/// holds every picture for up to 50 ms, more than the ring starts with at 60 FPS and up. Pure.
+/// (`pipeline::pool_waiting`), plus the ones held beyond them and the one being decoded. Pacing
+/// by the PC's frame times holds every picture for up to 50 ms, more than the ring starts with
+/// at 60 FPS and up. Pure.
 #[cfg(any(windows, test))]
 fn transient_output_limit(dpb_slots: usize, waiting: usize) -> usize {
     waiting
-        .saturating_add(crate::media::HELD_BEYOND_WAITING)
+        .saturating_add(crate::media::HELD_BEYOND_WAITING + 1)
         .min(MAX_TRANSIENT_OUTPUTS)
         .max(transient_output_count(dpb_slots))
 }
