@@ -322,8 +322,10 @@ pub(super) fn hdr_asked() -> bool {
 }
 
 /// Compositor-reported `SDL_PROP_WINDOW_HDR_ENABLED_BOOLEAN` on `window`, excluding any synthetic
-/// flag Nightjar wrote itself for gamescope or KMS.
-fn compositor_window_hdr(window: *mut SDL_Window) -> bool {
+/// flag Nightjar wrote itself for gamescope or KMS. SDL's scRGB renderer takes its headroom from
+/// the same report ([`hdr_available`]). On Windows it follows the HDR switch while Nightjar runs;
+/// [`window_display_hdr`] keeps what the display had when SDL added it, as stock SDL does.
+pub fn compositor_window_hdr(window: *mut SDL_Window) -> bool {
     if window.is_null() {
         return false;
     }

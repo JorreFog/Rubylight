@@ -197,13 +197,30 @@ fn windows_only_uses_scrgb_swapchain_for_hdr_10bit_sdr_and_ai_on_hdr_display() {
                 display_hdr
             ));
         }
-        assert!(windows_needs_linear(
-            &config::Settings {
-                hdr: true,
-                ..default.clone()
-            },
-            display_hdr
-        ));
+    }
+    // An HDR stream follows the window's HDR, whatever it asks for beside it. The display's state is
+    // the one from Nightjar's start: HDR switched on since must give scRGB, or every HDR stream
+    // would be refused until Nightjar restarts, and HDR switched off since must not.
+    for (sdr_10bit, upscaling) in [
+        (false, config::Upscaling::Bilinear),
+        (true, config::Upscaling::Bilinear),
+        (false, config::Upscaling::Ai),
+    ] {
+        let hdr = config::Settings {
+            hdr: true,
+            sdr_10bit,
+            upscaling,
+            ..default.clone()
+        };
+        for window_hdr in [false, true] {
+            for display_hdr in [false, true] {
+                assert_eq!(
+                    win_renderer::windows_needs_linear_with(&hdr, window_hdr, display_hdr, false),
+                    window_hdr,
+                    "10-bit SDR {sdr_10bit}, {upscaling:?}, display {display_hdr}"
+                );
+            }
+        }
     }
     // 10-bit SDR stays on 8-bit BGRA (dithered) when Windows HDR is off, and uses scRGB only on
     // HDR-active displays without hybrid Optimus mismatch.
@@ -223,7 +240,7 @@ fn windows_only_uses_scrgb_swapchain_for_hdr_10bit_sdr_and_ai_on_hdr_display() {
         Some("0")
     ));
     assert!(!win_renderer::windows_needs_linear_with(
-        &sdr10, true, false
+        &sdr10, true, true, false
     ));
     assert_eq!(
         win_renderer::WINDOWS_SDR10_SCRGB_ENV,

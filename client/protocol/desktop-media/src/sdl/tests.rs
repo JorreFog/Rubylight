@@ -116,6 +116,32 @@ fn a_display_hdr_state_that_arrives_after_the_display_is_seen() {
     }
 }
 
+// Stock SDL, as on Windows, keeps the window's flag up to date when HDR is switched while Nightjar
+// runs, and the display's as it was at the start.
+#[test]
+fn scrgb_can_follow_the_hdr_of_the_window_when_the_display_says_otherwise() {
+    let _sdl = TEST_LOCK.lock().unwrap();
+    // SAFETY: on one thread under the lock; the dummy driver opens no device, and the window lives
+    // until it is destroyed below.
+    unsafe {
+        SDL_SetHint(SDL_HINT_VIDEO_DRIVER, c"dummy".as_ptr());
+        assert!(SDL_InitSubSystem(SDL_INIT_VIDEO), "{}", error());
+        let window = SDL_CreateWindow(c"HDR switch".as_ptr(), 64, 64, SDL_WINDOW_HIDDEN);
+        assert!(!window.is_null(), "{}", error());
+        let window_flag = SDL_GetWindowProperties(window);
+        let display_flag = SDL_GetDisplayProperties(SDL_GetDisplayForWindow(window));
+        for (window_hdr, display_hdr) in [(false, false), (true, false), (false, true), (true, true)] {
+            SDL_SetBooleanProperty(window_flag, SDL_PROP_WINDOW_HDR_ENABLED_BOOLEAN, window_hdr);
+            SDL_SetBooleanProperty(display_flag, SDL_PROP_DISPLAY_HDR_ENABLED_BOOLEAN, display_hdr);
+            assert_eq!(compositor_window_hdr(window), window_hdr);
+            assert_eq!(window_display_hdr(window), display_hdr);
+        }
+        SDL_DestroyWindow(window);
+        SDL_QuitSubSystem(SDL_INIT_VIDEO);
+        SDL_ResetHint(SDL_HINT_VIDEO_DRIVER);
+    }
+}
+
 // nightjar#132: SDL kept the screen awake from the first window until Nightjar quit.
 #[test]
 fn the_screen_is_kept_awake_only_while_streaming() {

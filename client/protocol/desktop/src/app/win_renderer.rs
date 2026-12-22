@@ -32,25 +32,29 @@ pub(crate) fn windows_sdr10_uses_scrgb(
 }
 
 /// Whether a Windows D3D11 stream needs a 16-bit floating-point scRGB swapchain
-/// (`SDL_COLORSPACE_SRGB_LINEAR`) rather than an 8-bit sRGB (`BGRA8`) swapchain. HDR streams do,
-/// 10-bit SDR streams do only when [`windows_sdr10_uses_scrgb`] allows it, and AI enhancement does
-/// when the window's display is in HDR (`display_hdr`). Plain 8-bit SDR, dithered 10-bit SDR on SDR
-/// or hybrid Optimus displays, shader upscaling, 4:4:4 and PyroWave SDR render on the lightweight
-/// 8-bit swapchain.
+/// (`SDL_COLORSPACE_SRGB_LINEAR`) rather than an 8-bit sRGB (`BGRA8`) swapchain. HDR streams do when
+/// SDL reports HDR for the window (`window_hdr`), the report `sdl::hdr_available` depends on: without
+/// it the stream is refused whatever the swapchain (`handheld::hdr_stream`). 10-bit SDR streams do
+/// only when [`windows_sdr10_uses_scrgb`] allows it, and AI enhancement does when the window's
+/// display is in HDR (`display_hdr`). Plain 8-bit SDR, dithered 10-bit SDR on SDR or hybrid Optimus
+/// displays, shader upscaling, 4:4:4 and PyroWave SDR render on the lightweight 8-bit swapchain.
 #[cfg(test)]
 pub(crate) fn windows_needs_linear(settings: &config::Settings, display_hdr: bool) -> bool {
     let sdr10_scrgb = windows_sdr10_uses_scrgb(display_hdr, false, None);
-    windows_needs_linear_with(settings, display_hdr, sdr10_scrgb)
+    windows_needs_linear_with(settings, display_hdr, display_hdr, sdr10_scrgb)
 }
 
 #[cfg(any(windows, test))]
 pub(crate) fn windows_needs_linear_with(
     settings: &config::Settings,
+    window_hdr: bool,
     display_hdr: bool,
     sdr10_scrgb: bool,
 ) -> bool {
-    settings.hdr
-        || (settings.sdr_10bit && sdr10_scrgb)
+    if settings.hdr {
+        return window_hdr;
+    }
+    (settings.sdr_10bit && sdr10_scrgb)
         || (settings.upscaling == config::Upscaling::Ai && display_hdr)
 }
 
@@ -61,6 +65,7 @@ impl App {
     /// requires it (`windows_needs_linear_with`), so SDR and 10-bit SDR streams on SDR/Optimus
     /// displays avoid DWM scRGB composition overhead and desktop washout.
     pub(crate) fn switch_for_stream(&mut self, settings: &config::Settings) {
+        let window_hdr = sdl::compositor_window_hdr(self.window);
         let display_hdr = sdl::window_display_hdr(self.window);
         let (caps, sdr10_scrgb) = if settings.sdr_10bit && !settings.hdr {
             let device =
@@ -82,7 +87,7 @@ impl App {
         } else {
             (None, false)
         };
-        let linear = windows_needs_linear_with(settings, display_hdr, sdr10_scrgb);
+        let linear = windows_needs_linear_with(settings, window_hdr, display_hdr, sdr10_scrgb);
         if settings.sdr_10bit && !settings.hdr && !linear {
             match &caps {
                 Some(c) if c.hybrid_optimus => eprintln!(
