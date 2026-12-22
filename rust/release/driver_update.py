@@ -602,7 +602,18 @@ def update(test, old):
         driver_signers(test.report.folder, 'old')
     with step('Settings, a pairing and a gamepad choice', needed=True):
         run([str(INSTALL / 'butterpollo.exe'), '--creds', user, password], cwd=INSTALL)
-        console, device = Console(user, password), Device(test.report.folder.parent)
+        # The running host looks at the sign-in file every few seconds only.
+        console, tries = None, 0
+        while not console:
+            tries += 1
+            try:
+                console = Console(user, password)
+            except Exception as error:
+                if tries == 5 or getattr(getattr(error, 'response', None), 'status_code', None) != 401:
+                    raise
+                time.sleep(5)
+        print(f'signed in at try {tries}')
+        device = Device(test.report.folder.parent)
         console.post('/api/config', SETTINGS)
         device.pair(console, 'Update test phone')
         [paired] = [c for c in console.devices().values() if c['name'] == 'Update test phone']
