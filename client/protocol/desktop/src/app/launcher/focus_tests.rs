@@ -1,7 +1,10 @@
 //! Focus changes between the SDL event pump and the next launcher frame.
 
 use super::helpers::window_input_focused;
-use super::{dispatch_launcher_focus, launcher_focus_after_stream, launcher_gamepad_input_allowed};
+use super::{
+    dispatch_launcher_focus, launcher_focus_after_stream, launcher_gamepad_input_allowed,
+    needs_launcher_focus,
+};
 use crate::gui::{self, Gui, Scale};
 use egui::{Key, Pos2, Rect, Vec2};
 use sdl3_sys::everything::*;
@@ -61,6 +64,22 @@ fn unfocused_launcher_rejects_mouse_and_trackpad_clicks_before_same_batch_gain()
             .iter()
             .any(|e| matches!(e, egui::Event::PointerButton { pressed: true, .. }))
     );
+}
+
+/// After a fold iPhone Duo can leave the app in front without the focus, and nothing in the launcher
+/// takes it back: 8.0.1 went on taking taps there.
+#[test]
+fn an_iphone_launcher_takes_taps_without_the_focus() {
+    for kind in [
+        SDL_EVENT_FINGER_DOWN,
+        SDL_EVENT_FINGER_MOTION,
+        SDL_EVENT_FINGER_UP,
+        SDL_EVENT_MOUSE_BUTTON_DOWN,
+        SDL_EVENT_KEY_DOWN,
+    ] {
+        assert!(!needs_launcher_focus(kind, true), "{:#x}", kind.0);
+        assert!(needs_launcher_focus(kind, false), "{:#x}", kind.0);
+    }
 }
 
 /// The player reads the list beside another window and turns the wheel over it.
