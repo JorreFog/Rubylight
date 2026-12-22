@@ -423,6 +423,7 @@ fn tray_bitrate_formatting_bounds_presets_and_active_checkmark() {
 
 /// Each status at 16/24/32/48 px through the real GDI path, on a light and a dark
 /// taskbar strip, magnified 8x: `RUBYLIGHT_TRAY_DUMP_DIR=<folder>` turns it on.
+#[cfg(windows)]
 #[test]
 fn tray_badge_dump() {
     let Some(folder) = std::env::var_os("RUBYLIGHT_TRAY_DUMP_DIR") else {

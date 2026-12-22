@@ -6,12 +6,24 @@
 //!
 //! `model` is the pure mapping layer (unit-tested on fakes), `adlx` the FFI that fills it.
 //! `cargo run --example radeon_probe` prints the result as JSON.
+#[cfg_attr(
+    target_os = "linux",
+    path = "../../../../linux/graphics/src/radeon/adlx.rs"
+)]
 pub mod adlx;
 pub mod control;
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod hardware;
+#[cfg_attr(
+    target_os = "linux",
+    path = "../../../../linux/graphics/src/radeon/helper.rs"
+)]
 pub mod helper;
 pub mod model;
+#[cfg_attr(
+    target_os = "linux",
+    path = "../../../../linux/graphics/src/radeon/owner.rs"
+)]
 pub mod owner;
 pub mod worker;
 
@@ -121,7 +133,7 @@ mod tests {
     }
 }
 
-/// The Windows release the probe ran on, from the registry.
+/// The Windows release the probe ran on, from the registry; on Linux the distribution and kernel.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct WindowsInfo {
     pub product: Option<String>,
@@ -146,6 +158,15 @@ pub fn report() -> anyhow::Result<Report> {
     })
 }
 
+#[cfg(target_os = "linux")]
+fn windows_info() -> WindowsInfo {
+    WindowsInfo {
+        product: crate::host_diag::cached().os.clone(),
+        build: crate::host_diag::kernel(),
+        ..Default::default()
+    }
+}
+#[cfg(windows)]
 fn windows_info() -> WindowsInfo {
     use windows::{
         Win32::System::Registry::{

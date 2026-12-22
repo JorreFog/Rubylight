@@ -3,13 +3,13 @@
 //! acknowledgements.
 use super::gamepads::PadMemory;
 use super::{Event, Gamepads};
+use crate::os::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use anyhow::Result;
 use butterpollo_input_policy::input::Batch;
 use butterpollo_input_policy::steam_feedback::{SteamHaptic, SteamPads};
 use butterpollo_input_policy::{controller_audio, haptics};
 use std::{
     collections::VecDeque,
-    os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle},
     sync::{
         Arc, Condvar, Mutex, MutexGuard,
         atomic::{AtomicBool, AtomicU16, AtomicU32, AtomicU64, Ordering},
@@ -23,8 +23,12 @@ use windows::Win32::{
     System::Threading::{CreateEventW, INFINITE, SetEvent, WaitForMultipleObjects},
 };
 
+// Linux builds this file from another crate by path, where nested modules need theirs.
+#[cfg_attr(target_os = "linux", path = "gamepad_thread/losses.rs")]
 mod losses;
+#[cfg_attr(target_os = "linux", path = "gamepad_thread/state.rs")]
 mod state;
+#[cfg_attr(target_os = "linux", path = "gamepad_thread/worker.rs")]
 mod worker;
 
 #[cfg(test)]
@@ -791,6 +795,8 @@ impl Drop for GamepadThread {
 }
 
 #[cfg(test)]
+#[cfg_attr(target_os = "linux", path = "gamepad_thread/recovery_tests.rs")]
 mod recovery_tests;
 #[cfg(test)]
+#[cfg_attr(target_os = "linux", path = "gamepad_thread/tests.rs")]
 pub(crate) mod tests;

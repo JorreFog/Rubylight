@@ -15,6 +15,7 @@ use std::{
     collections::BTreeMap,
     time::{Duration, Instant},
 };
+#[cfg(windows)]
 use windows::Win32::System::Threading::{GetCurrentProcess, TerminateProcess};
 
 fn send_json<T: Serialize>(pipe: &dyn HelperPipe, message: &T) -> Result<()> {
@@ -522,11 +523,19 @@ fn end_without_teardown(open: Vec<Encoder>) -> ! {
     std::mem::forget(open);
     // SAFETY: Ends this process, whose reply is sent and acknowledged; the
     // pseudo-handle needs no closing.
+    #[cfg(windows)]
     unsafe {
         let _ = TerminateProcess(GetCurrentProcess(), 0);
     }
+    // SAFETY: the same: ends the process without its exit handlers.
+    #[cfg(unix)]
+    unsafe {
+        libc::_exit(0)
+    }
+    #[cfg(windows)]
     std::process::exit(0)
 }
 
 #[cfg(test)]
+#[cfg_attr(target_os = "linux", path = "codec_probe/tests.rs")]
 mod tests;

@@ -2,7 +2,9 @@
 
 use super::*;
 
+#[cfg_attr(target_os = "linux", path = "tests/batching_held.rs")]
 mod batching_held;
+#[cfg_attr(target_os = "linux", path = "tests/display_layout.rs")]
 mod display_layout;
 
 /// Serializes tests that exercise process-global `HELD` entries for mouse button 1
@@ -48,8 +50,11 @@ fn input_starts_before_the_stream_display_exists_and_ignores_absolute_input() {
         injector.apply(&event).unwrap();
     }
     assert!(injector.absolute);
+    #[cfg(windows)]
     assert!(injector.touches.is_empty());
+    #[cfg(windows)]
     assert!(injector.touch_device.is_none() && injector.pen_device.is_none());
+    #[cfg(windows)]
     assert_eq!(injector.pen.pointerInfo.pointerFlags, POINTER_FLAG_NONE);
     // The session's display is followed while it is still missing.
     injector.set_output(r"\\.\DISPLAY98");
@@ -185,6 +190,7 @@ fn a_trackpad_touch_profile_sends_touches_as_mouse_input() {
         ]
         .concat()
     );
+    #[cfg(windows)]
     assert!(injector.touches.is_empty(), "no native contact");
     // With native touch off the device emulates the mouse itself: no touch comes here.
     injector.policy.native_pen_touch = false;
@@ -424,11 +430,13 @@ fn another_injectors_pass_is_sent_after_a_delayed_release_it_followed() {
     injector.buttons.remove(&7);
 }
 
+#[cfg(windows)]
 thread_local! {
     /// Touch frames sent: each contact's x and flags.
     static FRAMES: std::cell::RefCell<Vec<Vec<(i32, POINTER_FLAGS)>>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 /// `inject_pointer`'s stand-in: nothing reaches the desktop.
+#[cfg(windows)]
 unsafe fn record_touch(_: HSYNTHETICPOINTERDEVICE, frame: &[POINTER_TYPE_INFO]) -> Result<()> {
     let frame = frame
         .iter()
@@ -439,9 +447,11 @@ unsafe fn record_touch(_: HSYNTHETICPOINTERDEVICE, frame: &[POINTER_TYPE_INFO]) 
     FRAMES.with_borrow_mut(|frames| frames.push(frame));
     Ok(())
 }
+#[cfg(windows)]
 fn frames() -> Vec<Vec<(i32, POINTER_FLAGS)>> {
     FRAMES.take()
 }
+#[cfg(windows)]
 fn finger(event: u8, id: u32, x: f32) -> Event {
     Event::Touch {
         event,
@@ -454,6 +464,7 @@ fn finger(event: u8, id: u32, x: f32) -> Event {
         rotation: u16::MAX,
     }
 }
+#[cfg(windows)]
 #[test]
 fn touch_moves_wait_for_the_end_of_the_pass_or_the_next_other_event() {
     let mut injector = recording();
@@ -557,6 +568,12 @@ fn release_mouse_keeps_held_keys_while_release_keyboard_mouse_releases_both() {
 
 #[test]
 fn switch_profiles_advertise_controller_motion_capability_bit_for_stock_moonlight() {
+    // Linux advertises it only where virtual controllers can be made.
+    #[cfg(target_os = "linux")]
+    if !vgamepad::available() {
+        eprintln!("skipped: neither /dev/uinput nor /dev/uhid can be opened");
+        return;
+    }
     for profile in [
         "vhf",
         "vhf_ds4",

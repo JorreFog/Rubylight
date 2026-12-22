@@ -2,8 +2,11 @@
 
 use super::*;
 
+#[cfg_attr(target_os = "linux", path = "tests/async_attach_tests.rs")]
 mod async_attach_tests;
+#[cfg_attr(target_os = "linux", path = "tests/audio_lifecycle.rs")]
 mod audio_lifecycle;
+#[cfg_attr(target_os = "linux", path = "tests/refusal_tests.rs")]
 mod refusal_tests;
 
 #[test]

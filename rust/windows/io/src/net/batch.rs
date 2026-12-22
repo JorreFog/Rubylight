@@ -6,12 +6,10 @@ use super::{
     },
     reply::ReplySocket,
 };
+use crate::os::io::AsRawSocket;
 use anyhow::Result;
 use butterpollo_media_policy::network_pacing::FrameRetryBudget;
-use std::{
-    net::{IpAddr, SocketAddr, UdpSocket},
-    os::windows::io::AsRawSocket,
-};
+use std::net::{IpAddr, SocketAddr, UdpSocket};
 use windows::Win32::Networking::WinSock::*;
 
 /// Cumulative drop counters read from [`Batch::drops`].

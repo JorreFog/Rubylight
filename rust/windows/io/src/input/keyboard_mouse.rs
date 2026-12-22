@@ -670,4 +670,5 @@ fn unheld_modifiers(
 }
 
 #[cfg(test)]
+#[cfg_attr(target_os = "linux", path = "keyboard_mouse/tests.rs")]
 mod tests;

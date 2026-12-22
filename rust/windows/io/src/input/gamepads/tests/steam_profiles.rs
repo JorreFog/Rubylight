@@ -150,6 +150,7 @@ fn a_plug_keeps_the_slots_free_and_stops_where_the_driver_says_so() {
 
 /// A ViGEmBus pad goes with its client's handle: its slot isn't reserved for
 /// a later unplug no other client could do.
+#[cfg(windows)]
 #[test]
 fn a_vigem_pad_that_will_not_unplug_frees_its_slot_with_its_client() {
     let _stranded = stranded_slots();

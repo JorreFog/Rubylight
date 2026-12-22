@@ -2,6 +2,7 @@
 
 use super::*;
 
+#[cfg(windows)]
 pub fn open_interface(guid: GUID) -> Result<HANDLE> {
     // SAFETY: The sized SetupAPI structures and aligned detail buffer remain live through each call; the terminated device path is consumed before the device set is destroyed.
     unsafe {
@@ -51,6 +52,7 @@ pub fn open_interface(guid: GUID) -> Result<HANDLE> {
 }
 
 /// Whether a device offering this interface is present, without opening it.
+#[cfg(windows)]
 pub(in crate::input) fn interface_present(guid: GUID) -> bool {
     // SAFETY: the sized interface structure stays live through the call, and
     // the device set is destroyed once, after it.

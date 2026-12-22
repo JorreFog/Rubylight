@@ -32,23 +32,36 @@ pub(super) fn write_json(path: &Path, value: &impl Serialize) -> Result<()> {
         file.write_all(&bytes)?;
         file.sync_all()?;
         drop(file);
-        let wide_tmp = crate::text::to_wide(&tmp.to_string_lossy());
-        let wide_dst = crate::text::to_wide(&path.to_string_lossy());
-        // SAFETY: Both paths are NUL-terminated UTF-16 buffers alive for the call.
-        unsafe {
-            windows::Win32::Storage::FileSystem::MoveFileExW(
-                windows::core::PCWSTR(wide_tmp.as_ptr()),
-                windows::core::PCWSTR(wide_dst.as_ptr()),
-                windows::Win32::Storage::FileSystem::MOVEFILE_REPLACE_EXISTING
-                    | windows::Win32::Storage::FileSystem::MOVEFILE_WRITE_THROUGH,
-            )?;
-        }
-        Ok(())
+        replace(&tmp, path)
     })();
     if write_result.is_err() {
         let _ = std::fs::remove_file(&tmp);
     }
     write_result
+}
+
+/// Puts `tmp` in the place of `path`, on the disk before this returns.
+#[cfg(windows)]
+fn replace(tmp: &Path, path: &Path) -> Result<()> {
+    let wide_tmp = crate::text::to_wide(&tmp.to_string_lossy());
+    let wide_dst = crate::text::to_wide(&path.to_string_lossy());
+    // SAFETY: Both paths are NUL-terminated UTF-16 buffers alive for the call.
+    unsafe {
+        windows::Win32::Storage::FileSystem::MoveFileExW(
+            windows::core::PCWSTR(wide_tmp.as_ptr()),
+            windows::core::PCWSTR(wide_dst.as_ptr()),
+            windows::Win32::Storage::FileSystem::MOVEFILE_REPLACE_EXISTING
+                | windows::Win32::Storage::FileSystem::MOVEFILE_WRITE_THROUGH,
+        )?;
+    }
+    Ok(())
+}
+#[cfg(not(windows))]
+fn replace(tmp: &Path, path: &Path) -> Result<()> {
+    std::fs::rename(tmp, path)?;
+    let parent = path.parent().context("journal path has no parent")?;
+    std::fs::File::open(parent)?.sync_all()?;
+    Ok(())
 }
 
 impl<B: super::RadeonBackend> super::Controller<B> {

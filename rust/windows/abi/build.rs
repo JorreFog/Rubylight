@@ -10,11 +10,9 @@ fn main() {
     if env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
-    #[cfg(windows)]
     generate_abi(&out);
 }
 
-#[cfg(windows)]
 fn generate_abi(out: &std::path::Path) {
     // AMD's AMF headers, vendored in include/AMF.
     println!("cargo:rerun-if-changed=include/AMF");

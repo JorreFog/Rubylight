@@ -3,7 +3,9 @@
 use super::*;
 use std::collections::VecDeque;
 
+#[cfg_attr(target_os = "linux", path = "tests/feedback_touch.rs")]
 mod feedback_touch;
+#[cfg_attr(target_os = "linux", path = "tests/steam_profiles.rs")]
 mod steam_profiles;
 
 fn touch(id: u8, touchpad: u8, event: u8, pointer: u32) -> Event {
@@ -210,7 +212,10 @@ fn a_recreate_without_the_driver_keeps_the_pad_for_the_next_attempt() {
     assert_eq!(pads.profiles.get(&0), Some(&4));
     // A ViGEmBus pad goes through the same plug: the client replaces the
     // target in the same slot if its bus ever reports the device gone.
-    pads.backend = gamepad_backend::Backend::Vigem(vigem::Client::detached().unwrap());
+    #[cfg(windows)]
+    {
+        pads.backend = gamepad_backend::Backend::Vigem(vigem::Client::detached().unwrap());
+    }
     pads.profiles
         .insert(0, butterpollo_input_policy::input_policy::VIGEM_X360);
     assert!(pads.recreate(0).is_err());

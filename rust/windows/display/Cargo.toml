@@ -18,6 +18,9 @@ butterpollo-win-pnp = { path = "../pnp" }
 rubylight-vdisplay-proto = { path = "../../drivers/rubylight-vdisplay-proto" }
 libloading = "0.8"
 
+[target.'cfg(target_os = "linux")'.dependencies]
+rubylight-linux-display = { path = "../../linux/display" }
+
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62.2", features = [
     "Win32_Devices_DeviceAndDriverInstallation",

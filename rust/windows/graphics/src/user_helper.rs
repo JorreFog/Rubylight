@@ -1,7 +1,11 @@
 //! Traits for launching user-session helpers and talking over private local pipes without coupling graphics to `butterpollo-win-io`.
 use anyhow::{Result, ensure};
 use serde::{Serialize, de::DeserializeOwned};
-use std::{ffi::OsString, fs::File, os::windows::io::OwnedHandle, path::Path, time::Duration};
+#[cfg(unix)]
+use std::os::fd::OwnedFd as OwnedHandle;
+#[cfg(windows)]
+use std::os::windows::io::OwnedHandle;
+use std::{ffi::OsString, fs::File, path::Path, time::Duration};
 
 /// Maximum serialized helper IPC message size in bytes.
 pub const MESSAGE_LIMIT: usize = 4096;

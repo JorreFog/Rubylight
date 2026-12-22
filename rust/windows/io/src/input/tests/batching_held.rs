@@ -331,6 +331,7 @@ fn presses_windows_refuses_are_not_held_and_refused_releases_are_forgotten() {
     assert_eq!(calls().len(), 3);
 }
 
+#[cfg(windows)]
 #[test]
 fn mixed_mode_and_virtual_mouse_button_ownership_stay_isolated() {
     let _button1 = BUTTON1_LOCK
@@ -363,6 +364,7 @@ fn mixed_mode_and_virtual_mouse_button_ownership_stay_isolated() {
     assert_eq!(held_count(1), None);
 }
 
+#[cfg(windows)]
 #[test]
 fn due_flushes_deferred_virtual_and_injected_left_releases_on_their_own_routes() {
     let _button1 = BUTTON1_LOCK
@@ -458,6 +460,7 @@ fn due_flushes_deferred_virtual_and_injected_left_releases_on_their_own_routes()
     assert_eq!(held_count(1), None);
 }
 
+#[cfg(windows)]
 #[test]
 fn failed_virtual_mouse_press_stops_batch_without_sticking_trailing_keys() {
     let mut injector = recording();
@@ -873,6 +876,7 @@ fn deferred_release_flush_preserves_pending_event_order() {
     let _ = calls();
 }
 
+#[cfg(windows)]
 #[test]
 fn stage_routes_synthetic_modifier_group_to_injection_only_for_non_vhf_target() {
     let mut injector = recording();

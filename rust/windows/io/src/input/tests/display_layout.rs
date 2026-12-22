@@ -4,9 +4,16 @@ use super::*;
 
 /// An injector for the first display, if this machine has one.
 fn on_first_display() -> Option<(Injector, String)> {
+    #[cfg(windows)]
     let (name, _) = crate::os_helpers::active_displays_gdi()
         .into_iter()
         .next()?;
+    #[cfg(target_os = "linux")]
+    let name = rubylight_linux_desktop::outputs()
+        .ok()?
+        .first()?
+        .name
+        .clone();
     let mut injector = Injector::new(&name, "vhf").unwrap();
     injector.inject = record;
     Some((injector, name))
@@ -175,6 +182,7 @@ fn the_cursor_maps_onto_the_stream_bars_included() {
 
 /// `GetClipCursor` gives the whole virtual screen for a cursor no one confines; anything
 /// smaller is a clip, as `window_placement::release_clip` reads it.
+#[cfg(windows)]
 #[test]
 fn a_clip_is_anything_smaller_than_the_virtual_screen() {
     // A 2560x1440 primary and a 1920x1080 display left of it.
@@ -503,6 +511,7 @@ fn a_streamed_window_is_followed_more_often_than_a_display_and_a_closed_one_take
     assert!(current_rect(window).is_none());
 }
 
+#[cfg(windows)]
 #[test]
 fn a_touchpad_that_does_not_work_is_reported_once_per_reason() {
     let mut injector = recording();

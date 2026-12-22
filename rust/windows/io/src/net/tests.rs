@@ -1,5 +1,7 @@
 //! Tests for UDP datagram retries, wait budgets, segmented batches, and socket waits.
+#[cfg(windows)]
 mod interfaces;
+#[cfg_attr(target_os = "linux", path = "tests/reply.rs")]
 mod reply;
 
 use super::batch::segmented_retries_in_place;
@@ -8,9 +10,10 @@ use super::datagram::{
     send_with_retry, transient, writable, writable_tail,
 };
 use super::*;
+use crate::os::io::AsRawSocket;
 use anyhow::Result;
 use butterpollo_media_policy::network_pacing::FrameRetryBudget;
-use std::{net::UdpSocket, os::windows::io::AsRawSocket};
+use std::net::UdpSocket;
 use windows::Win32::Networking::WinSock::*;
 
 #[test]

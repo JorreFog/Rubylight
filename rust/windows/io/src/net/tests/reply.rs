@@ -2,10 +2,10 @@
 use super::super::datagram::{WaitBudget, send_one};
 use super::super::reply::{RECHECK, REFUSAL, REPLY_SOURCES, ROUTE_CHECK};
 use super::super::*;
+use crate::os::io::AsRawSocket;
 use anyhow::Result;
 use std::{
     net::{IpAddr, SocketAddr, UdpSocket},
-    os::windows::io::AsRawSocket,
     sync::atomic::Ordering,
 };
 use windows::Win32::Networking::WinSock::*;

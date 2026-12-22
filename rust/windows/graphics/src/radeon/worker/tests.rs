@@ -486,6 +486,10 @@ fn the_pci_and_pnp_identity_picks_the_configured_and_discrete_gpu() {
             luid: (1, 0),
             pnp_id: Some(igpu_pnp.into()),
             preference: None,
+            #[cfg(target_os = "linux")]
+            card: None,
+            #[cfg(target_os = "linux")]
+            node: None,
         },
         DxgiGpu {
             name: "AMD Radeon RX 7900 XTX / XT".into(),
@@ -495,6 +499,10 @@ fn the_pci_and_pnp_identity_picks_the_configured_and_discrete_gpu() {
             luid: (2, 0),
             pnp_id: Some(dgpu_pnp.into()),
             preference: None,
+            #[cfg(target_os = "linux")]
+            card: None,
+            #[cfg(target_os = "linux")]
+            node: None,
         },
     ];
 
@@ -525,6 +533,10 @@ fn the_pci_and_pnp_identity_picks_the_configured_and_discrete_gpu() {
         luid: (3, 0),
         pnp_id: None,
         preference: None,
+        #[cfg(target_os = "linux")]
+        card: None,
+        #[cfg(target_os = "linux")]
+        node: None,
     }];
     assert_eq!(
         pick_gpu(

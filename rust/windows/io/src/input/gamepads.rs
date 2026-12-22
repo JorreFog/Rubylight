@@ -10,10 +10,15 @@ use butterpollo_input_policy::{
     steam_pad,
 };
 
+#[cfg_attr(target_os = "linux", path = "gamepads/attach.rs")]
 mod attach;
+#[cfg_attr(target_os = "linux", path = "gamepads/feedback.rs")]
 mod feedback;
+#[cfg_attr(target_os = "linux", path = "gamepads/slots.rs")]
 mod slots;
+#[cfg_attr(target_os = "linux", path = "gamepads/submit.rs")]
 mod submit;
+#[cfg_attr(target_os = "linux", path = "gamepads/touch.rs")]
 mod touch;
 
 use attach::profile_name;
@@ -26,11 +31,14 @@ use feedback::{FeedbackFailure, SlotFeedbackCounters};
 pub(in crate::input) const DEFAULT_MOTION_RATE_HZ: u16 = 200;
 /// Motion sensor request rate (Hz) for `vhf_steam` (matches the Steam Controller 2026's 4 ms HID cadence).
 pub(in crate::input) const VHF_STEAM_MOTION_RATE_HZ: u16 = 250;
+#[cfg(windows)]
+pub(super) use slots::interface_present;
+#[cfg(windows)]
 pub use slots::open_interface;
 #[cfg(test)]
 use slots::reclaim;
 use slots::{SLOTS, STRANDED, device_removed, plug_in_free_slot, reclaim_until_lost};
-pub(super) use slots::{Slot, interface_present, request};
+pub(super) use slots::{Slot, request};
 #[cfg(test)]
 use submit::profile_button_word;
 pub(super) use touch::GamepadTouchRequest;
@@ -1074,7 +1082,7 @@ impl Gamepads {
     /// Whether the VHF driver's device is still there once it refused the
     /// handle: the driver lost the host's open, or its device failed.
     pub(super) fn driver_present(&self) -> bool {
-        interface_present(gamepad_backend::VHF_INTERFACE)
+        gamepad_backend::present()
     }
     /// The events of the plugged pads' pending feedback requests.
     pub(super) fn wait_handles(&self, handles: &mut Vec<HANDLE>) {
@@ -1133,6 +1141,8 @@ impl Gamepads {
 }
 
 #[cfg(test)]
+#[cfg_attr(target_os = "linux", path = "gamepads/recovery_tests.rs")]
 mod recovery_tests;
 #[cfg(test)]
+#[cfg_attr(target_os = "linux", path = "gamepads/tests.rs")]
 mod tests;

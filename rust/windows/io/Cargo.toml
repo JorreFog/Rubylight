@@ -23,6 +23,9 @@ rubylight-vgamepad-proto = { path = "../../drivers/rubylight-vgamepad-proto" }
 libloading = "0.8"
 socket2 = "0.6"
 
+[target.'cfg(target_os = "linux")'.dependencies]
+rubylight-linux-io = { path = "../../linux/io" }
+
 [target.'cfg(windows)'.dependencies]
 windows-core = "0.62.2"
 windows-service = "=0.8.1"
@@ -94,9 +97,9 @@ windows = { version = "0.62.2", features = [
 
 [features]
 # `UserFolder::unimpersonated`, for the host's file transfer tests only.
-test-folder = []
+test-folder = ["rubylight-linux-io/test-folder"]
 # `Route::detached`, for the host's audio route lifetime tests only.
-test-route = []
+test-route = ["rubylight-linux-io/test-route"]
 
 [dev-dependencies]
 # Already in the workspace (butterpollo-session); writes the tray badge dump.

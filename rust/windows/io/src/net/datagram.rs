@@ -1,11 +1,9 @@
 //! UDP socket configuration, readiness polling, transient-error retry budgets, and single-datagram sends.
 use super::{batch::send_from, reply::ReplySocket};
+use crate::os::io::AsRawSocket;
 use anyhow::Result;
 use butterpollo_media_policy::network_pacing::FrameRetryBudget;
-use std::{
-    net::{IpAddr, SocketAddr, UdpSocket},
-    os::windows::io::AsRawSocket,
-};
+use std::net::{IpAddr, SocketAddr, UdpSocket};
 use windows::Win32::Networking::WinSock::*;
 
 /// Default UDP send buffer applied by [`configure_udp`] (matches WebRTC media).
@@ -324,17 +322,14 @@ impl<'a> WaitBudget<'a> {
 /// Wait until `socket` has a datagram to read, or `timeout_ms` passes;
 /// returns whether one is there. Unlike a fixed sleep, input waiting on the
 /// socket is handled the moment it arrives.
-pub fn wait_readable(
-    socket: std::os::windows::io::RawSocket,
-    timeout_ms: i32,
-) -> std::io::Result<bool> {
+pub fn wait_readable(socket: crate::os::io::RawSocket, timeout_ms: i32) -> std::io::Result<bool> {
     wait_readable_sockets([socket], timeout_ms)
 }
 
 /// Include host feedback in the same wait as incoming control traffic.
 pub fn wait_readable_or_wake(
-    socket: std::os::windows::io::RawSocket,
-    wake: std::os::windows::io::RawSocket,
+    socket: crate::os::io::RawSocket,
+    wake: crate::os::io::RawSocket,
     timeout_ms: i32,
 ) -> std::io::Result<bool> {
     wait_readable_sockets([socket, wake], timeout_ms)
@@ -343,7 +338,7 @@ pub fn wait_readable_or_wake(
 /// Wait until any of `sockets` has a datagram to read, or `timeout_ms` passes
 /// (`-1` waits indefinitely with zero timer wakeups); returns per-socket readiness.
 pub fn wait_readable_many<const N: usize>(
-    sockets: [std::os::windows::io::RawSocket; N],
+    sockets: [crate::os::io::RawSocket; N],
     timeout_ms: i32,
 ) -> std::io::Result<[bool; N]> {
     let mut poll = sockets.map(|socket| WSAPOLLFD {
@@ -363,7 +358,7 @@ pub fn wait_readable_many<const N: usize>(
 }
 
 fn wait_readable_sockets<const N: usize>(
-    sockets: [std::os::windows::io::RawSocket; N],
+    sockets: [crate::os::io::RawSocket; N],
     timeout_ms: i32,
 ) -> std::io::Result<bool> {
     Ok(wait_readable_many(sockets, timeout_ms)?

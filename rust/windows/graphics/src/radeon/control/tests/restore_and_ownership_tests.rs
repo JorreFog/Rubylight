@@ -413,13 +413,20 @@ impl Drop for LiveProcess {
 }
 fn live_process() -> LiveProcess {
     LiveProcess(
-        std::process::Command::new("ping")
-            .args(["-n", "30", "127.0.0.1"])
-            .stdin(std::process::Stdio::null())
-            .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::null())
-            .spawn()
-            .unwrap(),
+        if cfg!(windows) {
+            let mut ping = std::process::Command::new("ping");
+            ping.args(["-n", "30", "127.0.0.1"]);
+            ping
+        } else {
+            let mut sleep = std::process::Command::new("sleep");
+            sleep.arg("30");
+            sleep
+        }
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap(),
     )
 }
 fn journal_owned_by(path: &Path, pid: u32, started: u64, entries: Vec<Entry>) {
