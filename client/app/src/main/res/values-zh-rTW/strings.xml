@@ -719,9 +719,6 @@
     <string name="backup_restore_failed_generic">無法還原備份。請檢查備份檔案和密碼，然後再試一次。</string>
     <string name="backup_sync_failed_generic">無法將備份儲存到資料夾。請檢查該資料夾是否仍可用，然後再試一次。</string>
     <string name="mic_only_notifications_hint">「僅麥克風」正在執行，但其通知已關閉，因此狀態和「停止」按鈕將不會顯示。</string>
-    <string name="stream_battery_hint">Android 可能會為了省電而停止 Nightjar，這可能會結束背景中的長時間串流。將 Nightjar 從電池最佳化中排除通常對大多數裝置有幫助。有些廠商還要求在本裝置的電池設定中允許應用程式自動啟動；Android 無法為您設定這一點。</string>
-    <string name="stream_battery_hint_open">開啟電池設定</string>
-    <string name="stream_battery_hint_title">電池最佳化已開啟</string>
     <string name="webui_load_failed_body">請檢查電腦是否已開機、其串流應用是否正在執行，以及此裝置是否在同一網路上。然後再試一次。</string>
     <string name="webui_load_failed_title">無法載入電腦的網頁介面</string>
     <string name="title_decoder_cpu_warmup">解碼時預熱 CPU</string>

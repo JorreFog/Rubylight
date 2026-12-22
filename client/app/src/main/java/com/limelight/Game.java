@@ -241,7 +241,6 @@ public class Game extends Activity implements SurfaceHolder.Callback, TextureVie
     final Runnable recoveryTimeout = streamLoops::runRecoveryTimeout;
     int suppressPipRefCount = 0;
     android.app.Dialog streamMenu;
-    android.app.Dialog batteryHint;
     Runnable streamMenuAction;
     LaunchConfirmation pendingConfirmation;
     String connectionErrorMessage;

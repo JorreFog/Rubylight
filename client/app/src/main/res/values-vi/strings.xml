@@ -719,9 +719,6 @@
     <string name="backup_restore_failed_generic">Không thể khôi phục bản sao lưu. Hãy kiểm tra tệp sao lưu và mật khẩu, rồi thử lại.</string>
     <string name="backup_sync_failed_generic">Không thể lưu bản sao lưu vào thư mục. Hãy kiểm tra thư mục vẫn khả dụng, rồi thử lại.</string>
     <string name="mic_only_notifications_hint">Chỉ micrô đang chạy, nhưng thông báo của nó đã tắt, nên trạng thái và nút Dừng của nó sẽ không hiển thị.</string>
-    <string name="stream_battery_hint">Android có thể dừng Nightjar để tiết kiệm pin, điều này có thể kết thúc một phiên phát trực tuyến dài trong nền. Việc loại trừ Nightjar khỏi tối ưu hóa pin giúp ích trên hầu hết thiết bị. Một số hãng cũng yêu cầu ứng dụng được phép tự khởi động trong cài đặt pin của thiết bị này; Android không thể thiết lập điều đó thay bạn.</string>
-    <string name="stream_battery_hint_open">Mở cài đặt pin</string>
-    <string name="stream_battery_hint_title">Tối ưu hóa pin đang bật</string>
     <string name="webui_load_failed_body">Hãy kiểm tra PC đang bật, ứng dụng phát trực tuyến của nó đang chạy và thiết bị này ở cùng mạng. Sau đó thử lại.</string>
     <string name="webui_load_failed_title">Không thể tải giao diện web của PC</string>
     <string name="title_decoder_cpu_warmup">Làm nóng CPU để giải mã</string>

@@ -873,20 +873,6 @@ public class GameLifecycleTest {
         assertFalse(tombstone.getBoolean("StreamActive", false));
     }
 
-    /** A stream that ends or is replaced under the question takes it along instead of leaking its window. */
-    @Test
-    @Config(shadows = PcViewLifecycleTest.NoNativeMoonBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")
-    public void theBatteryHintClosesWithItsStream() {
-        ActivityController<Game> controller = openedStream(false);
-        controller.get().prefConfig.disableWarnings = false;
-        org.robolectric.shadows.ShadowDialog.reset();
-        GameStreamUiSetup.maybeShowBatteryHint(controller.get());
-        android.app.Dialog hint = org.robolectric.shadows.ShadowDialog.getLatestDialog();
-        assertTrue(hint.isShowing());
-        controller.destroy();
-        assertFalse(hint.isShowing());
-    }
-
     /** Measuring the decoders beside a stream would make both slower. */
     @Test
     @Config(shadows = PcViewLifecycleTest.NoNativeMoonBridge.class, instrumentedPackages = "com.limelight.nvstream.jni")

@@ -720,7 +720,6 @@ final class GameLifecycle {
                 .unregisterDisplayListener(game.inputDisplayListener);
         game.videoOutput.unregisterExternalDisplayListener();
         if (game.streamMenu != null) { game.streamMenu.dismiss(); }
-        if (game.batteryHint != null) { game.batteryHint.dismiss(); game.batteryHint = null; }
         if (game.spinner != null) { game.spinner.dismiss(); game.spinner = null; }
         SpinnerDialog.closeDialogs(game);
         Dialog.closeDialogs(game);

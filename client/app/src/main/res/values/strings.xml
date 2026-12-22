@@ -775,9 +775,6 @@
     <string name="hevc_low_latency_auto">Auto</string>
     <string name="hevc_low_latency_on">On</string>
     <string name="hevc_low_latency_off">Off</string>
-    <string name="stream_battery_hint_title">Battery optimisation is on</string>
-    <string name="stream_battery_hint">Android may stop Nightjar to save battery, which can end a long stream in the background. Exempting Nightjar from battery optimisation helps on most devices. Some makers also require the app to be allowed to start automatically in this device\'s battery settings; Android cannot set that for you.</string>
-    <string name="stream_battery_hint_open">Open battery settings</string>
     <string name="mic_only_notifications_hint">Microphone only is running, but its notifications are off, so its status and Stop button will not show.</string>
     <string name="title_decoder_cpu_warmup">Decoder CPU warm-up</string>
     <string name="summary_decoder_cpu_warmup">Try Light if decoding slows down when the CPU idles. Higher levels use more battery and generate more heat, so warm-up pauses when the device gets hot or Battery Saver is on.</string>

@@ -719,9 +719,6 @@
     <string name="backup_restore_failed_generic">O backup não pôde ser restaurado. Verifique o arquivo de backup e a senha e tente novamente.</string>
     <string name="backup_sync_failed_generic">O backup não pôde ser salvo na pasta. Verifique se a pasta ainda está disponível e tente novamente.</string>
     <string name="mic_only_notifications_hint">Só microfone está em execução, mas suas notificações estão desativadas, então seu status e o botão Parar não serão exibidos.</string>
-    <string name="stream_battery_hint">O Android pode interromper o Nightjar para economizar bateria, o que pode encerrar um streaming longo em segundo plano. Isentar o Nightjar da otimização de bateria ajuda na maioria dos dispositivos. Alguns fabricantes também exigem que o app possa iniciar automaticamente nas configurações de bateria deste dispositivo; o Android não pode definir isso por você.</string>
-    <string name="stream_battery_hint_open">Abrir configurações de bateria</string>
-    <string name="stream_battery_hint_title">A otimização de bateria está ativada</string>
     <string name="webui_load_failed_body">Verifique se o PC está ligado, se o app de streaming dele está em execução e se este dispositivo está na mesma rede. Em seguida, tente novamente.</string>
     <string name="webui_load_failed_title">Não foi possível carregar a interface web do PC</string>
     <string name="title_decoder_cpu_warmup">Pré-aquecimento da CPU para decodificação</string>
