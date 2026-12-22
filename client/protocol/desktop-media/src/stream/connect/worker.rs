@@ -111,7 +111,7 @@ pub(in crate::stream) fn wait_for_previous_until(
         if ended.is_abandoned() {
             if !interrupt.is_interrupted() {
                 eprintln!(
-                    "nightjar: a previous session abandoned a wedged video thread; refusing to start while it holds the device"
+                    "nightjar: a previous session abandoned a wedged video or sound thread; refusing to start while it holds the device"
                 );
                 may_still_end &= ended.refuse_start();
                 refused = true;

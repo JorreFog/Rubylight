@@ -858,10 +858,11 @@ impl Session {
     }
 
     /// Like [`Self::stop`], returning `true` when the media threads stopped cleanly or `false` if a
-    /// wedged one was abandoned past the teardown deadline and may still hold the decoder / GPU
-    /// device or the sound output.
+    /// wedged video thread was abandoned past the teardown deadline and may still hold the
+    /// decoder / GPU device. Returns only once the sound output is free for the next stream, however
+    /// long that takes: call it on a thread of its own.
     pub fn stop_checked(mut self) -> bool {
-        self.parts.teardown()
+        self.parts.teardown() || self.parts.outlast_audio()
     }
 }
 

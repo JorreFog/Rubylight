@@ -478,7 +478,7 @@ impl Teardown {
                     Ok(true) if outcome.load(Ordering::Acquire) == TEARDOWN_CLEAN => true,
                     Ok(_) => {
                         eprintln!(
-                            "nightjar: SEVERE: a stream teardown abandoned a wedged video thread; \
+                            "nightjar: SEVERE: a stream teardown abandoned a wedged video or sound thread; \
                              keeping the GPU device alive until process exit"
                         );
                         self.0 = TeardownState::Abandoned;

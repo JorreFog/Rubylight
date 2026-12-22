@@ -428,13 +428,15 @@ fn a_sound_output_that_hangs_does_not_hold_up_the_end_of_the_stream() {
 }
 
 /// A sound output stuck while it plays keeps its thread: unless it may be left behind, the stream
-/// has not ended and the next one must not open the same output.
+/// has not ended and the next one must not open the same output. One that was only slow ends the
+/// stream once it is done.
 #[test]
-fn a_sound_output_that_hangs_in_play_only_ends_cleanly_when_it_can_be_left_behind() {
+fn a_sound_output_stuck_in_play_is_waited_for_unless_it_can_be_left_behind() {
     use crate::audio::{AudioConfig, AudioReceiver};
     struct Stuck {
         entered: std::sync::mpsc::Sender<()>,
         released: std::sync::mpsc::Receiver<()>,
+        cleaned: Arc<AtomicBool>,
         own: bool,
     }
     impl AudioRenderer for Stuck {
@@ -445,6 +447,9 @@ fn a_sound_output_that_hangs_in_play_only_ends_cleanly_when_it_can_be_left_behin
             let _ = self.entered.send(());
             let _ = self.released.recv();
         }
+        fn cleanup(&mut self) {
+            self.cleaned.store(true, Ordering::SeqCst);
+        }
         fn can_be_left_behind(&self) -> bool {
             self.own
         }
@@ -452,8 +457,9 @@ fn a_sound_output_that_hangs_in_play_only_ends_cleanly_when_it_can_be_left_behin
     for own in [false, true] {
         let (entered, playing) = std::sync::mpsc::channel();
         let (release, released) = std::sync::mpsc::channel();
+        let cleaned = Arc::new(AtomicBool::new(false));
         let (heard, _) = heard();
-        let mut parts = super::shared::Parts::new(heard, false, false);
+        let mut parts = super::shared::Parts::new(heard.clone(), false, false);
         let socket = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
         let audio_shared = Arc::new(super::audio::AudioShared::default());
         parts.audio = Some(
@@ -467,6 +473,7 @@ fn a_sound_output_that_hangs_in_play_only_ends_cleanly_when_it_can_be_left_behin
                 Box::new(Stuck {
                     entered,
                     released,
+                    cleaned: cleaned.clone(),
                     own,
                 }),
                 false,
@@ -477,7 +484,22 @@ fn a_sound_output_that_hangs_in_play_only_ends_cleanly_when_it_can_be_left_behin
         );
         assert!(audio_shared.queue.offer(Some(vec![1])));
         playing.recv_timeout(std::time::Duration::from_secs(10)).expect("a packet plays");
-        assert_eq!(parts.teardown(), own);
-        drop(release);
+        let stopping = std::thread::spawn(move || Session { parts }.stop_checked());
+        let deadline = Instant::now() + std::time::Duration::from_secs(20);
+        while !heard.warnings.lock().unwrap().iter().any(|line| line.contains("AudioDec")) {
+            assert!(Instant::now() < deadline, "the log names the stuck thread");
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        if own {
+            assert!(stopping.join().unwrap(), "left behind, the next stream may start");
+            assert!(!cleaned.load(Ordering::SeqCst));
+            drop(release);
+        } else {
+            std::thread::sleep(std::time::Duration::from_millis(300));
+            assert!(!stopping.is_finished(), "the stream has not ended yet");
+            drop(release);
+            assert!(stopping.join().unwrap(), "it was only slow");
+            assert!(cleaned.load(Ordering::SeqCst), "the output was closed");
+        }
     }
 }

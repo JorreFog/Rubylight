@@ -40,9 +40,9 @@ pub(crate) struct Shared {
     /// deadline (including during partial `VideoStream::start` rollback in `Drop`), so callers
     /// know a live worker may still borrow the decoder / GPU device.
     pub(super) video_abandoned: AtomicBool,
-    /// Latched true if an audio thread was abandoned with a renderer that must not be
-    /// [left behind](AudioRenderer::can_be_left_behind).
-    pub(super) audio_abandoned: AtomicBool,
+    /// Audio threads still running at the teardown deadline with a renderer that must not be
+    /// [left behind](AudioRenderer::can_be_left_behind), for [`Parts::outlast_audio`].
+    pub(super) stuck_audio: Mutex<Vec<JoinHandle<Option<Box<dyn AudioRenderer>>>>>,
 }
 
 /// Where [`super::Session::watch_host`] looks for the PC.
@@ -75,7 +75,7 @@ impl Shared {
             host_watch: Mutex::new(None),
             raise_outcomes: Mutex::new(Vec::new()),
             video_abandoned: AtomicBool::new(false),
-            audio_abandoned: AtomicBool::new(false),
+            stuck_audio: Mutex::new(Vec::new()),
         }
     }
 
@@ -255,6 +255,18 @@ fn release_audio(renderer: Box<dyn AudioRenderer>, deadline: Instant, shared: &A
             }
         }
     }
+}
+
+/// Whether `handle` ends by `deadline`. Unlike [`join_bounded_outcome`] it leaves the handle to the
+/// caller, who can go on waiting.
+pub(super) fn ends_by<T>(handle: &JoinHandle<T>, deadline: Instant) -> bool {
+    while !handle.is_finished() {
+        if Instant::now() >= deadline {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(2));
+    }
+    true
 }
 
 /// Outcome of [`join_bounded_outcome`], distinguishing a thread that actually ended (normally
@@ -448,7 +460,7 @@ impl Parts {
     ///
     /// Returns `true` when the media threads stopped cleanly, or `false` if a video thread was
     /// abandoned past the teardown deadline and may still borrow a GPU device, or an audio thread
-    /// was with an output the next stream needs.
+    /// still holds an output the next stream needs ([`Self::outlast_audio`] waits for it).
     pub(super) fn teardown(&mut self) -> bool {
         // Marked dead first, so no thread reports a termination or takes new work while the
         // joins below run (and an abandoned thread stays abandoned).
@@ -510,7 +522,30 @@ impl Parts {
         }
         self.audio_socket = None;
         !self.shared.video_abandoned.load(Ordering::Acquire)
-            && !self.shared.audio_abandoned.load(Ordering::Acquire)
+            && self.shared.stuck_audio.lock().unwrap_or_else(|p| p.into_inner()).is_empty()
+    }
+
+    /// After [`Self::teardown`]: waits, however long it takes, for an audio thread that was still
+    /// running at its deadline, and ends its renderer. One that was only slow lets the next
+    /// stream start; the log names one that hangs. False when a video thread was abandoned:
+    /// waiting changes nothing then.
+    pub(super) fn outlast_audio(&mut self) -> bool {
+        if self.shared.video_abandoned.load(Ordering::Acquire) {
+            return false;
+        }
+        let threads = std::mem::take(
+            &mut *self.shared.stuck_audio.lock().unwrap_or_else(|p| p.into_inner()),
+        );
+        for thread in threads {
+            let warn = self.shared.clone();
+            let watch = HangWatch::start("the sound thread", move |line| warn.warn(line));
+            let renderer = thread.join();
+            drop(watch);
+            if let Ok(Some(renderer)) = renderer {
+                release_audio(renderer, Instant::now() + TEARDOWN_JOIN_BUDGET, &self.shared);
+            }
+        }
+        true
     }
 }
 
