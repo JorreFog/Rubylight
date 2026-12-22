@@ -861,6 +861,8 @@ fn a_plane_rect_is_rounded_and_kept_inside_the_crtc() {
     assert_eq!(
         rect,
         PlaneRect {
+            src_x: 0,
+            src_y: 0,
             src_w: 1920,
             src_h: 1080,
             crtc_x: 0,
@@ -871,6 +873,52 @@ fn a_plane_rect_is_rounded_and_kept_inside_the_crtc() {
     );
     let rect = plane_rect((1920, 1080), (-3.0, 0.0, 4000.0, 1080.0), (1920, 1080));
     assert_eq!((rect.crtc_x, rect.crtc_w), (0, 1920));
+}
+
+/// Fill screen and native size on a smaller display make a rectangle larger than the display.
+/// The picture was once squeezed into it whole, wider or taller than the PC showed it.
+#[test]
+fn a_picture_larger_than_the_crtc_is_cut_and_not_squeezed() {
+    // Fill screen: a 16:9 picture on a 16:10 display loses its sides, as much on each.
+    let rect = plane_rect((1920, 1080), (-142.0, 0.0, 2844.0, 1600.0), (2560, 1600));
+    assert_eq!(
+        rect,
+        PlaneRect {
+            src_x: 96,
+            src_y: 0,
+            src_w: 1728,
+            src_h: 1080,
+            crtc_x: 0,
+            crtc_y: 0,
+            crtc_w: 2560,
+            crtc_h: 1600
+        }
+    );
+    // Native size: a 4K picture on a 1080p display shows its middle, pixel for pixel.
+    let rect = plane_rect((3840, 2160), (-960.0, -540.0, 3840.0, 2160.0), (1920, 1080));
+    assert_eq!((rect.src_x, rect.src_y), (960, 540));
+    assert_eq!((rect.src_w, rect.src_h), (1920, 1080));
+    assert_eq!((rect.crtc_w, rect.crtc_h), (1920, 1080));
+    // Every cut stays inside the picture, on the even pixels 4:2:0 needs.
+    for width in (640..=3840).step_by(2) {
+        for (at, length) in [
+            (-1.0, 1922.0),
+            (-333.0, 2586.0),
+            (-1919.0, 3839.0),
+            (-5.0, 1920.0),
+        ] {
+            let rect = plane_rect((width, 1080), (at, 0.0, length, 1080.0), (1920, 1080));
+            assert!(
+                rect.src_w >= 2 && rect.src_x + rect.src_w <= width,
+                "{width}: {rect:?}"
+            );
+            assert_eq!(
+                (rect.src_x % 2, rect.src_w % 2),
+                (0, 0),
+                "{width}: {rect:?}"
+            );
+        }
+    }
 }
 
 #[test]

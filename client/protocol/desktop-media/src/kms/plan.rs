@@ -833,6 +833,8 @@ impl AtomicBuffers {
 /// caller's) and where it goes on the CRTC.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PlaneRect {
+    pub src_x: u32,
+    pub src_y: u32,
     pub src_w: u32,
     pub src_h: u32,
     pub crtc_x: i32,
@@ -842,24 +844,43 @@ pub struct PlaneRect {
 }
 
 /// The rectangle (x, y, w, h, as `present::viewport` gives it) rounded to whole pixels, inside
-/// the CRTC.
+/// the CRTC. What of it is outside (Fill screen, or native size on a smaller display) is cut off
+/// the picture, as the renderer's window cuts it.
 pub fn plane_rect(
     picture: (u32, u32),
     viewport: (f32, f32, f32, f32),
     crtc: (u32, u32),
 ) -> PlaneRect {
-    let x = viewport.0.round().max(0.0) as i32;
-    let y = viewport.1.round().max(0.0) as i32;
-    let w = (viewport.2.round().max(1.0) as u32).min(crtc.0.saturating_sub(x as u32).max(1));
-    let h = (viewport.3.round().max(1.0) as u32).min(crtc.1.saturating_sub(y as u32).max(1));
+    let (src_x, src_w, crtc_x, crtc_w) = plane_span(picture.0, viewport.0, viewport.2, crtc.0);
+    let (src_y, src_h, crtc_y, crtc_h) = plane_span(picture.1, viewport.1, viewport.3, crtc.1);
     PlaneRect {
-        src_w: picture.0,
-        src_h: picture.1,
-        crtc_x: x,
-        crtc_y: y,
-        crtc_w: w,
-        crtc_h: h,
+        src_x,
+        src_y,
+        src_w,
+        src_h,
+        crtc_x,
+        crtc_y,
+        crtc_w,
+        crtc_h,
     }
+}
+
+/// One axis of `plane_rect`: the picture's first shown pixel and their number, then the CRTC's.
+/// A cut picture starts and ends on even pixels, which 4:2:0 planes need.
+fn plane_span(picture: u32, at: f32, length: f32, crtc: u32) -> (u32, u32, i32, u32) {
+    let (picture, crtc) = (i64::from(picture), i64::from(crtc));
+    let (at, length) = (at.round() as i64, (length.round() as i64).max(1));
+    let start = at.clamp(0, (crtc - 1).max(0));
+    let shown = (at + length).min(crtc).max(start + 1) - start;
+    let (first, count) = if shown == length {
+        (0, picture)
+    } else {
+        // CRTC pixels to the nearest even number of the picture's.
+        let even = |pixels: i64| (pixels * picture + length) / (2 * length) * 2;
+        let first = even(start - at).min((picture - 1).max(0) & !1);
+        (first, even(shown).max(2).min(picture - first))
+    };
+    (first as u32, count as u32, start as i32, shown as u32)
 }
 
 #[cfg(test)]

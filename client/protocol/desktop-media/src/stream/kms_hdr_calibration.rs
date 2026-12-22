@@ -593,8 +593,8 @@ mod live {
                 Some(r) => {
                     self.put(object, "FB_ID", u64::from(fb));
                     self.put(object, "CRTC_ID", u64::from(self.output.crtc_id));
-                    self.put(object, "SRC_X", 0);
-                    self.put(object, "SRC_Y", 0);
+                    self.put(object, "SRC_X", u64::from(r.src_x) << 16);
+                    self.put(object, "SRC_Y", u64::from(r.src_y) << 16);
                     self.put(object, "SRC_W", u64::from(r.src_w) << 16);
                     self.put(object, "SRC_H", u64::from(r.src_h) << 16);
                     self.put(object, "CRTC_X", i64::from(r.crtc_x) as u64);
@@ -681,6 +681,8 @@ mod live {
 
     fn full_rect(w: u32, h: u32) -> PlaneRect {
         PlaneRect {
+            src_x: 0,
+            src_y: 0,
             src_w: w,
             src_h: h,
             crtc_x: 0,

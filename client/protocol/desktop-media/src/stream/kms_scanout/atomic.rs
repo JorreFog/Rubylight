@@ -472,8 +472,22 @@ impl Scanout {
                     "CRTC_ID",
                     u64::from(output.crtc_id),
                 );
-                Self::put(engaged, output, sets, object, "SRC_X", 0);
-                Self::put(engaged, output, sets, object, "SRC_Y", 0);
+                Self::put(
+                    engaged,
+                    output,
+                    sets,
+                    object,
+                    "SRC_X",
+                    u64::from(r.src_x) << 16,
+                );
+                Self::put(
+                    engaged,
+                    output,
+                    sets,
+                    object,
+                    "SRC_Y",
+                    u64::from(r.src_y) << 16,
+                );
                 Self::put(
                     engaged,
                     output,
@@ -691,6 +705,8 @@ impl Scanout {
             u32::from(engaged.snapshot.mode.vdisplay),
         );
         plan::PlaneRect {
+            src_x: 0,
+            src_y: 0,
             src_w: w,
             src_h: h,
             crtc_x: 0,
