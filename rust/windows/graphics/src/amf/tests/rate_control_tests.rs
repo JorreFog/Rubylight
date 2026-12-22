@@ -668,3 +668,46 @@ fn a_peak_held_to_the_ceiling_scales_from_its_asked_value() {
     driver.apply(&mut state, 2, 400_000, &warnings);
     assert_eq!(driver.values["Av1PeakBitrate"].value, 800_000_000);
 }
+
+#[test]
+fn a_raise_for_a_slow_game_never_warns_and_leaves_the_limits_as_they_were() {
+    let warnings = butterpollo_media_policy::RecordedWarnings::default();
+    let mut driver = FakeRateProperties::new(1);
+    let mut state = rate_control::State::new(20_000, true);
+    driver.values.get_mut("HevcVBVBufferSize").unwrap().maximum = Some(3_000_000);
+    let limits = |driver: &FakeRateProperties| -> Vec<i64> {
+        driver.values.values().map(|limit| limit.value).collect()
+    };
+    let before = limits(&driver);
+    assert_eq!(state.raise_limit(), Some(u32::MAX));
+    state.raised = true;
+    driver.apply(&mut state, 1, 40_000, &warnings);
+    // The buffer stops at its range, and still comes back whole.
+    assert_eq!(driver.values["HevcVBVBufferSize"].value, 3_000_000);
+    assert_eq!(driver.values["HevcPeakBitrate"].value, 192_000_000);
+    state.raised = false;
+    driver.apply(&mut state, 1, 20_000, &warnings);
+    assert_eq!(limits(&driver), before);
+
+    // A limit, then the target, refused: no warning, no further raise, and the
+    // stream's own bitrate afterwards.
+    for name in ["HevcPeakBitrate", "HevcTargetBitrate"] {
+        let mut driver = FakeRateProperties::new(1);
+        let mut state = rate_control::State::new(20_000, true);
+        driver.rejected.insert(name.into());
+        state.raised = true;
+        driver.apply(&mut state, 1, 40_000, &warnings);
+        assert_eq!(state.raise_limit(), None, "{name}");
+        driver.rejected.clear();
+        state.raised = false;
+        driver.apply(&mut state, 1, 20_000, &warnings);
+        assert_eq!(limits(&driver), before, "{name}");
+        assert!(warnings.snapshot().is_empty(), "{name}");
+    }
+}
+
+#[test]
+fn a_raise_stops_at_the_bitrate_the_driver_takes() {
+    let state = rate_control::State::new(20_000, true).with_ceiling(Some(30_000_000));
+    assert_eq!(state.raise_limit(), Some(30_000));
+}

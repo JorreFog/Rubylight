@@ -675,3 +675,48 @@ fn a_frame_cap_failure_is_reported_as_one_on_deferred_and_latched_paths() -> Res
     assert_clean();
     Ok(())
 }
+
+#[test]
+fn a_refused_raise_neither_resets_nor_blocks_the_same_bitrate_later() -> Result<()> {
+    reset();
+    let stream = Negotiated {
+        bitrate_kbps: 20_000,
+        ..Default::default()
+    };
+    let mut encoder = session(&stream, ApiVersion(13, 0))?;
+    encoder.force_idr = false;
+    assert!(encoder.raise_limit().is_some());
+    encoder.raised = true;
+    assert!(matches!(
+        encoder.apply_bitrate(30_000, true)?,
+        BitrateOutcome::Applied
+    ));
+    let reconfigures = state(|d| d.reconfigure_count);
+    state(|d| d.reject_in_place = true);
+    assert!(matches!(
+        encoder.apply_bitrate(40_000, true)?,
+        BitrateOutcome::Refused(_)
+    ));
+    assert!(!encoder.force_idr);
+    assert_eq!(encoder.stream.bitrate_kbps, 30_000);
+    assert!(state(|d| d.reconfigure_count) <= reconfigures + 1);
+    assert_eq!(encoder.raise_limit(), None);
+    // The client asks for that bitrate itself: its own attempt.
+    state(|d| d.reject_in_place = false);
+    encoder.raised = false;
+    assert!(matches!(
+        encoder.apply_bitrate(40_000, true)?,
+        BitrateOutcome::Applied
+    ));
+    drop(encoder);
+    assert_clean();
+
+    // Where every change resets the encoder, nothing is raised.
+    reset();
+    state(|d| d.no_dynamic_bitrate = true);
+    let encoder = session(&stream, ApiVersion(13, 0))?;
+    assert_eq!(encoder.raise_limit(), None);
+    drop(encoder);
+    assert_clean();
+    Ok(())
+}

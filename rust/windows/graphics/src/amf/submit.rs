@@ -341,6 +341,13 @@ impl Encoder {
     pub fn keyframe_cap_scale(&self) -> f64 {
         self.keyframe_cap.scale()
     }
+    /// See [`crate::encoder::Encoder::raise_limit`].
+    pub fn raise_limit(&self) -> Option<u32> {
+        self.rate_control.raise_limit()
+    }
+    pub fn set_raised(&mut self, raised: bool) {
+        self.rate_control.raised = raised;
+    }
     fn set_bitrate(&mut self, bitrate: u32) -> Result<()> {
         let component = self.component;
         let updated = self.rate_control.update(

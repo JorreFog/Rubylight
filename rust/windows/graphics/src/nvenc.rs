@@ -324,6 +324,11 @@ struct Session {
     /// frame would reconfigure (and, without dynamic bitrate, drain and reset)
     /// every tick. Another requested bitrate gets its own attempt.
     bitrate_requested: Option<u32>,
+    /// The next bitrate is above the stream's own for a while
+    /// ([`butterpollo_media_policy::stream_policy::BitrateShare`]): refused in
+    /// place it is dropped, without a reset or a warning, and ends such rates.
+    raised: bool,
+    raise_refused: bool,
     /// When the last bitrate change was attempted at the driver; increases
     /// inside [`butterpollo_media_policy::encoder_backlog::BITRATE_INCREASE_MIN_INTERVAL`]
     /// of it are coalesced under 5% over the applied rate.

@@ -43,6 +43,27 @@ impl Encoder {
             Self::Qsv(_) | Self::Pyrowave(_) => None,
         }
     }
+    /// The highest bitrate, in Kbps, the encoder takes for pictures that get
+    /// more than the stream's own (`BitrateShare`): none where a change costs a
+    /// keyframe or the driver refused one, and none for PyroWave, whose budget
+    /// follows the time between pictures by itself.
+    pub fn raise_limit(&mut self) -> Option<u32> {
+        match self {
+            Self::Amf(encoder) => encoder.raise_limit(),
+            Self::Nvenc(encoder) => encoder.raise_limit(),
+            Self::Qsv(encoder) => encoder.raise_limit(),
+            Self::Pyrowave(_) => None,
+        }
+    }
+    /// Whether the next picture's bitrate is such a one: a driver that refuses
+    /// it keeps its rate, with no warning, as the user asked for no such rate.
+    pub fn set_raised(&mut self, raised: bool) {
+        match self {
+            Self::Amf(encoder) => encoder.set_raised(raised),
+            Self::Nvenc(encoder) => encoder.set_raised(raised),
+            Self::Qsv(_) | Self::Pyrowave(_) => {}
+        }
+    }
     /// The largest inter frame sent as encoded; AMF and NVENC encode a larger
     /// one again as a keyframe. PyroWave holds every picture to its budget.
     pub fn set_cut_limit(&mut self, bytes: u64) {

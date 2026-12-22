@@ -60,6 +60,8 @@ pub(super) struct Session {
     coding2_enabled: bool,
     coding3_enabled: bool,
     reset_supported: Option<bool>,
+    /// A rate change had to close and open the encoder again.
+    reopened: bool,
     bitstream: AlignedBuffer,
     bitstream_limit: usize,
     base_param: mfxVideoParam,
@@ -154,6 +156,7 @@ impl Session {
             coding2_enabled: true,
             coding3_enabled: api_version.0 == 2,
             reset_supported: None,
+            reopened: false,
             bitstream,
             bitstream_limit: MAX_BITSTREAM_BYTES,
             base_param: unsafe {
@@ -633,7 +636,15 @@ impl Session {
         let status = unsafe { (self.api.encode_close)(self.raw) };
         self.check_status(status, "MFXVideoENCODE_Close (bitrate change)")?;
         self.initialized = false;
+        self.reopened = true;
         self.configure(&self.coded.clone(), bitrate_kbps)
+    }
+
+    /// Whether bitrate changes keep the encoder open, as far as the driver has
+    /// shown: it says it can reset and has refused none, which starts over
+    /// with a keyframe.
+    pub(super) fn changes_in_place(&mut self) -> bool {
+        !self.reopened && self.supports_reset().unwrap_or(false)
     }
 
     pub(super) fn change_bitrate(&mut self, bitrate_kbps: u32) -> Result<()> {

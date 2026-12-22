@@ -160,6 +160,12 @@ impl Session {
             Err(error) => BitrateOutcome::CapFailed(error),
         }
     }
+    /// The highest bitrate a raise may ask for, in Kbps: none where a change
+    /// resets the encoder, or once the driver refused one.
+    pub(super) fn raise_limit(&self) -> Option<u32> {
+        (self.dynamic_bitrate && !self.raise_refused)
+            .then_some(butterpollo_media_policy::rtsp::MAX_BITRATE_KBPS)
+    }
     pub(super) fn apply_bitrate(&mut self, bitrate: u32, with_cap: bool) -> Result<BitrateOutcome> {
         if bitrate == 0 {
             bail!("NVENC bitrate out of range");
@@ -264,6 +270,13 @@ impl Session {
             reset,
             "change bitrate",
         ) {
+            if self.raised {
+                // The latch is for the stream's own rates: a client may ask for this one.
+                self.bitrate_requested = None;
+                self.raise_refused = true;
+                tracing::warn!(error = %format!("{error:#}"), bitrate, applied = self.stream.bitrate_kbps, "NVENC refused a higher bitrate for a game below the stream's frame rate; keeping the stream's own");
+                return Ok(BitrateOutcome::Refused(error));
+            }
             if reset {
                 // Refused outright: keep the old rate (the latch above stops
                 // this exact value being asked for again every frame).

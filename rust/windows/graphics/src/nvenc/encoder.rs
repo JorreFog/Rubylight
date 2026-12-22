@@ -505,6 +505,13 @@ impl Encoder {
     pub fn set_frame_cap(&mut self, bytes: u64, floor: u64) -> Option<u64> {
         self.session.queue_frame_cap(bytes, floor)
     }
+    /// See [`crate::encoder::Encoder::raise_limit`].
+    pub fn raise_limit(&self) -> Option<u32> {
+        self.session.raise_limit()
+    }
+    pub fn set_raised(&mut self, raised: bool) {
+        self.session.raised = raised;
+    }
     pub fn frame_cap(&self) -> Option<u64> {
         self.session.frame_cap()
     }
@@ -745,7 +752,7 @@ impl Encoder {
                 }
             }
             BitrateOutcome::Refused(error) => {
-                if self.session.stream.bitrate_kbps != clamped {
+                if self.session.stream.bitrate_kbps != clamped && !self.session.raised {
                     // The bitrate itself was refused (and is latched in the
                     // session): say so, at the rate that stays in force, not
                     // as a frame-cap failure.

@@ -211,9 +211,20 @@ pub(super) struct State {
     applied_at: Instant,
     scale_frame_cap: bool,
     limits: [AppliedLimit; 3],
+    /// The next target is above the stream's own for a while
+    /// ([`butterpollo_media_policy::stream_policy::BitrateShare`]): what the
+    /// driver refuses then is no warning, and ends such targets.
+    pub(super) raised: bool,
+    raise_refused: bool,
 }
 
 impl State {
+    /// The highest target a raise may ask for, in Kbps; none once the driver
+    /// refused one.
+    pub(super) fn raise_limit(&self) -> Option<u32> {
+        (!self.raise_refused).then(|| held(u32::MAX, self.ceiling))
+    }
+
     pub(super) fn new(bitrate: u32, scale_frame_cap: bool) -> Self {
         Self {
             requested: bitrate,
@@ -226,6 +237,8 @@ impl State {
                 asked: None,
                 warning: None,
             }),
+            raised: false,
+            raise_refused: false,
         }
     }
 
@@ -306,6 +319,11 @@ impl State {
             _ => "Av1TargetBitrate",
         };
         if let Err(error) = set(target_name, i64::from(bitrate) * 1000) {
+            if self.raised {
+                self.raise_refused = true;
+                tracing::warn!(error = %format!("{error:#}"), bitrate, applied = self.applied, "AMF refused a higher bitrate for a game below the stream's frame rate; keeping the stream's own");
+                return false;
+            }
             warnings.set("encoder_bitrate", &format!("AMF rejected the requested bitrate {bitrate} Kbps ({error:#}); the driver kept its previous rate, so the displayed target is not the applied bitrate. Reconnect at the desired bitrate or update the AMD driver."));
             return false;
         }
@@ -339,11 +357,12 @@ impl State {
                 }
                 continue;
             };
-            let mut ranged = super::scale_rate_control(
+            let wanted = super::scale_rate_control(
                 limit.asked.unwrap_or(current.value),
                 limit.bitrate,
                 bitrate,
             );
+            let mut ranged = wanted;
             if let Some(minimum) = current.minimum {
                 ranged = ranged.max(minimum);
             }
@@ -360,7 +379,9 @@ impl State {
             match set(name, scaled) {
                 Ok(()) => {
                     limit.bitrate = bitrate;
-                    limit.asked = (scaled != ranged).then_some(ranged);
+                    // Back from a raise the limit is what it was before it.
+                    let asked = if self.raised { wanted } else { ranged };
+                    limit.asked = (scaled != asked).then_some(asked);
                     limit.warning = None;
                 }
                 Err(error) => {
@@ -377,6 +398,9 @@ impl State {
             .collect();
         if messages.is_empty() {
             warnings.clear("encoder_buffer");
+        } else if self.raised {
+            self.raise_refused = true;
+            tracing::warn!(refused = %messages.join(" "), bitrate, "AMF kept limits of the stream's own bitrate at a higher one; going back to it");
         } else {
             warnings.set(
                 "encoder_buffer",

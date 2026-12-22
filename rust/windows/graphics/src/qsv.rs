@@ -337,6 +337,11 @@ impl Encoder {
         Ok(self.surfaces.len() - 1)
     }
 
+    /// See [`crate::encoder::Encoder::raise_limit`].
+    pub fn raise_limit(&mut self) -> Option<u32> {
+        self.session.changes_in_place().then_some(MAX_BITRATE_KBPS)
+    }
+
     fn apply_bitrate(&mut self, bitrate: u32) -> Result<()> {
         let requested = bitrate.clamp(1, MAX_BITRATE_KBPS);
         let applied = self.session.applied_bitrate();
@@ -351,8 +356,9 @@ impl Encoder {
                 applied, requested, since,
             )
         } else {
+            let reset = !self.session.changes_in_place();
             butterpollo_media_policy::encoder_backlog::bitrate_decrease_due(
-                applied, requested, since, true,
+                applied, requested, since, reset,
             )
         };
         if !due {
