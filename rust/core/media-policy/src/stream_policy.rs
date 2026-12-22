@@ -3,16 +3,16 @@
 mod pacer;
 mod send_faults;
 mod source_phase;
+mod still_refresh;
 
-pub use pacer::{
-    Cadence, Pace, Pacer, Pacing, counts_toward_rate, reencode_at, resend_anchor, source_phase,
-};
+pub use pacer::{Cadence, Pace, Pacer, Pacing, reencode_at, source_phase};
 pub use send_faults::{
     AdapterStall, JitterLine, SendDrop, SendJitter, SendLoss, SendLossRecovery, SendOutage,
     VIDEO_SOCKET_BUFFER,
 };
 #[cfg(test)]
 use source_phase::SourcePhase;
+pub use still_refresh::StillRefresh;
 
 use crate::rtsp::Negotiated;
 use butterpollo_config::config::Config;

@@ -72,6 +72,12 @@ fn simulate_captures(
     let unlabelled: Vec<(f64, Option<bool>)> = captures.iter().map(|c| (*c, None)).collect();
     simulate_focus(period, &unlabelled, detect, configure)
 }
+/// Tells `pacer` the source's rates as the session loop does (`PacingSnapshot`).
+fn observe_rates(pacer: &mut Pacer, source: &crate::capture_policy::Freshness) {
+    let recent = source.recent_interval().or(source.mean_interval());
+    pacer.observe_source_rate(recent.map(Duration::from_nanos));
+    pacer.observe_sustained_rate(source.sustained_interval().map(Duration::from_nanos));
+}
 /// Like `simulate_captures`, with whether each capture changed the focus
 /// window (`Freshness::observe_focus`).
 fn simulate_focus(
@@ -120,7 +126,7 @@ fn simulate_focus(
         cadence.observe_focus(ns(presented), ns(published - presented), labelled[index].1);
         pacer.observe_extension(cadence.extends_picture());
         interval = cadence.picture_interval().map(Duration::from_nanos);
-        pacer.observe_source_rate(cadence.mean_interval().map(Duration::from_nanos));
+        observe_rates(&mut pacer, &cadence);
         pacer.observe_picture(
             cadence
                 .picture_start()
@@ -263,9 +269,12 @@ fn artemis_announce(max_fps: u32) -> Negotiated {
 }
 
 mod cadence_and_bitrate;
-mod color_and_resends;
-mod focus_and_repeat;
+mod color;
+mod fixed_grid;
+mod focus;
 mod pacer_arrival;
 mod polled_phase;
 mod send_faults;
+mod session_loop;
 mod source_phase;
+mod still_refresh;

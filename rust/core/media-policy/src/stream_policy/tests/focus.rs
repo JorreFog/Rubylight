@@ -1,4 +1,4 @@
-//! Tests for focus-window labeling, background repaint filtering, and repeat grace.
+//! Tests for focus-window labeling and background repaint filtering.
 
 use super::*;
 
@@ -119,6 +119,92 @@ fn a_pointer_moving_beside_the_focused_game_does_not_cost_it_a_frame() {
             ages[ages.len() * 95 / 100] < 1.,
             "{case}: game age p95 {:.2} ms",
             ages[ages.len() * 95 / 100]
+        );
+    }
+}
+#[test]
+fn a_video_beside_a_game_that_drifts_across_the_refresh_does_not_cost_it_a_frame() {
+    // Hardware: a 60 fps game on a 120 Hz display with a 60 fps video in
+    // another window, on Windows 11 26H2. WGC handed out each composition with a
+    // new game frame twice, most of the second ones with the first one's
+    // timestamp, and where a frame came too late for its refresh, the video's
+    // update was composed with the old one. The equal timestamps cleared the
+    // history, so nothing told the two windows apart: 6 % of the game's frames
+    // waited up to 17 ms, 3 of 400 were lost and 4 went out twice.
+    let refresh = 1000. / 120.;
+    let (mut labelled, mut frames) = (vec![], vec![]);
+    for i in 0..(20 * 120) {
+        let at = f64::from(i) * refresh;
+        // The game presents every 16.69 ms. Windows needs 2.6 ms to compose it.
+        let by = |time: f64| (time / 16.69).max(0.) as usize;
+        let shown = by(at - 2.6 - 0.4 * noise(i as usize, 1));
+        if shown > frames.len() {
+            frames.push(at);
+            let own = if noise(i as usize, 2) < 0.6 { 0. } else { 1.3 };
+            labelled.extend([(at, Some(true)), (at + own, Some(false))]);
+        } else if by(at) > frames.len() {
+            labelled.push((at, Some(false)));
+        }
+    }
+    let detect = |i: usize| {
+        let again = i > 0 && labelled[i].0 == labelled[i - 1].0;
+        if again { 1.5 } else { 0.2 }
+    };
+    let claims = simulate_focus(1000. / 60., &labelled, detect, |pacer| {
+        pacer.with_source_phase(true).with_fixed_refresh(true)
+    });
+    let steady: Vec<_> = claims.into_iter().filter(|(at, _)| *at > 2_000.).collect();
+    assert_eq!(game_frames_shown(&steady, &frames), (0, 0, 0));
+    let longest = steady
+        .iter()
+        .map(|(claim, at)| claim - at)
+        .fold(0., f64::max);
+    assert!(longest < 1., "{longest:.2} ms");
+}
+#[test]
+fn a_pointer_beside_a_game_moves_at_the_stream_rate_where_the_game_leaves_room() {
+    // The pointer changes with every refresh of a 120 Hz display.
+    for (fps, stream, shown) in [
+        (60., 120., 119.0..=120.1),
+        (30., 120., 116.0..=120.1),
+        (30., 60., 58.0..=60.1),
+        // No room between two frames: it moves with the game's.
+        (60., 60., 59.9..=60.1),
+        (90., 120., 89.9..=90.1),
+    ] {
+        let game: Vec<f64> = (0..(20. * fps) as usize)
+            .map(|i| i as f64 * 1000. / fps + 0.8 * noise(i, 11))
+            .collect();
+        let pointer = (0..2_400).map(|i| f64::from(i) * 1000. / 120. + 3.);
+        let mut labelled: Vec<_> = game.iter().map(|at| (*at, Some(true))).collect();
+        labelled.extend(pointer.map(|at| (at, Some(false))));
+        labelled.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let claims = simulate_focus(
+            1000. / stream,
+            &labelled,
+            |_| 0.1,
+            |pacer| pacer.with_fixed_refresh(true),
+        );
+        let steady = &claims[claims.len() / 10..];
+        let rate = steady_rate(&claims);
+        assert!(shown.contains(&rate), "{fps} on {stream}: {rate:.2}/s");
+        // Every game frame goes out, and none of them waits.
+        let sent: Vec<f64> = steady
+            .iter()
+            .filter(|(_, presented)| game.contains(presented))
+            .map(|(claim, presented)| claim - presented)
+            .collect();
+        let expected = steady.last().unwrap().0 - steady[0].0;
+        let expected = (expected * fps / 1000.) as usize;
+        assert!(
+            sent.len() + 1 >= expected,
+            "{fps} on {stream}: {} of {expected} game frames",
+            sent.len()
+        );
+        assert!(
+            sent.iter().all(|wait| *wait < 1.),
+            "{fps} on {stream}: {:.2} ms",
+            sent.iter().copied().fold(0., f64::max)
         );
     }
 }
@@ -271,8 +357,9 @@ fn a_window_repainting_in_bursts_in_front_does_not_hold_the_picture_behind_it() 
             // Frames left out and gaps over 25 ms, over the four seeds: a
             // focus repaint is a picture of its own either way (a labelled
             // one also right after a strip frame), and at the stream rate it
-            // takes a strip frame's claim now and then.
-            let close = |with: usize, without: usize| with <= without + without / 10 + 4;
+            // takes a strip frame's claim now and then: of one in a hundred at
+            // most beyond those without labels.
+            let close = |with: usize, without: usize| with <= without + without / 10 + 46;
             assert!(
                 close(labelled.0, unlabelled.0) && close(labelled.1, unlabelled.1),
                 "{desktop} burst {burst}x{gap} ms: {labelled:?} against {unlabelled:?} without labels"
@@ -320,243 +407,36 @@ fn explicitly_enabling_prediction_preserves_default_decisions() {
     }
 }
 #[test]
-fn repeat_grace_preserves_credit_for_the_imminent_fresh_frame() {
-    let start = Instant::now();
-    let period = Duration::from_millis(16);
-    let first_claim = start + Duration::from_micros(400);
-    let mut guarded = Pacer::new(start, period).with_source_phase(true);
-    let mut repeated = Pacer::new(start, period);
-    guarded.claimed(first_claim);
-    repeated.claimed(first_claim);
-    let due = first_claim + period;
-    let fresh_presented = start + period;
-    let fresh_arrived = fresh_presented + Duration::from_micros(600);
-    let deadline = guarded.repeat_deadline(due, start, Some(period));
-    assert!(due < fresh_arrived && fresh_arrived < deadline);
-    assert_eq!(guarded.last_claim, Some(first_claim));
-    assert_eq!(guarded.credit_at, first_claim);
-    assert_eq!(guarded.credit, repeated.credit);
-    // Without grace, the unchanged frame wins just before capture arrives.
-    repeated.claimed(due);
-    assert!(matches!(
-        repeated.decide(fresh_arrived, fresh_presented, Some(period)),
-        Pace::WaitUntil(_)
-    ));
-    assert_eq!(
-        guarded.decide(fresh_arrived, fresh_presented, Some(period)),
-        Pace::Claim
-    );
-}
-#[test]
-fn repeat_grace_is_fixed_and_does_not_starve_a_static_desktop() {
-    let start = Instant::now();
-    let period = Duration::from_millis(16);
-    let pacer = Pacer::new(start, period).with_source_phase(true);
-    let due = start + period;
-    let deadline = pacer.repeat_deadline(due, start, Some(period));
-    assert_eq!(deadline, due + period / 4);
-    for _ in 0..100 {
-        assert_eq!(pacer.repeat_deadline(due, start, Some(period)), deadline);
-    }
-    // No fresh capture arrived: later static repeats cannot keep predicting
-    // a new frame relative to the polling time or the last repeated encode.
-    for repeat in 1..=20 {
-        let next_due = deadline + period * repeat;
-        assert_eq!(
-            pacer.repeat_deadline(next_due, start, Some(period)),
-            next_due
-        );
-    }
-    // A prediction near the edge cannot extend beyond the explicit cap.
-    let early_due = start + period - Duration::from_millis(3);
-    assert_eq!(
-        pacer.repeat_deadline(early_due, start, Some(period)),
-        early_due + period / 4 + Duration::from_micros(500)
-    );
-    let too_early = start + period / 2;
-    assert_eq!(
-        pacer.repeat_deadline(too_early, start, Some(period)),
-        too_early
-    );
-}
-#[test]
-fn repeat_grace_handles_fractional_rates_without_delaying_slow_sources() {
-    let start = Instant::now();
-    for (stream_hz, source_hz) in [(60., 59.94), (59.94, 60.), (120., 119.998)] {
-        let period = Duration::from_secs_f64(1. / stream_hz);
-        let interval = Duration::from_secs_f64(1. / source_hz);
-        let pacer = Pacer::new(start, period).with_source_phase(true);
-        let due = start + period;
-        let deadline = pacer.repeat_deadline(due, start, Some(interval));
-        assert!(deadline > due);
-        assert!(deadline <= due + period / 4 + Duration::from_micros(500));
-        for unavailable_or_slow in [None, Some(period * 2), Some(period * 4)] {
-            assert_eq!(pacer.repeat_deadline(due, start, unavailable_or_slow), due);
+fn the_source_phase_learns_only_the_focus_pictures() {
+    // Another window's update next to the focus window's picture is no
+    // update of the source. Learned as one, a window composed at 240 Hz
+    // beside the 60 Hz game could move the learned phase onto its own
+    // compositions: for seconds each game frame then waited about 4 ms for
+    // the next of them, which a change of the warm-up alone (how soon the
+    // focus window counts as animating) brought out in one seed of four.
+    for other in [1000. / 245., 1000. / 240., 1000. / 144.] {
+        for seed in 0..16 {
+            let (compositions, frames) = mixed_desktop(25., other, seed * 10);
+            for duplicate_other in [false, true] {
+                let claims = simulate_focus(
+                    1000. / 60.,
+                    &focus_labels(&compositions, true, duplicate_other),
+                    |i| 0.08 + 0.12 * noise(i, seed + 99),
+                    vrr_desktop,
+                );
+                let steady = &claims[300..];
+                let case =
+                    format!("other {other:.2} ms seed {seed} duplicate other {duplicate_other}");
+                assert_eq!(game_frames_shown(steady, &frames), (0, 0, 0), "{case}");
+                let shown = |at: f64| frames.partition_point(|f| *f <= at + 1e-9);
+                let mut ages: Vec<f64> = steady
+                    .iter()
+                    .map(|(claim, presented)| claim - frames[shown(*presented).max(1) - 1])
+                    .collect();
+                ages.sort_by(f64::total_cmp);
+                let p95 = ages[ages.len() * 95 / 100];
+                assert!(p95 < 1., "{case}: game age p95 {p95:.2} ms");
+            }
         }
     }
-}
-#[test]
-fn repeat_grace_protects_ddx_and_vrr_without_predicting_fresh_claims() {
-    let start = Instant::now();
-    let period = Duration::from_millis(16);
-    let due = start + period;
-    for pacer in [
-        Pacer::new(start, period),
-        Pacer::new(start, period).with_source_phase(false),
-        Pacer::new(start, period)
-            .with_source_phase(true)
-            .with_prediction(false),
-    ] {
-        assert_eq!(
-            pacer.repeat_deadline(due, start, Some(period)),
-            due + period / 4
-        );
-    }
-}
-#[test]
-fn repeat_grace_protects_slow_sources_only_when_their_next_frame_is_due() {
-    let start = Instant::now();
-    let period = Duration::from_millis(8);
-    let pacer = Pacer::new(start, period);
-    for multiple in [2, 3, 5, 12] {
-        let interval = period * multiple;
-        for repeat in 1..multiple {
-            let due = start + period * repeat;
-            assert_eq!(pacer.repeat_deadline(due, start, Some(interval)), due);
-        }
-        let due = start + interval;
-        assert_eq!(
-            pacer.repeat_deadline(due, start, Some(interval)),
-            due + period / 4
-        );
-        let late = due + period;
-        assert_eq!(pacer.repeat_deadline(late, start, Some(interval)), late);
-    }
-}
-#[test]
-fn grid_repeat_grace_catches_near_rate_misses_without_drifting_grid_phase() {
-    let start = Instant::now();
-    let period = Duration::from_nanos(16_666_667); // 60.000 Hz Fixed Grid
-    let source_59_997 = Duration::from_nanos(16_667_500); // 59.997 FPS game
-    let first_due = start + Duration::from_millis(1);
-    let mut cadence = Cadence::new(first_due, period, true);
-    let mut pacer = Pacer::new(start, period);
-
-    // Frame 0 presented at `start`, submitted on `first_due`.
-    cadence.submitted_captured(first_due, start + Duration::from_micros(300));
-    let due1 = cadence.deadline();
-    assert_eq!(due1, first_due + period);
-    pacer.observe_grid_slot(due1, period);
-
-    // At `due1`, frame 1 hasn't landed yet (e.g. arrives 0.6 ms late due to jitter/drift).
-    let grace = cadence.repeat_deadline(start, Some(source_59_997));
-    assert_eq!(
-        pacer.grid_repeat_deadline(start, Some(source_59_997)),
-        Some(grace)
-    );
-    let late_arrival = due1 + Duration::from_micros(600);
-    assert!(
-        due1 < late_arrival && late_arrival < grace,
-        "late arrival {late_arrival:?} must fall inside bounded grace {due1:?}..{grace:?}"
-    );
-    assert!(grace <= due1 + period / 4 + Duration::from_micros(500));
-
-    // Repeated checks against the same slot stay fixed to the original Grid deadline (idempotent).
-    for _ in 0..50 {
-        assert_eq!(cadence.repeat_deadline(start, Some(source_59_997)), grace);
-        assert_eq!(
-            pacer.grid_repeat_deadline(start, Some(source_59_997)),
-            Some(grace)
-        );
-    }
-
-    // If the grace window expires without a fresh capture, submitting the repeat at `grace`
-    // keeps `cadence.deadline()` anchored strictly to `due1 + period` (zero Grid phase drift).
-    cadence.submitted(grace);
-    let due2 = cadence.deadline();
-    assert_eq!(due2, due1 + period);
-    pacer.observe_grid_slot(due2, period);
-
-    // Genuine static content: once the predicted next frame has passed, every subsequent
-    // static repeat runs immediately at the exact Grid deadline with zero grace wait.
-    for _ in 0..30 {
-        let due = cadence.deadline();
-        assert_eq!(cadence.repeat_deadline(start, Some(source_59_997)), due);
-        assert_eq!(
-            pacer.grid_repeat_deadline(start, Some(source_59_997)),
-            Some(due)
-        );
-        cadence.submitted(due);
-        pacer.observe_grid_slot(cadence.deadline(), period);
-        assert_eq!(cadence.deadline(), due + period);
-    }
-}
-#[test]
-fn grid_repeat_grace_ignores_static_slow_fast_reset_and_recovery() {
-    let start = Instant::now();
-    let period = Duration::from_nanos(16_666_667);
-    let due = start + period;
-    let cadence = Cadence::new(due, period, true);
-    let mut pacer = Pacer::new(start, period);
-
-    // Before a Grid slot is observed or right after capture recovery reset, no Grid grace applies.
-    assert_eq!(pacer.grid_repeat_deadline(start, Some(period)), None);
-    pacer.observe_grid_slot(due, period);
-    assert!(pacer.grid_repeat_deadline(start, Some(period)).unwrap() > due);
-    pacer.reset_source_phase();
-    assert_eq!(pacer.grid_repeat_deadline(start, Some(period)), None);
-
-    // Only near-stream-rate sources (`|interval - period| <= period / 8`) receive Grid grace:
-    // unknown/static (`None`), faster-than-stream (120/240 Hz), and slow (30 Hz / 1 Hz caret)
-    // sources all return the original Grid deadline immediately.
-    for excluded in [
-        None,
-        Some(period / 4),             // 240 Hz on 60 Hz
-        Some(period / 2),             // 120 Hz on 60 Hz
-        Some(period.mul_f64(0.80)),   // 75 Hz on 60 Hz
-        Some(period.mul_f64(1.25)),   // 48 Hz on 60 Hz
-        Some(period * 2),             // 30 Hz on 60 Hz
-        Some(Duration::from_secs(1)), // 1 Hz blinking cursor
-    ] {
-        assert_eq!(
-            cadence.repeat_deadline(start, excluded),
-            due,
-            "source_interval={excluded:?} must not trigger Grid repeat grace"
-        );
-    }
-
-    // Near-stream-rate sources within `±period / 8` (including 59.997, 59.94, 60.0, 62.0 Hz)
-    // receive bounded grace capped at `due + period / 4 + 500 us`.
-    for hz in [59.94_f64, 59.997, 60.0, 62.0] {
-        let interval = Duration::from_secs_f64(1.0 / hz);
-        let deadline = cadence.repeat_deadline(start, Some(interval));
-        assert!(deadline > due, "hz={hz}");
-        assert!(
-            deadline <= due + period / 4 + Duration::from_micros(500),
-            "hz={hz}: exceeded cap"
-        );
-    }
-
-    // An explicit recovery request on Grid must not wait behind repeat grace (check_admission
-    // sets `reencode_at = now` for `!arrival_pacing && recovering`), while an explicit
-    // `minimum_fps_target` (`limit_static_rate = true`) keeps its own configured static cadence.
-    let rates_default = crate::reconfigure::Rates::new(
-        &crate::rtsp::Negotiated {
-            fps: 60,
-            rate_millihz: 60_000,
-            ..Default::default()
-        },
-        "",
-    );
-    let rates_limited = crate::reconfigure::Rates::new(
-        &crate::rtsp::Negotiated {
-            fps: 60,
-            rate_millihz: 60_000,
-            ..Default::default()
-        },
-        "20",
-    );
-    assert!(!rates_default.limit_static_rate);
-    assert!(rates_limited.limit_static_rate);
-    assert_eq!(rates_limited.static_period, Duration::from_millis(50));
 }

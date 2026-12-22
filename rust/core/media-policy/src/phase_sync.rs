@@ -28,17 +28,23 @@ pub struct PhaseSync {
     /// Frames in a row whose source disagreed with `at_rate`.
     at_rate_votes: u32,
     /// The last [`Self::standing_aside`] state reported, for logging a change once.
-    aside_reported: Option<bool>,
+    aside_reported: bool,
     /// [`Self::interval`] stood aside on its last call.
     aside: bool,
     /// When `true`, incoming reports are ignored and no phase-locked interval is
     /// emitted so toggling `phase_lock` off mid-stream never accumulates `trim_ns`.
     disabled: bool,
+    /// Resends since the client's last report, and when the latest went out
+    /// ([`Self::resent`]).
+    resends: u32,
+    resent_at: Option<Instant>,
 }
 
 impl PhaseSync {
     /// Without a report for this long, the client is no longer locked.
     pub const TIMEOUT: Duration = Duration::from_secs(3);
+    /// How far back the frames of a report go.
+    const REPORT_SPAN: Duration = Duration::from_millis(500);
     /// How often the applied interval is logged.
     const LOG_PERIOD: Duration = Duration::from_secs(10);
     /// Frames in a row a changed source takes to change how frames move.
@@ -78,7 +84,23 @@ impl PhaseSync {
         self.aside = false;
     }
 
+    /// An unchanged picture was sent again at `now`, at a time of its own
+    /// (`StillRefresh`) and not at one the lock gave. The client reports only
+    /// while pictures keep coming, so the lock does not run out on a still one.
+    pub fn resent(&mut self, now: Instant) {
+        self.resends = self.resends.saturating_add(1);
+        self.resent_at = Some(now);
+        self.expire(now);
+        if let Some(at) = &mut self.last_report {
+            *at = now;
+        }
+    }
+
     /// Applies a report payload. Returns the report, or `None` when disabled, released, or malformed.
+    ///
+    /// A report that is more than an eighth resends keeps the lock but teaches it nothing:
+    /// their phase is that of the picture they repeat. Learned from, half a minute of a
+    /// blinking caret left the next pictures that moved anywhere in the refresh for seconds.
     pub fn on_payload(&mut self, now: Instant, payload: &[u8]) -> Option<Report> {
         if self.disabled {
             return None;
@@ -89,8 +111,14 @@ impl PhaseSync {
         }
         let report = Report::decode(payload)?;
         self.expire(now);
-        self.lock.on_report(&report);
         self.last_report = Some(now);
+        let resends = std::mem::take(&mut self.resends);
+        let recent = self
+            .resent_at
+            .is_some_and(|at| now.saturating_duration_since(at) < Self::REPORT_SPAN);
+        if !recent || resends.saturating_mul(8) <= u32::from(report.frames) {
+            self.lock.on_report(&report);
+        }
         Some(report)
     }
 
@@ -232,14 +260,11 @@ impl PhaseSync {
     /// steady source presents at or below the stream rate (`mean * 64 >= nominal * 63`),
     /// Phase Lock stands aside after [`Self::SOURCE_FRAMES`] consecutive frames (and needs
     /// [`Self::LEAVE_RATE_FRAMES`] consecutive faster frames to steer again), letting Fixed
-    /// Grid align cleanly to frame readiness and bounded repeat grace without fighting the
-    /// game's frame limiter.
+    /// Grid align cleanly to frame readiness without fighting the game's frame limiter.
     ///
     /// Unknown cadence (`None`, e.g. after a static desktop idle gap) holds the current
     /// stand-aside state steady and clears partial transition votes so static menus never
-    /// flap Phase Lock on or off. Call on fresh desktop frames before [`Self::interval`];
-    /// omit on static repeat ticks so interleaved repeats (e.g. a 30 fps game on a 60 Hz
-    /// grid, or a transient repeat before alignment settles) do not interrupt hysteresis.
+    /// flap Phase Lock on or off. Call on fresh desktop frames before [`Self::interval`].
     pub fn set_grid_source(
         &mut self,
         picture: Option<Duration>,
@@ -271,12 +296,10 @@ impl PhaseSync {
     }
 
     /// The new [`Self::standing_aside`] state when it changed since the last call, for logging.
+    /// `None` without a lock: one that comes back after a still picture as it was did not change.
     pub fn aside_changed(&mut self) -> Option<bool> {
-        let aside = self.standing_aside();
-        (self.aside_reported != Some(aside)).then(|| {
-            self.aside_reported = Some(aside);
-            aside
-        })
+        let aside = self.lock.locked().then_some(self.at_rate)?;
+        (std::mem::replace(&mut self.aside_reported, aside) != aside).then_some(aside)
     }
 
     /// Interval from the frame captured now to the next one while locked: a whole number
@@ -346,7 +369,7 @@ impl PhaseSync {
         self.votes = 0;
         self.at_rate = false;
         self.at_rate_votes = 0;
-        self.aside_reported = None;
+        self.aside_reported = false;
         self.aside = false;
     }
 
@@ -511,7 +534,7 @@ mod grid_source_tests {
             assert!(sync.interval(now, sixty).is_some());
         }
         assert!(!sync.standing_aside());
-        assert_eq!(sync.aside_changed(), Some(false));
+        assert_eq!(sync.aside_changed(), None);
 
         // 2) Brief 10-frame dip to 59.997 fps does not trigger stand-aside.
         for _ in 0..10 {
@@ -568,9 +591,10 @@ mod grid_source_tests {
             None,
             "transition frame resets filter before relocking on the next report"
         );
-        assert_eq!(sync.aside_changed(), Some(false));
+        assert_eq!(sync.aside_changed(), None);
         assert!(sync.reporting(now));
         sync.on_payload(now, &report(SIXTY_NS as u32, margin));
+        assert_eq!(sync.aside_changed(), Some(false));
         assert_eq!(
             sync.interval(now, sixty),
             Some(sixty),

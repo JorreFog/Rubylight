@@ -1,2 +1,0 @@
-- **A still desktop refreshes faster on VRR screens.** When you stream Desktop and the picture stays still for a quarter second, automatic refresh now targets up to 48 fps. Game launches and a **Static screen refresh rate** you set yourself work as before.
-- **Static screen refresh rate for one game or device.** You can now set it in the stream overrides, for example only for Desktop on your TV.

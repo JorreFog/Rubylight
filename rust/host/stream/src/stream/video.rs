@@ -624,10 +624,10 @@ fn phase_interval(
             stream_period_ns = period.as_nanos() as u64,
             "phase lock stands aside: the source presents at the stream rate, so frames are claimed as they arrive instead of held"
         ),
-        Some(false) if sync.reporting(at) => {
+        Some(false) => {
             tracing::info!(client = %s.launch.client.name, "phase lock steers frames again")
         }
-        _ => {}
+        None => {}
     }
     let interval = interval?;
     if sync.log_due(at) {

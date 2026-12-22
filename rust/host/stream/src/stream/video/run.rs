@@ -11,8 +11,8 @@ mod timings;
 use super::setup::{Captured, Configured, Started, StreamDisplay};
 use super::*;
 use crate::stream::capture::Consumer;
-use admission::{Admission, advance_pacing, check_admission, wait_grid_cadence};
-use encode::{EncodeStep, encode_frame, sync_cursor_policy, sync_stream_output};
+use admission::{Admission, NewPicture, advance_pacing, check_admission, wait_grid_cadence};
+use encode::{EncodeStep, Picture, encode_frame, sync_cursor_policy, sync_stream_output};
 use inline_send::{InlineSender, SendContext};
 use rebuild::{RebuildOutcome, apply_pending_reconfigure, follow_rtx_hdr, rebuild_encoder_now};
 use timings::TimingsWindow;
@@ -82,11 +82,10 @@ impl SessionThread<'_> {
         // The host's `max_stream_resolution` cap shrinks only the coded picture.
         let mut stream = s.effective_config();
         let mut resolution_cap = c.max_stream_resolution();
-        let mut rates = butterpollo_media_policy::reconfigure::Rates::new(
-            &stream,
-            config::minimum_fps_target(&c),
-        );
-        latest.update_claim_grid(&capture_wake, rates.period, Instant::now());
+        // The rate pacing follows, and the period the send path reads.
+        let mut paced_rate = stream.fps_millihz();
+        let mut stream_period = butterpollo_media_policy::framegen::Rate(paced_rate).period();
+        latest.update_claim_grid(&capture_wake, stream_period, Instant::now());
         struct CursorPolicyGuard<'a> {
             latest: &'a Source,
             consumer: &'a Arc<Consumer>,
@@ -114,14 +113,11 @@ impl SessionThread<'_> {
             runtime_revision,
             &mut last_cursor_policy,
         );
-        // The rate pacing follows, and the period the send path reads.
-        let mut paced_rate = stream.fps_millihz();
-        let mut stream_period = rates.period;
         // A mode change being applied: the mode before it, and since when.
         let mut switching: Option<(butterpollo_media_policy::reconfigure::Mode, Instant)> = None;
         let mut cadence = butterpollo_media_policy::stream_policy::Cadence::new(
             Instant::now(),
-            rates.period,
+            stream_period,
             true,
         );
         // VRR claims each frame as it arrives, but no faster than the
@@ -139,15 +135,30 @@ impl SessionThread<'_> {
         let pacing = butterpollo_media_policy::stream_policy::Pacing::from_config(&c);
         let arrival_pacing =
             vrr || pacing == butterpollo_media_policy::stream_policy::Pacing::Arrival;
-        let hybrid_pacing =
-            !vrr && pacing == butterpollo_media_policy::stream_policy::Pacing::Arrival;
         let source_phase_eligible = vrr || config::frame_pacing_predictive(&c);
-        let new_pacer = |rates: &butterpollo_media_policy::reconfigure::Rates, cfg: &Config| {
-            let predictive = config::frame_pacing_predictive(cfg);
-            butterpollo_media_policy::stream_policy::Pacer::new(Instant::now(), rates.period)
-                .with_static_period(rates.static_period)
-                .with_prediction(predictive)
-                .with_hybrid(hybrid_pacing)
+        // Whether this is a Desktop launch, without relying on the app's
+        // display name: how often its still picture is sent again differs.
+        let desktop = h
+            .current_app
+            .lock()
+            .unwrap()
+            .as_ref()
+            .is_some_and(|app| app.id == s.launch.app_id && app.is_desktop());
+        let still_refresh = |stream: &butterpollo_media_policy::rtsp::Negotiated, cfg: &Config| {
+            butterpollo_media_policy::stream_policy::StillRefresh::new(
+                Instant::now(),
+                stream,
+                config::minimum_fps_target(cfg),
+                desktop,
+            )
+        };
+        let mut still = still_refresh(&stream, &c);
+        let new_pacer = |period: Duration, cfg: &Config| {
+            use butterpollo_media_policy::stream_policy::{Pacer, StillRefresh};
+            Pacer::new(Instant::now(), period)
+                .with_hold(StillRefresh::late(period))
+                .with_prediction(config::frame_pacing_predictive(cfg))
+                .with_fixed_refresh(!vrr)
                 .with_prediction_floor(if vrr {
                     Duration::from_millis(2)
                 } else {
@@ -158,11 +169,11 @@ impl SessionThread<'_> {
                 .with_source_phase(false)
                 .with_spacing(if vrr { 0.5 } else { 0.75 })
         };
-        let mut pacer = new_pacer(&rates, &c);
+        let mut pacer = new_pacer(stream_period, &c);
         // Whether this stream's local pacer/cadence is currently phase-locked, and the
         // local claim-grid period it contributes to the shared capture's fastest-consumer grid.
         let mut phase_locked = false;
-        let mut grid_period = rates.period;
+        let mut grid_period = stream_period;
         let mut live_at = cadence.deadline();
         let mut rebuild_encoder = false;
         let mut applied_luminance: Option<(f32, f32)> = None;
@@ -176,7 +187,7 @@ impl SessionThread<'_> {
             &s.launch.id,
             Some(crate::stall_watch::GpuProbe::start(&output, &s.launch.id)),
         );
-        progress.set_period(rates.period);
+        progress.set_period(stream_period);
         // Since when encoding has failed without a frame getting through.
         let mut recovery = EncoderRecovery {
             progress: Some(progress.clone()),
@@ -261,15 +272,6 @@ impl SessionThread<'_> {
         // A cursor snapshot can supersede an unclaimed desktop. Keep the
         // origin this encoder accepted, independently of the last Arc seen.
         let mut submitted_origin = 0;
-        // Only a Desktop launch has idle refresh rates of its own. Check once,
-        // outside the frame loop, without relying on the app's display name.
-        let mut still_desktop = h
-            .current_app
-            .lock()
-            .unwrap()
-            .as_ref()
-            .is_some_and(|app| app.id == s.launch.app_id && app.is_desktop())
-            .then(|| butterpollo_media_policy::reconfigure::StillDesktop::new(Instant::now()));
         // The couch menu's panel; one atomic load a frame while closed.
         let mut menu = crate::couch_menu::VideoOverlay::default();
         // Frame Warp's passes over captures, for a client that asked (0x5543).
@@ -277,7 +279,6 @@ impl SessionThread<'_> {
         // The device draws the pointer (0x5540): it is left out of the video.
         let mut pointer_left_out = false;
         let mut pointer_warned = false;
-        let mut encoded_at = Instant::now();
         // The first pacing decision for the newest fresh frame, kept
         // for the per-claim trace.
         let mut first_seen: Option<(usize, Instant, Option<Duration>, Option<Instant>)> = None;
@@ -399,25 +400,18 @@ impl SessionThread<'_> {
             // cadence, and a phase lock locks again at it.
             if stream.fps_millihz() != paced_rate {
                 paced_rate = stream.fps_millihz();
-                rates = butterpollo_media_policy::reconfigure::Rates::new(
-                    &stream,
-                    config::minimum_fps_target(&runtime_config),
-                );
-                stream_period = rates.period;
-                // Nightjar takes a new rate as failed unless pictures come at it.
-                still_desktop = still_desktop.map(|_| {
-                    butterpollo_media_policy::reconfigure::StillDesktop::new(Instant::now())
-                });
-                progress.set_period(rates.period);
+                stream_period = butterpollo_media_policy::framegen::Rate(paced_rate).period();
+                progress.set_period(stream_period);
                 cadence = butterpollo_media_policy::stream_policy::Cadence::new(
                     Instant::now(),
-                    rates.period,
+                    stream_period,
                     true,
                 );
-                pacer = new_pacer(&rates, &runtime_config);
+                still = still_refresh(&stream, &runtime_config).show_rate(Instant::now());
+                pacer = new_pacer(stream_period, &runtime_config);
                 phase_locked = false;
-                grid_period = rates.period;
-                latest.update_claim_grid(&capture_wake, rates.period, Instant::now());
+                grid_period = stream_period;
+                latest.update_claim_grid(&capture_wake, stream_period, Instant::now());
                 s.phase_sync.lock().unwrap().reset();
             }
             let period = stream_period;
@@ -616,6 +610,7 @@ impl SessionThread<'_> {
                     pacer.observe_source(raw_image.captured);
                 }
                 pacer.observe_source_rate(pacing.source_rate);
+                pacer.observe_sustained_rate(pacing.sustained_rate);
                 pacer.observe_picture(pacing.picture_start, pacing.late_picture_interval);
                 pacer.observe_extension(pacing.extends_picture);
             }
@@ -625,8 +620,6 @@ impl SessionThread<'_> {
                     raw_image.origin,
                     submitted_origin,
                 );
-            // Use one interval for admission, repeat checks and the resend grid.
-            let resend = rates.resend(still_desktop, Instant::now());
             let (admission_recovering, encoding, sending, encoding_limit) = match check_admission(
                 &ctx,
                 encoder,
@@ -640,12 +633,10 @@ impl SessionThread<'_> {
                 desktop_updated,
                 &last_image,
                 &stream,
-                resend.limited,
-                resend.period,
+                &still,
                 &pacing,
                 arrival_pacing,
                 rebuild_encoder,
-                encoded_at,
                 peer,
                 capture_tick,
                 &mut first_seen,
@@ -759,26 +750,10 @@ impl SessionThread<'_> {
                     RebuildOutcome::Continue => continue,
                 }
             }
-            let repeat_due = if !(vrr || resend.limited || arrival_pacing) {
-                Instant::now() >= cadence.deadline()
-            } else {
-                let now = Instant::now();
-                let repeat_deadline = if arrival_pacing {
-                    let due = pacer.repeat_deadline(
-                        encoded_at + resend.period,
-                        raw_image.captured,
-                        pacing.source_interval,
-                    );
-                    pacer.resend_at(due, now)
-                } else {
-                    encoded_at + resend.period
-                };
-                now >= repeat_deadline
-            };
             let active = encoder
                 .as_mut()
                 .expect("a missing encoder is rebuilt above");
-            let (output, begin, fresh, recovering, presented_captured, last_submitted, submitted) =
+            let (output, begin, fresh, picture, presented_captured, last_submitted, submitted) =
                 match encode_frame(
                     self,
                     &runtime_config,
@@ -828,7 +803,7 @@ impl SessionThread<'_> {
                     sending,
                     encoding_limit,
                     rebuilt,
-                    repeat_due,
+                    &still,
                     peer,
                     period,
                 )? {
@@ -836,14 +811,14 @@ impl SessionThread<'_> {
                         output,
                         begin,
                         fresh,
-                        recovering,
+                        picture,
                         presented_captured,
                         last_submitted,
                     } => (
                         output,
                         begin,
                         fresh,
-                        recovering,
+                        picture,
                         presented_captured,
                         last_submitted,
                         true,
@@ -860,16 +835,8 @@ impl SessionThread<'_> {
                         output,
                         begin,
                         fresh,
-                        recovering,
-                    } => (
-                        output,
-                        begin,
-                        fresh,
-                        recovering,
-                        image.captured,
-                        None,
-                        false,
-                    ),
+                        picture,
+                    } => (output, begin, fresh, picture, image.captured, None, false),
                     EncodeStep::Shed { output, begin } => {
                         // The encoder refused this picture (AMF queue full):
                         // the output drained during its wait still goes out,
@@ -900,7 +867,7 @@ impl SessionThread<'_> {
                     }
                     EncodeStep::Skipped => {
                         // Record the cursor-only capture as seen so the next iteration enters
-                        // the static repeat wait cleanly without advancing `encoded_at` or
+                        // the static repeat wait cleanly without moving the next resend or
                         // spending pacing credit (#195).
                         last_image = Some(Arc::downgrade(&raw_image));
                         first_seen = None;
@@ -935,12 +902,7 @@ impl SessionThread<'_> {
             // captured and consumed but not submitted: no count, no claim.
             if submitted {
                 submitted_origin = raw_image.origin;
-                // Cursor-only captures have new timestamps even when the device
-                // draws the pointer separately and the desktop pixels are unchanged.
-                if fresh && let Some(still) = &mut still_desktop {
-                    still.submitted(raw_image.captured, desktop_updated, !pointer_left_out);
-                }
-                s.stats.pipeline.submitted(!fresh);
+                s.stats.pipeline.submitted(picture != Picture::New);
             }
             if fresh && submitted {
                 claims
@@ -956,27 +918,35 @@ impl SessionThread<'_> {
                         ready: begin,
                     });
             }
-            advance_pacing(
-                s,
-                latest,
-                &capture_wake,
-                &mut pacer,
-                &mut cadence,
-                &mut phase_locked,
-                &mut grid_period,
-                &mut encoded_at,
-                begin,
-                period,
-                resend.period,
-                arrival_pacing,
-                config::phase_lock_enabled(&runtime_config),
-                fresh,
-                (fresh && raw_image.desktop_updated).then_some(raw_image.acquired),
-                fresh.then_some((image.captured, raw_image.desktop_updated)),
-                recovering,
-                &pacing,
-                raw_image.gpu.refresh_hz(),
-            );
+            if picture == Picture::Resend {
+                still.resent(begin);
+            } else {
+                still.changed(begin);
+            }
+            if picture == Picture::New {
+                advance_pacing(
+                    s,
+                    latest,
+                    &capture_wake,
+                    &mut pacer,
+                    &mut cadence,
+                    &mut phase_locked,
+                    &mut grid_period,
+                    begin,
+                    period,
+                    arrival_pacing,
+                    config::phase_lock_enabled(&runtime_config),
+                    NewPicture {
+                        presented: image.captured,
+                        ready: raw_image.acquired,
+                        desktop_updated: raw_image.desktop_updated,
+                    },
+                    &pacing,
+                    raw_image.gpu.refresh_hz(),
+                );
+            } else if submitted {
+                s.phase_sync.lock().unwrap().resent(begin);
+            }
             last_image = Some(Arc::downgrade(&raw_image));
             // An allocation can later reuse this image's address;
             // its trace observation belongs only to this submission.

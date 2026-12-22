@@ -521,6 +521,7 @@ pub(super) fn rebuild_encoder_now(
             pacer.observe_source(raw_image.captured);
         }
         pacer.observe_source_rate(pacing.source_rate);
+        pacer.observe_sustained_rate(pacing.sustained_rate);
         pacer.observe_picture(pacing.picture_start, pacing.late_picture_interval);
         pacer.observe_extension(pacing.extends_picture);
     }

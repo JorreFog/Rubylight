@@ -138,12 +138,73 @@ fn the_lock_starts_over_when_it_steers_again() {
     assert_eq!(sync.aside_changed(), None);
     sync.set_source(Some(content), Some(content), sixty);
     assert_eq!(sync.interval(now, sixty), None, "locking again");
-    assert_eq!(sync.aside_changed(), Some(false));
+    assert_eq!(sync.aside_changed(), None);
     assert!(sync.reporting(now));
     // Frames at the margin: the client's own period, with no correction left over.
     let margin = PhaseLock::DEFAULT_MARGIN_NS as i32;
     sync.on_payload(now, &report(SIXTY as u32, margin));
     assert_eq!(sync.interval(now, sixty), Some(sixty));
+    assert_eq!(sync.aside_changed(), Some(false));
+}
+
+#[test]
+fn the_lock_outlasts_a_still_picture_but_not_a_client_that_went_quiet() {
+    let start = Instant::now();
+    let sixty = Duration::from_nanos(SIXTY);
+    let mut sync = PhaseSync::default();
+    // The client reports only while frames keep coming, and a still picture is
+    // sent again just twice a second.
+    sync.on_payload(
+        start,
+        &report(SIXTY as u32, PhaseLock::DEFAULT_MARGIN_NS as i32),
+    );
+    let mut now = start;
+    for _ in 0..120 {
+        now += Duration::from_millis(500);
+        sync.resent(now);
+    }
+    assert_eq!(sync.interval(now, sixty), Some(sixty));
+    // It moves again, but no report comes.
+    now += PhaseSync::TIMEOUT + Duration::from_millis(1);
+    assert_eq!(sync.interval(now, sixty), None);
+    // A resend does not bring back a lock that ran out.
+    sync.resent(now);
+    assert!(!sync.reporting(now));
+}
+
+#[test]
+fn a_report_made_of_resends_keeps_the_lock_and_teaches_it_nothing() {
+    let mut now = Instant::now();
+    let half_second = Duration::from_millis(500);
+    let sixty = Duration::from_nanos(SIXTY);
+    let margin = report(SIXTY as u32, PhaseLock::DEFAULT_MARGIN_NS as i32);
+    let early = report(SIXTY as u32, (SIXTY / 2) as i32);
+    let mut sync = PhaseSync::default();
+    sync.on_payload(now, &margin);
+    // A blinking caret for half a minute: most frames of a report are resends.
+    for _ in 0..60 {
+        now += half_second;
+        for ago in 0..20 {
+            sync.resent(now - Duration::from_millis(20) * ago);
+        }
+        assert!(sync.on_payload(now, &early).is_some());
+        assert_eq!(sync.interval(now, sixty), Some(sixty));
+    }
+    // A few among the 60 frames of a report do not hide what the others say,
+    // nor do those of a still picture before the frames it covers.
+    for (resends, ago) in [(7, 0), (20, 600)] {
+        now += half_second * 2;
+        for _ in 0..resends {
+            sync.resent(now - Duration::from_millis(ago));
+        }
+        sync.on_payload(now, &early);
+        assert!(
+            sync.interval(now, sixty).unwrap() > sixty,
+            "{resends} resends"
+        );
+        sync.reset();
+        sync.on_payload(now, &margin);
+    }
 }
 
 #[test]

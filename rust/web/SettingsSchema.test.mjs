@@ -461,9 +461,9 @@ test('the still-picture resend rate is not named like a floor on game frame rate
   assert.equal(setting.label, 'Static screen refresh rate');
   assert.equal(setting.default, '');
   assert.equal(setting.defaultText, 'Automatic');
-  assert.match(setting.description, /Desktop.*48 fps.*games.*20 fps/);
-  assert.match(setting.description, /unchanged screen/);
-  assert.match(setting.description, /client's stream rate/);
+  assert.match(setting.description, /picture that has stopped changing/);
+  assert.match(setting.details, /VRR.*48 fps.*Desktop/);
+  assert.match(setting.details, /running game are not repeated/);
 });
 
 test('activating a virtual display is offered only where it changes the stream', () => {

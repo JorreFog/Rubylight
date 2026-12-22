@@ -123,8 +123,12 @@ pub(super) struct PacingSnapshot {
     /// alternating between two picture cadences hides from their median.
     pub(super) picture_mean: Option<std::time::Duration>,
     /// The source's mean frame interval: its rate, which a source alternating
-    /// between two cadences hides from the median.
+    /// between two cadences hides from the median. By its pictures, or by its
+    /// captures where they come too fast to tell pictures apart.
     pub(super) source_rate: Option<std::time::Duration>,
+    /// The source's mean frame interval over about a second
+    /// (`Freshness::sustained_interval`).
+    pub(super) sustained_rate: Option<std::time::Duration>,
     /// The source's recent frame interval, as observed by the capture worker.
     pub(super) source_interval: Option<std::time::Duration>,
 }
@@ -451,7 +455,12 @@ impl<T> Latest<T> {
                 .map(std::time::Duration::from_nanos),
             source_rate: state
                 .cadence
-                .mean_interval()
+                .recent_interval()
+                .or(state.cadence.mean_interval())
+                .map(std::time::Duration::from_nanos),
+            sustained_rate: state
+                .cadence
+                .sustained_interval()
                 .map(std::time::Duration::from_nanos),
             source_interval: state
                 .cadence
@@ -600,16 +609,6 @@ impl<T> Latest<T> {
                 .as_ref()
                 .is_some_and(|current| Arc::ptr_eq(current, image))
         })
-    }
-    /// Whether `image` is still the newest published capture, without cloning
-    /// its `Arc` (which could briefly extend GPU resource ownership).
-    pub(super) fn is_current(&self, image: &Arc<T>) -> Result<bool> {
-        let state = self.state.lock().unwrap();
-        state.check()?;
-        Ok(state
-            .image
-            .as_ref()
-            .is_some_and(|current| Arc::ptr_eq(current, image)))
     }
     /// Wait for a frame claim with a high-resolution timer, remaining
     /// interruptible by capture and recovery for the entire wait.

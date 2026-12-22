@@ -246,13 +246,13 @@ fn another_window_extends_the_focus_picture_only_while_the_focus_changes() {
     cadence.observe_focus(1566 * ms, ms, Some(false));
     assert!(cadence.extends_picture());
     // Once the focus window is still, every update is a picture again.
-    cadence.observe_focus(1577 * ms, ms, Some(false));
+    cadence.observe_focus(1627 * ms, ms, Some(false));
     assert!(!cadence.extends_picture());
-    assert_eq!(cadence.picture_start(), Some(1577 * ms));
+    assert_eq!(cadence.picture_start(), Some(1627 * ms));
     // Without dirty regions nothing changes.
-    cadence.observe_focus(1581 * ms, ms, None);
+    cadence.observe_focus(1631 * ms, ms, None);
     assert!(!cadence.extends_picture());
-    assert_eq!(cadence.picture_start(), Some(1581 * ms));
+    assert_eq!(cadence.picture_start(), Some(1631 * ms));
     // A hitch longer than 50 ms starts the 500 ms over.
     cadence.observe_focus(1700 * ms, ms, Some(true));
     cadence.observe_focus(1716 * ms, ms, Some(true));
@@ -586,10 +586,153 @@ fn pointer_only_updates_on_animating_desktop_do_not_split_pictures() {
     assert_eq!(cadence.picture_interval(), Some(frame_ns));
     assert_eq!(cadence.picture_mean_interval(), Some(frame_ns));
 
-    // Once the desktop has been static past FOCUS_ANIMATING, cursor updates still count.
+    // Once the desktop has been static past FOCUS_ANIMATING, cursor updates still count
+    // for the frame rate shown, but never as pictures of the desktop.
+    let picture = cadence.picture_start();
     let idle_cursor = 1_000_000_000 + 20 * frame_ns + 80_000_000;
-    cadence.observe_capture(idle_cursor, 100_000, None, false);
+    for i in 0..100 {
+        cadence.observe_capture(idle_cursor + i * 8_000_000, 100_000, None, false);
+        assert!(cadence.new_source_picture());
+        assert_eq!(cadence.picture_start(), picture);
+        assert_eq!(cadence.picture_interval(), Some(frame_ns));
+    }
+}
+
+#[test]
+fn a_late_frame_and_the_early_ones_after_it_leave_the_sustained_rate_alone() {
+    const FRAME: u64 = 16_666_667;
+    let mut cadence = Freshness::default();
+    let mut at = 1_000_000_000;
+    let mut observe = |cadence: &mut Freshness, interval: u64| {
+        at += interval;
+        cadence.observe_focus(at, 100_000, Some(true));
+        at
+    };
+    for _ in 0..16 {
+        observe(&mut cadence, FRAME);
+        assert_eq!(cadence.sustained_interval(), None);
+    }
+    // A 60 fps limited game that hitches once a second and presents its next
+    // six frames early: over 16 frames it looks faster than 60 fps.
+    let (mut recent, mut sustained) = (u64::MAX, u64::MAX);
+    for _ in 0..20 {
+        let hitch = [40_000_000].into_iter().chain([12_777_778; 6]);
+        for interval in [FRAME; 53].into_iter().chain(hitch) {
+            observe(&mut cadence, interval);
+            recent = recent.min(cadence.mean_interval().unwrap());
+            sustained = sustained.min(cadence.sustained_interval().unwrap());
+        }
+    }
+    assert!(recent < FRAME * 95 / 100, "{recent}");
+    assert!(sustained > FRAME * 98 / 100, "{sustained}");
+    // Nor do a stall and another window's updates next to the game's frames.
+    let before = cadence.sustained_interval().unwrap();
+    let resumed = observe(&mut cadence, 2_000_000_000);
+    assert_eq!(cadence.sustained_interval(), Some(before));
+    let mut frame = resumed;
+    for i in 0..240 {
+        frame += FRAME;
+        cadence.observe_focus(frame, 100_000, Some(true));
+        if i >= 60 {
+            cadence.observe_focus(frame + 5_000_000, 100_000, Some(false));
+            assert!(cadence.extends_picture());
+        }
+    }
+    let after = cadence.sustained_interval().unwrap();
+    assert!(after.abs_diff(FRAME) < FRAME / 200, "{after}");
+    // 62 fps is known for faster than 60 in about a second, 120 at once.
+    for (interval, within) in [(1_000_000_000 / 62, 50..75), (FRAME / 2, 1..4)] {
+        let mut cadence = Freshness::default();
+        for frame in 0..120 {
+            cadence.observe(frame * FRAME, 100_000);
+        }
+        let known = (1..).find(|frames| {
+            cadence.observe(119 * FRAME + frames * interval, 100_000);
+            cadence.sustained_interval().unwrap() < FRAME * 98 / 100
+        });
+        assert!(within.contains(&known.unwrap()), "{interval} ns: {known:?}");
+    }
+}
+
+#[test]
+fn a_composition_captured_twice_with_one_timestamp_keeps_the_history() {
+    const FRAME: u64 = 16_666_667;
+    let mut cadence = Freshness::default();
+    let mut counted = 0;
+    let mut observe = |cadence: &mut Freshness, at: u64, focus: Option<bool>| {
+        cadence.observe_focus(at, 100_000, focus);
+        counted += u32::from(cadence.new_source_picture());
+    };
+    for frame in 1..=120 {
+        let at = frame * FRAME;
+        observe(&mut cadence, at, Some(true));
+        assert!(!cadence.extends_picture());
+        // Another window changed in the same composition.
+        observe(&mut cadence, at, Some(false));
+        assert_eq!(cadence.picture_start(), Some(at));
+        if frame > 40 {
+            assert!(cadence.extends_picture());
+            // And in one of its own, half way to the game's next frame.
+            observe(&mut cadence, at + FRAME / 2, Some(false));
+            assert!(cadence.extends_picture());
+            assert_eq!(cadence.picture_start(), Some(at));
+        }
+    }
+    assert_eq!(counted, 120);
+    for interval in [
+        cadence.picture_interval(),
+        cadence.picture_mean_interval(),
+        cadence.sustained_interval(),
+    ] {
+        assert!(interval.unwrap().abs_diff(FRAME) <= 1, "{interval:?}");
+    }
+    // The game's change can also be in the second capture of the two.
+    let next = 121 * FRAME;
+    cadence.observe_focus(next, 100_000, Some(false));
+    assert!(!cadence.new_source_picture());
+    cadence.observe_focus(next, 100_000, Some(true));
     assert!(cadence.new_source_picture());
+    assert_eq!(cadence.picture_start(), Some(next));
+    assert!(cadence.picture_interval().unwrap().abs_diff(FRAME) <= 1);
+}
+
+#[test]
+fn a_game_that_hitches_is_still_the_window_that_animates() {
+    const FRAME: u64 = 16_666_667;
+    // A game that has run for two seconds, and a window that has for 0.3.
+    for (frames, hitch, known) in [(120, 200, true), (120, 300, false), (18, 60, false)] {
+        let mut cadence = Freshness::default();
+        let mut at = 0;
+        for _ in 0..frames {
+            at += FRAME;
+            cadence.observe_focus(at, 100_000, Some(true));
+        }
+        at += hitch * 1_000_000;
+        cadence.observe_focus(at, 100_000, Some(true));
+        cadence.observe_focus(at + FRAME, 100_000, Some(true));
+        cadence.observe_focus(at + FRAME * 3 / 2, 100_000, Some(false));
+        assert_eq!(cadence.extends_picture(), known, "{frames}, {hitch} ms");
+    }
+}
+
+#[test]
+fn the_rate_over_a_second_counts_pictures_not_compositions() {
+    const FRAME: u64 = 16_666_667;
+    let mut cadence = Freshness::default();
+    // Without labels, a second composition 1.2 ms after each frame.
+    for frame in 1..=120 {
+        for at in [frame * FRAME, frame * FRAME + 1_200_000] {
+            cadence.observe(at, 100_000);
+        }
+    }
+    let sustained = cadence.sustained_interval().unwrap();
+    assert!(sustained.abs_diff(FRAME) <= 1, "{sustained}");
+    // An uncapped menu on a 1000 Hz display has no pictures to count: its rate
+    // is unknown, not the game's from before.
+    for tick in 1..=20 {
+        cadence.observe(121 * FRAME + tick * 1_000_000, 100_000);
+    }
+    assert_eq!(cadence.sustained_interval(), None);
 }
 
 #[test]

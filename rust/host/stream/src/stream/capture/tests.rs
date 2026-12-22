@@ -126,6 +126,7 @@ fn a_pacing_snapshot_reads_what_the_frame_rates_come_from() -> Result<()> {
     assert_eq!(pacing.picture_interval, Some(frame));
     assert_eq!(pacing.picture_mean, Some(frame));
     assert_eq!(pacing.source_rate, Some(frame));
+    assert_eq!(pacing.sustained_rate, Some(frame));
     assert_eq!(pacing.source_interval, Some(frame));
     // Another window's update extends the focus window's picture, and the
     // snapshot says so while replacing `focus` returns `None` for it.

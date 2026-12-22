@@ -221,6 +221,11 @@ impl SourcePhase {
     pub(super) fn radius_ns(&self) -> u64 {
         ((self.period_ns / 128) * 9).min(self.cycle_ns() / 4)
     }
+    /// Whether claims follow this phase: it is known, and the source updates
+    /// faster than the stream.
+    pub(super) fn learned(&self) -> bool {
+        self.center.is_some() && self.has_surplus()
+    }
     pub(super) fn has_surplus(&self) -> bool {
         if self.count < 32 {
             return false;

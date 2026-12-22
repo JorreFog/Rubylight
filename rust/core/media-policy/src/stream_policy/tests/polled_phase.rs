@@ -55,7 +55,7 @@ fn simulate_noticed(
         cadence.observe_focus(ns(presented), ns(published - presented), None);
         pacer.observe_extension(cadence.extends_picture());
         interval = cadence.picture_interval().map(Duration::from_nanos);
-        pacer.observe_source_rate(cadence.mean_interval().map(Duration::from_nanos));
+        observe_rates(&mut pacer, &cadence);
         pacer.observe_picture(
             cadence
                 .picture_start()
@@ -454,7 +454,9 @@ fn a_double_rate_game_that_stalls_or_halves_is_not_held_for_frames_that_do_not_c
                 .map(|(frame, at)| at + 0.3 * noise(frame, seed))
                 .collect();
             let (captures, frames) = with_second_compositions(&times, seed);
-            let claims = simulate_polled(period, &captures);
+            let mut claims = simulate_polled(period, &captures);
+            // Once a picture has stood for 50 ms, it is sent again as a still one.
+            claims.retain(|(claim, at, _)| claim - at < 48.);
             let (oldest, repeats) = polled_oldest_and_repeats(&claims, &frames);
             let case = format!("{name}, seed {seed}");
             assert!(oldest < oldest_limit, "{case}: a claim {oldest:.2} ms old");
@@ -1272,7 +1274,7 @@ fn wgc_early_wake_during_phase_lock_step_waits_for_next_picture_instead_of_claim
                 if !freshness.extends_picture() {
                     pacer.observe_source(t);
                 }
-                pacer.observe_source_rate(freshness.mean_interval().map(Duration::from_nanos));
+                observe_rates(pacer, freshness);
                 pacer.observe_picture(
                     freshness
                         .picture_start()
@@ -1344,7 +1346,7 @@ fn wgc_early_wake_during_phase_lock_step_waits_for_next_picture_instead_of_claim
         .with_spacing(0.75);
     let mut freshness = crate::capture_policy::Freshness::default();
     let apply_snapshot = |pacer: &mut Pacer, freshness: &crate::capture_policy::Freshness| {
-        pacer.observe_source_rate(freshness.mean_interval().map(Duration::from_nanos));
+        observe_rates(pacer, freshness);
         pacer.observe_picture(
             freshness
                 .picture_start()
@@ -1475,7 +1477,7 @@ fn wgc_early_wake_during_phase_lock_step_waits_for_next_picture_instead_of_claim
                 if !freshness.extends_picture() {
                     pacer.observe_source(t);
                 }
-                pacer.observe_source_rate(freshness.mean_interval().map(Duration::from_nanos));
+                observe_rates(pacer, freshness);
                 pacer.observe_picture(
                     freshness
                         .picture_start()
@@ -1506,7 +1508,7 @@ fn wgc_early_wake_during_phase_lock_step_waits_for_next_picture_instead_of_claim
                     .unwrap();
                 }
                 if feed(&mut pacer, &mut freshness, t, true) == Pace::Claim {
-                    pacer.claimed_capture(t + notice, t, true);
+                    pacer.claimed_capture(t + notice, t, t, true);
                     sync.set_source(
                         freshness.picture_interval().map(Duration::from_nanos),
                         freshness.picture_mean_interval().map(Duration::from_nanos),
@@ -1539,7 +1541,7 @@ fn wgc_early_wake_during_phase_lock_step_waits_for_next_picture_instead_of_claim
             .unwrap();
             assert_eq!(feed(&mut pacer, &mut freshness, cursor, false), Pace::Claim);
             if use_claimed_capture {
-                pacer.claimed_capture(cursor + notice, cursor, false);
+                pacer.claimed_capture(cursor + notice, cursor, cursor, false);
             } else {
                 pacer.claimed(cursor + notice);
             }
@@ -1611,7 +1613,7 @@ fn learned_two_picture_phase_must_not_waive_the_three_picture_step() {
                 }
                 Pace::Claim => {
                     assert!(!stepped, "claim on timeout before fifth picture");
-                    pacer.claimed_capture(due, previous, true);
+                    pacer.claimed_capture(due, previous, previous, true);
                     sync.set_source(pic, freshness.picture_mean_interval().map(ns), ns(period));
                     assert_eq!(sync.interval(due, ns(period)), None);
                     wait = None;
@@ -1623,7 +1625,7 @@ fn learned_two_picture_phase_must_not_waive_the_three_picture_step() {
         if !freshness.extends_picture() {
             pacer.observe_source(captured);
         }
-        pacer.observe_source_rate(freshness.mean_interval().map(ns));
+        observe_rates(&mut pacer, &freshness);
         pacer.observe_picture(
             freshness.picture_start().map(|t| start + ns(t)),
             freshness.late_picture_interval().map(ns),
@@ -1654,7 +1656,7 @@ fn learned_two_picture_phase_must_not_waive_the_three_picture_step() {
         }
         wait = match decision {
             Pace::Claim => {
-                pacer.claimed_capture(now, captured, true);
+                pacer.claimed_capture(now, captured, captured, true);
                 sync.set_source(pic, freshness.picture_mean_interval().map(ns), ns(period));
                 if let Some(interval) = sync.interval(now, ns(period)) {
                     assert_eq!(t, anchor);
