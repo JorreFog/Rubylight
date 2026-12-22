@@ -172,9 +172,9 @@ public class HostCursorShapesTest {
         HostCursorShapes shapes = new HostCursorShapes(context.getResources(), cursor, pointer, () -> fail("rejected"));
         float density = context.getResources().getDisplayMetrics().density;
         try {
-            // The scale of the host's display, from an ordinary cursor (0: none came yet), the scale sent with the
-            // shrunk one, and its size here in dp.
-            float[][] cases = {{0, 100, 32}, {150, 100, 32 / 1.5f}, {200, 100, 16}, {250, 125, 16 / 1.25f}};
+            // The scale of the host's display, from an ordinary cursor (0: none came yet, so the shrunk one keeps
+            // the size it was sent with), the scale sent with the shrunk one, and its size here in dp.
+            float[][] cases = {{0, 100, 16}, {100, 100, 32}, {150, 100, 32 / 1.5f}, {200, 100, 16}, {250, 125, 16 / 1.25f}};
             for (int i = 0; i < cases.length; i++) {
                 if (cases[i][0] != 0) {
                     byte[] ordinary = image(10 + i, 0);

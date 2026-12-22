@@ -69,8 +69,8 @@ public final class HostCursorShapes {
     // Decoder thread only.
     private final CursorShapeCache<Shape> cache = new CursorShapeCache<>();
     private boolean rejectionReported;
-    /** Decoder thread: the host display's scale, from the last image it sent at its own size. */
-    private int hostScalePercent = CursorShapeMessage.MIN_SCALE_PERCENT;
+    /** Decoder thread: the host display's scale, from the last image it sent at its own size; 0 before the first. */
+    private int hostScalePercent;
     private volatile boolean closed;
     // What the UI thread shows next. Every message updates the cache in order, but a burst only
     // reaches the UI as its newest state: one post, one swap.
@@ -223,7 +223,9 @@ public final class HostCursorShapes {
                     message.hotspotY * height / message.height, width, height);
         }
         if (!shrunk) hostScalePercent = message.scalePercent;
-        if (shrunk && message.scalePercent == CursorShapeMessage.MIN_SCALE_PERCENT) {
+        // Until the display's scale is known a shrunk image keeps the size it was sent with: at a guessed 100% it
+        // would be twice too large from a 200% display.
+        if (shrunk && hostScalePercent != 0 && message.scalePercent == CursorShapeMessage.MIN_SCALE_PERCENT) {
             // The host lowers the scale along with the image, but never below 100%: from a 100% display the shrunk
             // image looked like a small cursor. The full size at the display's own scale is the right one; the view
             // scales it, as a bitmap of that size could take many megabytes.
