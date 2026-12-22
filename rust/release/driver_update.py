@@ -50,7 +50,10 @@ SETTINGS = {'gamepad': 'vhf_xbox', 'fec_percentage': '33', 'mouse_mode': 'virtua
 EXPECTED_HOST_LOG = (
     r'no graphics adapter yet',
 )
-EXPECTED_SETUP_LOG = ()
+EXPECTED_SETUP_LOG = (
+    # taskkill's own answer about a program that does not run.
+    r'^ERROR: The process "[^"]+" not found\.$',
+)
 # A push runs this when one of these changed since the last push that passed it.
 WATCHED = (
     'rust/setup/', 'rust/service/', 'rust/service.ps1', 'rust/drivers/', 'rust/windows/io/src/input.rs',
@@ -144,8 +147,9 @@ class Report:
     @contextlib.contextmanager
     def step(self, name, needed=False):
         """Everything in it is one part of the run: an error there is one failed check, and the rest goes on
-        unless the step is `needed`."""
-        started, failed = time.monotonic(), sum(not row[1] for row in self.rows)
+        unless the step is `needed`; a warning in a log never stops the run."""
+        failures = lambda: sum(not passed and not name.endswith('log is clean') for name, passed, _ in self.rows)
+        started, failed = time.monotonic(), failures()
         print(f'::group::{name}', flush=True)
         try:
             yield
@@ -156,7 +160,7 @@ class Report:
             self.check(name, False, f'{type(error).__name__}: {error}'[:1500])
         finally:
             print(f'::endgroup::\n{name}: {time.monotonic() - started:.0f} s', flush=True)
-        if needed and sum(not row[1] for row in self.rows) > failed:
+        if needed and failures() > failed:
             raise Stop(name)
 
     def finish(self):
