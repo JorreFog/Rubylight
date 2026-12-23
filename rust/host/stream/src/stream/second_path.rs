@@ -15,10 +15,10 @@
 //! old stick position could be applied as the newest.
 use super::{qos::Tagged, roaming};
 use crate::state::{Session, Shared};
-use butterpollo_config::config::MultiLinkCopies;
+use butterpollo_config::config::{Config, MultiLinkCopies};
 use butterpollo_session::multilink::{
-    Action, AutoStandby, CopyLimit, Counts, DATAGRAM_BYTES, Facts, Health, MediaCopy, Need,
-    Picture, Refusal, Report, Table, is_multilink,
+    Action, AutoStandby, CopyLimit, CopySettings, Counts, DATAGRAM_BYTES, Facts, Health, MediaCopy,
+    Need, Picture, Refusal, Report, Table, is_multilink,
 };
 use butterpollo_win_io::net::{Batch, ReplySocket};
 use std::collections::VecDeque;
@@ -75,6 +75,14 @@ struct Inner {
     health: Mutex<Health>,
 }
 
+/// The settings for copies.
+pub(super) fn settings(c: &Config) -> CopySettings {
+    CopySettings {
+        copies: c.multi_link_copies(),
+        standby_kbps: c.multi_link_standby_mbps() * 1000,
+    }
+}
+
 /// One open path. Dropping it ends its thread, without waiting for it.
 pub(super) struct SecondPath {
     inner: Arc<Inner>,
@@ -114,7 +122,7 @@ impl SecondPath {
         peer: SocketAddr,
         local: Option<IpAddr>,
         audio_qos: bool,
-        mode: MultiLinkCopies,
+        settings: CopySettings,
     ) -> anyhow::Result<Self> {
         // The new sockets are IPv4 or IPv6, not both.
         let peer = match peer {
@@ -134,7 +142,8 @@ impl SecondPath {
         let inner = Arc::new(Inner::default());
         {
             let mut queue = lock(&inner.queue);
-            queue.mode = mode;
+            queue.mode = settings.copies;
+            queue.standby_bps = u64::from(settings.standby_kbps) * 1000;
             queue.plan = Burst::from_env();
         }
         let worker = inner.clone();
@@ -255,6 +264,7 @@ impl Inner {
             lowest_kbps = (takeover.pictures > 0).then_some(takeover.bps.0 / 1000),
             highest_kbps = takeover.bps.1 / 1000,
             limit_kbps = self.bps() / 1000,
+            eased_to_kbps = (takeover.ease > 0).then_some(takeover.ease / 1000),
             fec_left_out = takeover.fec_left_out,
             lowered_by_loss_percent = takeover.loss,
             "second network path took over"
@@ -341,12 +351,13 @@ impl MediaCopy for SecondPath {
         *lock(&self.inner.health)
     }
 
-    fn report(&self, health: Health, mode: MultiLinkCopies) {
+    fn report(&self, health: Health, settings: CopySettings) {
         let (now, counts) = (Instant::now(), self.counts());
         let lag = lock(&self.inner.worth).map_or(0, |report| report.lag_us);
         let late = {
             let mut queue = lock(&self.inner.queue);
-            queue.mode = mode;
+            queue.mode = settings.copies;
+            queue.standby_bps = u64::from(settings.standby_kbps) * 1000;
             if queue.standby() {
                 queue.pace.report(counts.sent, health.received);
             } else {
@@ -361,7 +372,10 @@ impl MediaCopy for SecondPath {
             // Not FEC: the limit still rises then.
             let held = counts.skipped_pictures + counts.late_pictures;
             let held_back = std::mem::replace(&mut auto.1, held) != held;
-            if mode == MultiLinkCopies::Auto {
+            if settings.copies == MultiLinkCopies::Auto {
+                if queue.pace.stream_bps() > queue.standby_bps {
+                    auto.0.too_fast(now);
+                }
                 queue.auto_standby = auto.0.report(now, late, held_back);
             }
             late
@@ -383,6 +397,12 @@ impl MediaCopy for SecondPath {
         let lost = lock(&self.inner.queue).need(Instant::now(), need);
         self.inner.note(lost);
         self.inner.ready.notify_one();
+    }
+
+    fn ease(&self, can: bool) -> Option<u32> {
+        let mut queue = lock(&self.inner.queue);
+        queue.ease = if can { queue.standby_bps } else { 0 };
+        (can && queue.asked(Instant::now())).then_some((queue.standby_bps / 1000) as u32)
     }
 }
 
@@ -512,7 +532,7 @@ impl MultiLink {
         h: &Shared,
         socket: &ReplySocket,
         enabled: bool,
-        mode: MultiLinkCopies,
+        settings: CopySettings,
     ) {
         for (from, local, data) in std::mem::take(&mut self.inbox) {
             let now = Instant::now();
@@ -522,7 +542,7 @@ impl MultiLink {
             match result {
                 Ok(action) => {
                     socket.answer_from(from, local);
-                    self.carry_out(h, socket, local, action, mode);
+                    self.carry_out(h, socket, local, action, settings);
                 }
                 Err(refusal) => self.note(now, from, refusal),
             }
@@ -538,7 +558,7 @@ impl MultiLink {
             facts(session(h, id).as_deref(), enabled)
         });
         for action in closed {
-            self.carry_out(h, socket, None, action, MultiLinkCopies::default());
+            self.carry_out(h, socket, None, action, CopySettings::default());
         }
     }
 
@@ -548,7 +568,7 @@ impl MultiLink {
         socket: &ReplySocket,
         local: Option<IpAddr>,
         action: Action<String>,
-        mode: MultiLinkCopies,
+        settings: CopySettings,
     ) {
         match action {
             Action::Reply { to, datagram } => roaming::send(socket, &datagram, to),
@@ -559,7 +579,7 @@ impl MultiLink {
                 health,
             } => {
                 if let Some(path) = session(h, &id).and_then(|s| s.second_path()) {
-                    path.report(health, mode);
+                    path.report(health, settings);
                 }
                 roaming::send(socket, &datagram, to);
             }
@@ -579,7 +599,7 @@ impl MultiLink {
                 challenge,
             } => {
                 let Some(s) = session(h, &id) else { return };
-                let path = SecondPath::open(peer, local, s.config.audio_qos, mode)
+                let path = SecondPath::open(peer, local, s.config.audio_qos, settings)
                     .inspect_err(|error| {
                         tracing::warn!(session = %id, error = %format!("{error:#}"), "a second network path could not be opened");
                     })

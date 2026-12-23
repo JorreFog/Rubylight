@@ -404,6 +404,8 @@ pub struct Session<P = (), A = ()> {
     second_path: std::sync::RwLock<Option<Arc<dyn crate::multilink::MediaCopy>>>,
     /// Whether `second_path` holds one, so a send without it costs one atomic read.
     second_path_open: AtomicBool,
+    /// The encoder's rate is lowered for a moment; see [`Self::set_eased`].
+    eased: AtomicBool,
 }
 /// The client's address after its roams.
 struct Roam {
@@ -559,6 +561,7 @@ impl<P, A> Session<P, A> {
             keepawake_wake: std::sync::Mutex::new(None),
             second_path: std::sync::RwLock::new(None),
             second_path_open: AtomicBool::new(false),
+            eased: AtomicBool::new(false),
         })
     }
     /// Derived 32-byte ChaCha20-Poly1305 session key when the client negotiated
@@ -713,6 +716,29 @@ impl<P, A> Session<P, A> {
             .read()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .clone()
+    }
+    /// The encoder runs below [`Self::bitrate`] while the second path stands in for a silent
+    /// main one. Neither the main path's silence nor the little that is sent meanwhile says
+    /// what it can carry, so automatic bitrate and congestion control rest, and judge
+    /// afterwards only what is sent from then on.
+    pub fn set_eased(&self, eased: bool) {
+        if self.eased.load(Ordering::Acquire) == eased {
+            return;
+        }
+        if !eased {
+            let now = Instant::now();
+            let mut link = self.link_rate.lock().unwrap();
+            link.drain(&self.link_sent);
+            link.rate.on_eased_end(now);
+            let _congestion = self.congestion.lock().unwrap();
+            if self.transport_sent.live() {
+                self.transport_sent.new_path(now);
+            }
+        }
+        self.eased.store(eased, Ordering::Release);
+    }
+    pub fn eased(&self) -> bool {
+        self.eased.load(Ordering::Acquire)
     }
     /// The client's video now takes the path it roamed to: what pacing learned about
     /// the old path no longer holds. The automatic pacing estimate starts over and

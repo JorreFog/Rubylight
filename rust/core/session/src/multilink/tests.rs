@@ -606,3 +606,29 @@ fn auto_rests_when_copies_come_late_and_tries_again_less_and_less_often() {
     run(&mut auto, 1, true);
     assert_eq!(auto.rest, AutoStandby::REST, "a good minute forgives");
 }
+
+#[test]
+fn a_stream_above_the_limit_rests_at_once_and_until_it_has_been_below_for_a_while() {
+    let mut auto = AutoStandby::default();
+    let start = Instant::now();
+    assert!(!auto.report(start, false, false));
+    auto.too_fast(start);
+    assert!(auto.report(start, false, false));
+    let later = start + AutoStandby::REST - Duration::from_millis(1);
+    assert!(auto.report(later, false, false));
+    auto.too_fast(later);
+    assert!(auto.report(start + AutoStandby::REST, false, false));
+    assert!(!auto.report(later + AutoStandby::REST, false, false));
+}
+
+#[test]
+fn eased_pictures_fit_the_path() {
+    // 1168 bytes of video in 1250 on the wire, 20 % FEC, and the sound.
+    for wire in [30_000, 35_000, 40_000] {
+        let kbps = f64::from(eased_kbps(wire, 20));
+        let all = kbps * 1250. / 1168. * 1.2 + 600.;
+        let wire = f64::from(wire);
+        assert!(all < wire * 1.01 && all > wire * 0.97, "{all}");
+    }
+    assert_eq!(eased_kbps(0, 20), 1);
+}

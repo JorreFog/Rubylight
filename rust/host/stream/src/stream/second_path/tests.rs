@@ -62,8 +62,8 @@ impl Rig {
         let mut buffer = [0; 2048];
         let (size, peer, local) = self.control.receive(&mut buffer).unwrap();
         assert!(self.link.takes(peer, local, &buffer[..size]));
-        self.link
-            .handle(&self.fixture.host, &self.control, self.enabled, self.mode);
+        let settings = copies(self.mode);
+        (self.link).handle(&self.fixture.host, &self.control, self.enabled, settings);
     }
 
     fn exchange(&mut self, payload: Payload) -> Payload {
@@ -96,6 +96,13 @@ impl Rig {
             panic!("no accept");
         };
         (video_port, audio_port, token)
+    }
+}
+
+fn copies(copies: MultiLinkCopies) -> CopySettings {
+    CopySettings {
+        copies,
+        ..Default::default()
     }
 }
 
@@ -312,6 +319,43 @@ fn need_brings_the_video_at_standby() {
     assert_eq!(got, [2, 2, 3, 3]);
 }
 
+/// Two clients: the encoder of the one that asks makes smaller pictures, if it can, and only
+/// while it asks. With `auto` a stream above the limit is at standby from the first
+/// KEEPALIVE on.
+#[test]
+fn the_encoder_eases_for_the_client_that_asks() {
+    let peers = [client("127.0.0.2:0"), client("127.0.0.3:0")];
+    let settings = CopySettings {
+        copies: MultiLinkCopies::Auto,
+        standby_kbps: 30_000,
+    };
+    let paths = peers
+        .each_ref()
+        .map(|peer| SecondPath::open(peer.local_addr().unwrap(), None, false, settings).unwrap());
+    let need = |flags| Need {
+        picture: 0,
+        skip: 0,
+        flags,
+        missing: 0,
+    };
+    for path in &paths {
+        path.need(need(0));
+        assert!(!path.counts().standby, "nothing sent yet");
+        // 100 ms of 40 Mbps.
+        path.video(whole(1, 400), &vec![0; 400 * 1204], 1204);
+        path.report(Health::default(), settings);
+        assert!(path.counts().standby);
+        assert_eq!(path.ease(true), None, "at rest");
+    }
+    paths[0].need(need(NEED_VIDEO));
+    assert_eq!(paths[0].ease(false), None);
+    assert_eq!(lock(&paths[0].inner.queue).ease, 0, "keeps its pace");
+    assert_eq!(paths[0].ease(true), Some(30_000));
+    assert_eq!(paths[1].ease(true), None);
+    paths[0].need(need(0));
+    assert_eq!(paths[0].ease(true), None);
+}
+
 /// With its thread stuck, a path takes what the queue holds and drops the rest at once.
 #[test]
 fn a_stuck_path_drops_copies_instead_of_waiting() {
@@ -436,7 +480,7 @@ fn frames_in_time(length: Duration, limit: u64, main_air: Air, second_air: Air) 
         second.local_addr().unwrap(),
         None,
         false,
-        MultiLinkCopies::All,
+        copies(MultiLinkCopies::All),
     )
     .unwrap();
     path.inner.limit_bps.store(limit, Ordering::Relaxed);
@@ -618,7 +662,7 @@ impl Spell {
         let (main, second) = (client("127.0.0.1:0"), client("127.0.0.2:0"));
         let main_peer = main.local_addr().unwrap();
         let peer = second.local_addr().unwrap();
-        let path = Arc::new(SecondPath::open(peer, None, false, mode).unwrap());
+        let path = Arc::new(SecondPath::open(peer, None, false, copies(mode)).unwrap());
         let sender = ReplySocket::bind("127.0.0.1:0").unwrap();
         let start = Instant::now();
         let main = collect(main, start);
@@ -725,7 +769,7 @@ impl Spell {
                             received: arrived,
                             ..Default::default()
                         };
-                        path.report(health, mode);
+                        path.report(health, copies(mode));
                     }
                 }
             })
@@ -847,7 +891,7 @@ fn what_each_mode_is_worth() {
 fn cost_of_a_copy() {
     let receiver = client("127.0.0.2:0");
     let peer = receiver.local_addr().unwrap();
-    let path = SecondPath::open(peer, None, false, MultiLinkCopies::All).unwrap();
+    let path = SecondPath::open(peer, None, false, copies(MultiLinkCopies::All)).unwrap();
     path.inner
         .limit_bps
         .store(CopyLimit::MAX, Ordering::Relaxed);

@@ -397,6 +397,14 @@ impl LinkRate {
         }
     }
 
+    /// The stream was sent at a lower rate for a moment, over a path that brought nothing:
+    /// only what is sent from `now` on counts.
+    pub fn on_eased_end(&mut self, now: Instant) {
+        if self.is_active() {
+            self.set_fence(now);
+        }
+    }
+
     /// When the current fence was set to expire, for tests.
     #[cfg(any(test, feature = "test-internals"))]
     pub fn fence_at(&self) -> Option<Instant> {

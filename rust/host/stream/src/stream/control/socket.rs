@@ -24,7 +24,7 @@ pub(in crate::stream) struct ControlLoopConfig {
     pub(in crate::stream) client_roaming: bool,
     /// `multi_link`: turned off, open second paths close.
     pub(in crate::stream) multi_link: bool,
-    pub(in crate::stream) multi_link_copies: butterpollo_config::config::MultiLinkCopies,
+    pub(in crate::stream) multi_link_copies: butterpollo_session::multilink::CopySettings,
 }
 
 impl ControlLoopConfig {
@@ -36,7 +36,7 @@ impl ControlLoopConfig {
             ping_timeout: crate::network::ping_timeout(&c),
             client_roaming: true,
             multi_link: c.multi_link(),
-            multi_link_copies: c.multi_link_copies(),
+            multi_link_copies: second_path::settings(&c),
         }
     }
 
@@ -54,7 +54,7 @@ impl ControlLoopConfig {
         self.ping_timeout = crate::network::ping_timeout(&c);
         self.client_roaming = true;
         self.multi_link = c.multi_link();
-        self.multi_link_copies = c.multi_link_copies();
+        self.multi_link_copies = second_path::settings(&c);
         true
     }
 
@@ -67,7 +67,7 @@ impl ControlLoopConfig {
         self.version = h.config_version.load(Ordering::Acquire);
         let ping_timeout = crate::network::ping_timeout(&c);
         self.multi_link = c.multi_link();
-        self.multi_link_copies = c.multi_link_copies();
+        self.multi_link_copies = second_path::settings(&c);
         let changed = ping_timeout != self.ping_timeout;
         self.ping_timeout = ping_timeout;
         changed

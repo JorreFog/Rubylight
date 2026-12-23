@@ -584,6 +584,21 @@ pub(super) fn encode_frame(
         share.end(begin);
         bitrate
     };
+    // While the client's main path is silent the pictures go over its second one, which is to
+    // carry less: smaller ones, from this picture on and without a keyframe.
+    let eased = (s.second_path())
+        .and_then(|path| path.ease(active.eases()))
+        .map(|kbps| butterpollo_session::multilink::eased_kbps(kbps, s.fec_percent()))
+        .filter(|kbps| *kbps < bitrate);
+    let picture_bitrate = match eased {
+        Some(kbps) => {
+            share.end(begin);
+            kbps
+        }
+        None => picture_bitrate,
+    };
+    s.set_eased(eased.is_some());
+    active.set_eased(eased.is_some());
     active.set_raised(picture_bitrate > bitrate);
     // A map that failed on a frame turned focus off in
     // the encoder; keep it off for the stream, loudly.

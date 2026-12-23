@@ -1209,7 +1209,7 @@ impl butterpollo_session::multilink::MediaCopy for Copies {
     fn report(
         &self,
         _: butterpollo_session::multilink::Health,
-        _: butterpollo_config::config::MultiLinkCopies,
+        _: butterpollo_session::multilink::CopySettings,
     ) {
     }
     fn client_report(&self, _: butterpollo_session::multilink::Report) {}
@@ -1217,6 +1217,9 @@ impl butterpollo_session::multilink::MediaCopy for Copies {
         None
     }
     fn need(&self, _: butterpollo_session::multilink::Need) {}
+    fn ease(&self, _: bool) -> Option<u32> {
+        None
+    }
 }
 
 /// The second path gets the encrypted datagrams of the main one, byte for byte, FEC

@@ -459,6 +459,12 @@ pub(super) fn validate_changed(next: &Config, changed: &dyn Fn(&str) -> bool) ->
     {
         bail!("fec_percentage must be between 0 and 80");
     }
+    if changed("multi_link_standby_mbps")
+        && !parse_integer(&next.values["multi_link_standby_mbps"])
+            .is_some_and(|n| (30..=40).contains(&n))
+    {
+        bail!("multi_link_standby_mbps must be between 30 and 40");
+    }
     if changed("pyrowave_critical_fec_percentage")
         && !parse_integer(&next.values["pyrowave_critical_fec_percentage"])
             .is_some_and(|n| (0..=255).contains(&n))
@@ -812,6 +818,10 @@ impl Config {
                 MultiLinkCopies::Auto
             }
         }
+    }
+    /// Mbps on the wire that a client's second network path is to carry while the main one is silent.
+    pub fn multi_link_standby_mbps(&self) -> u32 {
+        self.integer("multi_link_standby_mbps", 35).clamp(30, 40) as u32
     }
     /// Adaptive bitrate: `off`, `on` (default) or `delay`.
     pub fn bitrate_adaptation(&self) -> BitrateAdaptation {

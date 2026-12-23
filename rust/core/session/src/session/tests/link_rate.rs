@@ -1247,3 +1247,56 @@ fn roaming_invalidates_old_sends_and_keeps_transport_sequence_order() {
     assert!(s.record_transport_feedback_at(&report(9, 200), now));
     assert_eq!(s.congestion_snapshot()["feedback_seen"], true);
 }
+
+/// While the second path stands in, the encoder runs at a lower rate and the main path brings
+/// nothing. Neither lowers the bitrate, then or afterwards; loss after it still does.
+#[test]
+fn a_pause_that_the_second_path_covers_does_not_lower_the_bitrate() {
+    for covered in [true, false] {
+        let s = Session::new(
+            launch("eased", Role::Stream),
+            Negotiated {
+                bitrate_kbps: 100_000,
+                configured_bitrate_kbps: 100_000,
+                ..Default::default()
+            },
+        );
+        s.configure_link_rate(true, 0);
+        s.configure_congestion(true, 0, false);
+        let rtt = Duration::from_millis(3);
+        let mut now = Instant::now();
+        let mut report = congestion_reports(&s, now);
+        s.record_control_ping(now, &[4, 0, 0, 0, 0, 0, 0, 0]);
+        s.set_eased(covered);
+        let lose = |now: &mut Instant, report: &mut dyn FnMut(Instant)| {
+            for _ in 0..4 {
+                *now += Duration::from_millis(100);
+                s.link_request();
+                report(*now);
+                s.record_control_ping(*now, &[4, 0, 0, 0, 0, 0, 0, 0]);
+                s.tick_link_rate(*now, rtt);
+                s.tick_congestion(*now, rtt);
+            }
+            s.bitrate.load(Ordering::Acquire)
+        };
+        let bitrate = lose(&mut now, &mut report);
+        assert_eq!(bitrate == 100_000, covered, "{bitrate}");
+        if !covered {
+            continue;
+        }
+        s.set_eased(false);
+        s.tick_link_rate(now, rtt);
+        s.tick_congestion(now, rtt);
+        assert_eq!(s.bitrate.load(Ordering::Acquire), 100_000);
+        // Past the fence.
+        now += Duration::from_secs(2);
+        s.record_control_ping(now, &[4, 0, 0, 0, 0, 0, 0, 0]);
+        for _ in 0..3 {
+            let mut link = s.link_rate.lock().unwrap();
+            link.rate.on_keyframe_request(true, now);
+        }
+        s.tick_link_rate(now, rtt);
+        s.tick_congestion(now, rtt);
+        assert!(s.bitrate.load(Ordering::Acquire) < 100_000);
+    }
+}

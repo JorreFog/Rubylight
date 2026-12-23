@@ -268,6 +268,17 @@ export const settings: Setting[] = [
     advanced: true,
   },
   {
+    key: 'multi_link_standby_mbps',
+    label: 'Second network limit',
+    description: 'What the second connection has to carry while it stands in for the first.',
+    details: 'Video, error correction and sound together. While the first connection is silent the PC makes smaller pictures that fit, and goes back to the full bitrate when it returns. The pictures already made are sent faster than this, for a few hundredths of a second. With Second network carries on Automatic, a stream above this limit sends video there only then. Needs an encoder that changes its bitrate without a keyframe (NVENC, H.264 on the CPU; on Windows also most AMD and Intel encoders); others keep the full bitrate. Takes effect at once.',
+    category: 'video',
+    group: 'Bitrate and network',
+    control: { kind: 'number', min: 30, max: 40, step: 1, unit: 'Mbps' },
+    default: 35,
+    advanced: true,
+  },
+  {
     key: 'pyrowave_critical_fec_percentage',
     label: 'PyroWave error correction',
     description: 'Legacy separate error correction value for PyroWave. Reset to default to follow Error correction (FEC).',

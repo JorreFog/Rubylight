@@ -34,6 +34,33 @@ pub const PATH_LIFETIME: Duration =
 /// Tokens remembered per path: more than [`SESSION_PER_SECOND`] issues in [`PATH_LIFETIME`].
 const TOKENS: usize = 64;
 
+/// The settings for the copies, which may change while a path is open.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CopySettings {
+    pub copies: MultiLinkCopies,
+    /// What the path is to carry while it stands in for the main one, in kbps on the wire;
+    /// with [`MultiLinkCopies::Auto`] a stream above it rests there otherwise.
+    pub standby_kbps: u32,
+}
+
+impl Default for CopySettings {
+    fn default() -> Self {
+        Self {
+            copies: MultiLinkCopies::Auto,
+            standby_kbps: 35_000,
+        }
+    }
+}
+
+/// The encoder's rate at which a stream with `fec` percent of FEC, its headers and its sound
+/// take `wire` kbps.
+pub fn eased_kbps(wire: u32, fec: usize) -> u32 {
+    const SOUND: u32 = 600;
+    const HEADERS: f64 = 1.07;
+    let video = f64::from(wire.saturating_sub(SOUND)) / HEADERS;
+    ((video * 100. / (100. + fec as f64)) as u32).max(1)
+}
+
 /// The media senders' view of an open second path. Neither call waits for the network.
 pub trait MediaCopy: Send + Sync {
     /// Queues a copy of a batch of `stride`-byte video datagrams of `picture`, once the
@@ -44,14 +71,18 @@ pub trait MediaCopy: Send + Sync {
     fn counts(&self) -> Counts;
     /// What the client last reported of this path.
     fn health(&self) -> Health;
-    /// The client's KEEPALIVE, and the setting now.
-    fn report(&self, health: Health, mode: MultiLinkCopies);
+    /// The client's KEEPALIVE, and the settings now.
+    fn report(&self, health: Health, settings: CopySettings);
     /// The client's REPORT.
     fn client_report(&self, report: Report);
     /// The last of them, if the client sends any.
     fn worth(&self) -> Option<Report>;
     /// The client's NEED.
     fn need(&self, need: Need);
+    /// Before each picture is encoded: whether the encoder can lower its rate for a moment.
+    /// Returns what the path is to carry, in kbps on the wire, if it stands in for the main
+    /// one now and the encoder can; see [`eased_kbps`].
+    fn ease(&self, can: bool) -> Option<u32>;
 }
 
 /// The picture a batch of video datagrams belongs to.
@@ -219,6 +250,17 @@ impl AutoStandby {
     pub const REST: Duration = Duration::from_secs(30);
     pub const LONGEST: Duration = Duration::from_secs(480);
     const HELD: Duration = Duration::from_secs(60);
+
+    /// The stream takes more than the path is to carry: rest at once, until
+    /// [`Self::REST`] after the last of these.
+    pub fn too_fast(&mut self, now: Instant) {
+        if !self.standby {
+            self.rest = Self::REST;
+        }
+        self.standby = true;
+        self.since = Some(now);
+        self.bad = 0;
+    }
 
     /// At each KEEPALIVE: whether copies come `late` or were `held_back` since the last.
     /// Two bad ones in a row begin the rest. Returns whether to be at standby.

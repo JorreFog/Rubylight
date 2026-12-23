@@ -115,6 +115,8 @@ pub(super) struct Takeover {
     pub fec_left_out: u64,
     /// The loss in percent that lowered the pace.
     pub loss: Option<u64>,
+    /// [`Queue::ease`].
+    pub ease: u64,
 }
 
 impl Takeover {
@@ -129,6 +131,7 @@ impl Takeover {
             bps: (u64::MAX, 0),
             fec_left_out: 0,
             loss: None,
+            ease: 0,
         }
     }
 }
@@ -168,6 +171,11 @@ pub(super) struct Queue {
     /// Bytes left of it.
     burst: usize,
     pub pace: Pace,
+    /// What the path is to carry on the wire while the client asks, as the encoder makes
+    /// smaller pictures then; 0 when it does not.
+    pub ease: u64,
+    /// The setting for it.
+    pub standby_bps: u64,
     /// The spell that goes on, and one that ended and is not logged yet.
     pub takeover: Option<Takeover>,
     pub ended: Option<Takeover>,
@@ -202,13 +210,20 @@ impl Queue {
         self.standby() && self.needed_until.is_none_or(|until| until <= now)
     }
 
+    /// At standby: whether the client asks for the video now, as the main path is silent.
+    pub fn asked(&self, now: Instant) -> bool {
+        self.standby() && !self.at_rest(now)
+    }
+
     /// The pace now, when the path's limit is `limit`.
     pub fn bps(&self, now: Instant, limit: u64) -> u64 {
-        if !self.standby() || self.at_rest(now) {
+        if !self.asked(now) {
             return limit;
         }
         self.pace.bps(if self.burst > 0 {
             limit.max(self.plan.bps)
+        } else if self.ease > 0 {
+            limit.min(self.ease)
         } else {
             limit
         })
@@ -386,9 +401,10 @@ impl Queue {
         {
             self.forget_oldest();
         }
-        if self.takeover.is_some() && (!self.standby() || self.at_rest(now)) {
+        if self.takeover.is_some() && !self.asked(now) {
             self.ended = self.takeover.take().map(|takeover| Takeover {
                 loss: self.pace.loss,
+                ease: self.ease,
                 ..takeover
             });
         }

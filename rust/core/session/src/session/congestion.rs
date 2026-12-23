@@ -313,6 +313,9 @@ impl<P, A> Session<P, A> {
         if !self.transport_sent.live() {
             self.transport_sent.enable(self.config.encryption & 2 != 0);
         }
+        if self.eased() {
+            return true;
+        }
         congestion.on_report_parsed(
             &self.transport_sent,
             self.transport_sent.micros(now),
@@ -341,7 +344,8 @@ impl<P, A> Session<P, A> {
     ) {
         let mut link = self.link_rate.lock().unwrap();
         let mut congestion = self.congestion.lock().unwrap();
-        if !congestion.active() || self.client_bitrate_owned.load(Ordering::Acquire) {
+        if !congestion.active() || self.client_bitrate_owned.load(Ordering::Acquire) || self.eased()
+        {
             return (None, None);
         }
         let now_us = self.transport_sent.micros(now);

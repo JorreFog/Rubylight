@@ -61,10 +61,14 @@ impl Pace {
         self.loss = None;
     }
 
+    /// What the main path sent lately.
+    pub fn stream_bps(&self) -> u64 {
+        (self.stream_bytes as f64 * 8. / RATE_OVER.as_secs_f64()) as u64
+    }
+
     /// The pace while the client asks; `least` is what is known to fit otherwise.
     pub fn bps(&self, least: u64) -> u64 {
-        let stream = self.stream_bytes as f64 * 8. / RATE_OVER.as_secs_f64();
-        ((stream * HEADROOM) as u64)
+        ((self.stream_bps() as f64 * HEADROOM) as u64)
             .max(least)
             .min(self.ceiling.unwrap_or(MOST))
             .min(MOST)

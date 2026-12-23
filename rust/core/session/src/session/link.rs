@@ -184,6 +184,9 @@ impl<P, A> Session<P, A> {
         // evidence of its own.
         let network =
             self.config.codec != 3 && self.keyframe_loss.lock().unwrap().network_request(now);
+        if self.eased() {
+            return;
+        }
         let mut link = self.link_rate.lock().unwrap();
         link.drain(&self.link_sent);
         count(&mut link.rate, network, now);
@@ -198,7 +201,7 @@ impl<P, A> Session<P, A> {
         keyframe: bool,
         now: Instant,
     ) {
-        if !self.link_sent.live() {
+        if !self.link_sent.live() || self.eased() {
             return;
         }
         let mut link = self.link_rate.lock().unwrap();
@@ -222,6 +225,9 @@ impl<P, A> Session<P, A> {
         }
         let mut link = self.link_rate.lock().unwrap();
         link.drain(&self.link_sent);
+        if self.eased() {
+            return None;
+        }
         let period = self.stream_mode().period();
         let current = self.bitrate.load(Ordering::Acquire);
         let busy = link.busy(
