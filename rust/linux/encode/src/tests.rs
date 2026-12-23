@@ -272,7 +272,11 @@ fn nvenc_follows_a_bitrate_without_a_keyframe() {
                 }
             }
             match i {
-                30 => encoder.follow_bitrate(low.0, low.1).unwrap(),
+                // Another one for each picture, as the link's queue wants.
+                30..60 => {
+                    let (kbps, vbv) = rate(low.0 - i as u32 % 5 * 1000);
+                    encoder.follow_bitrate(kbps, vbv).unwrap();
+                }
                 60 => encoder.follow_bitrate(full.0, full.1).unwrap(),
                 _ => {}
             }

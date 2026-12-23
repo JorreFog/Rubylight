@@ -29,8 +29,9 @@ const LIMIT: u64 = 56_000_000;
 struct Link {
     /// Bits a second.
     capacity: f64,
-    /// Stalls of 20 to 60 ms, this long apart on average; none for zero.
+    /// Stalls of 20 ms to `longest`, this long apart on average; none for zero.
     stalls: Duration,
+    longest: u64,
     /// What the access point holds; it drops the rest.
     buffer: Duration,
 }
@@ -39,6 +40,7 @@ struct Link {
 const STALLING: Link = Link {
     capacity: 90e6,
     stalls: Duration::from_millis(150),
+    longest: 60,
     buffer: Duration::from_secs(1),
 };
 const SLOW: Link = steady(40e6);
@@ -48,6 +50,7 @@ const fn steady(capacity: f64) -> Link {
     Link {
         capacity,
         stalls: Duration::ZERO,
+        longest: 60,
         buffer: Duration::from_millis(100),
     }
 }
@@ -59,6 +62,8 @@ struct Case {
     /// follows it.
     kbps: u32,
     ease: Option<u32>,
+    /// Whether it follows what the link carries, too.
+    follows: bool,
     /// Pictures the main path does not bring.
     lacking: u32,
     /// Clients on the link, whose pauses come together.
@@ -70,6 +75,7 @@ const SHORT: Case = Case {
     link: GOOD,
     kbps: 60_000,
     ease: None,
+    follows: true,
     lacking: 12,
     clients: 1,
     mode: MultiLinkCopies::Standby,
@@ -91,6 +97,8 @@ struct Outcome {
     latest: Vec<u128>,
     /// What left in the second half of each pause, in Mbps.
     carried: Vec<u64>,
+    /// The mean rate of the encoder while the client asked, in Mbps.
+    video: Vec<u64>,
 }
 
 fn next(random: &mut u64) -> u64 {
@@ -125,14 +133,16 @@ struct Client {
     whole: Vec<Option<Duration>>,
     again: Vec<Duration>,
     asked: Option<Duration>,
-    /// Since when the host's encoder may know that the client asks.
-    told: Option<Duration>,
+    /// The encoder's rate for the next picture.
+    kbps: u32,
     newest: u32,
     last_copy: Duration,
     gave_up: bool,
     lowest: u64,
     last_left: Duration,
     carried: f64,
+    /// Of the eased pictures: the sum of their rates, and how many.
+    eased: (u64, u64),
     outcome: Outcome,
 }
 
@@ -141,6 +151,7 @@ impl Client {
         let mut queue = Queue::default();
         queue.mode = case.mode;
         queue.ease = case.ease.map_or(0, |kbps| u64::from(kbps) * 1000);
+        queue.standby_bps = queue.ease;
         let lacking = case.lacking as usize;
         queue.need(start, need(0, 0, 0, 0));
         Self {
@@ -156,13 +167,14 @@ impl Client {
             whole: vec![None; lacking],
             again: vec![Duration::ZERO; lacking],
             asked: None,
-            told: None,
+            kbps: case.kbps,
             newest: 0,
             last_copy: Duration::ZERO,
             gave_up: false,
             lowest: u64::MAX,
             last_left: Duration::ZERO,
             carried: 0.,
+            eased: (0, 0),
             outcome: Outcome::default(),
         }
     }
@@ -194,6 +206,15 @@ impl Client {
             && (late >= LONGEST || late >= PATIENCE && at >= self.last_copy + SILENCE);
         if self.asked.is_none_or(|asked| at >= asked + 50 * MS) {
             self.asked = Some(at);
+            // A picture given up is named no more.
+            let oldest = (0..self.whole.len())
+                .find(|index| {
+                    self.whole[*index].is_none()
+                        && at.saturating_sub(PERIOD * (first + *index as u32)) < LONGEST
+                })
+                .map_or(first + self.whole.len() as u32, |index| {
+                    first + index as u32
+                });
             self.needs.push_back((back, need(oldest, 0, NEED_VIDEO, 0)));
         }
         if let Some(index) = lacks
@@ -223,6 +244,8 @@ impl Client {
         let over = PERIOD * (lacking - lacking / 2);
         let carried = std::mem::take(&mut self.carried) / over.as_secs_f64();
         outcome.carried.push(carried as u64 / 1_000_000);
+        let (sum, count) = std::mem::take(&mut self.eased);
+        outcome.video.push(sum / count.max(1) / 1000);
         self.gave_up = false;
         (self.lowest, self.last_left) = (u64::MAX, Duration::ZERO);
         self.got.fill(0);
@@ -254,7 +277,7 @@ fn run(case: &Case, seed: u64, rest: u32, count: u32) -> Vec<Outcome> {
         at += link
             .stalls
             .mul_f64(0.5 + next(&mut random) as f64 / u64::MAX as f64);
-        let end = at + Duration::from_millis(20 + next(&mut random) % 41);
+        let end = at + Duration::from_millis(20 + next(&mut random) % (link.longest - 19));
         stalls.push((at, end));
         at = end;
     }
@@ -281,12 +304,7 @@ fn run(case: &Case, seed: u64, rest: u32, count: u32) -> Vec<Outcome> {
         step += 1;
         if at >= PERIOD * number {
             for client in &mut clients {
-                let eased = client.told.is_some_and(|told| told + ENCODING <= at);
-                let kbps = match case.ease.filter(|_| eased) {
-                    Some(ease) => case.kbps.min(eased_kbps(ease, 20)),
-                    None => case.kbps,
-                };
-                let (data, fec) = datagrams(kbps);
+                let (data, fec) = datagrams(client.kbps);
                 for (place, datagram) in slab.chunks_mut(STRIDE).enumerate() {
                     datagram[..4].copy_from_slice(&number.to_le_bytes());
                     datagram[4] = place as u8;
@@ -343,7 +361,20 @@ fn run(case: &Case, seed: u64, rest: u32, count: u32) -> Vec<Outcome> {
                 client.queue.need(now, need);
             }
             client.queue.expire(now);
-            client.told = (client.queue.asked(now)).then(|| client.told.unwrap_or(at));
+            if at + ENCODING >= PERIOD * number && at + ENCODING < PERIOD * number + STEP {
+                let ease = case.ease.filter(|_| client.queue.asked(now)).map(|most| {
+                    if case.follows {
+                        (client.queue.eased_bps(now) / 1000) as u32
+                    } else {
+                        most
+                    }
+                });
+                client.kbps = ease.map_or(case.kbps, |wire| case.kbps.min(eased_kbps(wire, 20)));
+                if ease.is_some() {
+                    client.eased.0 += u64::from(client.kbps);
+                    client.eased.1 += 1;
+                }
+            }
             while client.due <= now {
                 let bps = client.queue.bps(now, LIMIT);
                 let Some(stride) = client.queue.take(now, LIMIT, 8, &mut client.chunk) else {
@@ -385,7 +416,7 @@ fn run(case: &Case, seed: u64, rest: u32, count: u32) -> Vec<Outcome> {
 /// Pauses without a picture missing, and pictures in time, in percent, over some seeds.
 fn percent(name: &str, case: &Case) -> (u32, u32) {
     let (mut clean, mut pauses, mut pictures, mut lacked) = (0, 0, 0, 0);
-    let (mut latest, mut carried) = (0, 0);
+    let (mut latest, mut carried, mut video) = (0, 0, 0);
     for seed in 1..=5 {
         for outcome in run(case, seed, 5, 15) {
             clean += outcome.clean;
@@ -394,12 +425,15 @@ fn percent(name: &str, case: &Case) -> (u32, u32) {
             lacked += outcome.lacked;
             latest = latest.max(outcome.latest.iter().copied().max().unwrap_or(0));
             carried = carried.max(outcome.carried.iter().copied().max().unwrap_or(0));
+            video += outcome.video.iter().sum::<u64>();
         }
     }
     let percent = (clean * 100 / pauses, pictures * 100 / lacked);
     println!(
-        "{name}: {} % of pauses clean, {} % of pictures in time, {latest} ms late at most, {carried} Mbps at most in the second half",
-        percent.0, percent.1
+        "{name}: {} % of pauses clean, {} % of pictures in time, {latest} ms late at most, {carried} Mbps at most in the second half, video {} Mbps",
+        percent.0,
+        percent.1,
+        video / u64::from(pauses)
     );
     percent
 }
@@ -464,37 +498,67 @@ fn smaller_pictures_fit_a_slow_link_and_two_clients() {
     }
 }
 
-/// What smaller pictures during a pause are worth, for the notes of a change.
+/// A link of 25 Mbps that queues for seconds and loses nothing: only a rate that follows what
+/// comes through brings the pictures in time.
+#[test]
+fn a_slow_link_with_a_deep_buffer_gets_what_it_carries() {
+    let case = |follows| Case {
+        link: Link {
+            buffer: Duration::from_secs(2),
+            ..steady(25e6)
+        },
+        kbps: 80_000,
+        ease: Some(35_000),
+        follows,
+        lacking: 36,
+        ..SHORT
+    };
+    let (clean, _) = percent("deep", &case(true));
+    assert!(clean >= 85, "{clean}");
+    assert_eq!(percent("deep, at 35 Mbps", &case(false)).0, 0);
+}
+
+/// What smaller pictures during a pause are worth, for the notes of a change. The links:
+/// steady, and with a deep buffer and stalls as measured on 2.4 GHz.
 #[test]
 #[ignore = "prints a table"]
 fn what_smaller_pictures_are_worth() {
-    let burst = STALLING.stalls;
+    let stalling = |mbps: f64, gap, longest| Link {
+        capacity: mbps * 1e6,
+        stalls: Duration::from_millis(gap),
+        longest,
+        buffer: Duration::from_secs(2),
+    };
+    let links = [
+        ("25 deep", stalling(25., 0, 60)),
+        ("25 jitter", stalling(25., 500, 120)),
+        ("40 steady", steady(40e6)),
+        ("60 deep", stalling(60., 0, 60)),
+        ("60 jitter", stalling(60., 500, 100)),
+        ("90 stalling", STALLING),
+        ("150 steady", steady(150e6)),
+    ];
     for clients in [1, 2] {
-        for (mbps, stalls) in [
-            (40., Duration::ZERO),
-            (90., Duration::ZERO),
-            (90., burst),
-            (150., Duration::ZERO),
-        ] {
-            for kbps in [80_000, 100_000] {
+        for (name, link) in links {
+            for kbps in [21_000, 80_000, 100_000] {
                 for ms in [100, 300, 1000] {
-                    for ease in [None, Some(35_000)] {
+                    for (how, ease, follows) in [
+                        ("full", None, false),
+                        ("35", Some(35_000), false),
+                        ("follows", Some(35_000), true),
+                    ] {
                         let case = Case {
-                            link: Link {
-                                stalls,
-                                ..steady(mbps * 1e6)
-                            },
+                            link,
                             kbps,
                             ease,
+                            follows,
                             lacking: (ms * 10_u32).div_ceil(83),
                             clients,
                             ..SHORT
                         };
                         let name = format!(
-                            "{clients} on {mbps} Mbps{}, {} Mbps, {ms} ms, {}",
-                            if stalls.is_zero() { "" } else { " stalling" },
-                            kbps / 1000,
-                            if ease.is_some() { "eased" } else { "full" }
+                            "T {clients} on {name}, {} Mbps, {ms} ms, {how}",
+                            kbps / 1000
                         );
                         percent(&name, &case);
                     }

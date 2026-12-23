@@ -30,6 +30,7 @@ use std::time::{Duration, Instant};
 
 mod pace;
 mod queue;
+mod room;
 use queue::{Burst, Lost, Queue, Takeover};
 
 /// Datagrams in one send: about 0.1 ms of a gigabit card, which is the most the main path
@@ -264,7 +265,8 @@ impl Inner {
             lowest_kbps = (takeover.pictures > 0).then_some(takeover.bps.0 / 1000),
             highest_kbps = takeover.bps.1 / 1000,
             limit_kbps = self.bps() / 1000,
-            eased_to_kbps = (takeover.ease > 0).then_some(takeover.ease / 1000),
+            eased_to_kbps = takeover.eased.map(|bps| bps / 1000),
+            carries_kbps = takeover.carries.map(|bps| bps / 1000),
             fec_left_out = takeover.fec_left_out,
             lowered_by_loss_percent = takeover.loss,
             "second network path took over"
@@ -373,7 +375,7 @@ impl MediaCopy for SecondPath {
             let held = counts.skipped_pictures + counts.late_pictures;
             let held_back = std::mem::replace(&mut auto.1, held) != held;
             if settings.copies == MultiLinkCopies::Auto {
-                if queue.pace.stream_bps() > queue.standby_bps {
+                if queue.pace.stream_bps() > queue.carries_bps() {
                     auto.0.too_fast(now);
                 }
                 queue.auto_standby = auto.0.report(now, late, held_back);
@@ -402,7 +404,8 @@ impl MediaCopy for SecondPath {
     fn ease(&self, can: bool) -> Option<u32> {
         let mut queue = lock(&self.inner.queue);
         queue.ease = if can { queue.standby_bps } else { 0 };
-        (can && queue.asked(Instant::now())).then_some((queue.standby_bps / 1000) as u32)
+        let now = Instant::now();
+        (can && queue.asked(now)).then(|| (queue.eased_bps(now) / 1000) as u32)
     }
 }
 

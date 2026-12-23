@@ -9,6 +9,7 @@
 //! carries more than three times what the main one did.
 use super::OVERHEAD;
 use super::pace::Pace;
+use super::room::Room;
 use butterpollo_config::config::MultiLinkCopies;
 use butterpollo_session::multilink::{MOST_REPEATS, NEED_AGAIN, NEED_VIDEO, Need, Picture};
 use std::collections::VecDeque;
@@ -115,8 +116,10 @@ pub(super) struct Takeover {
     pub fec_left_out: u64,
     /// The loss in percent that lowered the pace.
     pub loss: Option<u64>,
-    /// [`Queue::ease`].
-    pub ease: u64,
+    /// The least that the encoder was held to, on the wire; `None` if it was not.
+    pub eased: Option<u64>,
+    /// What the link was seen to carry, if that is less than the setting.
+    pub carries: Option<u64>,
 }
 
 impl Takeover {
@@ -131,7 +134,8 @@ impl Takeover {
             bps: (u64::MAX, 0),
             fec_left_out: 0,
             loss: None,
-            ease: 0,
+            eased: None,
+            carries: None,
         }
     }
 }
@@ -171,6 +175,7 @@ pub(super) struct Queue {
     /// Bytes left of it.
     burst: usize,
     pub pace: Pace,
+    pub room: Room,
     /// What the path is to carry on the wire while the client asks, as the encoder makes
     /// smaller pictures then; 0 when it does not.
     pub ease: u64,
@@ -227,6 +232,21 @@ impl Queue {
         } else {
             limit
         })
+    }
+
+    /// What the encoder's pictures may take on the wire while the client asks.
+    pub fn eased_bps(&mut self, now: Instant) -> u64 {
+        let bps = self.room.bps(now, self.bytes, self.standby_bps);
+        if let Some(takeover) = &mut self.takeover {
+            takeover.eased = Some(takeover.eased.map_or(bps, |least| least.min(bps)));
+        }
+        bps
+    }
+
+    /// What the path carries for longer than a moment, as far as is known.
+    pub fn carries_bps(&self) -> u64 {
+        let known = self.room.carries.unwrap_or(self.standby_bps);
+        known.min(self.standby_bps)
     }
 
     /// Takes the datagrams the main path just sent.
@@ -404,7 +424,7 @@ impl Queue {
         if self.takeover.is_some() && !self.asked(now) {
             self.ended = self.takeover.take().map(|takeover| Takeover {
                 loss: self.pace.loss,
-                ease: self.ease,
+                carries: self.room.carries,
                 ..takeover
             });
         }
@@ -505,10 +525,14 @@ impl Queue {
             return lost;
         }
         self.needed_until = Some(now + NEEDED_FOR);
+        if !was_resting && need.flags & NEED_AGAIN == 0 {
+            self.room.need(now, need.picture, self.standby_bps);
+        }
         if was_resting {
             self.starts += 1;
             self.burst = self.plan.bytes;
             self.pace.begin();
+            self.room.begin(now);
             self.takeover = Some(Takeover::new(now));
             // What left here before is on its way; what neither path has is a hole.
             let next = match self.begun {
@@ -568,6 +592,8 @@ impl Queue {
             return Some(stride);
         }
         let (picture, at) = (copies.picture, copies.at);
+        self.room
+            .sent(now, picture, size + size / stride * OVERHEAD);
         if let Some(takeover) = &mut self.takeover {
             takeover.pictures += u32::from(takeover.newest.replace(picture) != Some(picture));
             takeover.first.get_or_insert(now);
