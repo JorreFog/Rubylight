@@ -1,0 +1,584 @@
+//! Multi-link's sockets: the copy of a session's media to the client's second address, and
+//! the control port's part in opening and closing it (`butterpollo_session::multilink`).
+//!
+//! Each open path has its own UDP sockets and a thread, so a slow or blocked path never
+//! holds up the main one: the media threads only copy bytes into a queue, after the main
+//! path has sent them. The thread sends small batches at the path's own limit
+//! ([`CopyLimit`]), marked as background traffic, so that on a network card both paths
+//! share they stay behind the main path's.
+//!
+//! What does not fit is chosen simply: a picture whose data could not leave within
+//! [`PICTURES`] picture times is left out whole; one that gets older than that on the way
+//! loses its rest; and FEC datagrams leave only while no data waits.
+use super::{qos::Tagged, roaming};
+use crate::state::{Session, Shared};
+use butterpollo_session::multilink::{
+    Action, CopyLimit, Counts, DATAGRAM_BYTES, Facts, Health, MediaCopy, Picture, Refusal, Table,
+    is_multilink,
+};
+use butterpollo_win_io::net::{Batch, ReplySocket};
+use std::collections::VecDeque;
+use std::net::{IpAddr, SocketAddr, UdpSocket};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
+use std::thread;
+use std::time::{Duration, Instant};
+
+/// A copy older than this many picture times is of no use.
+const PICTURES: u32 = 2;
+/// Datagrams in one send: about 0.1 ms of a gigabit card, which is the most the main path
+/// can find in front of it.
+const SEND_DATAGRAMS: usize = 8;
+/// How far a send may be ahead of the limit, for a thread that woke late.
+const SLACK: Duration = Duration::from_millis(1);
+/// IPv4, UDP and Ethernet around each datagram.
+const OVERHEAD: usize = 46;
+/// The most copies waiting. Pictures too old to send leave long before.
+const QUEUE_BYTES: usize = 2 << 20;
+/// What the system may hold for a path whose adapter is slow. Small, since a late copy is
+/// of no use.
+const SEND_BUFFER: usize = 512 << 10;
+/// Buffers kept for the next copies.
+const SPARE: usize = 32;
+/// Datagrams held for the control loop's next pass.
+const INBOX: usize = 256;
+const REFUSAL_LOG_INTERVAL: Duration = Duration::from_secs(10);
+
+fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// Datagrams of one picture, all data or all FEC.
+struct Copies {
+    picture: u32,
+    expires: Instant,
+    bytes: Vec<u8>,
+    stride: usize,
+    /// Bytes of them already sent.
+    offset: usize,
+}
+
+impl Copies {
+    fn left(&self) -> usize {
+        self.bytes.len() - self.offset
+    }
+}
+
+#[derive(Default)]
+struct Queue {
+    data: VecDeque<Copies>,
+    fec: VecDeque<Copies>,
+    /// The picture copies arrive for, and when it is too old.
+    picture: Option<(u32, Instant)>,
+    /// The rest of `picture` is not wanted.
+    left_out: bool,
+    spare: Vec<Vec<u8>>,
+    stopped: bool,
+}
+
+impl Queue {
+    fn waiting(&self) -> usize {
+        let left = |copies: &VecDeque<Copies>| copies.iter().map(Copies::left).sum::<usize>();
+        left(&self.data) + left(&self.fec)
+    }
+
+    fn push(&mut self, fec: bool, picture: u32, expires: Instant, datagrams: &[u8], stride: usize) {
+        if datagrams.is_empty() {
+            return;
+        }
+        let mut bytes = self.spare.pop().unwrap_or_default();
+        bytes.clear();
+        bytes.extend_from_slice(datagrams);
+        let copies = Copies {
+            picture,
+            expires,
+            bytes,
+            stride,
+            offset: 0,
+        };
+        if fec { &mut self.fec } else { &mut self.data }.push_back(copies);
+    }
+
+    fn recycle(&mut self, bytes: Vec<u8>) {
+        if self.spare.len() < SPARE {
+            self.spare.push(bytes);
+        }
+    }
+
+    /// Drops every picture too old at `now`, whole. Returns the datagrams dropped, those of
+    /// them FEC, and how many pictures lost data.
+    fn expire(&mut self, now: Instant) -> (u64, u64, u64) {
+        let (mut dropped, mut fec, mut late) = (0, 0, 0);
+        let mut last = None;
+        while self
+            .data
+            .front()
+            .is_some_and(|copies| copies.expires <= now)
+        {
+            let copies = self.data.pop_front().unwrap();
+            dropped += (copies.left() / copies.stride) as u64;
+            if last.replace(copies.picture) != Some(copies.picture) {
+                late += 1;
+            }
+            if self
+                .picture
+                .is_some_and(|(number, _)| number == copies.picture)
+            {
+                self.left_out = true;
+            }
+            self.recycle(copies.bytes);
+        }
+        while self.fec.front().is_some_and(|copies| copies.expires <= now) {
+            let copies = self.fec.pop_front().unwrap();
+            fec += (copies.left() / copies.stride) as u64;
+            self.recycle(copies.bytes);
+        }
+        (dropped + fec, fec, late)
+    }
+}
+
+#[derive(Default)]
+struct Inner {
+    queue: Mutex<Queue>,
+    ready: Condvar,
+    sent: AtomicU64,
+    sent_bytes: AtomicU64,
+    dropped: AtomicU64,
+    skipped_pictures: AtomicU64,
+    late_pictures: AtomicU64,
+    dropped_fec: AtomicU64,
+    limit: Mutex<CopyLimit>,
+    limit_bps: AtomicU64,
+    health: Mutex<Health>,
+}
+
+/// One open path. Dropping it ends its thread, without waiting for it.
+pub(super) struct SecondPath {
+    inner: Arc<Inner>,
+    audio: Arc<ReplySocket>,
+    peer: SocketAddr,
+    ports: (u16, u16),
+    _qos: Mutex<Tagged>,
+}
+
+/// A socket for copies to `peer`, sending from `local`, the address the client reached, so
+/// that they leave by the network it is on.
+fn socket(peer: SocketAddr, local: Option<IpAddr>) -> anyhow::Result<Arc<ReplySocket>> {
+    let from = |ip: IpAddr| match (ip, peer) {
+        (IpAddr::V6(ip), SocketAddr::V6(peer)) => {
+            std::net::SocketAddrV6::new(ip, 0, 0, peer.scope_id()).into()
+        }
+        _ => SocketAddr::new(ip, 0),
+    };
+    let any = if peer.is_ipv4() {
+        IpAddr::V4(std::net::Ipv4Addr::UNSPECIFIED)
+    } else {
+        IpAddr::V6(std::net::Ipv6Addr::UNSPECIFIED)
+    };
+    let socket = local
+        .map(|local| local.to_canonical())
+        .filter(|local| local.is_ipv4() == peer.is_ipv4())
+        .and_then(|local| UdpSocket::bind(from(local)).ok())
+        .map_or_else(|| UdpSocket::bind(from(any)), Ok)?;
+    butterpollo_win_io::net::configure_udp(&socket)?;
+    socket2::SockRef::from(&socket).set_send_buffer_size(SEND_BUFFER)?;
+    socket.set_nonblocking(true)?;
+    Ok(Arc::new(ReplySocket::new(socket)?))
+}
+
+impl SecondPath {
+    pub(super) fn open(
+        peer: SocketAddr,
+        local: Option<IpAddr>,
+        audio_qos: bool,
+    ) -> anyhow::Result<Self> {
+        // The new sockets are IPv4 or IPv6, not both.
+        let peer = match peer {
+            SocketAddr::V6(v6) if v6.ip().to_ipv4_mapped().is_some() => roaming::canonical(peer),
+            _ => peer,
+        };
+        let (video, audio) = (socket(peer, local)?, socket(peer, local)?);
+        let ports = (video.local_addr()?.port(), audio.local_addr()?.port());
+        // TC_PRIO_BULK: behind the main path where the card's queue knows priorities. The
+        // video copies get no QoS mark, which would raise it again.
+        #[cfg(target_os = "linux")]
+        let _ = socket2::SockRef::from(&**video).set_priority(2);
+        let mut qos = Tagged::default();
+        if audio_qos {
+            qos.follow(&audio, peer, true);
+        }
+        let inner = Arc::new(Inner::default());
+        let worker = inner.clone();
+        thread::Builder::new()
+            .name("second-path".into())
+            .spawn(move || worker.run(&video, peer))?;
+        Ok(Self {
+            inner,
+            audio,
+            peer,
+            ports,
+            _qos: Mutex::new(qos),
+        })
+    }
+}
+
+impl Drop for SecondPath {
+    fn drop(&mut self) {
+        lock(&self.inner.queue).stopped = true;
+        self.inner.ready.notify_one();
+    }
+}
+
+impl Inner {
+    fn run(&self, socket: &ReplySocket, peer: SocketAddr) {
+        let _priority = butterpollo_win_graphics::capture::Priority::new();
+        let mut batch = Batch::default();
+        batch.quiet = true;
+        // No wait at all for a full socket, for the life of the path.
+        batch.begin_frame(Duration::ZERO);
+        let mut failed = false;
+        let mut due = Instant::now();
+        let mut chunk = Vec::new();
+        loop {
+            let stride = {
+                let mut queue = lock(&self.queue);
+                loop {
+                    if queue.stopped {
+                        return;
+                    }
+                    let now = Instant::now();
+                    let (dropped, fec, late) = queue.expire(now);
+                    self.dropped.fetch_add(dropped, Ordering::Relaxed);
+                    self.dropped_fec.fetch_add(fec, Ordering::Relaxed);
+                    self.late_pictures.fetch_add(late, Ordering::Relaxed);
+                    if queue.data.is_empty() && queue.fec.is_empty() {
+                        queue = self
+                            .ready
+                            .wait(queue)
+                            .unwrap_or_else(PoisonError::into_inner);
+                    } else if due > now {
+                        queue = self
+                            .ready
+                            .wait_timeout(queue, due - now)
+                            .unwrap_or_else(PoisonError::into_inner)
+                            .0;
+                    } else {
+                        break;
+                    }
+                }
+                let queue = &mut *queue;
+                let from = if queue.data.is_empty() {
+                    &mut queue.fec
+                } else {
+                    &mut queue.data
+                };
+                let copies = from.front_mut().unwrap();
+                let stride = copies.stride;
+                let size = copies.left().min(SEND_DATAGRAMS * stride);
+                chunk.clear();
+                chunk.extend_from_slice(&copies.bytes[copies.offset..copies.offset + size]);
+                copies.offset += size;
+                if copies.left() == 0 {
+                    let done = from.pop_front().unwrap();
+                    queue.recycle(done.bytes);
+                }
+                stride
+            };
+            let count = chunk.len() / stride;
+            let sent = match batch.send_slab(socket, &chunk, stride, count, peer) {
+                Ok(_) => batch.sent_packets().min(count),
+                Err(error) => {
+                    if !std::mem::replace(&mut failed, true) {
+                        tracing::warn!(error = %format!("{error:#}"), "the second network path does not take video; the main path goes on");
+                    }
+                    0
+                }
+            };
+            self.sent.fetch_add(sent as u64, Ordering::Relaxed);
+            self.sent_bytes
+                .fetch_add((sent * stride) as u64, Ordering::Relaxed);
+            self.dropped
+                .fetch_add((count - sent) as u64, Ordering::Relaxed);
+            let bits = (count * (stride + OVERHEAD) * 8) as f64;
+            let now = Instant::now();
+            due = due.max(now.checked_sub(SLACK).unwrap_or(now))
+                + Duration::from_secs_f64(bits / self.bps() as f64);
+        }
+    }
+
+    fn bps(&self) -> u64 {
+        match self.limit_bps.load(Ordering::Relaxed) {
+            0 => CopyLimit::START,
+            bps => bps,
+        }
+    }
+}
+
+impl MediaCopy for SecondPath {
+    fn video(&self, picture: Picture, datagrams: &[u8], stride: usize) {
+        if datagrams.is_empty() || stride == 0 {
+            return;
+        }
+        let inner = &*self.inner;
+        let count = datagrams.len() / stride;
+        let data = picture.data.min(count);
+        let drop_copies = || {
+            inner.dropped.fetch_add(count as u64, Ordering::Relaxed);
+            inner
+                .dropped_fec
+                .fetch_add((count - data) as u64, Ordering::Relaxed);
+        };
+        {
+            let mut queue = lock(&inner.queue);
+            let queue = &mut *queue;
+            let expires = match queue.picture {
+                Some((number, expires)) if number == picture.number => expires,
+                _ => {
+                    let allowed = picture.period * PICTURES;
+                    let waiting: usize = queue.data.iter().map(Copies::left).sum();
+                    let bits = (waiting + picture.planned.max(data * stride)) as f64 * 8.;
+                    let expires = Instant::now() + allowed;
+                    queue.picture = Some((picture.number, expires));
+                    queue.left_out = bits > inner.bps() as f64 * allowed.as_secs_f64();
+                    if queue.left_out {
+                        inner.skipped_pictures.fetch_add(1, Ordering::Relaxed);
+                    }
+                    expires
+                }
+            };
+            if queue.left_out || queue.waiting() + datagrams.len() > QUEUE_BYTES {
+                drop_copies();
+                return;
+            }
+            let (data, fec) = datagrams.split_at(data * stride);
+            queue.push(false, picture.number, expires, data, stride);
+            queue.push(true, picture.number, expires, fec, stride);
+        }
+        inner.ready.notify_one();
+    }
+
+    fn audio(&self, datagram: &[u8]) {
+        match self.audio.send_to(datagram, self.peer) {
+            Ok(size) => {
+                self.inner.sent.fetch_add(1, Ordering::Relaxed);
+                self.inner
+                    .sent_bytes
+                    .fetch_add(size as u64, Ordering::Relaxed);
+            }
+            Err(_) => {
+                self.inner.dropped.fetch_add(1, Ordering::Relaxed);
+            }
+        }
+    }
+
+    fn counts(&self) -> Counts {
+        let count = |counter: &AtomicU64| counter.load(Ordering::Relaxed);
+        Counts {
+            sent: count(&self.inner.sent),
+            sent_bytes: count(&self.inner.sent_bytes),
+            dropped: count(&self.inner.dropped),
+            skipped_pictures: count(&self.inner.skipped_pictures),
+            late_pictures: count(&self.inner.late_pictures),
+            dropped_fec: count(&self.inner.dropped_fec),
+            limit_bps: self.inner.bps(),
+        }
+    }
+
+    fn health(&self) -> Health {
+        *lock(&self.inner.health)
+    }
+
+    fn report(&self, health: Health) {
+        *lock(&self.inner.health) = health;
+        let bps = lock(&self.inner.limit).report(Instant::now(), self.counts(), health.received);
+        self.inner.limit_bps.store(bps, Ordering::Relaxed);
+    }
+}
+
+/// The control socket's part: it keeps multi-link datagrams from ENet for the next pass.
+#[derive(Default)]
+pub(super) struct MultiLink {
+    /// Shared with `Media`, so the seqs outlive this control worker.
+    table: Arc<Mutex<Table<String>>>,
+    /// Whether any session was offered multi-link; without one ENet sees every datagram,
+    /// as before.
+    offered: bool,
+    inbox: Vec<(SocketAddr, Option<IpAddr>, [u8; DATAGRAM_BYTES])>,
+    refused: Option<Instant>,
+}
+
+impl MultiLink {
+    pub(super) fn sharing(table: Arc<Mutex<Table<String>>>) -> Self {
+        let offered = !lock(&table).is_empty();
+        Self {
+            offered,
+            table,
+            ..Default::default()
+        }
+    }
+
+    pub(super) fn insert(&mut self, id: &str, rikey: &[u8; 16]) {
+        lock(&self.table).insert(id.to_owned(), rikey);
+        self.offered = true;
+    }
+
+    /// Takes `data` if it is a multi-link datagram; one of the wrong size is dropped.
+    pub(super) fn takes(&mut self, from: SocketAddr, local: Option<IpAddr>, data: &[u8]) -> bool {
+        if !self.offered || !is_multilink(data) {
+            return false;
+        }
+        if let Ok(data) = data.try_into()
+            && self.inbox.len() < INBOX
+        {
+            self.inbox.push((from, local, data));
+        }
+        true
+    }
+
+    /// Forgets the launches that ended.
+    pub(super) fn retain_launches(&mut self, keys: &[[u8; 16]]) {
+        let mut table = lock(&self.table);
+        table.retain_launches(keys);
+        self.offered = !table.is_empty();
+    }
+
+    /// Answers what arrived since the last pass, and opens and closes paths.
+    pub(super) fn handle(&mut self, h: &Shared, socket: &ReplySocket, enabled: bool) {
+        for (from, local, data) in std::mem::take(&mut self.inbox) {
+            let now = Instant::now();
+            let result = lock(&self.table).on_datagram(now, from, &data, |id| {
+                facts(session(h, id).as_deref(), enabled)
+            });
+            match result {
+                Ok(action) => {
+                    socket.answer_from(from, local);
+                    self.carry_out(h, socket, local, action);
+                }
+                Err(refusal) => self.note(now, from, refusal),
+            }
+        }
+    }
+
+    /// Closes paths that expired or may no longer be open.
+    pub(super) fn sweep(&mut self, h: &Shared, socket: &ReplySocket, enabled: bool) {
+        if !self.offered {
+            return;
+        }
+        let closed = lock(&self.table).sweep(Instant::now(), |id| {
+            facts(session(h, id).as_deref(), enabled)
+        });
+        for action in closed {
+            self.carry_out(h, socket, None, action);
+        }
+    }
+
+    fn carry_out(
+        &self,
+        h: &Shared,
+        socket: &ReplySocket,
+        local: Option<IpAddr>,
+        action: Action<String>,
+    ) {
+        match action {
+            Action::Reply { to, datagram } => roaming::send(socket, &datagram, to),
+            Action::Health {
+                id,
+                to,
+                datagram,
+                health,
+            } => {
+                if let Some(path) = session(h, &id).and_then(|s| s.second_path()) {
+                    path.report(health);
+                }
+                roaming::send(socket, &datagram, to);
+            }
+            Action::Open {
+                id,
+                peer,
+                challenge,
+            } => {
+                let Some(s) = session(h, &id) else { return };
+                let path = SecondPath::open(peer, local, s.config.audio_qos)
+                    .inspect_err(|error| {
+                        tracing::warn!(session = %id, error = %format!("{error:#}"), "a second network path could not be opened");
+                    })
+                    .ok();
+                let ports = path.as_ref().map(|path| path.ports);
+                let answer = lock(&self.table).opened(Instant::now(), &id, peer, challenge, ports);
+                if let Some(datagram) = answer {
+                    // ACCEPT first, so the client knows the copies' ports.
+                    roaming::send(socket, &datagram, peer);
+                }
+                if path.is_some() {
+                    tracing::info!(
+                        session = %id,
+                        client = %s.launch.client.name,
+                        peer = %roaming::canonical(peer),
+                        "second network path open; the client gets the stream over both"
+                    );
+                }
+                s.set_second_path(path.map(|path| Arc::new(path) as Arc<dyn MediaCopy>));
+            }
+            Action::Close {
+                id,
+                to,
+                datagram,
+                reason,
+            } => {
+                if let Some(s) = session(h, &id) {
+                    if let Some(path) = s.second_path() {
+                        let (counts, health) = (path.counts(), path.health());
+                        tracing::info!(
+                            session = %id,
+                            peer = %roaming::canonical(to),
+                            reason,
+                            sent = counts.sent,
+                            dropped = counts.dropped,
+                            skipped_pictures = counts.skipped_pictures,
+                            late_pictures = counts.late_pictures,
+                            received = health.received,
+                            first = health.first,
+                            "second network path closed"
+                        );
+                    }
+                    s.set_second_path(None);
+                }
+                if let Some(datagram) = datagram {
+                    roaming::send(socket, &datagram, to);
+                }
+                socket.forget(to);
+            }
+        }
+    }
+
+    /// Logs a refusal, one in [`REFUSAL_LOG_INTERVAL`]: a flood must not flood the log.
+    fn note(&mut self, now: Instant, from: SocketAddr, refusal: Refusal) {
+        if self
+            .refused
+            .is_none_or(|at| now.saturating_duration_since(at) >= REFUSAL_LOG_INTERVAL)
+        {
+            self.refused = Some(now);
+            tracing::info!(?refusal, from = %roaming::canonical(from), "multi-link datagram refused");
+        }
+    }
+}
+
+fn session(h: &Shared, id: &str) -> Option<Arc<Session>> {
+    let sessions = h.sessions.lock().unwrap();
+    sessions.active.get(id).filter(|s| !s.stopping()).cloned()
+}
+
+fn facts(session: Option<&Session>, enabled: bool) -> Option<Facts> {
+    let session = session?;
+    Some(Facts {
+        main: session.client_ip(),
+        enabled,
+        counts: session
+            .second_path()
+            .map(|path| path.counts())
+            .unwrap_or_default(),
+    })
+}
+
+#[cfg(test)]
+mod tests;

@@ -8,6 +8,7 @@ use butterpollo_media_policy::{
     },
     wifi_keepawake::GapKeepAwake,
 };
+use butterpollo_session::multilink::Picture;
 use butterpollo_win_graphics::timing::Timer;
 use butterpollo_win_io::net::{Batch, BatchDrops, Link, WRITABLE_WAIT, WritableWaits};
 
@@ -634,10 +635,42 @@ impl Transport<'_> {
                 self.pacing_config.manual_pacing_kbps,
             )
         });
-        'blocks: for (slab, &block_count) in frame.blocks.iter().zip(&frame.counts) {
+        // What the second path needs to know: which datagrams are FEC, and the picture's
+        // size once its first part is here.
+        let (data, parity) = (frame.layout.iter()).fold((0, 0), |(data, parity), block| {
+            (data + block.0, parity + block.1)
+        });
+        let planned = frame.planned_frame.map_or(0, |(packets, _)| {
+            packets * data / (data + parity).max(1) * super::early::datagram(&frame.packetizer)
+        });
+        let picture = |data: usize, offset: usize| Picture {
+            number: frame.wire_frame,
+            period,
+            data: data.saturating_sub(offset),
+            planned,
+        };
+        'blocks: for (index, (slab, &block_count)) in
+            frame.blocks.iter().zip(&frame.counts).enumerate()
+        {
+            let data = frame.layout.get(index).map_or(block_count, |block| block.0);
             let stride = slab.stride();
             let mut offset = 0usize;
-            while offset < block_count && !cur.given_up {
+            while offset < block_count {
+                if cur.given_up {
+                    // The main path takes no more of this picture. The second one still
+                    // gets all of it, at once: nothing paces it now.
+                    let Some(path) = s.second_path() else {
+                        break 'blocks;
+                    };
+                    let count = Batch::slab_count(block_count - offset, stride, budget);
+                    path.video(
+                        picture(data, offset),
+                        slab.range_bytes(offset, count),
+                        stride,
+                    );
+                    offset += count;
+                    continue;
+                }
                 if self.shared.stop.load(Ordering::Acquire)
                     || s.stopping()
                     || self.h.stop.load(Ordering::Acquire)
@@ -699,6 +732,11 @@ impl Transport<'_> {
                         (send_started, bytes, sent_packets, sent_mask)
                     }
                 };
+                // Behind the main path: both may share a network card. This only copies
+                // the bytes into the path's own queue.
+                if let Some(path) = s.second_path() {
+                    path.video(picture(data, offset), chunk, stride);
+                }
                 if sent_mask != 0
                     && let Some(ledger) = s.transport_ledger_for(peer)
                 {
@@ -775,7 +813,6 @@ impl Transport<'_> {
                         batch_drops,
                     );
                     cur.given_up = true;
-                    break 'blocks;
                 }
             }
         }
@@ -1150,4 +1187,116 @@ fn only_ordinary_pictures_skip_the_small_buffer_cap() {
         );
         transport.finish(&recovery, cur);
     }
+}
+
+/// Records what the second path is given.
+#[cfg(test)]
+#[derive(Default)]
+struct Copies(Mutex<Vec<Vec<u8>>>);
+#[cfg(test)]
+impl butterpollo_session::multilink::MediaCopy for Copies {
+    fn video(&self, _: Picture, datagrams: &[u8], stride: usize) {
+        let packets = datagrams.chunks_exact(stride).map(<[u8]>::to_vec);
+        self.0.lock().unwrap().extend(packets);
+    }
+    fn audio(&self, _: &[u8]) {}
+    fn counts(&self) -> butterpollo_session::multilink::Counts {
+        Default::default()
+    }
+    fn health(&self) -> butterpollo_session::multilink::Health {
+        Default::default()
+    }
+    fn report(&self, _: butterpollo_session::multilink::Health) {}
+}
+
+/// The second path gets the encrypted datagrams of the main one, byte for byte, FEC
+/// included, and all of a picture the main socket gave up on. Only the main path counts.
+#[test]
+fn the_second_path_gets_every_datagram_of_the_main_one() {
+    let fixture = crate::state::test_support::Fixture::new();
+    let session = Session::new(
+        fixture.launch(
+            fixture.client(0),
+            butterpollo_session::session::Role::Stream,
+        ),
+        butterpollo_media_policy::rtsp::Negotiated::default(),
+    );
+    session.bitrate.store(20_000, Ordering::Release);
+    let receiver = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
+    receiver
+        .set_read_timeout(Some(Duration::from_secs(5)))
+        .unwrap();
+    let peer = receiver.local_addr().unwrap();
+    let copies = Arc::new(Copies::default());
+    let handoff = super::tests::handoff(super::tests::packetizer(Some([9; 16])));
+    let sender = Sender::packetizer(session.clone(), Instant::now(), handoff, false).unwrap();
+    let picture = || {
+        let encoded = super::tests::keyframe(40);
+        sender
+            .submit(vec![encoded], peer, Duration::ZERO, &mut Default::default())
+            .unwrap();
+        super::tests::take_prepared(&sender)
+    };
+    let slot = sender.slot.clone();
+    let start = Instant::now();
+    let mut transport = Transport::new(
+        &slot,
+        Arc::new(ReplySocket::bind("127.0.0.1:0").unwrap()),
+        session.clone(),
+        fixture.host.config.read().unwrap().clone(),
+        fixture.host.clone(),
+        start,
+        start,
+        Default::default(),
+        None,
+        None,
+        Default::default(),
+    )
+    .unwrap();
+    let send = |transport: &mut Transport, frame: &Prepared| {
+        let mut cur = transport.begin(frame);
+        assert!(!transport.send_blocks(frame, &mut cur).unwrap());
+        let given_up = cur.given_up;
+        transport.finish(frame, cur);
+        given_up
+    };
+    let take = || std::mem::take(&mut *copies.0.lock().unwrap());
+
+    let before = picture();
+    send(&mut transport, &before);
+    assert!(take().is_empty(), "no second path, no copies");
+    let packets: usize = before.counts.iter().sum();
+    let mut buffer = [0; 2048];
+    for _ in 0..packets {
+        receiver.recv(&mut buffer).unwrap();
+    }
+
+    session.set_second_path(Some(copies.clone()));
+    let frame = picture();
+    let packets: usize = frame.counts.iter().sum();
+    let sent_before = session.stats.packets.load(Ordering::Relaxed);
+    assert!(!send(&mut transport, &frame));
+    let main: Vec<Vec<u8>> = (0..packets)
+        .map(|_| {
+            let size = receiver.recv(&mut buffer).unwrap();
+            buffer[..size].to_vec()
+        })
+        .collect();
+    assert_eq!(take(), main);
+    assert_eq!(
+        session.stats.packets.load(Ordering::Relaxed) - sent_before,
+        packets as u64
+    );
+
+    // The main socket refuses everything, as with its route gone.
+    transport.outage = SendOutage::parse("5000:4999");
+    transport.start = Instant::now().checked_sub(Duration::from_secs(5)).unwrap();
+    let refused = picture();
+    let packets: usize = refused.counts.iter().sum();
+    assert!(send(&mut transport, &refused));
+    assert_eq!(take().len(), packets);
+
+    session.set_second_path(None);
+    send(&mut transport, &picture());
+    assert!(take().is_empty());
 }

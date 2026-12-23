@@ -5,6 +5,7 @@ use butterpollo_media_policy::{
     network_pacing::{self, ClientPath, Pacer},
     wifi_keepawake::GapKeepAwake,
 };
+use butterpollo_session::multilink::Picture;
 use butterpollo_win_graphics::timing::Timer;
 use butterpollo_win_io::net::{Batch, BatchDropDelta, Link};
 
@@ -192,6 +193,15 @@ pub(super) fn run(
                 let chunk = block.slab.range_bytes(offset, count);
                 let batch_before = batch.drops();
                 let bytes = batch.send_slab(&socket, chunk, stride, count, frame.peer)?;
+                if let Some(path) = current.second_path() {
+                    let picture = Picture {
+                        number: frame.wire_frame,
+                        period: current.stream_mode().period(),
+                        data: count,
+                        planned: 0,
+                    };
+                    path.video(picture, chunk, stride);
+                }
                 let left = batch.sent_packets();
                 let sent_mask = batch.last_sent_mask();
                 if sent_mask != 0

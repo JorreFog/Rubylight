@@ -204,6 +204,7 @@ mod tests {
             shutdown_elapsed_ms: std::sync::atomic::AtomicU64::new(0),
             shutdown_done: AtomicBool::new(false),
             roam_seqs: Default::default(),
+            second_paths: Default::default(),
             control_seqs: Default::default(),
         });
         let thread = SessionThread {
@@ -296,6 +297,7 @@ mod tests {
             shutdown_elapsed_ms: std::sync::atomic::AtomicU64::new(0),
             shutdown_done: AtomicBool::new(false),
             roam_seqs: Default::default(),
+            second_paths: Default::default(),
             control_seqs: Default::default(),
         });
         let thread = SessionThread {
@@ -362,6 +364,7 @@ mod tests {
             shutdown_elapsed_ms: std::sync::atomic::AtomicU64::new(0),
             shutdown_done: AtomicBool::new(false),
             roam_seqs: Default::default(),
+            second_paths: Default::default(),
             control_seqs: Default::default(),
         });
         let thread = SessionThread {

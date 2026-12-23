@@ -750,7 +750,11 @@ impl AudioSink for GameStreamAudio<'_> {
         let mut loss = AudioSendLoss::default();
         self.packetizer.encode_into(opus, &mut self.packets)?;
         // A lost audio packet is concealed by the client; only a broken socket stops the audio.
+        let second = self.session.and_then(Session::second_path);
         for packet in &self.packets {
+            if let Some(path) = &second {
+                path.audio(packet);
+            }
             match butterpollo_win_io::net::send_datagram_pass_outcome(
                 self.socket,
                 packet,
@@ -778,10 +782,14 @@ impl AudioSink for GameStreamAudio<'_> {
             });
         };
         let mut loss = AudioSendLoss::default();
+        let second = self.session.and_then(Session::second_path);
         for (index, part) in parts.iter().enumerate() {
             self.packetizer
                 .encode_part_into(part, index + 1 == parts.len(), &mut self.packets)?;
             for packet in &self.packets {
+                if let Some(path) = &second {
+                    path.audio(packet);
+                }
                 match butterpollo_win_io::net::send_datagram_pass_outcome(
                     self.socket,
                     packet,

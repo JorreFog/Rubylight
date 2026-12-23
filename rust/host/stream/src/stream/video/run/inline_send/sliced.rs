@@ -2,6 +2,7 @@
 
 use super::super::super::*;
 use super::{InlineSender, SendContext};
+use butterpollo_session::multilink::Picture;
 
 /// Unsent packet count for an abandoned sliced frame: uses the full-frame
 /// packet plan less `sent_packets`, floored by the unreached packets still
@@ -458,6 +459,15 @@ impl InlineSender {
                             anyhow::bail!("inline sliced send failed");
                         }
                     };
+                    if let Some(path) = s.second_path() {
+                        let picture = Picture {
+                            number: wire_frame,
+                            period: stream_period,
+                            data: block.data.saturating_sub(offset),
+                            planned: 0,
+                        };
+                        path.video(picture, chunk, stride);
+                    }
                     let now = Instant::now();
                     super::record_inline_sent(
                         s,

@@ -30,6 +30,7 @@ mod keyboard_layout;
 pub mod party_audio;
 mod qos;
 mod roaming;
+mod second_path;
 pub(crate) mod slices;
 mod video;
 use audio_sink::{AudioPace, AudioSink, GameStreamAudio, WebRtcAudio};
@@ -503,6 +504,8 @@ pub struct Media {
     /// Roaming seqs of the launches, kept across control worker restarts so no launch key
     /// repeats a nonce.
     roam_seqs: butterpollo_session::roaming::SeqMemory,
+    /// The clients' second paths (`second_path`), kept as `roam_seqs` is.
+    second_paths: Arc<Mutex<butterpollo_session::multilink::Table<String>>>,
     /// Control-stream AES-GCM send sequence, receive replay window, and direct-UDP input
     /// replay window per launch id and key, kept across ENet disconnects and control worker
     /// restarts so no launch repeats a nonce or resets replay state.
@@ -891,6 +894,7 @@ impl Media {
             shutdown_elapsed_ms: std::sync::atomic::AtomicU64::new(0),
             shutdown_done: AtomicBool::new(false),
             roam_seqs: Default::default(),
+            second_paths: Default::default(),
             control_seqs: Default::default(),
         });
         {

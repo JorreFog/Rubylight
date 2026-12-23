@@ -348,6 +348,7 @@ impl TimingsWindow {
                 ms("p99_ms")
             )
         };
+        let second_path = s.second_path().map(|path| (path.counts(), path.health()));
         tracing::info!(
             fps = ms("fps"),
             source_fps = fps_of(|r| r.source_mhz),
@@ -462,6 +463,18 @@ impl TimingsWindow {
             cc_loss_cuts = cc_u64("loss_cuts"),
             cc_reports = cc_u64("reports"),
             cc_feedback_bytes = cc_u64("feedback_bytes"),
+            // The client's second network path, only while open and since it opened:
+            // copies sent and dropped here, and the client's counts of what arrived on
+            // it, what arrived there first, and what arrived on the main path.
+            multilink_sent = second_path.map(|(counts, _)| counts.sent),
+            multilink_dropped = second_path.map(|(counts, _)| counts.dropped),
+            multilink_skipped_pictures = second_path.map(|(counts, _)| counts.skipped_pictures),
+            multilink_late_pictures = second_path.map(|(counts, _)| counts.late_pictures),
+            multilink_dropped_fec = second_path.map(|(counts, _)| counts.dropped_fec),
+            multilink_limit_kbps = second_path.map(|(counts, _)| counts.limit_bps / 1000),
+            multilink_received = second_path.map(|(_, health)| health.received),
+            multilink_first = second_path.map(|(_, health)| health.first),
+            multilink_main_received = second_path.map(|(_, health)| health.main),
             "stream timings"
         );
         // Each new picture's gap against the frame period or the game's own

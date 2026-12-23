@@ -22,6 +22,8 @@ pub(in crate::stream) struct ControlLoopConfig {
     version: u64,
     pub(in crate::stream) ping_timeout: Duration,
     pub(in crate::stream) client_roaming: bool,
+    /// `multi_link`: turned off, open second paths close.
+    pub(in crate::stream) multi_link: bool,
 }
 
 impl ControlLoopConfig {
@@ -32,6 +34,7 @@ impl ControlLoopConfig {
             version,
             ping_timeout: crate::network::ping_timeout(&c),
             client_roaming: true,
+            multi_link: c.multi_link(),
         }
     }
 
@@ -48,6 +51,7 @@ impl ControlLoopConfig {
         self.version = version;
         self.ping_timeout = crate::network::ping_timeout(&c);
         self.client_roaming = true;
+        self.multi_link = c.multi_link();
         true
     }
 
@@ -59,6 +63,7 @@ impl ControlLoopConfig {
         };
         self.version = h.config_version.load(Ordering::Acquire);
         let ping_timeout = crate::network::ping_timeout(&c);
+        self.multi_link = c.multi_link();
         let changed = ping_timeout != self.ping_timeout;
         self.ping_timeout = ping_timeout;
         changed
@@ -178,6 +183,8 @@ pub(in crate::stream) struct ControlSocket {
     pub(in crate::stream) first_received: Option<Instant>,
     /// Client roaming: what a moved client's datagrams map to.
     pub(in crate::stream) roaming: roaming::Roaming,
+    /// Clients' second paths; its datagrams wait for the loop's next pass.
+    pub(in crate::stream) multilink: second_path::MultiLink,
     /// Direct-UDP input fast path (`a=x-rl-direct-input:1`): authenticated continuous input
     /// datagrams intercepted before ENet.
     pub(in crate::stream) direct_input: butterpollo_session::direct_input::DirectInputTable<PeerID>,
@@ -198,6 +205,7 @@ impl ControlSocket {
             spare: Vec::new(),
             first_received: None,
             roaming: Default::default(),
+            multilink: Default::default(),
             direct_input: Default::default(),
             direct_inputs: Vec::new(),
         }
@@ -271,6 +279,9 @@ impl rusty_enet::Socket for ControlSocket {
                     local,
                     &buffer[..size],
                 );
+                continue;
+            }
+            if self.multilink.takes(from, local, &buffer[..size]) {
                 continue;
             }
             if butterpollo_session::direct_input::is_direct_input(&buffer[..size]) {

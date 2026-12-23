@@ -432,3 +432,46 @@ fn seqs_outlive_a_reconnect_and_end_with_the_launch() {
     rig.table.retain_launches([]);
     assert!(rig.table.is_empty());
 }
+
+/// A link of `capacity` behind the limit: the limit ends near it, and rises again when the
+/// link gets better.
+#[test]
+fn the_limit_follows_what_arrives() {
+    let mut limit = CopyLimit::default();
+    let mut counts = Counts::default();
+    let mut received = u32::MAX - 100;
+    let mut now = Instant::now();
+    let mut run = |capacity: u64, seconds: u32| {
+        for _ in 0..seconds * 4 {
+            let demand = 86_000_000;
+            let sent = limit.bps().min(demand) / 4 / 8 / 1250;
+            counts.sent += sent;
+            counts.sent_bytes += sent * 1250;
+            counts.dropped += (demand / 4 / 8 / 1250).saturating_sub(sent);
+            received = received.wrapping_add(sent.min(capacity / 4 / 8 / 1250) as u32);
+            now += Duration::from_millis(250);
+            limit.report(now, counts, received);
+        }
+        limit.bps() / 1_000_000
+    };
+    let slow = run(20_000_000, 20);
+    assert!((14..=24).contains(&slow), "{slow} Mbps on a 20 Mbps link");
+    let fast = run(200_000_000, 30);
+    assert!(fast >= 86, "{fast} Mbps where all fits");
+    let dead = run(0, 5);
+    assert_eq!(dead, CopyLimit::MIN / 1_000_000);
+}
+
+/// One pause shorter than half a second does not lower the limit.
+#[test]
+fn a_single_pause_keeps_the_limit() {
+    let mut limit = CopyLimit::default();
+    let mut counts = Counts::default();
+    let start = Instant::now();
+    for (second, received) in [(0, 0), (1, 1000), (2, 1700), (3, 3000), (4, 4000)] {
+        counts.sent = second * 1000;
+        counts.sent_bytes = counts.sent * 1250;
+        limit.report(start + Duration::from_secs(second), counts, received);
+        assert_eq!(limit.bps(), CopyLimit::START, "second {second}");
+    }
+}

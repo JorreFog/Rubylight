@@ -795,6 +795,10 @@ impl Config {
     pub fn phase_lock(&self) -> bool {
         self.boolean("phase_lock", true)
     }
+    /// Copies of the media over a client's second network path (`multi_link`).
+    pub fn multi_link(&self) -> bool {
+        self.boolean("multi_link", false)
+    }
     /// Adaptive bitrate: `off`, `on` (default) or `delay`.
     pub fn bitrate_adaptation(&self) -> BitrateAdaptation {
         let value = self.get("bitrate_adaptation", "on");

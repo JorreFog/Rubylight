@@ -58,6 +58,8 @@ pub struct Batch {
     /// the PyroWave probe's does for a jumbo path, so an oversized datagram is
     /// a lost packet to report, not a send error that ends the stream.
     pub dont_fragment: bool,
+    /// The caller counts and reports what is dropped: no warnings here.
+    pub quiet: bool,
     /// Enabled by the sender only for pacing traces.
     pub waits: Option<WritableWaits>,
     /// Socket wait shared by all sends of this frame, including successful retries.
@@ -87,6 +89,7 @@ impl Default for Batch {
             oversized: 0,
             route_unavailable: 0,
             dont_fragment: false,
+            quiet: false,
             waits: None,
             frame: None,
             unreported: 0,
@@ -378,6 +381,10 @@ impl Batch {
             trace.last_error = error.0;
         }
         self.dropped += count as u64;
+        if self.quiet {
+            self.route_unavailable += u64::from(route_unavailable(error)) * count as u64;
+            return;
+        }
         if route_unavailable(error) {
             self.route_unavailable += count as u64;
             self.unreported_route += count as u64;
@@ -433,6 +440,9 @@ impl Batch {
         }
         self.dropped += count as u64;
         self.oversized += count as u64;
+        if self.quiet {
+            return;
+        }
         if self
             .reported
             .is_none_or(|at| at.elapsed() >= std::time::Duration::from_secs(5))

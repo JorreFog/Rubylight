@@ -25,7 +25,7 @@ All datagrams below go between one **new client UDP socket**, bound to the secon
 1. **OPEN** (client to host), every 250 ms until answered, with one random `nonce_c` per attempt.
 2. **CHALLENGE** (host to client), to the address OPEN came from.
 3. **CONFIRM** (client to host), from the same socket to the address CHALLENGE came from, every 250 ms until answered, at most 3 s. Do not send OPEN meanwhile.
-4. **ACCEPT** (host to client). Copies start now. They come from the host's `video_port` and `audio_port`, two new sockets, to the client socket that opened the path. The port tells video from audio; `audio_port` 0 means audio is not copied.
+4. **ACCEPT** (host to client). Copies start now. They come from the host's `video_port` and `audio_port`, two new sockets, to the exact address and port that opened the path, from the host address CONFIRM was sent to. The port tells video from audio; `audio_port` 0 means audio is not copied.
 5. **KEEPALIVE** (client to host), at once on ACCEPT and then every 250 ms, returning the newest token.
 6. **STATUS** (host to client), one per KEEPALIVE, with the next token.
 7. **CLOSE** (client to host) ends it; the host answers **CLOSED** with a reason.
@@ -76,7 +76,8 @@ Known answers are in `rubylight_protocol::multilink::vectors`.
 - A copy is **byte for byte** the datagram sent on the main path: same RTP sequence number, same ciphertext, same nonce. The host never encrypts anything anew for the second path.
 - The client feeds both paths into the same receive queue and drops the second copy of a datagram **before** it counts loss, FEC reports or arrival times. Reports to the host describe the merged stream, by first arrival. So a duplicate never looks like a gain, and a bad second path never looks like loss.
 - On the second socket the client accepts media only from the IP that sent ACCEPT, from `video_port` or `audio_port`.
-- Copies may be missing at any time. The host drops them rather than wait.
+- Copies may be missing at any time, whole pictures too. The host has a limit for this path, which starts at 40 Mbps and follows `received` in KEEPALIVE between 5 and 150 Mbps. Over it, FEC goes first, then whole pictures; nothing older than two picture times is sent. So count `received` honestly: every media datagram on this socket, duplicates of the main path's included.
+- A client that finds the path useless (`first` stays near 0 over a long time, or it disturbs the main path) ends it with CLOSE.
 - Wi-Fi keep-awake datagrams are not copied.
 
 ## Keepalive, expiry, health
@@ -96,7 +97,7 @@ Known answers are in `rubylight_protocol::multilink::vectors`.
 | 4 | No path is open here (expired or replaced) | OPEN again |
 | 5 | The host could not set it up | OPEN again after a pause |
 
-CLOSED is also the answer to a KEEPALIVE without an open path, and to a CONFIRM for the main path's IP. When the session ends the host just stops.
+CLOSED is also the answer to a KEEPALIVE without an open path, and to any request from the main path's IP. When the session ends the host just stops.
 
 ## With roaming
 

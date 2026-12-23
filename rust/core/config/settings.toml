@@ -296,6 +296,7 @@ keys = [
   "rtx_video_scale",
   "max_bitrate",
   "fec_percentage",
+  "multi_link",
   "pyrowave_critical_fec_percentage",
   "packet_pacing",
   "bitrate_adaptation",
@@ -2629,6 +2630,19 @@ description = "Extra recovery data sent to repair lost network packets. Higher v
 details = "Percentage of each frame's video packets sent as recovery data instead of picture. Applies to every codec, PyroWave included. The host-wide limit is 80%: above it the encoder's share of the bitrate would leave too little picture, so saves above 80% are refused. Clients like Nightjar can request up to 50% for one stream. PyroWave's critical-layer share below is separate: it counts parity against the critical layer only, so it may exceed this wire share."
 control = { kind = "number", min = 0, max = 80, step = 1, unit = "%" }
 validate = { kind = "int_range", min = 0, max = 80, error = "fec_percentage must be between 0 and 80" }
+
+[[setting]]
+key = "multi_link"
+part = "video_stream"
+type = "bool"
+default = false
+category = "video"
+group = "Bitrate and network"
+label = "Stream over two networks"
+description = "Doubles network traffic. Sends video and audio over two connections at once, so a short pause or loss on one of them is not seen. Turn it on if your device is on two networks, such as Wi-Fi and USB tethering, and its app supports this."
+details = "Used only when the device opens a second connection to this PC; every other stream is unchanged. The PC sends copies only to an address that proved it belongs to the stream. Keyboard, mouse and controller input stay on the first connection. Takes effect from the next stream; turning it off stops the copies at once."
+control = { kind = "toggle" }
+rust_accessor = { kind = "bool", method = "multi_link", doc = "Copies of the media over a client's second network path (`multi_link`)." }
 
 [[setting]]
 key = "pyrowave_critical_fec_percentage"

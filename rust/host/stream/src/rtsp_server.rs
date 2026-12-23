@@ -389,6 +389,17 @@ async fn connection(
                             .as_bytes(),
                         );
                     }
+                    // Off by default, and never sent then: no client sees a change.
+                    let multi_link = h.config.read().unwrap().multi_link();
+                    launch
+                        .multilink_offered
+                        .store(multi_link, std::sync::atomic::Ordering::Release);
+                    if multi_link {
+                        body.extend_from_slice(
+                            format!("{}\r\n", butterpollo_session::multilink::SDP_ATTRIBUTE)
+                                .as_bytes(),
+                        );
+                    }
                     body.extend_from_slice(
                         format!(
                             "a={}:1\r\n",

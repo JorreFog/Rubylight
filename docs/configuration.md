@@ -10,7 +10,7 @@ This guide covers each feature's settings by topic. [All settings](#all-settings
 | --- | --- |
 | Basics | [How configuration works](#how-configuration-works) · [Defaults and why](#defaults-and-why) · [Stream presets](#stream-presets) |
 | Picture and displays | [Capture and video](#capture-and-video) ([capture](#graphics-card-and-capture-method) · [codecs and HDR](#codecs-full-chroma-and-hdr) · [PyroWave](#pyrowave) · [packet pacing](#packet-pacing) · [AMD AMF](#amd-amf-encoder-settings) · [static area sharpening](#encoder-focus) · [NVIDIA NVENC](#nvidia-nvenc)) · [Displays and RTSS](#displays-and-rtss) |
-| Network | [Adaptive bitrate](#adaptive-bitrate) · [Error correction chosen by the device](#error-correction-chosen-by-the-device) · [Roaming](#roaming) |
+| Network | [Adaptive bitrate](#adaptive-bitrate) · [Error correction chosen by the device](#error-correction-chosen-by-the-device) · [Roaming](#roaming) · [Two networks](#two-networks) |
 | Sound | [Game-only audio](#game-only-audio) · [PCM and Dolby Digital audio](#pcm-and-dolby-digital-audio) · [Surround, night mode and headphone surround](#surround-night-mode-and-headphone-surround) |
 | Input | [Keyboard, touch, pen and cursor](#keyboard-touch-pen-and-cursor) · [Controllers](#controllers) · [MoonDeck](#moondeck) · [Couch menu](#couch-menu) |
 | Games | [Close apps on disconnect](#close-apps-on-disconnect) · [When a Playnite game closes](#when-a-playnite-game-closes) · [ROM folders](#rom-folders) · [Launch focus](#launch-focus) · [Radeon settings per game](#radeon-settings-per-game) · [Managed game files](#managed-game-files) · [Game settings per device](#game-settings-per-device) · [Background streaming](#background-streaming) |
@@ -422,6 +422,16 @@ A device that supports it (Nightjar) chooses its own share of error-correction p
 ## Roaming
 
 **Client roaming** lets a device whose address changes, such as a phone moving from Wi-Fi to mobile data, keep its stream. The device proves the new address with the stream key first; the host then sends there and drops what arrives from the old address. Only devices that support it (Nightjar) use it; other Moonlight clients stream as before. The earlier `client_roaming` setting is retired: a saved value is dropped when the host loads it.
+
+
+## Two networks
+
+**Stream over two networks** (`multi_link`, off by default) sends a copy of the video and audio over a second connection, so a short pause or loss on one of them is not seen. It needs a device that is on two networks, such as Wi-Fi and USB tethering or two Wi-Fi bands, and an app that opens the second connection. Every other device streams as before.
+
+- The device proves the second address with the stream key and keeps proving it; the copies stop within 3 seconds when it does not. The first connection stays the stream's own: input, bitrate and recovery follow it alone.
+- The copies have their own speed limit, which starts at 40 Mbps and follows what the device says arrived (5 to 150 Mbps). What does not fit is left out: error correction first, then whole pictures. The first connection never waits for the second.
+- Two connections through the same Wi-Fi radio, or the same busy channel, pause together, and the copies then only add traffic.
+- The `stream timings` log line has the second connection's numbers while it is open: `multilink_sent`, `multilink_dropped`, `multilink_skipped_pictures`, `multilink_late_pictures`, `multilink_dropped_fec`, `multilink_limit_kbps`, and the device's own `multilink_received`, `multilink_first` (arrived there before the first connection's) and `multilink_main_received`. All but the limit count from its opening.
 
 ## Prioritize stream traffic (DSCP)
 
@@ -1257,6 +1267,7 @@ Every setting in the console, with its key and the default an unset key uses, in
 | RTX Video enhancement: Processing scale | `rtx_video_scale` | `100` % | Percentage of stream resolution processed by RTX Video (50 to 100%). Lower values reduce GPU load while preserving native sharpness. |
 | Bitrate and network: Maximum bitrate | `max_bitrate` | `0` Kbps | Upper bitrate limit in Kbps (for example, 50000 for 50 Mbps). Set to 0 to let each client choose freely. |
 | Bitrate and network: Error correction (FEC) | `fec_percentage` | `20` % | Extra recovery data sent to repair lost network packets. Higher values handle packet loss better but reduce video quality at the same bitrate. |
+| Bitrate and network: Stream over two networks | `multi_link` | `false` | Doubles network traffic. Sends video and audio over two connections at once, so a short pause or loss on one of them is not seen. Turn it on if your device is on two networks, such as Wi-Fi and USB tethering, and its app supports this. |
 | Bitrate and network: PyroWave error correction | `pyrowave_critical_fec_percentage` | follows `fec_percentage` | Legacy PyroWave error correction override; reset to follow Error correction (FEC). |
 | Bitrate and network: Packet pacing | `packet_pacing` | `auto` | Controls how evenly video packets are spaced on the network. Set a fixed Kbps limit only for networks that drop traffic bursts. |
 | Bitrate and network: Adaptive bitrate | `bitrate_adaptation` | `on` | Automatically lowers bitrate on congestion and restores it when stable: `off`, `on` (packet loss), or `delay` (packet loss + rising latency). See [Adaptive bitrate](#adaptive-bitrate). |

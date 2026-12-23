@@ -53,6 +53,8 @@ pub(in crate::stream) struct ControlPeer {
     pub(super) command_at: Option<Instant>,
     /// Whether the session is in the control socket's roaming table.
     pub(super) roaming: bool,
+    /// Whether the session may open a second path.
+    pub(super) multilink: bool,
     /// Whether the session is in the control socket's direct-UDP input table.
     pub(super) direct_input: bool,
     /// The couch menu's filter for this peer's session.
@@ -141,6 +143,7 @@ impl ControlPeer {
             was_suspended: false,
             command_at: None,
             roaming: false,
+            multilink: false,
             direct_input: false,
             couch: Default::default(),
             audio_haptics: Default::default(),

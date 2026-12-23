@@ -247,6 +247,16 @@ export const settings: Setting[] = [
     default: 20,
   },
   {
+    key: 'multi_link',
+    label: 'Stream over two networks',
+    description: 'Doubles network traffic. Sends video and audio over two connections at once, so a short pause or loss on one of them is not seen. Turn it on if your device is on two networks, such as Wi-Fi and USB tethering, and its app supports this.',
+    details: 'Used only when the device opens a second connection to this PC; every other stream is unchanged. The PC sends copies only to an address that proved it belongs to the stream. Keyboard, mouse and controller input stay on the first connection. Takes effect from the next stream; turning it off stops the copies at once.',
+    category: 'video',
+    group: 'Bitrate and network',
+    control: { kind: 'toggle' },
+    default: false,
+  },
+  {
     key: 'pyrowave_critical_fec_percentage',
     label: 'PyroWave error correction',
     description: 'Legacy separate error correction value for PyroWave. Reset to default to follow Error correction (FEC).',

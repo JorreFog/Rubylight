@@ -32,6 +32,7 @@ impl Media {
             return Ok(());
         };
         let roam_seqs = initial.roam_seqs.clone();
+        let second_paths = initial.second_paths.clone();
         drop(initial);
         let socket = Arc::new(ReplySocket::new(crate::network::udp(
             (bind, control_port).into(),
@@ -46,6 +47,7 @@ impl Media {
             butterpollo_win_io::os::io::AsRawSocket::as_raw_socket(control_wake_receiver);
         let mut control_socket = ControlSocket::new(socket.clone());
         control_socket.roaming = roaming::Roaming::remembering(roam_seqs);
+        control_socket.multilink = second_path::MultiLink::sharing(second_paths);
         let mut host = Host::new(
             control_socket,
             HostSettings {
@@ -227,6 +229,9 @@ impl Media {
             for commit in host.socket_mut().roaming.take_commits() {
                 follow_roam(&h, &m, &mut host, &peers, &socket, commit);
             }
+            host.socket_mut()
+                .multilink
+                .handle(&h, &socket, loop_config.multi_link);
             // Release held ENet ACKs and timestamped PINGs right after input injection
             // so ACKs never sit behind lazy injector creation, QoS, clipboard, or feedback
             // work inside `poll_peer`.
@@ -286,6 +291,11 @@ impl Media {
                     .roaming
                     .set_enabled(loop_config.client_roaming);
             }
+            if sweep_due {
+                host.socket_mut()
+                    .multilink
+                    .sweep(&h, &socket, loop_config.multi_link);
+            }
             if peers_went && !host.socket().direct_input.is_empty() {
                 host.socket_mut()
                     .direct_input
@@ -313,6 +323,7 @@ impl Media {
                     .chain(sessions.pending.values().map(|l| l.key))
                     .collect();
                 m.roam_seqs.retain_launches(roam_keys.iter());
+                host.socket_mut().multilink.retain_launches(&roam_keys);
                 let control_live: Vec<(String, [u8; 16])> = sessions
                     .active
                     .values()
@@ -813,6 +824,10 @@ fn poll_peer(
             .roaming
             .insert(&p.id, &s.launch.key, address);
         p.roaming = true;
+    }
+    if !p.multilink && s.launch.multilink_offered.load(Ordering::Acquire) {
+        host.socket_mut().multilink.insert(&p.id, &s.launch.key);
+        p.multilink = true;
     }
     if !p.input_released && p.seen.elapsed() >= Duration::from_secs(1) {
         #[cfg(any(test, feature = "test-support"))]

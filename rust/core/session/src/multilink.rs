@@ -34,21 +34,113 @@ const TOKENS: usize = 64;
 
 /// The media senders' view of an open second path. Neither call waits for the network.
 pub trait MediaCopy: Send + Sync {
-    /// Queues a copy of a batch of `stride`-byte video datagrams, or drops it when full.
-    fn video(&self, datagrams: &[u8], stride: usize);
+    /// Queues a copy of a batch of `stride`-byte video datagrams of `picture`, once the
+    /// main path has sent them, or drops it when the path cannot take it in time.
+    fn video(&self, picture: Picture, datagrams: &[u8], stride: usize);
     /// Sends a copy of one audio datagram, or drops it when the socket is full.
     fn audio(&self, datagram: &[u8]);
     fn counts(&self) -> Counts;
     /// What the client last reported of this path.
     fn health(&self) -> Health;
+    fn report(&self, health: Health);
+}
+
+/// The picture a batch of video datagrams belongs to.
+#[derive(Clone, Copy, Debug)]
+pub struct Picture {
+    /// Its frame number on the wire.
+    pub number: u32,
+    /// The time from one picture to the next.
+    pub period: Duration,
+    /// How many datagrams of the batch, from its first, carry data; the rest are FEC. All
+    /// of them where the sender does not know.
+    pub data: usize,
+    /// The bytes of the whole picture's data datagrams, 0 when not known yet.
+    pub planned: usize,
 }
 
 /// Copies on one path since it opened.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Counts {
     pub sent: u64,
-    /// Not sent: the queue or the socket was full, or the path had no route.
+    pub sent_bytes: u64,
+    /// Datagrams not sent, for any reason.
     pub dropped: u64,
+    /// Pictures left out whole, since the path could not have sent their data in time.
+    pub skipped_pictures: u64,
+    /// Pictures begun whose rest was dropped, since they became too old.
+    pub late_pictures: u64,
+    /// FEC datagrams left out for data; also in `dropped`.
+    pub dropped_fec: u64,
+    /// The path's present limit.
+    pub limit_bps: u64,
+}
+
+/// How fast copies may leave: a second path is often slower than the main one (2.4 GHz
+/// beside 6 GHz), and what it cannot carry would queue in the access point and arrive too
+/// late. The limit follows what the client says arrived.
+#[derive(Clone, Copy, Debug)]
+pub struct CopyLimit {
+    bps: u64,
+    window: Option<(Instant, Counts, u32)>,
+    /// Windows in a row in which too little arrived.
+    short: u32,
+}
+
+impl Default for CopyLimit {
+    fn default() -> Self {
+        Self {
+            bps: Self::START,
+            window: None,
+            short: 0,
+        }
+    }
+}
+
+impl CopyLimit {
+    pub const START: u64 = 40_000_000;
+    pub const MIN: u64 = 5_000_000;
+    pub const MAX: u64 = 150_000_000;
+    const WINDOW: Duration = Duration::from_secs(1);
+
+    pub fn bps(&self) -> u64 {
+        self.bps
+    }
+
+    /// The client's `received` against `counts` now. Judged once a second: below 90 % in
+    /// two windows, or 50 % in one, the limit becomes 85 % of what arrived; above 97 % it
+    /// rises by a tenth, if it held anything back.
+    pub fn report(&mut self, now: Instant, counts: Counts, received: u32) -> u64 {
+        let Some((at, before, heard)) = self.window else {
+            self.window = Some((now, counts, received));
+            return self.bps;
+        };
+        let elapsed = now.saturating_duration_since(at);
+        if elapsed < Self::WINDOW {
+            return self.bps;
+        }
+        self.window = Some((now, counts, received));
+        let sent = counts.sent.saturating_sub(before.sent);
+        if sent < 50 {
+            return self.bps;
+        }
+        let arrived = f64::from(received.wrapping_sub(heard)) / sent as f64;
+        if arrived < 0.9 {
+            self.short += 1;
+            if self.short >= 2 || arrived < 0.5 {
+                self.short = 0;
+                let bytes = counts.sent_bytes.saturating_sub(before.sent_bytes) as f64;
+                let delivered = bytes * 8. * arrived / elapsed.as_secs_f64();
+                self.bps = ((delivered * 0.85) as u64).clamp(Self::MIN, self.bps.max(Self::MIN));
+            }
+        } else {
+            self.short = 0;
+            if arrived > 0.97 && counts.dropped > before.dropped {
+                self.bps = (self.bps + self.bps / 10).min(Self::MAX);
+            }
+        }
+        self.bps
+    }
 }
 
 /// The client's counters (`Payload::Keepalive`); they wrap.

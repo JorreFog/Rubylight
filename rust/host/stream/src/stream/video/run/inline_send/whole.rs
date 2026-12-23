@@ -2,6 +2,7 @@
 
 use super::super::super::*;
 use super::{InlineSender, PacketSlab, SendContext};
+use butterpollo_session::multilink::Picture;
 
 /// A frame that holds the stream thread this long is logged with where the time went, at
 /// most every five seconds.
@@ -281,6 +282,15 @@ impl InlineSender {
                         .filter(|outage| outage.active(self.start, Instant::now())),
                     self.send_drop.as_mut(),
                 )?;
+                if let Some(path) = ctx.s.second_path() {
+                    let picture = Picture {
+                        number: wire_frame,
+                        period: ctx.stream_period,
+                        data: count,
+                        planned: 0,
+                    };
+                    path.video(picture, chunk, stride);
+                }
                 let finished = Instant::now();
                 super::record_inline_sent(
                     ctx.s,
