@@ -121,7 +121,11 @@ impl CopyLimit {
         }
         self.window = Some((now, counts, received));
         let sent = counts.sent.saturating_sub(before.sent);
-        if sent < 50 {
+        let bits = counts.sent_bytes.saturating_sub(before.sent_bytes) as f64 * 8.;
+        let sent_bps = bits / elapsed.as_secs_f64();
+        // Audio and a still picture say nothing about what the link can carry.
+        if sent < 50 || sent_bps < Self::MIN as f64 / 2. {
+            self.short = 0;
             return self.bps;
         }
         let arrived = f64::from(received.wrapping_sub(heard)) / sent as f64;
@@ -129,9 +133,7 @@ impl CopyLimit {
             self.short += 1;
             if self.short >= 2 || arrived < 0.5 {
                 self.short = 0;
-                let bytes = counts.sent_bytes.saturating_sub(before.sent_bytes) as f64;
-                let delivered = bytes * 8. * arrived / elapsed.as_secs_f64();
-                self.bps = ((delivered * 0.85) as u64).clamp(Self::MIN, self.bps.max(Self::MIN));
+                self.bps = ((sent_bps * arrived * 0.85) as u64).clamp(Self::MIN, self.bps.max(Self::MIN));
             }
         } else {
             self.short = 0;

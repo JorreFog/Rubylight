@@ -360,7 +360,7 @@ impl Payload {
 }
 
 /// Known answers every implementation must reproduce, computed with OpenSSL
-/// `cryptography`) from the rikey of [`crate::roaming::vectors`]. The client's seq runs
+/// from the rikey of [`crate::roaming::vectors`]. The client's seq runs
 /// OPEN 1, KEEPALIVE 3; the host's ACCEPT 2.
 pub mod vectors {
     use super::{Payload, DATAGRAM_BYTES};

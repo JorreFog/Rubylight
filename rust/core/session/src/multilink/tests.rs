@@ -475,3 +475,18 @@ fn a_single_pause_keeps_the_limit() {
         assert_eq!(limit.bps(), CopyLimit::START, "second {second}");
     }
 }
+
+/// Lost audio on its own must not close the path to video.
+#[test]
+fn a_nearly_idle_path_keeps_the_limit() {
+    let mut limit = CopyLimit::default();
+    let mut counts = Counts::default();
+    let start = Instant::now();
+    for second in 0..6 {
+        counts.sent = second * 200;
+        counts.sent_bytes = counts.sent * 200;
+        let received = counts.sent as u32 / 3;
+        limit.report(start + Duration::from_secs(second), counts, received);
+    }
+    assert_eq!(limit.bps(), CopyLimit::START);
+}
