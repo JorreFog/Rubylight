@@ -54,6 +54,8 @@ pub struct Encoder {
     vbv_increase: u32,
     /// The host's cap on one picture, in bytes.
     cap: Option<u64>,
+    /// The next picture has a lower rate than the stream, for a moment.
+    eased: bool,
     slice_blocks: u8,
     references: u32,
     last_submitted: Option<Instant>,
@@ -275,6 +277,7 @@ fn open(
         rate_millihz: rate,
         vbv_increase,
         cap: None,
+        eased: false,
         slice_blocks,
         references: settings.references,
         last_submitted: None,
@@ -374,6 +377,14 @@ impl Encoder {
         None
     }
     pub fn set_raised(&mut self, _raised: bool) {}
+    /// Whether the rate can go down for some pictures and up again without a keyframe.
+    pub fn eases(&mut self) -> bool {
+        self.worker.follows()
+    }
+    /// Whether the next picture's bitrate is such a lower one.
+    pub fn set_eased(&mut self, eased: bool) {
+        self.eased = eased;
+    }
     /// How long the colour conversion took to set up: not told apart here.
     pub fn conversion_setup(&self) -> Option<std::time::Duration> {
         None
@@ -458,6 +469,7 @@ impl Encoder {
                 idr,
                 kbps: self.bitrate_kbps,
                 vbv_kbits: self.vbv_kbits(),
+                eased: self.eased,
                 cap: self.frame_cap(),
                 target: self.cap,
                 white_nits: self.luminance[0],

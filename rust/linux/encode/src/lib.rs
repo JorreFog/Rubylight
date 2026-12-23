@@ -464,6 +464,25 @@ impl Encoder {
 
     /// From the next picture on. Encoders that cannot change it start again, with a keyframe.
     pub fn set_bitrate(&mut self, kbps: u32, vbv_kbits: u32) -> Result<(), Error> {
+        self.change_bitrate(kbps, vbv_kbits, false)
+    }
+
+    /// Whether [`Self::follow_bitrate`] needs no keyframe. With pictures from the GPU it is
+    /// known after the first one.
+    pub fn follows_bitrate(&self) -> bool {
+        match &self.inner {
+            Inner::X264(_) => true,
+            // SAFETY: a plain call on a live encoder.
+            Inner::Av(e) => unsafe { ffi::rl_av_follows(e.as_ptr()) != 0 },
+        }
+    }
+
+    /// As [`Self::set_bitrate`], and without a keyframe where [`Self::follows_bitrate`].
+    pub fn follow_bitrate(&mut self, kbps: u32, vbv_kbits: u32) -> Result<(), Error> {
+        self.change_bitrate(kbps, vbv_kbits, true)
+    }
+
+    fn change_bitrate(&mut self, kbps: u32, vbv_kbits: u32, follow: bool) -> Result<(), Error> {
         let [kbps, vbv] = [kbps, vbv_kbits].map(|v| v.clamp(1, 2_000_000) as i32);
         let mut error = [0; ROOM];
         // SAFETY: plain calls on a live encoder.
@@ -474,7 +493,14 @@ impl Encoder {
                 }
                 Inner::X264(_) => Ok(()),
                 Inner::Av(e) => {
-                    match ffi::rl_av_bitrate(e.as_ptr(), kbps, vbv, error.as_mut_ptr(), ROOM) {
+                    match ffi::rl_av_bitrate(
+                        e.as_ptr(),
+                        kbps,
+                        vbv,
+                        follow.into(),
+                        error.as_mut_ptr(),
+                        ROOM,
+                    ) {
                         ..0 => Err(text(&error)),
                         started => {
                             self.restart |= started != 0;

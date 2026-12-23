@@ -98,10 +98,12 @@ unsafe extern "C" {
         error: *mut c_char,
         room: usize,
     ) -> c_int;
+    pub fn rl_av_follows(e: *const Av) -> c_int;
     pub fn rl_av_bitrate(
         e: *mut Av,
         kbps: i32,
         vbv_kbits: i32,
+        follow: c_int,
         error: *mut c_char,
         room: usize,
     ) -> c_int;

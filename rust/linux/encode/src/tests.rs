@@ -244,6 +244,52 @@ fn the_bitrate_changes_while_encoding() {
         assert!(sizes[1] * 2 < sizes[0], "{codec:?} {sizes:?}");
     }
 }
+/// On an NVIDIA GPU: down and up again, each from the next picture on and without a keyframe.
+#[test]
+fn nvenc_follows_a_bitrate_without_a_keyframe() {
+    for codec in [Codec::H264, Codec::Hevc, Codec::Av1] {
+        let rate = |kbps: u32| (kbps, kbps / 60);
+        let (full, low) = (rate(40_000), rate(12_000));
+        let s = Settings {
+            backend: Backend::Nvenc,
+            bitrate_kbps: full.0,
+            vbv_kbits: full.1,
+            ..settings(codec, 1280, 720)
+        };
+        let Ok(mut encoder) = Encoder::open(&s) else {
+            continue;
+        };
+        if encoder.planes().is_err() || !encoder.follows_bitrate() {
+            continue;
+        }
+        let mut noise = 1_u32;
+        let mut sizes = Vec::new();
+        for i in 0..90 {
+            for plane in encoder.planes().unwrap() {
+                for sample in plane.data.iter_mut().step_by(3) {
+                    noise = noise.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                    *sample = 100 + (noise >> 28) as u8;
+                }
+            }
+            match i {
+                30 => encoder.follow_bitrate(low.0, low.1).unwrap(),
+                60 => encoder.follow_bitrate(full.0, full.1).unwrap(),
+                _ => {}
+            }
+            let packets = encode(&mut encoder, i, false);
+            assert_eq!(packets[0].2, i == 0, "{codec:?} {i}");
+            sizes.push(packets.iter().map(|packet| packet.0.len()).sum::<usize>());
+        }
+        let mean = |from: usize| sizes[from..from + 20].iter().sum::<usize>() / 20;
+        let (before, eased, after) = (mean(10), mean(30), mean(70));
+        assert!(eased * 2 < before, "{codec:?} {sizes:?}");
+        assert!(after * 10 > before * 8, "{codec:?} {sizes:?}");
+        // A change that wants a keyframe still brings one.
+        encoder.set_bitrate(low.0, low.1).unwrap();
+        assert!(encode(&mut encoder, 90, false)[0].2, "{codec:?}");
+        println!("{codec:?}: {before} {eased} {after}");
+    }
+}
 #[test]
 fn refused_settings_say_why() {
     let error = |s: &Settings| match Encoder::open(s) {

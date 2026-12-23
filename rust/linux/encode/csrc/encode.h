@@ -56,6 +56,8 @@ int rl_av_planes(struct rl_av *e, struct rl_plane planes[3], char *error, size_t
 #define RL_REFUSED (-0x7265)
 int rl_av_encode(struct rl_av *e, const struct rl_dmabuf *image, int64_t number, int keyframe,
 		 rl_emit emit, void *context, char *error, size_t room);
-/* 1 when the encoder was started again and its next picture is a keyframe */
-int rl_av_bitrate(struct rl_av *e, int32_t kbps, int32_t vbv_kbits, char *error, size_t room);
+/* Whether the rate can change without a keyframe; known once the encoder has had a picture */
+int rl_av_follows(const struct rl_av *e);
+/* 1 when the encoder was started again and its next picture is a keyframe; `follow`: not where it can do without */
+int rl_av_bitrate(struct rl_av *e, int32_t kbps, int32_t vbv_kbits, int follow, char *error, size_t room);
 #endif

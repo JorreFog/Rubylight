@@ -184,3 +184,53 @@ fn nvenc_takes_its_settings_and_the_stream_preset() {
     let none = (None, native::Nvenc::default());
     assert_eq!(choices("amf", chosen), none);
 }
+
+/// A lower rate for a moment, and back up again, where an NVIDIA GPU is.
+#[test]
+fn nvenc_eases_without_a_keyframe() {
+    let Ok(device) = Device::for_probe("", "", "") else {
+        return println!("no GPU here");
+    };
+    let settings = Config::parse("encoder = nvenc\n").unwrap();
+    let noisy = |turn: u8| {
+        let (width, height) = (640_u32, 368_u32);
+        let mut noise = u32::from(turn) + 1;
+        let bytes = (0..width * height * 4).map(|_| {
+            noise = noise.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            100 + (noise >> 28) as u8
+        });
+        let image = Image {
+            width,
+            height,
+            stride: width as usize * 4,
+            bytes: bytes.collect(),
+            captured: Instant::now(),
+            pixel: Pixel::Bgra8,
+        };
+        GpuImage::upload(&device, &image).unwrap()
+    };
+    let mut wanted = stream(1);
+    wanted.bitrate_kbps = 20_000;
+    let mut encoder = match Encoder::new_gpu_options(&wanted, &noisy(0), &settings) {
+        Ok(encoder) => encoder,
+        Err(error) => return println!("no NVENC here: {error:#}"),
+    };
+    let mut sizes = Vec::new();
+    for turn in 0..60 {
+        let eased = (20..40).contains(&turn);
+        if turn == 1 && !encoder.eases() {
+            return println!("this NVENC only changes its rate with a keyframe");
+        }
+        encoder.set_eased(eased);
+        let kbps = if eased { 5_000 } else { 20_000 };
+        let mut out = encoder.encode_gpu(&noisy(turn), false, kbps).unwrap();
+        out.extend(encoder.finish().unwrap());
+        assert_eq!(out.len(), 1);
+        assert_eq!(out[0].idr, turn == 0, "{turn}");
+        sizes.push(out[0].bytes.len());
+    }
+    let mean = |from: usize| sizes[from..from + 10].iter().sum::<usize>() / 10;
+    assert!(mean(25) * 2 < mean(10), "{sizes:?}");
+    assert!(mean(50) * 10 > mean(10) * 8, "{sizes:?}");
+    println!("eased: {sizes:?}");
+}

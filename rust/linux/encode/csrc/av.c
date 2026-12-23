@@ -8,6 +8,7 @@
  */
 #include <errno.h>
 #include <limits.h>
+#include <malloc.h>
 #include <pthread.h>
 #include <stdarg.h>
 #include <stdatomic.h>
@@ -30,6 +31,7 @@
 #include "convert.h"
 #include "cuda.h"
 #include "import.h"
+#include "nvenc.h"
 
 enum kind { SOFTWARE, VAAPI, NVENC, VULKAN, QSV };
 
@@ -54,6 +56,8 @@ struct rl_av {
 	struct rl_import *import;          /* these two on NVIDIA */
 	uint32_t in_width, in_height, in_fourcc;
 	int by_dmabuf;
+	int follows;                       /* NVENC: its rate changes without a keyframe */
+	int keep;                          /* and does so with the next picture */
 };
 
 static __thread char log_line[256];
@@ -211,7 +215,10 @@ static int open_codec(struct rl_av *e, AVBufferRef *frames, char *error, size_t 
 	if (e->options && (ret = av_set_options_string(c->priv_data, e->options, "=", ":")) < 0) goto failed;
 	log_line[0] = 0;
 	ret = avcodec_open2(c, e->codec, NULL);
-	if (ret >= 0) return 0;
+	if (ret >= 0) {
+		e->follows = e->kind == NVENC && rl_nvenc_follow(c->priv_data, malloc_usable_size(c->priv_data));
+		return 0;
+	}
 failed:
 	fail(error, room, e->codec->name, ret);
 	/* The next picture tries again, and says the same if it fails again. */
@@ -667,7 +674,10 @@ int rl_av_encode(struct rl_av *e, const struct rl_dmabuf *image, int64_t number,
 	frame->color_range = e->s.full_range ? AVCOL_RANGE_JPEG : AVCOL_RANGE_MPEG;
 	ret = add_hdr(&e->s, frame);
 	log_line[0] = 0;
+	rl_nvenc_keep(e->keep);
 	if (ret >= 0) ret = avcodec_send_frame(e->ctx, frame);
+	rl_nvenc_keep(0);
+	e->keep = 0;
 	if (ret < 0) {
 		fail(error, room, "encoding", ret);
 		goto done;
@@ -690,7 +700,12 @@ done:
 	return ret;
 }
 
-int rl_av_bitrate(struct rl_av *e, int32_t kbps, int32_t vbv_kbits, char *error, size_t room)
+int rl_av_follows(const struct rl_av *e)
+{
+	return e->follows;
+}
+
+int rl_av_bitrate(struct rl_av *e, int32_t kbps, int32_t vbv_kbits, int follow, char *error, size_t room)
 {
 	AVBufferRef *frames;
 	int ret;
@@ -702,8 +717,9 @@ int rl_av_bitrate(struct rl_av *e, int32_t kbps, int32_t vbv_kbits, char *error,
 		/* It compares these before each picture. */
 		e->ctx->bit_rate = e->ctx->rc_max_rate = (int64_t)kbps * 1000;
 		e->ctx->rc_buffer_size = vbv_kbits * 1000;
-		/* libavcodec starts NVENC over with a keyframe for any change. */
-		return 1;
+		e->keep = follow && e->follows;
+		/* Else libavcodec starts NVENC over, with a keyframe. */
+		return !e->keep;
 	}
 	frames = e->ctx->hw_frames_ctx ? av_buffer_ref(e->ctx->hw_frames_ctx) : NULL;
 	avcodec_free_context(&e->ctx);

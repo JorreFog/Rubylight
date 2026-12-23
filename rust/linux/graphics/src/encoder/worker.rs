@@ -21,6 +21,8 @@ pub(super) struct Job {
     pub idr: bool,
     pub kbps: u32,
     pub vbv_kbits: u32,
+    /// The rate is a lower one for a moment.
+    pub eased: bool,
     /// The most bytes the rate control lets a picture take, and what the host asked for.
     pub cap: Option<u64>,
     pub target: Option<u64>,
@@ -49,6 +51,8 @@ struct Shared {
     backlog: AtomicUsize,
     /// Slices are put together into whole pictures.
     joined: AtomicBool,
+    /// The encoder takes a new rate without a keyframe.
+    follows: AtomicBool,
 }
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
@@ -72,6 +76,7 @@ impl Worker {
             signal: Signal::new()?,
             backlog: AtomicUsize::new(0),
             joined: AtomicBool::new(settings.whole_frames),
+            follows: AtomicBool::new(false),
         });
         let state = shared.clone();
         let thread = std::thread::Builder::new()
@@ -87,6 +92,7 @@ impl Worker {
                     imported: false,
                     kbps: settings.bitrate_kbps,
                     vbv_kbits: settings.vbv_kbits,
+                    eased: false,
                     writer: Writer::new(&settings, &stream),
                     encoder,
                     on_gpu,
@@ -180,6 +186,9 @@ impl Worker {
     pub fn joined(&self) -> bool {
         self.shared.joined.load(Ordering::Acquire)
     }
+    pub fn follows(&self) -> bool {
+        self.shared.follows.load(Ordering::Acquire)
+    }
     pub fn join_slices(&self) {
         self.shared.joined.store(true, Ordering::Release);
     }
@@ -236,6 +245,8 @@ struct Encoding {
     imported: bool,
     kbps: u32,
     vbv_kbits: u32,
+    /// The last picture had a lower rate for a moment.
+    eased: bool,
     spent: Spent,
 }
 /// Where the encoder thread's time went, for the log when a stream ends.
@@ -272,11 +283,21 @@ impl Encoding {
         finished: &mut bool,
     ) -> Result<()> {
         if (job.kbps, job.vbv_kbits) != (self.kbps, self.vbv_kbits)
-            && (self.live_rate || job.idr || worth_a_keyframe(self.kbps, job.kbps))
+            && (self.live_rate
+                || job.eased
+                || self.eased
+                || job.idr
+                || worth_a_keyframe(self.kbps, job.kbps))
         {
-            self.encoder.set_bitrate(job.kbps, job.vbv_kbits)?;
+            // Down and back up again: a keyframe would cost more than the lower rate saves.
+            if job.eased || self.eased {
+                self.encoder.follow_bitrate(job.kbps, job.vbv_kbits)?;
+            } else {
+                self.encoder.set_bitrate(job.kbps, job.vbv_kbits)?;
+            }
             (self.kbps, self.vbv_kbits) = (job.kbps, job.vbv_kbits);
         }
+        self.eased = job.eased;
         let mut idr = job.idr;
         let mut recovers = false;
         if let Some(lost) = lost
@@ -360,6 +381,8 @@ impl Encoding {
             self.spent.converted += converted - start;
             self.spent.encoded += converted.elapsed();
         }
+        let follows = self.live_rate || self.encoder.follows_bitrate();
+        shared.follows.store(follows, Ordering::Release);
         Ok(())
     }
 }

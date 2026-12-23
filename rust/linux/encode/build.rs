@@ -12,6 +12,7 @@ fn main() {
             "csrc/convert.c",
             "csrc/cuda.c",
             "csrc/import.c",
+            "csrc/nvenc.c",
             "csrc/audio.c",
         ])
         // CUDA's types, the only part of it that is needed to build

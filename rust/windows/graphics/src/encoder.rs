@@ -55,6 +55,12 @@ impl Encoder {
             Self::Pyrowave(_) => None,
         }
     }
+    /// Whether the rate can go down for some pictures and up again without a keyframe.
+    pub fn eases(&mut self) -> bool {
+        self.raise_limit().is_some()
+    }
+    /// Whether the next picture's bitrate is such a lower one: every change is made alike here.
+    pub fn set_eased(&mut self, _eased: bool) {}
     /// Whether the next picture's bitrate is such a one: a driver that refuses
     /// it keeps its rate, with no warning, as the user asked for no such rate.
     pub fn set_raised(&mut self, raised: bool) {
