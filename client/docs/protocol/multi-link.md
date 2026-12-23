@@ -115,11 +115,11 @@ Known answers are in `rubylight_protocol::multilink::vectors`.
 
 A pause is counted while it lasts, not when it ends: when the main path has brought nothing for 16 ms though something was due. Audio is copied always, so an audio datagram that came by the second path and not yet by the main one shows it even when no video copies come.
 
-The host lowers the second path's limit while `lag_us` is over one picture time: such a link delivers everything, but too late.
+A link whose buffer fills delivers everything, but too late, long before it loses anything. So `lag_us` decides: over two picture times the host sends less with `all`, and rests the path with `auto`. Report the real value, without a cap.
 
 ## Standby and NEED
 
-*Phase 2.* With the host's setting `multi_link_copies` = `standby` the second path rests: audio copies, KEEPALIVE and STATUS, no video. The host keeps the video datagrams of the last 250 ms, as sent. When the main path falls silent the client asks for the video here:
+*Phase 2.* With the host's setting `multi_link_copies` = `standby`, or `auto` on a path where copies come late, the second path rests: audio copies, KEEPALIVE and STATUS, no video. The host keeps the video datagrams of the last 250 ms, as sent. When the main path falls silent the client asks for the video here:
 
 NEED (type 11, client to host): `picture` u32, `skip` u16, `flags` u16, `missing` u64.
 

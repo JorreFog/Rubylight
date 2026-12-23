@@ -244,7 +244,7 @@ pub(super) const CHOICES: &[(&str, bool, &[&str])] = &[
     ("capture_window_closed", false, &["display", "end", "stop", "quit"]),
     ("capture_window_frame", false, &["full", "client", "content", "cropped"]),
     ("frame_pacing", false, &["arrival", "grid", "fixed"]),
-    ("multi_link_copies", false, &["all", "standby"]),
+    ("multi_link_copies", false, &["auto", "all", "standby"]),
     ("bitrate_adaptation", false, &["off", "on", "delay"]),
     ("dvr_ring_seconds", false, &["30", "60", "90", "120"]),
     ("encoder", false, &["auto", "amf", "nvenc", "qsv", "pyrowave", "amdvce", "amdvce_experimental", "amdvce_ffmpeg", "amdvce_legacy", "nvenc_experimental", "nvenc_legacy", "quicksync"]),
@@ -800,15 +800,16 @@ impl Config {
     pub fn multi_link(&self) -> bool {
         self.boolean("multi_link", false)
     }
-    /// What a client's second network path carries: `all` (default) or `standby`.
+    /// What a client's second network path carries: `auto` (default), `all` or `standby`.
     pub fn multi_link_copies(&self) -> MultiLinkCopies {
-        let value = self.get("multi_link_copies", "all");
+        let value = self.get("multi_link_copies", "auto");
         match unquote(value.trim()).to_ascii_lowercase().as_str() {
+            "auto" => MultiLinkCopies::Auto,
             "all" => MultiLinkCopies::All,
             "standby" => MultiLinkCopies::Standby,
             _ => {
                 invalid("multi_link_copies", value);
-                MultiLinkCopies::All
+                MultiLinkCopies::Auto
             }
         }
     }

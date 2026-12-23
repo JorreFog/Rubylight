@@ -2640,8 +2640,8 @@ default = false
 category = "video"
 group = "Bitrate and network"
 label = "Stream over two networks"
-description = "Doubles network traffic. Sends video and audio over two connections at once, so a short pause or loss on one of them is not seen. Turn it on if your device is on two networks, such as Wi-Fi and USB tethering, and its app supports this."
-details = "Used only when the device opens a second connection to this PC; every other stream is unchanged. The PC sends copies only to an address that proved it belongs to the stream. Mouse, stick, gyro and touch movement stays on the first connection. Takes effect from the next stream; turning it off stops the copies at once."
+description = "Uses a second connection of your device, such as USB tethering beside Wi-Fi, so a short pause on one is not seen. It adds network traffic."
+details = "The device's app must support it. Used only when the device opens a second connection to this PC; every other stream is unchanged. The PC sends copies only to an address that proved it belongs to the stream. Mouse, stick, gyro and touch movement stays on the first connection. Takes effect from the next stream; turning it off stops the copies at once."
 control = { kind = "toggle" }
 rust_accessor = { kind = "bool", method = "multi_link", doc = "Copies of the media over a client's second network path (`multi_link`)." }
 
@@ -2649,18 +2649,18 @@ rust_accessor = { kind = "bool", method = "multi_link", doc = "Copies of the med
 key = "multi_link_copies"
 part = "video_stream"
 type = "enum"
-default = "all"
+default = "auto"
 advanced = true
 category = "video"
 group = "Bitrate and network"
 label = "Second network carries"
 description = "What Stream over two networks sends over the second connection."
-details = "Everything: every picture goes over both. A second connection that is slower than the stream leaves pictures out. Standby: only the sound goes over both. When the first connection falls silent the app asks, and the PC sends the missing pictures and the next ones over the second until the first is back. That saves battery and air time. An app that cannot ask gets everything. Takes effect at once."
+details = "Everything: every picture goes over both. Standby: only the sound goes over both. When the first connection falls silent the app asks, and the PC sends the missing pictures and the next ones over the second until the first is back. That saves battery and air time and suits a second connection slower than the stream. Automatic: everything while the second connection keeps up, else standby. An app that cannot ask gets everything. Takes effect at once."
 validate = { kind = "select" }
-control = { kind = "select", options = [{ value = "all", label = "Everything" }, { value = "standby", label = "Standby (video only when needed)" }] }
-doc_default = "`all`"
-doc_summary = "What the second connection carries: `all` (every picture) or `standby` (video only while the first connection is silent). See [Two networks](#two-networks)."
-rust_accessor = { kind = "enum_ci", method = "multi_link_copies", ret = "MultiLinkCopies", variants = [["all", "MultiLinkCopies::All"], ["standby", "MultiLinkCopies::Standby"]], doc = "What a client's second network path carries: `all` (default) or `standby`." }
+control = { kind = "select", options = [{ value = "auto", label = "Automatic" }, { value = "all", label = "Everything" }, { value = "standby", label = "Standby (video only when needed)" }] }
+doc_default = "`auto`"
+doc_summary = "What the second connection carries: `all` (every picture), `standby` (video only while the first connection is silent) or `auto` (`all` while it keeps up, else `standby`). See [Two networks](#two-networks)."
+rust_accessor = { kind = "enum_ci", method = "multi_link_copies", ret = "MultiLinkCopies", variants = [["auto", "MultiLinkCopies::Auto"], ["all", "MultiLinkCopies::All"], ["standby", "MultiLinkCopies::Standby"]], doc = "What a client's second network path carries: `auto` (default), `all` or `standby`." }
 
 [[setting]]
 key = "pyrowave_critical_fec_percentage"

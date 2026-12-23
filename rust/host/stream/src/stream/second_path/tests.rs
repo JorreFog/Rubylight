@@ -709,6 +709,18 @@ impl Spell {
                     }
                     if now >= keepalive {
                         keepalive = now + Duration::from_millis(250);
+                        // The copies of the last 250 ms against the main path's.
+                        let (sum, number) = (lock(&through).iter().rev())
+                            .filter(|(at, _, _)| *at <= then)
+                            .take_while(|(at, _, _)| *at + Duration::from_millis(250) > then)
+                            .map(|(at, frame, _)| {
+                                at.saturating_sub(after(&pauses, FAST_PERIOD * *frame))
+                            })
+                            .fold((Duration::ZERO, 0), |(sum, n), lag| (sum + lag, n + 1));
+                        path.client_report(Report {
+                            lag_us: (sum / number.max(1)).as_micros() as u32,
+                            ..Default::default()
+                        });
                         let health = Health {
                             received: arrived,
                             ..Default::default()
@@ -814,7 +826,11 @@ fn what_each_mode_is_worth() {
             second,
         };
         for capacity in [98., 60.] {
-            for mode in [MultiLinkCopies::All, MultiLinkCopies::Standby] {
+            for mode in [
+                MultiLinkCopies::All,
+                MultiLinkCopies::Standby,
+                MultiLinkCopies::Auto,
+            ] {
                 let (main, both, mbps) = spell.run(mode, capacity * 1e6);
                 println!(
                     "{name}, {capacity} Mbps, {mode:?}: {main:6.2?} % {both:6.2?} % {mbps:6.1}"

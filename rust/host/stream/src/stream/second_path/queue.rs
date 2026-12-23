@@ -121,6 +121,8 @@ pub(super) struct Queue {
     sent_bytes: usize,
     current: Option<Current>,
     pub mode: MultiLinkCopies,
+    /// With [`MultiLinkCopies::Auto`]: standby is what the path is good for now.
+    pub auto_standby: bool,
     /// The client sent a NEED, so it can ask; others get everything.
     asks: bool,
     needed_until: Option<Instant>,
@@ -143,8 +145,13 @@ pub(super) struct Queue {
 }
 
 impl Queue {
-    fn standby(&self) -> bool {
-        self.mode == MultiLinkCopies::Standby && self.asks
+    pub fn standby(&self) -> bool {
+        let wanted = match self.mode {
+            MultiLinkCopies::Auto => self.auto_standby,
+            MultiLinkCopies::All => false,
+            MultiLinkCopies::Standby => true,
+        };
+        wanted && self.asks
     }
 
     /// Whether nothing is to be sent now, only kept.
@@ -413,7 +420,7 @@ impl Queue {
         }
         self.data.retain(|copies| copies.left() > 0);
         self.fec.retain(|copies| copies.left() > 0);
-        if need.flags & NEED_VIDEO == 0 || self.mode != MultiLinkCopies::Standby {
+        if need.flags & NEED_VIDEO == 0 || !self.standby() {
             self.needed_until = None;
             self.burst = 0;
             return lost;

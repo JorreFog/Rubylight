@@ -85,6 +85,8 @@ pub struct Counts {
     pub limit_bps: u64,
     /// Pictures kept and let go again, since nobody asked ([`MultiLinkCopies::Standby`]).
     pub idle_pictures: u64,
+    /// Whether the path is at standby now.
+    pub standby: bool,
     /// Times the client began to ask for the video.
     pub starts: u64,
     /// Datagrams sent again because the client named them as lost; also in `sent`.
@@ -123,11 +125,11 @@ impl CopyLimit {
         self.bps
     }
 
-    /// The client's `received` against `counts` now, judged once a second. In the second
-    /// bad window in a row the limit falls by at most 30 %: when less than 90 % arrived, to
-    /// 85 % of what did; when all arrived but `late`, to 80 % of what was sent, since loss
-    /// alone would keep the link's buffer full. One bad second changes nothing. When 97 %
-    /// arrived and the limit held something back, it rises by a quarter.
+    /// The client's `received` against `counts` now, judged once a second. When copies
+    /// come `late` the link's buffer is filling, long before anything is lost: the limit
+    /// falls to 80 % of what was sent, each second. When less than 90 % arrived twice in a
+    /// row, it falls to 85 % of what did, but by at most 30 %. When 97 % arrived and the
+    /// limit held something back, it rises by a quarter.
     pub fn report(&mut self, now: Instant, counts: Counts, received: u32, late: bool) -> u64 {
         let Some((at, before, heard)) = self.window else {
             self.window = Some((now, counts, received));
@@ -154,17 +156,16 @@ impl CopyLimit {
             return self.bps;
         }
         let arrived = f64::from(received.wrapping_sub(heard)) / sent as f64;
-        if late || arrived < 0.9 {
+        let floor = (self.bps as f64 * 0.7).max(Self::MIN as f64);
+        let fall = |to: f64| to.max(floor).min(self.bps as f64) as u64;
+        if late {
+            self.short = 0;
+            self.bps = fall(sent_bps * 0.8);
+        } else if arrived < 0.9 {
             self.short += 1;
             if self.short >= 2 {
                 self.short = 0;
-                let carried = if arrived < 0.9 {
-                    sent_bps * arrived * 0.85
-                } else {
-                    sent_bps * 0.8
-                };
-                let floor = (self.bps as f64 * 0.7).max(Self::MIN as f64);
-                self.bps = carried.max(floor).min(self.bps as f64) as u64;
+                self.bps = fall(sent_bps * arrived * 0.85);
             }
         } else {
             self.short = 0;
@@ -177,6 +178,65 @@ impl CopyLimit {
 
     fn raise(&mut self) {
         self.bps = (self.bps + self.bps / 4).min(Self::MAX);
+    }
+}
+
+/// [`MultiLinkCopies::Auto`]: everything while the copies stay on time, else standby. Parts
+/// of pictures are worth nothing, so a path that cannot take all of them rests instead.
+#[derive(Clone, Copy, Debug)]
+pub struct AutoStandby {
+    /// Bad KEEPALIVEs in a row.
+    bad: u32,
+    /// When the present state began.
+    since: Option<Instant>,
+    standby: bool,
+    /// How long to rest before everything is tried again.
+    rest: Duration,
+}
+
+impl Default for AutoStandby {
+    fn default() -> Self {
+        Self {
+            bad: 0,
+            since: None,
+            standby: false,
+            rest: Self::REST / 2,
+        }
+    }
+}
+
+impl AutoStandby {
+    /// The first rest; each trial that fails within a minute doubles the next, up to
+    /// [`Self::LONGEST`], since a trial fills the link's buffer for half a second.
+    pub const REST: Duration = Duration::from_secs(30);
+    pub const LONGEST: Duration = Duration::from_secs(480);
+    const HELD: Duration = Duration::from_secs(60);
+
+    /// At each KEEPALIVE: whether copies come `late` or were `held_back` since the last.
+    /// Two bad ones in a row begin the rest. Returns whether to be at standby.
+    pub fn report(&mut self, now: Instant, late: bool, held_back: bool) -> bool {
+        let lasted = now.saturating_duration_since(*self.since.get_or_insert(now));
+        if self.standby {
+            if lasted >= self.rest {
+                self.standby = false;
+                self.since = Some(now);
+                self.bad = 0;
+            }
+        } else if late || held_back {
+            self.bad += 1;
+            if self.bad >= 2 {
+                self.rest = if lasted < Self::HELD {
+                    (self.rest * 2).min(Self::LONGEST)
+                } else {
+                    Self::REST
+                };
+                self.standby = true;
+                self.since = Some(now);
+            }
+        } else {
+            self.bad = 0;
+        }
+        self.standby
     }
 }
 

@@ -7,8 +7,8 @@
 //! ([`CopyLimit`]), marked as background traffic, so that on a network card both paths
 //! share they stay behind the main path's.
 //!
-//! [`queue`] decides what is sent: every picture at once, or with `multi_link_copies` =
-//! `standby` what the client asks for.
+//! [`queue`] decides what is sent: every picture at once, or at standby what the client asks
+//! for (`multi_link_copies`).
 //!
 //! The other way, a client may send its ENet datagrams over both paths; [`MultiLink`] lets
 //! ENet see each once. Direct-UDP input is taken from the main path only: a late copy of an
@@ -17,8 +17,8 @@ use super::{qos::Tagged, roaming};
 use crate::state::{Session, Shared};
 use butterpollo_config::config::MultiLinkCopies;
 use butterpollo_session::multilink::{
-    Action, CopyLimit, Counts, DATAGRAM_BYTES, Facts, Health, MediaCopy, Need, Picture, Refusal,
-    Report, Table, is_multilink,
+    Action, AutoStandby, CopyLimit, Counts, DATAGRAM_BYTES, Facts, Health, MediaCopy, Need,
+    Picture, Refusal, Report, Table, is_multilink,
 };
 use butterpollo_win_io::net::{Batch, ReplySocket};
 use std::collections::VecDeque;
@@ -66,6 +66,8 @@ struct Inner {
     /// The last of the client's REPORTs.
     worth: Mutex<Option<Report>>,
     limit: Mutex<CopyLimit>,
+    /// And what the queue had held back at the last KEEPALIVE.
+    auto: Mutex<(AutoStandby, u64)>,
     limit_bps: AtomicU64,
     health: Mutex<Health>,
 }
@@ -282,9 +284,9 @@ impl MediaCopy for SecondPath {
 
     fn counts(&self) -> Counts {
         let count = |counter: &AtomicU64| counter.load(Ordering::Relaxed);
-        let (starts, repeated) = {
+        let (standby, starts, repeated) = {
             let queue = lock(&self.inner.queue);
-            (queue.starts, queue.repeated)
+            (queue.standby(), queue.starts, queue.repeated)
         };
         Counts {
             sent: count(&self.inner.sent),
@@ -295,6 +297,7 @@ impl MediaCopy for SecondPath {
             dropped_fec: count(&self.inner.dropped_fec),
             limit_bps: self.inner.bps(),
             idle_pictures: count(&self.inner.idle_pictures),
+            standby,
             starts,
             repeated,
         }
@@ -305,18 +308,27 @@ impl MediaCopy for SecondPath {
     }
 
     fn report(&self, health: Health, mode: MultiLinkCopies) {
+        let (now, counts) = (Instant::now(), self.counts());
         let lag = lock(&self.inner.worth).map_or(0, |report| report.lag_us);
         let late = {
             let mut queue = lock(&self.inner.queue);
             queue.mode = mode;
-            // At standby the main path is silent when copies come, or well when old ones do.
-            mode == MultiLinkCopies::All
+            // At standby copies come when the main path is silent; their lag says nothing.
+            let late = !queue.standby()
                 && !queue.period.is_zero()
-                && Duration::from_micros(lag.into()) > queue.period
+                && Duration::from_micros(lag.into()) > queue.period * 2;
+            // The client's figures are of before now, so a rest starts from its word.
+            let mut auto = lock(&self.inner.auto);
+            // Not FEC: the limit still rises then.
+            let held = counts.skipped_pictures + counts.late_pictures;
+            let held_back = std::mem::replace(&mut auto.1, held) != held;
+            if mode == MultiLinkCopies::Auto {
+                queue.auto_standby = auto.0.report(now, late, held_back);
+            }
+            late
         };
         *lock(&self.inner.health) = health;
-        let bps =
-            lock(&self.inner.limit).report(Instant::now(), self.counts(), health.received, late);
+        let bps = lock(&self.inner.limit).report(now, counts, health.received, late);
         self.inner.limit_bps.store(bps, Ordering::Relaxed);
     }
 

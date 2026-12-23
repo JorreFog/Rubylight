@@ -568,3 +568,41 @@ fn late_copies_lower_the_limit_and_a_shut_path_tries_again() {
     assert_eq!(low, 32_000_000);
     assert!(run(9..13, 0, 120) > low * 2);
 }
+
+#[test]
+fn auto_rests_when_copies_come_late_and_tries_again_less_and_less_often() {
+    let mut auto = AutoStandby::default();
+    let mut now = Instant::now();
+    let mut run = |auto: &mut AutoStandby, seconds: u32, late: bool| {
+        let mut standby = false;
+        for _ in 0..seconds * 4 {
+            now += Duration::from_millis(250);
+            standby = auto.report(now, late, false);
+        }
+        standby
+    };
+    assert!(!run(&mut auto, 100, false));
+    now += Duration::from_millis(250);
+    assert!(!auto.report(now, true, false), "one late report");
+    now += Duration::from_millis(250);
+    assert!(!auto.report(now, false, false));
+    now += Duration::from_millis(250);
+    assert!(!auto.report(now, false, true));
+    now += Duration::from_millis(250);
+    assert!(auto.report(now, false, true), "held back twice");
+    let mut run = |auto: &mut AutoStandby, seconds: u32, late: bool| {
+        let mut resting = 0;
+        for _ in 0..seconds * 4 {
+            now += Duration::from_millis(250);
+            resting += u32::from(auto.report(now, late, false));
+        }
+        resting / 4
+    };
+    // Each trial lasts half a second; the rests are 30, 60, 120, 240 and then 480 s.
+    assert!(run(&mut auto, 1_000, true) >= 996);
+    assert_eq!(auto.rest, AutoStandby::LONGEST);
+    run(&mut auto, 600, false);
+    assert_eq!(run(&mut auto, 100, false), 0);
+    run(&mut auto, 1, true);
+    assert_eq!(auto.rest, AutoStandby::REST, "a good minute forgives");
+}
