@@ -290,8 +290,9 @@ fn run(case: &Case, seed: u64, rest: u32, count: u32) -> Vec<Outcome> {
     let mut clients: Vec<_> = (0..case.clients)
         .map(|_| Client::new(case, start))
         .collect();
-    // What is on its way: when it arrives, to whom, and the picture and place.
-    let mut down: VecDeque<(Duration, usize, Option<(u32, usize)>)> = VecDeque::new();
+    /// What is on its way: when it arrives, to whom, and the picture and place.
+    type Arrival = (Duration, usize, Option<(u32, usize)>);
+    let mut down: VecDeque<Arrival> = VecDeque::new();
     let mut busy = Duration::ZERO;
     let mut number = 0;
     let mut slab = vec![0; 128 * STRIDE];

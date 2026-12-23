@@ -494,7 +494,7 @@ fn frames_in_time(length: Duration, limit: u64, main_air: Air, second_air: Air) 
     for frame in 0..frames {
         let due = start + Duration::from_secs(1) * frame / FPS;
         thread::sleep(due.saturating_duration_since(Instant::now()));
-        for (at, packet) in slab.chunks_exact_mut(PACKET).enumerate() {
+        for (at, packet) in slab.as_chunks_mut::<PACKET>().0.iter_mut().enumerate() {
             packet[0..4].copy_from_slice(&frame.to_le_bytes());
             packet[4..8].copy_from_slice(&(at as u32).to_le_bytes());
         }
@@ -780,7 +780,7 @@ impl Spell {
         for frame in 0..self.frames {
             let due = start + FAST_PERIOD * frame;
             thread::sleep(due.saturating_duration_since(Instant::now()));
-            for (at, packet) in slab.chunks_exact_mut(PACKET).enumerate() {
+            for (at, packet) in slab.as_chunks_mut::<PACKET>().0.iter_mut().enumerate() {
                 packet[0..4].copy_from_slice(&frame.to_le_bytes());
                 packet[4..8].copy_from_slice(&(at as u32).to_le_bytes());
             }
