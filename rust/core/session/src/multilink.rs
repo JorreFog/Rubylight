@@ -129,8 +129,16 @@ impl CopyLimit {
     /// come `late` the link's buffer is filling, long before anything is lost: the limit
     /// falls to 80 % of what was sent, each second. When less than 90 % arrived twice in a
     /// row, it falls to 85 % of what did, but by at most 30 %. When 97 % arrived and the
-    /// limit held something back, it rises by a quarter.
+    /// limit held something back, it rises by a quarter. At standby it stays as it is: the
+    /// few copies then say nothing about it.
     pub fn report(&mut self, now: Instant, counts: Counts, received: u32, late: bool) -> u64 {
+        if counts.standby {
+            *self = Self {
+                bps: self.bps,
+                ..Self::default()
+            };
+            return self.bps;
+        }
         let Some((at, before, heard)) = self.window else {
             self.window = Some((now, counts, received));
             return self.bps;

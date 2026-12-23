@@ -140,7 +140,7 @@ NEED (type 11, client to host): `picture` u32, `skip` u16, `flags` u16, `missing
 
 **The host**
 
-- on bit 0 sends what it has from `picture` on, oldest picture first and each picture's FEC right behind its data, at a burst rate, then goes on with each new picture as it is sent. No answer but that.
+- on bit 0 sends what it has from `picture` on, oldest picture first, then goes on with each new picture as it is sent. No answer but that. While the client asks it sends at 1.25 times the rate of the stream or more, so that what waits shrinks, but less when `received` in KEEPALIVE shows that copies pile up in the link. Each picture's FEC comes right behind its data, but is left out while more pictures wait: FEC that never comes is no loss to ask for.
 - sends each datagram **once** on this path, however often NEED with bit 0 comes, and again only when bit 1 names it: at most **2** more times, from the last 250 ms, before anything else that waits. So this path never carries more than three times what the main path did. A repeated NEED without bit 1 only keeps the video coming, and drops waiting pictures before `picture`. A lost one is covered by the next.
 - rests again on flags 0, or 500 ms after the last NEED with bit 0.
 - when `picture` is older than what it kept, or a waiting picture gets older than 250 ms, drops everything that waits and goes on with the next new picture. The pictures between are missing then, and the client asks for recovery as always (over both paths, see [control copies](#control-copies)).

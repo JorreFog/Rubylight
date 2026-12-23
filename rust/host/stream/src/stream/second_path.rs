@@ -28,8 +28,9 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
+mod pace;
 mod queue;
-use queue::{Burst, Lost, Queue};
+use queue::{Burst, Lost, Queue, Takeover};
 
 /// Datagrams in one send: about 0.1 ms of a gigabit card, which is the most the main path
 /// can find in front of it.
@@ -47,6 +48,8 @@ const REMEMBERED: usize = 256;
 /// Datagrams held for the control loop's next pass.
 const INBOX: usize = 256;
 const REFUSAL_LOG_INTERVAL: Duration = Duration::from_secs(10);
+/// Spells that end sooner after the last logged one are not logged.
+const TAKEOVER_LOG_INTERVAL: Duration = Duration::from_millis(100);
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
@@ -166,6 +169,7 @@ impl Inner {
         let mut due = Instant::now();
         let mut chunk = Vec::new();
         let mut drained = due;
+        let mut logged: Option<Instant> = None;
         loop {
             let (stride, bps) = {
                 let mut queue = lock(&self.queue);
@@ -175,6 +179,15 @@ impl Inner {
                     }
                     let now = Instant::now();
                     self.note(queue.expire(now));
+                    if let Some(takeover) = queue.ended.take() {
+                        drop(queue);
+                        if logged.is_none_or(|at| now - at >= TAKEOVER_LOG_INTERVAL) {
+                            logged = Some(now);
+                            self.log(now, takeover);
+                        }
+                        queue = lock(&self.queue);
+                        continue;
+                    }
                     if queue.is_empty() || queue.resting(now) {
                         queue = self
                             .ready
@@ -190,10 +203,13 @@ impl Inner {
                         break;
                     }
                 }
-                let bps = queue.bps(self.bps());
-                let Some(stride) = queue.take(Instant::now(), SEND_DATAGRAMS, &mut chunk) else {
+                let (now, limit) = (Instant::now(), self.bps());
+                let bps = queue.bps(now, limit);
+                let Some(stride) = queue.take(now, limit, SEND_DATAGRAMS, &mut chunk) else {
                     continue;
                 };
+                let sent = self.sent.load(Ordering::Relaxed) + (chunk.len() / stride) as u64;
+                queue.pace.leaves(now, sent, bps);
                 (stride, bps)
             };
             let count = chunk.len() / stride;
@@ -228,6 +244,24 @@ impl Inner {
         }
     }
 
+    /// One pause of the main path that the client asked to have bridged.
+    fn log(&self, now: Instant, takeover: Takeover) {
+        let ms = |time: Duration| time.as_millis() as u64;
+        let after = |at: Option<Instant>| at.map(|at| ms(at - takeover.since));
+        tracing::info!(
+            asked_ms = ms(now - takeover.since),
+            pictures = takeover.pictures,
+            first_left_ms = after(takeover.first),
+            last_left_ms = after(takeover.last),
+            longest_wait_ms = ms(takeover.longest_wait),
+            lowest_kbps = (takeover.pictures > 0).then_some(takeover.bps.0 / 1000),
+            highest_kbps = takeover.bps.1 / 1000,
+            limit_kbps = self.bps() / 1000,
+            fec_left_out = takeover.fec_left_out,
+            "second network path took over"
+        );
+    }
+
     fn note(&self, lost: Lost) {
         for (counter, lost) in [
             (&self.dropped, lost.dropped),
@@ -260,7 +294,8 @@ impl MediaCopy for SecondPath {
         let (lost, wake) = {
             let mut queue = lock(&inner.queue);
             let lost = queue.push(now, inner.bps(), picture, datagrams, stride);
-            (lost, !queue.resting(now))
+            // Also to log a spell that ran out.
+            (lost, !queue.resting(now) || queue.ended.is_some())
         };
         inner.note(lost);
         if wake {
@@ -313,6 +348,11 @@ impl MediaCopy for SecondPath {
         let late = {
             let mut queue = lock(&self.inner.queue);
             queue.mode = mode;
+            if queue.standby() {
+                queue.pace.report(now, counts.sent, health.received);
+            } else {
+                queue.pace.forget();
+            }
             // At standby copies come when the main path is silent; their lag says nothing.
             let late = !queue.standby()
                 && !queue.period.is_zero()
