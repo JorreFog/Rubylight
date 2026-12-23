@@ -34,10 +34,10 @@ pub use crate::roaming::{
 
 /// DESCRIBE attribute a host adds when it accepts a second path. The number is what the
 /// host takes, not the wire format's [`VERSION`]: from 1 the media copies, from
-/// [`CONTROL_COPIES`] also REPORT and copies of the client's control datagrams.
+/// [`CONTROL_COPIES`] also REPORT, NEED and copies of the client's control datagrams.
 pub const SDP_ATTRIBUTE: &str = "a=x-rl-multilink:2";
-/// The lowest [`SDP_ATTRIBUTE`] number whose host takes [`Kind::Report`] and ENet datagrams
-/// from the second path.
+/// The lowest [`SDP_ATTRIBUTE`] number whose host takes [`Kind::Report`], [`Kind::Need`] and
+/// ENet datagrams from the second path.
 pub const CONTROL_COPIES: u8 = 2;
 /// First four bytes of every multi-link datagram.
 pub const MAGIC: [u8; 4] = [0x0F, 0xFD, 0x52, 0x4C];
@@ -77,6 +77,9 @@ pub enum Kind {
     Closed = 8,
     /// Client to host, after KEEPALIVE and at once when the main path pauses. Not answered.
     Report = 9,
+    /// Client to host: the main path is silent and the video must come here, or it is well
+    /// again. Not answered but by the video.
+    Need = 11,
 }
 
 impl Kind {
@@ -91,6 +94,7 @@ impl Kind {
             7 => Self::Close,
             8 => Self::Closed,
             9 => Self::Report,
+            11 => Self::Need,
             _ => return None,
         })
     }
@@ -263,8 +267,9 @@ pub enum Payload {
     },
     /// What the second path was worth. `main_lost`: video datagrams only the second path
     /// brought; `frames_saved`: pictures complete only thanks to it; `lag_us`: how far the
-    /// later copy is behind on average; `pauses`: pauses of the main path; `both_pauses`:
-    /// those during which the second path was silent too.
+    /// second path's copies were behind in the last 250 ms, on average, 0 when ahead;
+    /// `pauses`: pauses of the main path; `both_pauses`: those during which the second path
+    /// was silent too.
     Report {
         main_lost: u32,
         frames_saved: u32,
@@ -272,7 +277,19 @@ pub enum Payload {
         pauses: u16,
         both_pauses: u16,
     },
+    /// `picture`: the first picture the client does not have whole, by its frame number on
+    /// the wire. `skip`: how many of that picture's datagrams, from its first as sent, need
+    /// not come; 0 when unsure. `flags`: [`NEED_VIDEO`] while the main path is silent, 0
+    /// when it is well.
+    Need {
+        picture: u32,
+        skip: u16,
+        flags: u16,
+    },
 }
+
+/// Flag of [`Payload::Need`]: send the video on this path now. Other bits are ignored.
+pub const NEED_VIDEO: u16 = 1;
 
 impl Payload {
     pub fn kind(&self) -> Kind {
@@ -286,6 +303,7 @@ impl Payload {
             Self::Close => Kind::Close,
             Self::Closed { .. } => Kind::Closed,
             Self::Report { .. } => Kind::Report,
+            Self::Need { .. } => Kind::Need,
         }
     }
 
@@ -339,6 +357,14 @@ impl Payload {
                 let both = u32::from(pauses) | u32::from(both_pauses) << 16;
                 words(&mut out, [main_lost, frames_saved, lag_us, both]);
             }
+            Self::Need {
+                picture,
+                skip,
+                flags,
+            } => words(
+                &mut out,
+                [picture, u32::from(skip) | u32::from(flags) << 16, 0, 0],
+            ),
         }
         out
     }
@@ -391,6 +417,11 @@ impl Payload {
                 lag_us: u32_at(8),
                 pauses: u16_at(12),
                 both_pauses: u16_at(14),
+            }),
+            Kind::Need => zero_from(8).then(|| Self::Need {
+                picture: u32_at(0),
+                skip: u16_at(4),
+                flags: u16_at(6),
             }),
         }
     }
@@ -450,7 +481,7 @@ pub mod vectors {
 mod tests {
     use super::*;
 
-    const ALL: [Payload; 9] = [
+    const ALL: [Payload; 10] = [
         Payload::Open {
             nonce_c: 0x0807_0605_0403_0201,
         },
@@ -488,6 +519,11 @@ mod tests {
             pauses: 0x0201,
             both_pauses: 0x0403,
         },
+        Payload::Need {
+            picture: 9,
+            skip: 0x0201,
+            flags: NEED_VIDEO,
+        },
     ];
 
     #[test]
@@ -504,8 +540,9 @@ mod tests {
     fn payloads_round_trip_and_nonces_never_meet() {
         for (at, payload) in ALL.into_iter().enumerate() {
             let kind = payload.kind();
-            assert_eq!(kind as usize, at + 1);
-            assert_eq!(Kind::from_u8(at as u8 + 1), Some(kind));
+            let number = if at == 9 { 11 } else { at as u8 + 1 };
+            assert_eq!(kind as u8, number);
+            assert_eq!(Kind::from_u8(number), Some(kind));
             assert_eq!(Payload::decode(kind, &payload.encode()), Some(payload));
             let nonce = Header {
                 kind,
@@ -513,7 +550,7 @@ mod tests {
                 seq: 5,
             }
             .nonce();
-            assert_eq!(nonce[..2], [at as u8 + 1, if at % 2 == 0 { 1 } else { 2 }]);
+            assert_eq!(nonce[..2], [number, if number % 2 == 1 { 1 } else { 2 }]);
         }
         assert_eq!((Kind::from_u8(0), Kind::from_u8(10)), (None, None));
         assert_eq!(
@@ -524,12 +561,25 @@ mod tests {
             ALL[4].encode(),
             [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0]
         );
-        assert_eq!(ALL[8].encode(), [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 1, 2, 3, 4]);
+        assert_eq!(
+            ALL[8].encode(),
+            [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 1, 2, 3, 4]
+        );
+        assert_eq!(
+            ALL[9].encode(),
+            [9, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        );
     }
 
     #[test]
     fn padding_must_be_zero() {
-        for (payload, at) in [(ALL[0], 8), (ALL[2], 15), (ALL[6], 0), (ALL[7], 4)] {
+        for (payload, at) in [
+            (ALL[0], 8),
+            (ALL[2], 15),
+            (ALL[6], 0),
+            (ALL[7], 4),
+            (ALL[9], 8),
+        ] {
             let mut plain = payload.encode();
             plain[at] = 1;
             assert_eq!(Payload::decode(payload.kind(), &plain), None, "{payload:?}");
