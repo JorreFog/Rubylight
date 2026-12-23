@@ -8,7 +8,7 @@
 //! and at most [`MOST_REPEATS`] times again when a NEED names it as lost, so the path never
 //! carries more than three times what the main one did.
 use super::OVERHEAD;
-use super::pace::Pace;
+use super::pace::{Lowered, Pace};
 use butterpollo_config::config::MultiLinkCopies;
 use butterpollo_session::multilink::{MOST_REPEATS, NEED_AGAIN, NEED_VIDEO, Need, Picture};
 use std::collections::VecDeque;
@@ -113,6 +113,8 @@ pub(super) struct Takeover {
     /// The lowest and highest pace.
     pub bps: (u64, u64),
     pub fec_left_out: u64,
+    /// Why the pace was lower than the stream asks for, if it was.
+    pub lowered: Option<Lowered>,
 }
 
 impl Takeover {
@@ -126,6 +128,7 @@ impl Takeover {
             longest_wait: Duration::ZERO,
             bps: (u64::MAX, 0),
             fec_left_out: 0,
+            lowered: None,
         }
     }
 }
@@ -384,7 +387,10 @@ impl Queue {
             self.forget_oldest();
         }
         if self.takeover.is_some() && (!self.standby() || self.at_rest(now)) {
-            self.ended = self.takeover.take();
+            self.ended = self.takeover.take().map(|takeover| Takeover {
+                lowered: takeover.lowered.or(self.pace.lowered),
+                ..takeover
+            });
         }
         let old = |copies: Option<&Copies>, age: Duration| {
             copies.is_some_and(|copies| now.saturating_duration_since(copies.at) >= age)
@@ -486,7 +492,10 @@ impl Queue {
         if was_resting {
             self.starts += 1;
             self.burst = self.plan.bytes;
-            self.takeover = Some(Takeover::new(now));
+            self.takeover = Some(Takeover {
+                lowered: self.pace.lowered,
+                ..Takeover::new(now)
+            });
             // What left here before is on its way; what neither path has is a hole.
             let next = match self.begun {
                 Some(begun) if !before(begun, need.picture) => begun.wrapping_add(1),
@@ -802,187 +811,5 @@ mod tests {
         }
         rig.queue.burst = 0;
         assert_eq!(rig.queue.bps(rig.now, 50_000_000), 50_000_000);
-    }
-
-    const PERIOD: Duration = Duration::from_micros(8333);
-    /// Pictures from one pause to the next: a little under a second.
-    const EVERY: u32 = 118;
-    const DATA: usize = 54;
-    const FEC: usize = 11;
-    const STRIDE: usize = 1204;
-
-    /// A stream of 120 pictures a second and 78 Mbps on the wire, whose main path is silent
-    /// for 100 ms a second. The client asks 16 ms into a pause and until 100 ms after it, and
-    /// sends KEEPALIVE four times a second.
-    struct Pauses {
-        queue: Queue,
-        limit: u64,
-        start: Instant,
-        number: u32,
-        due: Instant,
-        sent: u64,
-        /// When each datagram in the link's buffer gets through.
-        link: VecDeque<Instant>,
-        received: u32,
-        /// One datagram in so many is lost.
-        lose: u64,
-    }
-
-    /// What one pause saw.
-    #[derive(Debug, Default)]
-    struct Pause {
-        /// How long after the main path sent each picture its data had left here too, in ms.
-        left: Vec<f64>,
-        /// And had come through the link.
-        through: Vec<f64>,
-        highest_bps: u64,
-    }
-
-    impl Pauses {
-        fn new(limit: u64) -> Self {
-            let mut rig = Rig::new(MultiLinkCopies::Standby);
-            rig.need(0, 0, 0);
-            Self {
-                queue: rig.queue,
-                limit,
-                start: rig.now,
-                number: 0,
-                due: rig.now,
-                sent: 0,
-                link: VecDeque::new(),
-                received: 0,
-                lose: u64::MAX,
-            }
-        }
-
-        fn need(&mut self, now: Instant, picture: u32, flags: u16) {
-            let need = Need {
-                picture,
-                skip: 0,
-                flags,
-                missing: 0,
-            };
-            self.queue.need(now, need);
-        }
-
-        /// The next second and its pause, over a link of `capacity` bits a second.
-        fn next(&mut self, capacity: f64) -> Pause {
-            let mut pause = Pause::default();
-            let mut asked = 0;
-            let mut chunk = Vec::new();
-            let first = self.number + 60;
-            for at in 0..EVERY {
-                let number = self.number;
-                self.number += 1;
-                let sent = self.start + PERIOD * number;
-                let mut slab = vec![0; (DATA + FEC) * STRIDE];
-                for (at, datagram) in slab.chunks_mut(STRIDE).enumerate() {
-                    datagram[..4].copy_from_slice(&number.to_le_bytes());
-                    datagram[4] = at as u8;
-                }
-                let picture = Picture {
-                    number,
-                    period: PERIOD,
-                    data: DATA,
-                    planned: DATA * STRIDE,
-                };
-                self.queue.push(sent, self.limit, picture, &slab, STRIDE);
-                for step in 0..83 {
-                    let now = sent + MS / 10 * step;
-                    while self.link.front().is_some_and(|at| *at <= now) {
-                        self.link.pop_front();
-                        self.received += 1;
-                    }
-                    if at % 30 == 0 && step == 0 {
-                        self.queue.pace.report(now, self.sent, self.received);
-                    }
-                    if PERIOD * at + MS / 10 * step >= PERIOD * 60 + 16 * MS && at < 84 {
-                        if asked % 500 == 0 {
-                            let whole = pause.through.len() as u32;
-                            self.need(now, (first + whole).min(number), NEED_VIDEO);
-                        }
-                        asked += 1;
-                    } else if std::mem::take(&mut asked) > 0 {
-                        self.need(now, number, 0);
-                    }
-                    self.queue.expire(now);
-                    while self.due <= now {
-                        let bps = self.queue.bps(now, self.limit);
-                        let Some(stride) = self.queue.take(now, self.limit, 8, &mut chunk) else {
-                            break;
-                        };
-                        pause.highest_bps = pause.highest_bps.max(bps);
-                        self.sent += (chunk.len() / stride) as u64;
-                        self.queue.pace.leaves(now, self.sent, bps);
-                        for (at, datagram) in chunk.chunks(stride).enumerate() {
-                            if (self.sent + at as u64) % self.lose == 0 {
-                                continue;
-                            }
-                            let air = Duration::from_secs_f64(1250. * 8. / capacity);
-                            let through = (self.link.back()).map_or(now, |at| now.max(*at)) + air;
-                            self.link.push_back(through);
-                            let number = u32::from_le_bytes(datagram[..4].try_into().unwrap());
-                            if datagram[4] as usize == DATA - 1
-                                && (first..first + 12).contains(&number)
-                            {
-                                let ms = |at: Instant| {
-                                    let wait = at - (self.start + PERIOD * number);
-                                    (wait.as_secs_f64() * 1e4).round() / 10.
-                                };
-                                pause.left.push(ms(now));
-                                pause.through.push(ms(through));
-                            }
-                        }
-                        let bits = (chunk.len() + chunk.len() / stride * 46) as f64 * 8.;
-                        self.due =
-                            self.due.max(now - MS) + Duration::from_secs_f64(bits / bps as f64);
-                    }
-                }
-            }
-            pause
-        }
-    }
-
-    /// The path's limit is below the stream's rate, and nothing raises it at standby. What
-    /// waits must still shrink during each pause, or its last pictures come too late.
-    #[test]
-    fn the_backlog_of_a_pause_shrinks_whatever_the_limit() {
-        let mut pauses = Pauses::new(56_000_000);
-        for _ in 0..4 {
-            let pause = pauses.next(1e12);
-            let ended = pauses.queue.ended.take().unwrap();
-            println!("{pause:?} {ended:?}");
-            assert_eq!(ended.pictures, 24, "the pause and 100 ms after it");
-            assert!(ended.last.unwrap() - ended.since < 200 * MS);
-            assert!((1..=66).contains(&ended.fec_left_out));
-            assert_eq!(pause.left.len(), 12);
-            assert!(pause.left[11] < 10., "{pause:?}");
-            assert!(pause.highest_bps <= 110_000_000, "{pause:?}");
-        }
-    }
-
-    /// A link that cannot carry it gets less, and all of it again when it can.
-    #[test]
-    fn the_pace_follows_what_the_link_carries() {
-        let mut pauses = Pauses::new(56_000_000);
-        let mut run = |capacity: f64, lose: u64, seconds: u32| {
-            pauses.lose = lose;
-            let mut last = Pause::default();
-            let mut highest = Vec::new();
-            for _ in 0..seconds {
-                last = pauses.next(capacity);
-                highest.push(last.highest_bps / 1_000_000);
-            }
-            println!("{:.0} Mbps, 1/{lose}: {highest:?} {last:?}", capacity / 1e6);
-            last
-        };
-        const NONE: u64 = u64::MAX;
-        assert!(run(98e6, NONE, 5).highest_bps >= 95_000_000);
-        assert!(run(98e6, 33, 10).highest_bps >= 95_000_000, "a few lost");
-        assert!(run(30e6, NONE, 20).highest_bps <= 60_000_000);
-        assert!(run(98e6, 3, 10).highest_bps <= 60_000_000, "many lost");
-        let well = run(98e6, NONE, 20);
-        assert!(well.highest_bps >= 95_000_000);
-        assert!(well.through[11] < 20., "{well:?}");
     }
 }

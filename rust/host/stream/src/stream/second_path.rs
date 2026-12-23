@@ -258,6 +258,7 @@ impl Inner {
             highest_kbps = takeover.bps.1 / 1000,
             limit_kbps = self.bps() / 1000,
             fec_left_out = takeover.fec_left_out,
+            lowered = takeover.lowered.map(tracing::field::display),
             "second network path took over"
         );
     }
@@ -673,5 +674,7 @@ fn facts(session: Option<&Session>, enabled: bool) -> Option<Facts> {
     })
 }
 
+#[cfg(test)]
+mod model;
 #[cfg(test)]
 mod tests;
