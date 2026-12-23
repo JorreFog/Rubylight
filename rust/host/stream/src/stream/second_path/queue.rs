@@ -8,7 +8,7 @@
 //! and at most [`MOST_REPEATS`] times again when a NEED names it as lost, so the path never
 //! carries more than three times what the main one did.
 use super::OVERHEAD;
-use super::pace::{Lowered, Pace};
+use super::pace::Pace;
 use butterpollo_config::config::MultiLinkCopies;
 use butterpollo_session::multilink::{MOST_REPEATS, NEED_AGAIN, NEED_VIDEO, Need, Picture};
 use std::collections::VecDeque;
@@ -113,8 +113,8 @@ pub(super) struct Takeover {
     /// The lowest and highest pace.
     pub bps: (u64, u64),
     pub fec_left_out: u64,
-    /// Why the pace was lower than the stream asks for, if it was.
-    pub lowered: Option<Lowered>,
+    /// The loss in percent that lowered the pace.
+    pub loss: Option<u64>,
 }
 
 impl Takeover {
@@ -128,7 +128,7 @@ impl Takeover {
             longest_wait: Duration::ZERO,
             bps: (u64::MAX, 0),
             fec_left_out: 0,
-            lowered: None,
+            loss: None,
         }
     }
 }
@@ -388,7 +388,7 @@ impl Queue {
         }
         if self.takeover.is_some() && (!self.standby() || self.at_rest(now)) {
             self.ended = self.takeover.take().map(|takeover| Takeover {
-                lowered: takeover.lowered.or(self.pace.lowered),
+                loss: self.pace.loss,
                 ..takeover
             });
         }
@@ -492,10 +492,8 @@ impl Queue {
         if was_resting {
             self.starts += 1;
             self.burst = self.plan.bytes;
-            self.takeover = Some(Takeover {
-                lowered: self.pace.lowered,
-                ..Takeover::new(now)
-            });
+            self.pace.begin();
+            self.takeover = Some(Takeover::new(now));
             // What left here before is on its way; what neither path has is a hole.
             let next = match self.begun {
                 Some(begun) if !before(begun, need.picture) => begun.wrapping_add(1),
@@ -524,6 +522,7 @@ impl Queue {
         chunk: &mut Vec<u8>,
     ) -> Option<usize> {
         let bps = self.bps(now, limit);
+        self.pace.used = bps;
         let fec = match (self.data.front(), self.fec.front()) {
             (Some(data), Some(fec)) => self.standby() && before(fec.picture, data.picture),
             (data, _) => data.is_none(),

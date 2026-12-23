@@ -208,8 +208,6 @@ impl Inner {
                 let Some(stride) = queue.take(now, limit, SEND_DATAGRAMS, &mut chunk) else {
                     continue;
                 };
-                let sent = self.sent.load(Ordering::Relaxed) + (chunk.len() / stride) as u64;
-                queue.pace.leaves(now, sent, bps);
                 (stride, bps)
             };
             let count = chunk.len() / stride;
@@ -258,7 +256,7 @@ impl Inner {
             highest_kbps = takeover.bps.1 / 1000,
             limit_kbps = self.bps() / 1000,
             fec_left_out = takeover.fec_left_out,
-            lowered = takeover.lowered.map(tracing::field::display),
+            lowered_by_loss_percent = takeover.loss,
             "second network path took over"
         );
     }
@@ -350,7 +348,7 @@ impl MediaCopy for SecondPath {
             let mut queue = lock(&self.inner.queue);
             queue.mode = mode;
             if queue.standby() {
-                queue.pace.report(now, counts.sent, health.received);
+                queue.pace.report(counts.sent, health.received);
             } else {
                 queue.pace.forget();
             }
