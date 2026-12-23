@@ -32,8 +32,13 @@ pub use crate::roaming::{
     SESSION_TAG_BYTES,
 };
 
-/// DESCRIBE attribute a host adds when it accepts a second path.
-pub const SDP_ATTRIBUTE: &str = "a=x-rl-multilink:1";
+/// DESCRIBE attribute a host adds when it accepts a second path. The number is what the
+/// host takes, not the wire format's [`VERSION`]: from 1 the media copies, from
+/// [`CONTROL_COPIES`] also REPORT and copies of the client's control datagrams.
+pub const SDP_ATTRIBUTE: &str = "a=x-rl-multilink:2";
+/// The lowest [`SDP_ATTRIBUTE`] number whose host takes [`Kind::Report`] and ENet datagrams
+/// from the second path.
+pub const CONTROL_COPIES: u8 = 2;
 /// First four bytes of every multi-link datagram.
 pub const MAGIC: [u8; 4] = [0x0F, 0xFD, 0x52, 0x4C];
 /// Wire format version.
@@ -70,6 +75,8 @@ pub enum Kind {
     Close = 7,
     /// Host to client: the path is not open, and why.
     Closed = 8,
+    /// Client to host, after KEEPALIVE and at once when the main path pauses. Not answered.
+    Report = 9,
 }
 
 impl Kind {
@@ -83,6 +90,7 @@ impl Kind {
             6 => Self::Status,
             7 => Self::Close,
             8 => Self::Closed,
+            9 => Self::Report,
             _ => return None,
         })
     }
@@ -253,6 +261,17 @@ pub enum Payload {
     Closed {
         reason: u32,
     },
+    /// What the second path was worth. `main_lost`: video datagrams only the second path
+    /// brought; `frames_saved`: pictures complete only thanks to it; `lag_us`: how far the
+    /// later copy is behind on average; `pauses`: pauses of the main path; `both_pauses`:
+    /// those during which the second path was silent too.
+    Report {
+        main_lost: u32,
+        frames_saved: u32,
+        lag_us: u32,
+        pauses: u16,
+        both_pauses: u16,
+    },
 }
 
 impl Payload {
@@ -266,6 +285,7 @@ impl Payload {
             Self::Status { .. } => Kind::Status,
             Self::Close => Kind::Close,
             Self::Closed { .. } => Kind::Closed,
+            Self::Report { .. } => Kind::Report,
         }
     }
 
@@ -309,6 +329,16 @@ impl Payload {
             } => words(&mut out, [echo_seq, token, sent, dropped]),
             Self::Close => {}
             Self::Closed { reason } => words(&mut out, [reason, 0, 0, 0]),
+            Self::Report {
+                main_lost,
+                frames_saved,
+                lag_us,
+                pauses,
+                both_pauses,
+            } => {
+                let both = u32::from(pauses) | u32::from(both_pauses) << 16;
+                words(&mut out, [main_lost, frames_saved, lag_us, both]);
+            }
         }
         out
     }
@@ -355,6 +385,13 @@ impl Payload {
             }),
             Kind::Close => zero_from(0).then_some(Self::Close),
             Kind::Closed => zero_from(4).then(|| Self::Closed { reason: u32_at(0) }),
+            Kind::Report => Some(Self::Report {
+                main_lost: u32_at(0),
+                frames_saved: u32_at(4),
+                lag_us: u32_at(8),
+                pauses: u16_at(12),
+                both_pauses: u16_at(14),
+            }),
         }
     }
 }
@@ -413,7 +450,7 @@ pub mod vectors {
 mod tests {
     use super::*;
 
-    const ALL: [Payload; 8] = [
+    const ALL: [Payload; 9] = [
         Payload::Open {
             nonce_c: 0x0807_0605_0403_0201,
         },
@@ -444,6 +481,13 @@ mod tests {
         Payload::Closed {
             reason: reason::DISABLED,
         },
+        Payload::Report {
+            main_lost: 1,
+            frames_saved: 2,
+            lag_us: 3,
+            pauses: 0x0201,
+            both_pauses: 0x0403,
+        },
     ];
 
     #[test]
@@ -471,7 +515,7 @@ mod tests {
             .nonce();
             assert_eq!(nonce[..2], [at as u8 + 1, if at % 2 == 0 { 1 } else { 2 }]);
         }
-        assert_eq!((Kind::from_u8(0), Kind::from_u8(9)), (None, None));
+        assert_eq!((Kind::from_u8(0), Kind::from_u8(10)), (None, None));
         assert_eq!(
             ALL[3].encode(),
             [9, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 7, 0, 0, 0]
@@ -480,6 +524,7 @@ mod tests {
             ALL[4].encode(),
             [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0]
         );
+        assert_eq!(ALL[8].encode(), [1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 1, 2, 3, 4]);
     }
 
     #[test]
@@ -513,7 +558,7 @@ mod tests {
         };
         assert_eq!(altered(1, 0xFE), Err(DecodeError::Magic));
         assert_eq!(altered(4, 2), Err(DecodeError::Version));
-        assert_eq!(altered(5, 9), Err(DecodeError::Kind));
+        assert_eq!(altered(5, 10), Err(DecodeError::Kind));
         assert_eq!(altered(7, 1), Err(DecodeError::Reserved));
         assert_eq!(altered(16, 0), Err(DecodeError::Seq));
     }

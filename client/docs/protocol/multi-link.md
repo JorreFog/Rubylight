@@ -2,9 +2,9 @@
 
 [Nightjar docs](../index.md) › [Engineering notes](../index.md#engineering-notes) · [Client roaming](client-roaming.md)
 
-Status: version 1, experimental. The wire format is `rubylight_protocol::multilink`.
+Status: experimental. The wire format, version 1, is `rubylight_protocol::multilink`.
 
-A client with two network paths to the host (Wi-Fi and USB tethering, or two Wi-Fi bands) gets every video datagram, FEC included, over both. The first copy wins, so a pause or loss on one path is not seen. Audio is copied too. Control and input stay on the main path. It costs twice the network traffic.
+A client with two network paths to the host (Wi-Fi and USB tethering, or two Wi-Fi bands) gets every video datagram, FEC included, over both. The first copy wins, so a pause or loss on one path is not seen. Audio is copied too. The client may send its control datagrams over both ([below](#control-copies)); direct input stays on the main path. It costs twice the network traffic.
 
 The session itself keeps living on the main path. The second path only receives copies; losing it changes nothing.
 
@@ -13,10 +13,19 @@ The session itself keeps living on the main path. The second path only receives 
 The host adds this line to the RTSP DESCRIBE answer when its `multi_link` setting is on (it is off by default):
 
 ```text
-a=x-rl-multilink:1
+a=x-rl-multilink:2
 ```
 
-The number is the highest version the host speaks. Without the line the client sends nothing. With it, the client asks by sending OPEN; there is no other request, and a client that sends none gets exactly the stream it gets today.
+The number says what the host takes; the wire format is version 1 in both cases:
+
+| Number | The host |
+|---|---|
+| 1 | sends the media copies |
+| 2 (phase 2) | also takes REPORT and [control copies](#control-copies) |
+
+A client sends REPORT and control copies only to a host that says 2 or more.
+
+Without the line the client sends nothing. With it, the client asks by sending OPEN; there is no other request, and a client that sends none gets exactly the stream it gets today.
 
 ## Exchange
 
@@ -64,6 +73,7 @@ AAD is bytes 0 to 19. Nonce: `type, direction (1 or 2), 0, 0, seq (4 bytes), 0, 
 | 6 STATUS | `echo_seq` u32, `token` u32, `sent` u32, `dropped` u32 |
 | 7 CLOSE | none |
 | 8 CLOSED | `reason` u32 |
+| 9 REPORT | `main_lost` u32, `frames_saved` u32, `lag_us` u32, `pauses` u16, `both_pauses` u16 |
 
 A receiver drops, without an answer, a datagram that is not exactly 52 bytes, has another version, an unknown type, nonzero reserved bytes, seq 0, an unknown session tag, a GCM tag that does not verify, nonzero padding, or (on both sides) a seq not above the last one accepted. Reordering therefore loses a datagram; every message is repeated, so that is harmless.
 
@@ -76,9 +86,35 @@ Known answers are in `rubylight_protocol::multilink::vectors`.
 - A copy is **byte for byte** the datagram sent on the main path: same RTP sequence number, same ciphertext, same nonce. The host never encrypts anything anew for the second path.
 - The client feeds both paths into the same receive queue and drops the second copy of a datagram **before** it counts loss, FEC reports or arrival times. Reports to the host describe the merged stream, by first arrival. So a duplicate never looks like a gain, and a bad second path never looks like loss.
 - On the second socket the client accepts media only from the IP that sent ACCEPT, from `video_port` or `audio_port`.
-- Copies may be missing at any time, whole pictures too. The host has a limit for this path, which starts at 40 Mbps and follows `received` in KEEPALIVE between 5 and 150 Mbps. Over it, FEC goes first, then whole pictures; nothing older than two picture times is sent. So count `received` honestly: every media datagram on this socket, duplicates of the main path's included.
+- Copies may be missing at any time, whole pictures too. The host has a limit for this path, which starts at 40 Mbps and follows `received` in KEEPALIVE between 5 and 150 Mbps. Over it, FEC goes first, then whole pictures; nothing older than two picture times is sent. With the host's setting `multi_link_copies` = `all` there is no limit. So count `received` honestly: every media datagram on this socket, duplicates of the main path's included.
 - A client that finds the path useless (`first` stays near 0 over a long time, or it disturbs the main path) ends it with CLOSE.
 - Wi-Fi keep-awake datagrams are not copied. The client may send its own small datagrams (such as the 96-byte `RLKA`) to `video_port` to keep its second radio awake; the host reads and drops them.
+
+## Control copies
+
+*Phase 2: only with a host that says `a=x-rl-multilink:2`.* While the path is open, the client may send each ENet datagram twice, the same bytes: once from its ENet socket as always, and once from the second path's socket to the host's control port.
+
+- The host takes them only from the exact address and port that opened the path. ENet sees each datagram once, whichever path brings it first, as if from the main path. It pairs each copy with one of the last 256 unpaired datagrams of the other path; one that comes later than that goes to ENet, which knows its sequence number.
+- ENet's answers go to the main path only. While that path is silent, the client's requests arrive and its acknowledgements do not, so it repeats them.
+- ENet CONNECT is not taken here.
+- **Direct input (`0F FE 49 4E`) must not be copied.** The host drops it from this address. A late copy of an old stick, gyro or touch position could be applied after the newer reliable one.
+- Copies of ENet datagrams do not count toward the 20 a second.
+
+## REPORT
+
+*Phase 2.* Sent after each KEEPALIVE, and **at once when the main path pauses**, at most 8 a second more. The host does not answer it, and it does not keep the path open. Counters start at ACCEPT and wrap.
+
+| Field | Meaning |
+|---|---|
+| `main_lost` | video datagrams only the second path brought |
+| `frames_saved` | pictures complete only thanks to it |
+| `lag_us` | how far the later copy is behind, on average |
+| `pauses` | pauses of the main path |
+| `both_pauses` | those during which the second path was silent too |
+
+A pause is counted while it lasts, not when it ends: when the main path has brought nothing for 16 ms though something was due. Audio is copied always, so an audio datagram that came by the second path and not yet by the main one shows it even when no video copies come.
+
+The host's setting `multi_link_copies` uses it. With `needed`, video copies stop 3 s after the last rise of `pauses` or `main_lost` and the last key frame or repair request, and start with the next picture after one. A client that never sends REPORT keeps getting them. So a client must not take missing video copies for a broken path: STATUS says whether it is alive.
 
 ## Keepalive, expiry, health
 
@@ -108,7 +144,7 @@ CLOSED is also the answer to a KEEPALIVE without an open path, and to any reques
 
 ## Limits on the host
 
-At most 20 authentic datagrams a second per session are handled. Each answer is the size of its request.
+At most 20 authentic datagrams a second per session are handled. Each answer is the size of its request; REPORT has none.
 
 ## Security
 
@@ -118,4 +154,5 @@ At most 20 authentic datagrams a second per session are handled. Each answer is 
 | Forged or replayed datagrams | Sealed under a key from the rikey (sent only in `/launch` over TLS); seq must increase. No answer. |
 | Amplification | Control answers are 1:1 in size and count. Media needs the proof above. |
 | Nonce reuse | Its own key; seq never repeats; copies are identical ciphertext, not a new encryption. |
+| Control injected from the second address | The same as on the main path: ENet's messages are sealed under the session's key and ordered by their own seq. Answers never go there. |
 | Someone takes over the address | Copies stop within 3 s. Video is only as secret as on the main path. |
