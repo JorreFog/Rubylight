@@ -189,7 +189,7 @@ impl Inner {
                     }
                 }
                 let bps = queue.bps(self.bps());
-                let Some(stride) = queue.take(SEND_DATAGRAMS, &mut chunk) else {
+                let Some(stride) = queue.take(Instant::now(), SEND_DATAGRAMS, &mut chunk) else {
                     continue;
                 };
                 (stride, bps)
@@ -282,6 +282,10 @@ impl MediaCopy for SecondPath {
 
     fn counts(&self) -> Counts {
         let count = |counter: &AtomicU64| counter.load(Ordering::Relaxed);
+        let (starts, repeated) = {
+            let queue = lock(&self.inner.queue);
+            (queue.starts, queue.repeated)
+        };
         Counts {
             sent: count(&self.inner.sent),
             sent_bytes: count(&self.inner.sent_bytes),
@@ -291,7 +295,8 @@ impl MediaCopy for SecondPath {
             dropped_fec: count(&self.inner.dropped_fec),
             limit_bps: self.inner.bps(),
             idle_pictures: count(&self.inner.idle_pictures),
-            starts: lock(&self.inner.queue).starts,
+            starts,
+            repeated,
         }
     }
 

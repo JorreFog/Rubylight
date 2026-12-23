@@ -21,7 +21,8 @@ use std::net::{IpAddr, SocketAddr};
 use std::time::{Duration, Instant};
 
 pub use rubylight_protocol::multilink::{
-    DATAGRAM_BYTES, Datagram, Header, NEED_VIDEO, Payload, SDP_ATTRIBUTE, is_multilink,
+    DATAGRAM_BYTES, Datagram, Header, MOST_REPEATS, NEED_AGAIN, NEED_VIDEO, Payload, SDP_ATTRIBUTE,
+    is_multilink,
 };
 
 /// Authentic datagrams handled per session and second: four KEEPALIVEs and REPORTs, up to
@@ -86,6 +87,8 @@ pub struct Counts {
     pub idle_pictures: u64,
     /// Times the client began to ask for the video.
     pub starts: u64,
+    /// Datagrams sent again because the client named them as lost; also in `sent`.
+    pub repeated: u64,
 }
 
 /// How fast copies may leave: a second path is often slower than the main one (2.4 GHz

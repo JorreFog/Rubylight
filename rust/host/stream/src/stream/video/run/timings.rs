@@ -475,6 +475,7 @@ impl TimingsWindow {
             multilink_limit_kbps = second_path.map(|(counts, _)| counts.limit_bps / 1000),
             multilink_idle_pictures = second_path.map(|(counts, _)| counts.idle_pictures),
             multilink_starts = second_path.map(|(counts, _)| counts.starts),
+            multilink_repeated = second_path.map(|(counts, _)| counts.repeated),
             multilink_received = second_path.map(|(_, health)| health.received),
             multilink_first = second_path.map(|(_, health)| health.first),
             multilink_main_lost = worth.map(|worth| worth.main_lost),
