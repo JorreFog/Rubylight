@@ -38,6 +38,7 @@ const QUEUE_BYTES: usize = 2 << 20;
 /// What the system may hold for a path whose adapter is slow. Small, since a late copy is
 /// of no use.
 const SEND_BUFFER: usize = 512 << 10;
+const DRAIN_INTERVAL: Duration = Duration::from_millis(100);
 /// Buffers kept for the next copies.
 const SPARE: usize = 32;
 /// Datagrams held for the control loop's next pass.
@@ -239,6 +240,7 @@ impl Inner {
         let mut failed = false;
         let mut due = Instant::now();
         let mut chunk = Vec::new();
+        let mut drained = due;
         loop {
             let stride = {
                 let mut queue = lock(&self.queue);
@@ -301,6 +303,16 @@ impl Inner {
                 .fetch_add((count - sent) as u64, Ordering::Relaxed);
             let bits = (count * (stride + OVERHEAD) * 8) as f64;
             let now = Instant::now();
+            // The client sends small datagrams here to keep its radio awake. Nobody needs
+            // them; reading them now and then keeps the socket's buffer empty.
+            if now.saturating_duration_since(drained) >= DRAIN_INTERVAL {
+                drained = now;
+                for _ in 0..64 {
+                    if socket.recv(&mut [0; 128]).is_err() {
+                        break;
+                    }
+                }
+            }
             due = due.max(now.checked_sub(SLACK).unwrap_or(now))
                 + Duration::from_secs_f64(bits / self.bps() as f64);
         }

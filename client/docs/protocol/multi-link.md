@@ -78,7 +78,7 @@ Known answers are in `rubylight_protocol::multilink::vectors`.
 - On the second socket the client accepts media only from the IP that sent ACCEPT, from `video_port` or `audio_port`.
 - Copies may be missing at any time, whole pictures too. The host has a limit for this path, which starts at 40 Mbps and follows `received` in KEEPALIVE between 5 and 150 Mbps. Over it, FEC goes first, then whole pictures; nothing older than two picture times is sent. So count `received` honestly: every media datagram on this socket, duplicates of the main path's included.
 - A client that finds the path useless (`first` stays near 0 over a long time, or it disturbs the main path) ends it with CLOSE.
-- Wi-Fi keep-awake datagrams are not copied.
+- Wi-Fi keep-awake datagrams are not copied. The client may send its own small datagrams (such as the 96-byte `RLKA`) to `video_port` to keep its second radio awake; the host reads and drops them.
 
 ## Keepalive, expiry, health
 
