@@ -7,14 +7,18 @@
 //! ([`CopyLimit`]), marked as background traffic, so that on a network card both paths
 //! share they stay behind the main path's.
 //!
-//! What does not fit is chosen simply: a picture whose data could not leave within
-//! [`PICTURES`] picture times is left out whole; one that gets older than that on the way
-//! loses its rest; and FEC datagrams leave only while no data waits.
+//! [`queue`] decides what is sent: every picture at once, or with `multi_link_copies` =
+//! `standby` what the client asks for.
+//!
+//! The other way, a client may send its ENet datagrams over both paths; [`MultiLink`] lets
+//! ENet see each once. Direct-UDP input is taken from the main path only: a late copy of an
+//! old stick position could be applied as the newest.
 use super::{qos::Tagged, roaming};
 use crate::state::{Session, Shared};
+use butterpollo_config::config::MultiLinkCopies;
 use butterpollo_session::multilink::{
-    Action, CopyLimit, Counts, DATAGRAM_BYTES, Facts, Health, MediaCopy, Picture, Refusal, Table,
-    is_multilink,
+    Action, CopyLimit, Counts, DATAGRAM_BYTES, Facts, Health, MediaCopy, Need, Picture, Refusal,
+    Report, Table, is_multilink,
 };
 use butterpollo_win_io::net::{Batch, ReplySocket};
 use std::collections::VecDeque;
@@ -24,8 +28,9 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-/// A copy older than this many picture times is of no use.
-const PICTURES: u32 = 2;
+mod queue;
+use queue::{Burst, Lost, Queue};
+
 /// Datagrams in one send: about 0.1 ms of a gigabit card, which is the most the main path
 /// can find in front of it.
 const SEND_DATAGRAMS: usize = 8;
@@ -33,109 +38,18 @@ const SEND_DATAGRAMS: usize = 8;
 const SLACK: Duration = Duration::from_millis(1);
 /// IPv4, UDP and Ethernet around each datagram.
 const OVERHEAD: usize = 46;
-/// The most copies waiting. Pictures too old to send leave long before.
-const QUEUE_BYTES: usize = 2 << 20;
 /// What the system may hold for a path whose adapter is slow. Small, since a late copy is
 /// of no use.
 const SEND_BUFFER: usize = 512 << 10;
 const DRAIN_INTERVAL: Duration = Duration::from_millis(100);
-/// Buffers kept for the next copies.
-const SPARE: usize = 32;
+/// ENet datagrams remembered per path, to know the other path's copy.
+const REMEMBERED: usize = 256;
 /// Datagrams held for the control loop's next pass.
 const INBOX: usize = 256;
 const REFUSAL_LOG_INTERVAL: Duration = Duration::from_secs(10);
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)
-}
-
-/// Datagrams of one picture, all data or all FEC.
-struct Copies {
-    picture: u32,
-    expires: Instant,
-    bytes: Vec<u8>,
-    stride: usize,
-    /// Bytes of them already sent.
-    offset: usize,
-}
-
-impl Copies {
-    fn left(&self) -> usize {
-        self.bytes.len() - self.offset
-    }
-}
-
-#[derive(Default)]
-struct Queue {
-    data: VecDeque<Copies>,
-    fec: VecDeque<Copies>,
-    /// The picture copies arrive for, and when it is too old.
-    picture: Option<(u32, Instant)>,
-    /// The rest of `picture` is not wanted.
-    left_out: bool,
-    spare: Vec<Vec<u8>>,
-    stopped: bool,
-}
-
-impl Queue {
-    fn waiting(&self) -> usize {
-        let left = |copies: &VecDeque<Copies>| copies.iter().map(Copies::left).sum::<usize>();
-        left(&self.data) + left(&self.fec)
-    }
-
-    fn push(&mut self, fec: bool, picture: u32, expires: Instant, datagrams: &[u8], stride: usize) {
-        if datagrams.is_empty() {
-            return;
-        }
-        let mut bytes = self.spare.pop().unwrap_or_default();
-        bytes.clear();
-        bytes.extend_from_slice(datagrams);
-        let copies = Copies {
-            picture,
-            expires,
-            bytes,
-            stride,
-            offset: 0,
-        };
-        if fec { &mut self.fec } else { &mut self.data }.push_back(copies);
-    }
-
-    fn recycle(&mut self, bytes: Vec<u8>) {
-        if self.spare.len() < SPARE {
-            self.spare.push(bytes);
-        }
-    }
-
-    /// Drops every picture too old at `now`, whole. Returns the datagrams dropped, those of
-    /// them FEC, and how many pictures lost data.
-    fn expire(&mut self, now: Instant) -> (u64, u64, u64) {
-        let (mut dropped, mut fec, mut late) = (0, 0, 0);
-        let mut last = None;
-        while self
-            .data
-            .front()
-            .is_some_and(|copies| copies.expires <= now)
-        {
-            let copies = self.data.pop_front().unwrap();
-            dropped += (copies.left() / copies.stride) as u64;
-            if last.replace(copies.picture) != Some(copies.picture) {
-                late += 1;
-            }
-            if self
-                .picture
-                .is_some_and(|(number, _)| number == copies.picture)
-            {
-                self.left_out = true;
-            }
-            self.recycle(copies.bytes);
-        }
-        while self.fec.front().is_some_and(|copies| copies.expires <= now) {
-            let copies = self.fec.pop_front().unwrap();
-            fec += (copies.left() / copies.stride) as u64;
-            self.recycle(copies.bytes);
-        }
-        (dropped + fec, fec, late)
-    }
 }
 
 #[derive(Default)]
@@ -148,6 +62,9 @@ struct Inner {
     skipped_pictures: AtomicU64,
     late_pictures: AtomicU64,
     dropped_fec: AtomicU64,
+    idle_pictures: AtomicU64,
+    /// The last of the client's REPORTs.
+    worth: Mutex<Option<Report>>,
     limit: Mutex<CopyLimit>,
     limit_bps: AtomicU64,
     health: Mutex<Health>,
@@ -192,6 +109,7 @@ impl SecondPath {
         peer: SocketAddr,
         local: Option<IpAddr>,
         audio_qos: bool,
+        mode: MultiLinkCopies,
     ) -> anyhow::Result<Self> {
         // The new sockets are IPv4 or IPv6, not both.
         let peer = match peer {
@@ -209,6 +127,11 @@ impl SecondPath {
             qos.follow(&audio, peer, true);
         }
         let inner = Arc::new(Inner::default());
+        {
+            let mut queue = lock(&inner.queue);
+            queue.mode = mode;
+            queue.plan = Burst::from_env();
+        }
         let worker = inner.clone();
         thread::Builder::new()
             .name("second-path".into())
@@ -242,18 +165,15 @@ impl Inner {
         let mut chunk = Vec::new();
         let mut drained = due;
         loop {
-            let stride = {
+            let (stride, bps) = {
                 let mut queue = lock(&self.queue);
                 loop {
                     if queue.stopped {
                         return;
                     }
                     let now = Instant::now();
-                    let (dropped, fec, late) = queue.expire(now);
-                    self.dropped.fetch_add(dropped, Ordering::Relaxed);
-                    self.dropped_fec.fetch_add(fec, Ordering::Relaxed);
-                    self.late_pictures.fetch_add(late, Ordering::Relaxed);
-                    if queue.data.is_empty() && queue.fec.is_empty() {
+                    self.note(queue.expire(now));
+                    if queue.is_empty() || queue.resting(now) {
                         queue = self
                             .ready
                             .wait(queue)
@@ -268,23 +188,11 @@ impl Inner {
                         break;
                     }
                 }
-                let queue = &mut *queue;
-                let from = if queue.data.is_empty() {
-                    &mut queue.fec
-                } else {
-                    &mut queue.data
+                let bps = queue.bps(self.bps());
+                let Some(stride) = queue.take(SEND_DATAGRAMS, &mut chunk) else {
+                    continue;
                 };
-                let copies = from.front_mut().unwrap();
-                let stride = copies.stride;
-                let size = copies.left().min(SEND_DATAGRAMS * stride);
-                chunk.clear();
-                chunk.extend_from_slice(&copies.bytes[copies.offset..copies.offset + size]);
-                copies.offset += size;
-                if copies.left() == 0 {
-                    let done = from.pop_front().unwrap();
-                    queue.recycle(done.bytes);
-                }
-                stride
+                (stride, bps)
             };
             let count = chunk.len() / stride;
             let sent = match batch.send_slab(socket, &chunk, stride, count, peer) {
@@ -314,7 +222,21 @@ impl Inner {
                 }
             }
             due = due.max(now.checked_sub(SLACK).unwrap_or(now))
-                + Duration::from_secs_f64(bits / self.bps() as f64);
+                + Duration::from_secs_f64(bits / bps as f64);
+        }
+    }
+
+    fn note(&self, lost: Lost) {
+        for (counter, lost) in [
+            (&self.dropped, lost.dropped),
+            (&self.dropped_fec, lost.fec),
+            (&self.skipped_pictures, lost.skipped_pictures),
+            (&self.late_pictures, lost.late_pictures),
+            (&self.idle_pictures, lost.idle_pictures),
+        ] {
+            if lost > 0 {
+                counter.fetch_add(lost, Ordering::Relaxed);
+            }
         }
     }
 
@@ -332,41 +254,16 @@ impl MediaCopy for SecondPath {
             return;
         }
         let inner = &*self.inner;
-        let count = datagrams.len() / stride;
-        let data = picture.data.min(count);
-        let drop_copies = || {
-            inner.dropped.fetch_add(count as u64, Ordering::Relaxed);
-            inner
-                .dropped_fec
-                .fetch_add((count - data) as u64, Ordering::Relaxed);
-        };
-        {
+        let now = Instant::now();
+        let (lost, wake) = {
             let mut queue = lock(&inner.queue);
-            let queue = &mut *queue;
-            let expires = match queue.picture {
-                Some((number, expires)) if number == picture.number => expires,
-                _ => {
-                    let allowed = picture.period * PICTURES;
-                    let waiting: usize = queue.data.iter().map(Copies::left).sum();
-                    let bits = (waiting + picture.planned.max(data * stride)) as f64 * 8.;
-                    let expires = Instant::now() + allowed;
-                    queue.picture = Some((picture.number, expires));
-                    queue.left_out = bits > inner.bps() as f64 * allowed.as_secs_f64();
-                    if queue.left_out {
-                        inner.skipped_pictures.fetch_add(1, Ordering::Relaxed);
-                    }
-                    expires
-                }
-            };
-            if queue.left_out || queue.waiting() + datagrams.len() > QUEUE_BYTES {
-                drop_copies();
-                return;
-            }
-            let (data, fec) = datagrams.split_at(data * stride);
-            queue.push(false, picture.number, expires, data, stride);
-            queue.push(true, picture.number, expires, fec, stride);
+            let lost = queue.push(now, inner.bps(), picture, datagrams, stride);
+            (lost, !queue.resting(now))
+        };
+        inner.note(lost);
+        if wake {
+            inner.ready.notify_one();
         }
-        inner.ready.notify_one();
     }
 
     fn audio(&self, datagram: &[u8]) {
@@ -393,6 +290,8 @@ impl MediaCopy for SecondPath {
             late_pictures: count(&self.inner.late_pictures),
             dropped_fec: count(&self.inner.dropped_fec),
             limit_bps: self.inner.bps(),
+            idle_pictures: count(&self.inner.idle_pictures),
+            starts: lock(&self.inner.queue).starts,
         }
     }
 
@@ -400,11 +299,76 @@ impl MediaCopy for SecondPath {
         *lock(&self.inner.health)
     }
 
-    fn report(&self, health: Health) {
+    fn report(&self, health: Health, mode: MultiLinkCopies) {
+        let lag = lock(&self.inner.worth).map_or(0, |report| report.lag_us);
+        let late = {
+            let mut queue = lock(&self.inner.queue);
+            queue.mode = mode;
+            // At standby the main path is silent when copies come, or well when old ones do.
+            mode == MultiLinkCopies::All
+                && !queue.period.is_zero()
+                && Duration::from_micros(lag.into()) > queue.period
+        };
         *lock(&self.inner.health) = health;
-        let bps = lock(&self.inner.limit).report(Instant::now(), self.counts(), health.received);
+        let bps =
+            lock(&self.inner.limit).report(Instant::now(), self.counts(), health.received, late);
         self.inner.limit_bps.store(bps, Ordering::Relaxed);
     }
+
+    fn client_report(&self, report: Report) {
+        *lock(&self.inner.worth) = Some(report);
+    }
+
+    fn worth(&self) -> Option<Report> {
+        *lock(&self.inner.worth)
+    }
+
+    fn need(&self, need: Need) {
+        let lost = lock(&self.inner.queue).need(Instant::now(), need);
+        self.inner.note(lost);
+        self.inner.ready.notify_one();
+    }
+}
+
+/// An open path as a second source of its client's ENet datagrams.
+struct OpenPath {
+    id: String,
+    /// The address the client proved.
+    second: SocketAddr,
+    /// The address ENet knows it by.
+    main: SocketAddr,
+    /// Hashes of ENet datagrams that came by one path only so far, and whether by the
+    /// second, oldest first.
+    seen: VecDeque<(u64, bool)>,
+    hasher: std::hash::RandomState,
+}
+
+impl OpenPath {
+    /// Whether the other path brought `data` already. Each copy pairs once, so what the
+    /// client repeats on one path stays repeated.
+    fn seen(&mut self, data: &[u8], by_second: bool) -> bool {
+        let hash = std::hash::BuildHasher::hash_one(&self.hasher, data);
+        if let Some(at) = (self.seen.iter()).position(|seen| *seen == (hash, !by_second)) {
+            self.seen.remove(at);
+            return true;
+        }
+        if self.seen.len() >= REMEMBERED {
+            self.seen.pop_front();
+        }
+        self.seen.push_back((hash, by_second));
+        false
+    }
+}
+
+/// What a datagram for ENet is to the open second paths.
+#[derive(Debug, PartialEq, Eq)]
+pub(super) enum ControlCopy {
+    /// Not from a second path.
+    NotOne,
+    /// ENet had it, or must not get it from here.
+    Seen,
+    /// New to ENet, which must take it as from this address.
+    First(SocketAddr),
 }
 
 /// The control socket's part: it keeps multi-link datagrams from ENet for the next pass.
@@ -416,6 +380,9 @@ pub(super) struct MultiLink {
     /// as before.
     offered: bool,
     inbox: Vec<(SocketAddr, Option<IpAddr>, [u8; DATAGRAM_BYTES])>,
+    /// Each offered session with its launch key and the address ENet knows its client by.
+    clients: Vec<(String, [u8; 16], SocketAddr)>,
+    open: Vec<OpenPath>,
     refused: Option<Instant>,
 }
 
@@ -429,9 +396,37 @@ impl MultiLink {
         }
     }
 
-    pub(super) fn insert(&mut self, id: &str, rikey: &[u8; 16]) {
+    /// Accepts multi-link for session `id`, whose client ENet knows by `main`; again when
+    /// it reconnected.
+    pub(super) fn insert(&mut self, id: &str, rikey: &[u8; 16], main: SocketAddr) {
         lock(&self.table).insert(id.to_owned(), rikey);
         self.offered = true;
+        self.clients
+            .retain(|(known, key, _)| known != id && key != rikey);
+        self.clients.push((id.to_owned(), *rikey, main));
+        for path in self.open.iter_mut().filter(|path| path.id == id) {
+            path.main = main;
+            path.seen.clear();
+        }
+    }
+
+    /// Sorts an ENet datagram from `from` that may have come by a second path.
+    pub(super) fn control_copy(&mut self, from: SocketAddr, data: &[u8]) -> ControlCopy {
+        let Some(path) = self.open.iter_mut().find(|path| path.second == from) else {
+            return ControlCopy::NotOne;
+        };
+        // A client connects by its main path; a late copy must not begin another peer.
+        if roaming::is_enet_connect(data) || path.seen(data, true) {
+            return ControlCopy::Seen;
+        }
+        ControlCopy::First(path.main)
+    }
+
+    /// Whether ENet already had this datagram of `main` by its second path.
+    pub(super) fn already_copied(&mut self, main: SocketAddr, data: &[u8]) -> bool {
+        (self.open.iter_mut())
+            .find(|path| path.main == main)
+            .is_some_and(|path| path.seen(data, false))
     }
 
     /// Takes `data` if it is a multi-link datagram; one of the wrong size is dropped.
@@ -452,10 +447,17 @@ impl MultiLink {
         let mut table = lock(&self.table);
         table.retain_launches(keys);
         self.offered = !table.is_empty();
+        self.clients.retain(|(_, key, _)| keys.contains(key));
     }
 
     /// Answers what arrived since the last pass, and opens and closes paths.
-    pub(super) fn handle(&mut self, h: &Shared, socket: &ReplySocket, enabled: bool) {
+    pub(super) fn handle(
+        &mut self,
+        h: &Shared,
+        socket: &ReplySocket,
+        enabled: bool,
+        mode: MultiLinkCopies,
+    ) {
         for (from, local, data) in std::mem::take(&mut self.inbox) {
             let now = Instant::now();
             let result = lock(&self.table).on_datagram(now, from, &data, |id| {
@@ -464,7 +466,7 @@ impl MultiLink {
             match result {
                 Ok(action) => {
                     socket.answer_from(from, local);
-                    self.carry_out(h, socket, local, action);
+                    self.carry_out(h, socket, local, action, mode);
                 }
                 Err(refusal) => self.note(now, from, refusal),
             }
@@ -480,16 +482,17 @@ impl MultiLink {
             facts(session(h, id).as_deref(), enabled)
         });
         for action in closed {
-            self.carry_out(h, socket, None, action);
+            self.carry_out(h, socket, None, action, MultiLinkCopies::default());
         }
     }
 
     fn carry_out(
-        &self,
+        &mut self,
         h: &Shared,
         socket: &ReplySocket,
         local: Option<IpAddr>,
         action: Action<String>,
+        mode: MultiLinkCopies,
     ) {
         match action {
             Action::Reply { to, datagram } => roaming::send(socket, &datagram, to),
@@ -500,9 +503,19 @@ impl MultiLink {
                 health,
             } => {
                 if let Some(path) = session(h, &id).and_then(|s| s.second_path()) {
-                    path.report(health);
+                    path.report(health, mode);
                 }
                 roaming::send(socket, &datagram, to);
+            }
+            Action::Report { id, report } => {
+                if let Some(path) = session(h, &id).and_then(|s| s.second_path()) {
+                    path.client_report(report);
+                }
+            }
+            Action::Need { id, need } => {
+                if let Some(path) = session(h, &id).and_then(|s| s.second_path()) {
+                    path.need(need);
+                }
             }
             Action::Open {
                 id,
@@ -510,7 +523,7 @@ impl MultiLink {
                 challenge,
             } => {
                 let Some(s) = session(h, &id) else { return };
-                let path = SecondPath::open(peer, local, s.config.audio_qos)
+                let path = SecondPath::open(peer, local, s.config.audio_qos, mode)
                     .inspect_err(|error| {
                         tracing::warn!(session = %id, error = %format!("{error:#}"), "a second network path could not be opened");
                     })
@@ -521,7 +534,17 @@ impl MultiLink {
                     // ACCEPT first, so the client knows the copies' ports.
                     roaming::send(socket, &datagram, peer);
                 }
+                self.open.retain(|path| path.id != id);
                 if path.is_some() {
+                    if let Some((_, _, main)) = self.clients.iter().find(|client| client.0 == id) {
+                        self.open.push(OpenPath {
+                            id: id.clone(),
+                            second: peer,
+                            main: *main,
+                            seen: VecDeque::new(),
+                            hasher: Default::default(),
+                        });
+                    }
                     tracing::info!(
                         session = %id,
                         client = %s.launch.client.name,
@@ -537,6 +560,7 @@ impl MultiLink {
                 datagram,
                 reason,
             } => {
+                self.open.retain(|path| path.id != id);
                 if let Some(s) = session(h, &id) {
                     if let Some(path) = s.second_path() {
                         let (counts, health) = (path.counts(), path.health());

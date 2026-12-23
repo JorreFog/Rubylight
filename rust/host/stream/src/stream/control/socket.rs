@@ -24,6 +24,7 @@ pub(in crate::stream) struct ControlLoopConfig {
     pub(in crate::stream) client_roaming: bool,
     /// `multi_link`: turned off, open second paths close.
     pub(in crate::stream) multi_link: bool,
+    pub(in crate::stream) multi_link_copies: butterpollo_config::config::MultiLinkCopies,
 }
 
 impl ControlLoopConfig {
@@ -35,6 +36,7 @@ impl ControlLoopConfig {
             ping_timeout: crate::network::ping_timeout(&c),
             client_roaming: true,
             multi_link: c.multi_link(),
+            multi_link_copies: c.multi_link_copies(),
         }
     }
 
@@ -52,6 +54,7 @@ impl ControlLoopConfig {
         self.ping_timeout = crate::network::ping_timeout(&c);
         self.client_roaming = true;
         self.multi_link = c.multi_link();
+        self.multi_link_copies = c.multi_link_copies();
         true
     }
 
@@ -64,6 +67,7 @@ impl ControlLoopConfig {
         self.version = h.config_version.load(Ordering::Acquire);
         let ping_timeout = crate::network::ping_timeout(&c);
         self.multi_link = c.multi_link();
+        self.multi_link_copies = c.multi_link_copies();
         let changed = ping_timeout != self.ping_timeout;
         self.ping_timeout = ping_timeout;
         changed
@@ -306,6 +310,16 @@ impl rusty_enet::Socket for ControlSocket {
                 }
                 continue;
             }
+            // A client may send its ENet datagrams over its second path too. ENet sees each
+            // once, from the main address, which alone is answered.
+            match self.multilink.control_copy(from, &buffer[..size]) {
+                second_path::ControlCopy::NotOne => {}
+                second_path::ControlCopy::Seen => continue,
+                second_path::ControlCopy::First(peer) => {
+                    self.first_received.get_or_insert_with(Instant::now);
+                    return Ok(Some((peer, rusty_enet::PacketReceived::Complete(size))));
+                }
+            }
             let peer = match self.roaming.peer_of(from) {
                 Some(peer) => peer,
                 None if self.roaming.reopens(from, &buffer[..size]) => from,
@@ -316,6 +330,9 @@ impl rusty_enet::Socket for ControlSocket {
             };
             // ENet answers before it knows the session: learn from every datagram.
             self.socket.answer_from(from, local);
+            if self.multilink.already_copied(peer, &buffer[..size]) {
+                continue;
+            }
             self.first_received.get_or_insert_with(Instant::now);
             return Ok(Some((peer, rusty_enet::PacketReceived::Complete(size))));
         }

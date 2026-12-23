@@ -1,0 +1,583 @@
+//! Which of a session's sent video datagrams the second path still has to send.
+//!
+//! With [`MultiLinkCopies::All`] every picture is sent at once, or left out whole when the
+//! path cannot take it in time. With [`MultiLinkCopies::Standby`] the queue only keeps the
+//! last [`KEEP`] while the main path is well, and the client's NEED lets it go: oldest
+//! picture first, data before FEC, then each new one. Either way a datagram leaves at most
+//! once, so no NEED makes the path carry more than the main one did.
+use butterpollo_config::config::MultiLinkCopies;
+use butterpollo_session::multilink::{NEED_VIDEO, Need, Picture};
+use std::collections::VecDeque;
+use std::time::{Duration, Instant};
+
+/// How long a datagram is kept for a client that may ask for it.
+pub(super) const KEEP: Duration = Duration::from_millis(250);
+/// Video goes on this long after the last NEED for it.
+pub(super) const NEEDED_FOR: Duration = Duration::from_millis(500);
+/// The pace when a client starts asking, and for how many bytes; then the path's limit.
+/// `BUTTERPOLLO_TEST_MULTILINK_BURST=mbps:ms` sets another, for measurements.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct Burst {
+    bps: u64,
+    bytes: usize,
+}
+
+impl Default for Burst {
+    /// 150 Mbps for 100 ms. What the link cannot take waits in the access point.
+    fn default() -> Self {
+        Self::parse("150:100").unwrap()
+    }
+}
+
+impl Burst {
+    fn parse(value: &str) -> Option<Self> {
+        let (mbps, ms) = value.trim().split_once(':')?;
+        let (mbps, ms): (u64, u64) = (mbps.parse().ok()?, ms.parse().ok()?);
+        ((1..=1000).contains(&mbps) && ms <= 1000).then(|| Self {
+            bps: mbps * 1_000_000,
+            bytes: (mbps * ms * 125) as usize,
+        })
+    }
+
+    pub fn from_env() -> Self {
+        std::env::var("BUTTERPOLLO_TEST_MULTILINK_BURST")
+            .ok()
+            .and_then(|value| Self::parse(&value))
+            .unwrap_or_default()
+    }
+}
+
+/// The next burst comes this long after the last one began, at the earliest.
+const BURST_EVERY: Duration = Duration::from_secs(1);
+/// The most bytes waiting: [`KEEP`] of 250 Mbps.
+const MAX_BYTES: usize = 8 << 20;
+/// Buffers kept for the next copies, so that the media threads do not allocate.
+const SPARE: usize = 256;
+
+/// A copy older than this is of no use to a client that does not wait for it: two picture
+/// times, or 40 ms, since a late picture still carries the ones after it.
+pub(super) fn useful(period: Duration) -> Duration {
+    (period * 2).max(Duration::from_millis(40))
+}
+
+/// Whether picture `a` comes before `b`; the numbers wrap.
+fn before(a: u32, b: u32) -> bool {
+    (a.wrapping_sub(b) as i32) < 0
+}
+
+/// Datagrams of one picture, all data or all FEC.
+struct Copies {
+    picture: u32,
+    at: Instant,
+    /// The place of the first datagram in its picture, as sent.
+    first: usize,
+    bytes: Vec<u8>,
+    stride: usize,
+    /// Bytes of them that need not be sent any more.
+    offset: usize,
+}
+
+impl Copies {
+    fn left(&self) -> usize {
+        self.bytes.len() - self.offset
+    }
+}
+
+/// What the queue let go of, in datagrams and pictures.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(super) struct Lost {
+    pub dropped: u64,
+    /// Those of `dropped` that are FEC.
+    pub fec: u64,
+    pub skipped_pictures: u64,
+    pub late_pictures: u64,
+    pub idle_pictures: u64,
+}
+
+/// The picture whose datagrams come in now.
+#[derive(Clone, Copy)]
+struct Current {
+    number: u32,
+    at: Instant,
+    /// Datagrams of it so far.
+    count: usize,
+    /// The rest of it is not wanted.
+    left_out: bool,
+}
+
+#[derive(Default)]
+pub(super) struct Queue {
+    data: VecDeque<Copies>,
+    fec: VecDeque<Copies>,
+    bytes: usize,
+    current: Option<Current>,
+    pub mode: MultiLinkCopies,
+    /// The client sent a NEED, so it can ask; others get everything.
+    asks: bool,
+    needed_until: Option<Instant>,
+    /// The newest picture of which anything left.
+    begun: Option<u32>,
+    pub plan: Burst,
+    /// Bytes left of it.
+    burst: usize,
+    burst_at: Option<Instant>,
+    /// Times a client started asking.
+    pub starts: u64,
+    /// The time between the latest pictures.
+    pub period: Duration,
+    /// The newest picture let go at rest.
+    let_go: Option<u32>,
+    spare: Vec<Vec<u8>>,
+    pub stopped: bool,
+}
+
+impl Queue {
+    fn standby(&self) -> bool {
+        self.mode == MultiLinkCopies::Standby && self.asks
+    }
+
+    /// Whether nothing is to be sent now, only kept.
+    pub fn resting(&self, now: Instant) -> bool {
+        self.standby() && self.needed_until.is_none_or(|until| until <= now)
+    }
+
+    /// The pace now, when the path's limit is `limit`.
+    pub fn bps(&self, limit: u64) -> u64 {
+        if self.burst > 0 {
+            limit.max(self.plan.bps)
+        } else {
+            limit
+        }
+    }
+
+    /// Takes the datagrams the main path just sent.
+    pub fn push(
+        &mut self,
+        now: Instant,
+        limit: u64,
+        picture: Picture,
+        datagrams: &[u8],
+        stride: usize,
+    ) -> Lost {
+        let mut lost = self.expire(now);
+        let count = datagrams.len() / stride;
+        let data = picture.data.min(count);
+        let current = match self.current {
+            Some(current) if current.number == picture.number => current,
+            _ => {
+                self.period = picture.period;
+                let waiting: usize = self.data.iter().map(Copies::left).sum();
+                let bits = (waiting + picture.planned.max(data * stride)) as f64 * 8.;
+                let fits = bits <= limit as f64 * useful(picture.period).as_secs_f64();
+                let left_out = !self.standby() && !fits;
+                lost.skipped_pictures += u64::from(left_out);
+                Current {
+                    number: picture.number,
+                    at: now,
+                    count: 0,
+                    left_out,
+                }
+            }
+        };
+        self.current = Some(Current {
+            count: current.count + count,
+            ..current
+        });
+        if self.bytes + datagrams.len() > MAX_BYTES && !current.left_out {
+            if self.resting(now) {
+                while self.bytes + datagrams.len() > MAX_BYTES && self.let_go_oldest(&mut lost) {}
+            } else {
+                self.jump(&mut lost);
+            }
+        }
+        if self.current.is_some_and(|current| current.left_out) {
+            lost.dropped += count as u64;
+            lost.fec += (count - data) as u64;
+            return lost;
+        }
+        let (data_bytes, fec_bytes) = datagrams.split_at(data * stride);
+        for (fec, first, bytes) in [
+            (false, current.count, data_bytes),
+            (true, current.count + data, fec_bytes),
+        ] {
+            if bytes.is_empty() {
+                continue;
+            }
+            let mut buffer = self.spare.pop().unwrap_or_default();
+            buffer.clear();
+            buffer.extend_from_slice(bytes);
+            self.bytes += bytes.len();
+            let copies = Copies {
+                picture: picture.number,
+                at: current.at,
+                first,
+                bytes: buffer,
+                stride,
+                offset: 0,
+            };
+            if fec { &mut self.fec } else { &mut self.data }.push_back(copies);
+        }
+        lost
+    }
+
+    fn pop(&mut self, fec: bool) -> Option<(u32, u64)> {
+        let copies = if fec { &mut self.fec } else { &mut self.data }.pop_front()?;
+        self.bytes -= copies.left();
+        let left = (copies.left() / copies.stride) as u64;
+        if self.spare.len() < SPARE {
+            self.spare.push(copies.bytes);
+        }
+        Some((copies.picture, left))
+    }
+
+    /// At rest: the oldest picture's next part. False when there is none.
+    fn let_go_oldest(&mut self, lost: &mut Lost) -> bool {
+        let number = |copies: Option<&Copies>| copies.map(|copies| copies.picture);
+        let (data, fec) = (number(self.data.front()), number(self.fec.front()));
+        let first_is_fec = match (data, fec) {
+            (None, None) => return false,
+            (Some(data), Some(fec)) => before(fec, data),
+            (data, _) => data.is_none(),
+        };
+        if let Some((picture, _)) = self.pop(first_is_fec)
+            && self.let_go.replace(picture) != Some(picture)
+        {
+            lost.idle_pictures += 1;
+        }
+        true
+    }
+
+    /// Gives everything that waits up, since what follows a missing picture cannot be shown.
+    /// The next new picture starts again; the client asks for recovery as always.
+    fn jump(&mut self, lost: &mut Lost) {
+        let mut last = None;
+        while let Some((picture, left)) = self.pop(false) {
+            lost.dropped += left;
+            lost.late_pictures += u64::from(last.replace(picture) != Some(picture));
+        }
+        while let Some((_, left)) = self.pop(true) {
+            lost.dropped += left;
+            lost.fec += left;
+        }
+        if let Some(current) = &mut self.current {
+            current.left_out = true;
+        }
+    }
+
+    /// Lets go of what is too old at `now`.
+    pub fn expire(&mut self, now: Instant) -> Lost {
+        let mut lost = Lost::default();
+        let old = |copies: Option<&Copies>, age: Duration| {
+            copies.is_some_and(|copies| now.saturating_duration_since(copies.at) >= age)
+        };
+        if self.resting(now) {
+            while old(self.data.front(), KEEP) || old(self.fec.front(), KEEP) {
+                self.let_go_oldest(&mut lost);
+            }
+            return lost;
+        }
+        let useful = useful(self.period);
+        if self.standby() {
+            if old(self.data.front(), KEEP) {
+                self.jump(&mut lost);
+            }
+        } else {
+            let mut last = None;
+            while old(self.data.front(), useful) {
+                let (picture, left) = self.pop(false).unwrap();
+                lost.dropped += left;
+                lost.late_pictures += u64::from(last.replace(picture) != Some(picture));
+                if let Some(current) = &mut self.current
+                    && current.number == picture
+                {
+                    current.left_out = true;
+                }
+            }
+        }
+        // FEC repairs this path's own loss, which is of no use for an old picture.
+        while old(self.fec.front(), useful) {
+            let (_, left) = self.pop(true).unwrap();
+            lost.dropped += left;
+            lost.fec += left;
+        }
+        lost
+    }
+
+    /// The client says what it lacks, and whether to send it here.
+    pub fn need(&mut self, now: Instant, need: Need) -> Lost {
+        let mut lost = self.expire(now);
+        let was_resting = !self.asks || self.resting(now);
+        self.asks = true;
+        for fec in [false, true] {
+            let copies = |queue: &Self| {
+                let front = if fec {
+                    queue.fec.front()
+                } else {
+                    queue.data.front()
+                };
+                front.is_some_and(|copies| before(copies.picture, need.picture))
+            };
+            while copies(self) {
+                self.pop(fec);
+            }
+        }
+        if let Some(current) = &mut self.current
+            && before(current.number, need.picture)
+        {
+            current.left_out = true;
+        }
+        for copies in self.data.iter_mut().chain(&mut self.fec) {
+            if copies.picture == need.picture {
+                let had = usize::from(need.skip).saturating_sub(copies.first) * copies.stride;
+                let offset = had.min(copies.bytes.len()).max(copies.offset);
+                self.bytes -= offset - copies.offset;
+                copies.offset = offset;
+            }
+        }
+        self.data.retain(|copies| copies.left() > 0);
+        self.fec.retain(|copies| copies.left() > 0);
+        if need.flags & NEED_VIDEO == 0 || self.mode != MultiLinkCopies::Standby {
+            self.needed_until = None;
+            self.burst = 0;
+            return lost;
+        }
+        self.needed_until = Some(now + NEEDED_FOR);
+        if was_resting {
+            self.starts += 1;
+            if (self.burst_at).is_none_or(|at| now.saturating_duration_since(at) >= BURST_EVERY) {
+                self.burst = self.plan.bytes;
+                self.burst_at = Some(now);
+            }
+            // What left here before is on its way; what neither path has is a hole.
+            let next = match self.begun {
+                Some(begun) if !before(begun, need.picture) => begun.wrapping_add(1),
+                _ => need.picture,
+            };
+            if (self.data.front()).is_some_and(|copies| before(next, copies.picture)) {
+                self.jump(&mut lost);
+            }
+        }
+        lost
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.data.is_empty() && self.fec.is_empty()
+    }
+
+    /// Moves the next datagrams to send, at most `most` of one size, into `chunk`; data
+    /// first. Returns their size.
+    pub fn take(&mut self, most: usize, chunk: &mut Vec<u8>) -> Option<usize> {
+        let fec = self.data.is_empty();
+        let from = if fec { &mut self.fec } else { &mut self.data };
+        let copies = from.front_mut()?;
+        let stride = copies.stride;
+        let size = copies.left().min(most * stride);
+        chunk.clear();
+        chunk.extend_from_slice(&copies.bytes[copies.offset..copies.offset + size]);
+        copies.offset += size;
+        self.bytes -= size;
+        self.burst = self.burst.saturating_sub(size);
+        if self.begun.is_none_or(|begun| before(begun, copies.picture)) {
+            self.begun = Some(copies.picture);
+        }
+        if copies.left() == 0 {
+            self.pop(fec);
+        }
+        Some(stride)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const MS: Duration = Duration::from_millis(1);
+
+    struct Rig {
+        queue: Queue,
+        now: Instant,
+    }
+
+    impl Rig {
+        fn new(mode: MultiLinkCopies) -> Self {
+            let queue = Queue {
+                mode,
+                ..Default::default()
+            };
+            Self {
+                queue,
+                now: Instant::now(),
+            }
+        }
+
+        /// Three data datagrams and one of FEC, in two batches, 10 ms after the last.
+        fn picture(&mut self, number: u32) -> Lost {
+            self.now += 10 * MS;
+            let datagram = |at: u8| [number as u8, at];
+            let picture = |data| Picture {
+                number,
+                period: 10 * MS,
+                data,
+                planned: 6,
+            };
+            let first = [datagram(0), datagram(1)].concat();
+            let rest = [datagram(2), datagram(3)].concat();
+            let lost = self.queue.push(self.now, 1_000_000, picture(2), &first, 2);
+            self.queue.push(self.now, 1_000_000, picture(1), &rest, 2);
+            lost
+        }
+
+        fn need(&mut self, picture: u32, skip: u16, flags: u16) -> Lost {
+            let need = Need {
+                picture,
+                skip,
+                flags,
+            };
+            self.queue.need(self.now, need)
+        }
+
+        /// What the worker would send now: (picture, place).
+        fn sent(&mut self) -> Vec<(u8, u8)> {
+            self.queue.expire(self.now);
+            let mut all = Vec::new();
+            let mut chunk = Vec::new();
+            while !self.queue.resting(self.now) && self.queue.take(8, &mut chunk).is_some() {
+                all.extend(chunk.chunks(2).map(|datagram| (datagram[0], datagram[1])));
+            }
+            all
+        }
+    }
+
+    fn data(pictures: impl IntoIterator<Item = u8>) -> Vec<(u8, u8)> {
+        (pictures.into_iter())
+            .flat_map(|picture| (0..3).map(move |at| (picture, at)))
+            .collect()
+    }
+
+    #[test]
+    fn need_fetches_what_is_missing_once_then_each_new_picture() {
+        let mut rig = Rig::new(MultiLinkCopies::Standby);
+        rig.need(1, 0, 0);
+        for number in 1..=10 {
+            rig.picture(number);
+        }
+        assert_eq!(rig.sent(), [], "at rest");
+        // The client has 1 to 5 and two datagrams of 6.
+        rig.need(6, 2, NEED_VIDEO);
+        let mut expected = vec![(6, 2)];
+        expected.extend(data(7..=10));
+        // FEC of the last 40 ms only.
+        expected.extend([(7, 3), (8, 3), (9, 3), (10, 3)]);
+        assert_eq!(rig.sent(), expected);
+        // The answer was lost, or is on its way: nothing goes twice.
+        rig.need(6, 2, NEED_VIDEO);
+        assert_eq!(rig.sent(), []);
+        rig.picture(11);
+        assert_eq!(rig.sent().len(), 4);
+        assert_eq!(rig.queue.starts, 1);
+        // The main path is well again.
+        rig.need(12, 0, 0);
+        rig.picture(12);
+        assert_eq!(rig.sent(), []);
+        // The next spell picks up from there.
+        rig.need(12, 0, NEED_VIDEO);
+        assert_eq!(rig.sent().len(), 4);
+        assert_eq!(rig.queue.starts, 2);
+        assert_eq!(rig.queue.bytes, 0);
+    }
+
+    #[test]
+    fn a_need_that_stops_coming_ends_the_video() {
+        let mut rig = Rig::new(MultiLinkCopies::Standby);
+        rig.need(1, 0, NEED_VIDEO);
+        rig.picture(1);
+        assert_eq!(rig.sent().len(), 4);
+        rig.now += NEEDED_FOR;
+        rig.picture(2);
+        assert_eq!(rig.sent(), []);
+    }
+
+    /// The queue holds 250 ms. A client that lacks more gets only new pictures, and a
+    /// repeated NEED does not throw those away.
+    #[test]
+    fn a_hole_makes_it_jump_to_the_next_picture() {
+        let mut rig = Rig::new(MultiLinkCopies::Standby);
+        rig.need(1, 0, 0);
+        let idle: u64 = (1..=40).map(|n| rig.picture(n).idle_pictures).sum();
+        assert_eq!(idle, 15, "40 pictures less 250 ms");
+        assert_eq!(rig.need(3, 0, NEED_VIDEO).late_pictures, 25);
+        assert_eq!(rig.sent(), []);
+        rig.picture(41);
+        rig.need(3, 0, NEED_VIDEO);
+        assert_eq!(rig.sent().len(), 4);
+        // A path too slow to catch up jumps too.
+        for number in 42..=70 {
+            if number % 10 == 0 {
+                rig.need(42, 0, NEED_VIDEO);
+            }
+            rig.picture(number);
+        }
+        let sent = rig.sent();
+        assert!(sent.iter().all(|(picture, _)| *picture > 65), "{sent:?}");
+    }
+
+    #[test]
+    fn a_client_that_never_asks_and_the_other_mode_get_everything_at_once() {
+        let mut rig = Rig::new(MultiLinkCopies::Standby);
+        rig.picture(1);
+        assert_eq!(rig.sent().len(), 4);
+        let mut rig = Rig::new(MultiLinkCopies::All);
+        rig.need(1, 0, 0);
+        rig.picture(1);
+        assert_eq!(rig.sent().len(), 4);
+        rig.need(1, 0, NEED_VIDEO);
+        assert_eq!(rig.sent(), []);
+        assert_eq!(rig.queue.burst, 0);
+    }
+
+    /// With `all`, a picture too old goes whole, and so does what still comes of it.
+    #[test]
+    fn an_old_picture_is_dropped_whole_and_the_next_one_waits() {
+        let mut rig = Rig::new(MultiLinkCopies::All);
+        rig.picture(1);
+        rig.now += 40 * MS;
+        let lost = rig.queue.expire(rig.now);
+        assert_eq!((lost.dropped, lost.fec, lost.late_pictures), (4, 1, 1));
+        assert!(rig.queue.current.unwrap().left_out);
+        rig.picture(2);
+        assert_eq!(rig.sent().len(), 4);
+    }
+
+    #[test]
+    fn a_full_queue_keeps_the_newest() {
+        let mut rig = Rig::new(MultiLinkCopies::Standby);
+        rig.need(0, 0, 0);
+        let big = vec![0; 1 << 20];
+        for number in 0..20 {
+            let picture = Picture {
+                number,
+                period: 10 * MS,
+                data: 1024,
+                planned: 0,
+            };
+            rig.queue.push(rig.now, 1, picture, &big, 1024);
+        }
+        assert_eq!(rig.queue.bytes, MAX_BYTES);
+        assert_eq!(rig.queue.data.front().unwrap().picture, 12);
+    }
+
+    #[test]
+    fn a_burst_starts_each_spell_but_not_more_than_once_a_second() {
+        let mut rig = Rig::new(MultiLinkCopies::Standby);
+        rig.need(0, 0, NEED_VIDEO);
+        assert_eq!(rig.queue.bps(50_000_000), 150_000_000);
+        rig.need(0, 0, 0);
+        assert_eq!(rig.queue.bps(50_000_000), 50_000_000);
+        rig.need(0, 0, NEED_VIDEO);
+        assert_eq!(rig.queue.bps(50_000_000), 50_000_000);
+        rig.need(0, 0, 0);
+        rig.now += BURST_EVERY;
+        rig.need(0, 0, NEED_VIDEO);
+        assert_eq!(rig.queue.bps(50_000_000), 150_000_000);
+    }
+}

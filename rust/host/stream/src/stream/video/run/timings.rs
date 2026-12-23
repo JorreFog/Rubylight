@@ -349,6 +349,7 @@ impl TimingsWindow {
             )
         };
         let second_path = s.second_path().map(|path| (path.counts(), path.health()));
+        let worth = s.second_path().and_then(|path| path.worth());
         tracing::info!(
             fps = ms("fps"),
             source_fps = fps_of(|r| r.source_mhz),
@@ -472,8 +473,15 @@ impl TimingsWindow {
             multilink_late_pictures = second_path.map(|(counts, _)| counts.late_pictures),
             multilink_dropped_fec = second_path.map(|(counts, _)| counts.dropped_fec),
             multilink_limit_kbps = second_path.map(|(counts, _)| counts.limit_bps / 1000),
+            multilink_idle_pictures = second_path.map(|(counts, _)| counts.idle_pictures),
+            multilink_starts = second_path.map(|(counts, _)| counts.starts),
             multilink_received = second_path.map(|(_, health)| health.received),
             multilink_first = second_path.map(|(_, health)| health.first),
+            multilink_main_lost = worth.map(|worth| worth.main_lost),
+            multilink_frames_saved = worth.map(|worth| worth.frames_saved),
+            multilink_lag_us = worth.map(|worth| worth.lag_us),
+            multilink_main_pauses = worth.map(|worth| worth.pauses),
+            multilink_both_pauses = worth.map(|worth| worth.both_pauses),
             multilink_main_received = second_path.map(|(_, health)| health.main),
             "stream timings"
         );

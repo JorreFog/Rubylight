@@ -2,9 +2,9 @@
 //! Generated from `rust/core/config/settings.toml` by `tools/generated_docs.py`; do not edit by hand.
 
 use super::{
-    BitrateAdaptation, Config, DisplayAdjust, MAX_STREAM_RESOLUTION, PrivacyCurtainMode,
-    QuickSuspendMode, RemoveRemoteMonitor, TouchMode, UpdatesMode, invalid, parse_boolean,
-    parse_integer, parse_max_stream_resolution, unquote,
+    BitrateAdaptation, Config, DisplayAdjust, MAX_STREAM_RESOLUTION, MultiLinkCopies,
+    PrivacyCurtainMode, QuickSuspendMode, RemoveRemoteMonitor, TouchMode, UpdatesMode, invalid,
+    parse_boolean, parse_integer, parse_max_stream_resolution, unquote,
 };
 use anyhow::{Result, bail};
 use std::path::PathBuf;
@@ -244,6 +244,7 @@ pub(super) const CHOICES: &[(&str, bool, &[&str])] = &[
     ("capture_window_closed", false, &["display", "end", "stop", "quit"]),
     ("capture_window_frame", false, &["full", "client", "content", "cropped"]),
     ("frame_pacing", false, &["arrival", "grid", "fixed"]),
+    ("multi_link_copies", false, &["all", "standby"]),
     ("bitrate_adaptation", false, &["off", "on", "delay"]),
     ("dvr_ring_seconds", false, &["30", "60", "90", "120"]),
     ("encoder", false, &["auto", "amf", "nvenc", "qsv", "pyrowave", "amdvce", "amdvce_experimental", "amdvce_ffmpeg", "amdvce_legacy", "nvenc_experimental", "nvenc_legacy", "quicksync"]),
@@ -798,6 +799,18 @@ impl Config {
     /// Copies of the media over a client's second network path (`multi_link`).
     pub fn multi_link(&self) -> bool {
         self.boolean("multi_link", false)
+    }
+    /// What a client's second network path carries: `all` (default) or `standby`.
+    pub fn multi_link_copies(&self) -> MultiLinkCopies {
+        let value = self.get("multi_link_copies", "all");
+        match unquote(value.trim()).to_ascii_lowercase().as_str() {
+            "all" => MultiLinkCopies::All,
+            "standby" => MultiLinkCopies::Standby,
+            _ => {
+                invalid("multi_link_copies", value);
+                MultiLinkCopies::All
+            }
+        }
     }
     /// Adaptive bitrate: `off`, `on` (default) or `delay`.
     pub fn bitrate_adaptation(&self) -> BitrateAdaptation {

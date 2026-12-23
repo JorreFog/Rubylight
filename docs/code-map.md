@@ -203,7 +203,7 @@ The host says what it offers in three places: serverinfo fields ([`serverinfo_fi
 | Per-frame timings | `BUTTERPOLLO_TIMING_RECORD` writes the [timing record](timing-record.md); `rust/release/timing_report.py` turns host and receiver records into a stage table. |
 | Which stage lost the stream's time | The console's **Stream details & performance**, the end-of-stream `stream stutter report` line, and `rust/core/media-policy/src/stutter_report.rs` over the stage samples `rust/core/media-policy/src/performance.rs` keeps. Its last 30 seconds (`Stats::stutter_recent` in `rust/core/session/src/session/stats.rs`) feed the console's live stage and Nightjar's Stream Doctor: `GET /stream/doctor` and its bitrate step-down in `rust/host/web/src/native_api/doctor.rs` over `rust/core/session/src/native/doctor.rs`. |
 | A stream run | `rust/release/e2e.py` leaves `result.json`, `frames.csv` and the host's record in the run's folder. |
-| Faults on purpose | `rust/host/stream/src/soak_fault.rs` (debug hosts only) and the send switches `BUTTERPOLLO_TEST_SEND_LOSS`, `BUTTERPOLLO_TEST_SEND_JITTER` and `BUTTERPOLLO_TEST_SEND_OUTAGE` |
+| Faults on purpose | `rust/host/stream/src/soak_fault.rs` (debug hosts only) and the send switches `BUTTERPOLLO_TEST_SEND_LOSS`, `BUTTERPOLLO_TEST_SEND_JITTER` and `BUTTERPOLLO_TEST_SEND_OUTAGE`; `BUTTERPOLLO_TEST_MULTILINK_BURST=mbps:ms` sets the burst with which standby begins |
 
 ## What has gone wrong before
 

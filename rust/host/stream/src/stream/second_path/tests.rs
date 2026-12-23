@@ -3,7 +3,9 @@
 use super::*;
 use crate::state::test_support::Fixture;
 use butterpollo_crypto::crypto::PacketSealer;
-use butterpollo_session::multilink::{Datagram, Keys, PATH_LIFETIME, Payload, open, seal};
+use butterpollo_session::multilink::{
+    Datagram, Keys, NEED_VIDEO, PATH_LIFETIME, Payload, open, seal,
+};
 use butterpollo_session::session::Role;
 use rubylight_protocol::multilink::reason;
 
@@ -20,6 +22,7 @@ struct Rig {
     keys: Keys,
     seq: u32,
     enabled: bool,
+    mode: MultiLinkCopies,
 }
 
 impl Rig {
@@ -30,7 +33,11 @@ impl Rig {
         let control = ReplySocket::bind("127.0.0.1:0").unwrap();
         control.set_read_timeout(Some(WAIT)).unwrap();
         let mut link = MultiLink::sharing(Default::default());
-        link.insert(&session.launch.id, &session.launch.key);
+        link.insert(
+            &session.launch.id,
+            &session.launch.key,
+            "127.0.0.1:47000".parse().unwrap(),
+        );
         let keys = Keys::derive(&session.launch.key);
         Self {
             session,
@@ -41,6 +48,7 @@ impl Rig {
             keys,
             seq: 0,
             enabled: true,
+            mode: MultiLinkCopies::All,
             fixture,
         }
     }
@@ -55,7 +63,7 @@ impl Rig {
         let (size, peer, local) = self.control.receive(&mut buffer).unwrap();
         assert!(self.link.takes(peer, local, &buffer[..size]));
         self.link
-            .handle(&self.fixture.host, &self.control, self.enabled);
+            .handle(&self.fixture.host, &self.control, self.enabled, self.mode);
     }
 
     fn exchange(&mut self, payload: Payload) -> Payload {
@@ -205,13 +213,102 @@ fn without_an_offer_enet_still_sees_every_datagram() {
     let data = rubylight_protocol::multilink::vectors::OPEN_DATAGRAM;
     let from = "127.0.0.2:1".parse().unwrap();
     assert!(!link.takes(from, None, &data));
-    link.insert("s", &[0; 16]);
+    link.insert("s", &[0; 16], from);
     assert!(link.takes(from, None, &data));
     assert!(link.takes(from, None, &data[..20]), "taken, then dropped");
     assert_eq!(link.inbox.len(), 1);
     assert!(!link.takes(from, None, &[0x80; 52]));
     link.retain_launches(&[]);
     assert!(!link.takes(from, None, &data));
+}
+
+/// ENet sees each of the client's datagrams once, from the main address, whichever path
+/// brings it first; only the proved address counts, and it is never answered.
+#[test]
+fn enet_sees_a_datagram_of_both_paths_once() {
+    use rusty_enet::Socket;
+    let mut rig = Rig::new();
+    rig.open();
+    let main = client("127.0.0.1:0");
+    let main_address = main.local_addr().unwrap();
+    let (id, key) = (&rig.session.launch.id, &rig.session.launch.key);
+    rig.link.insert(id, key, main_address);
+    let port = Arc::new(ReplySocket::bind("127.0.0.1:0").unwrap());
+    port.set_nonblocking(true).unwrap();
+    let to = port.local_addr().unwrap();
+    let mut control = crate::stream::control::ControlSocket::new(port);
+    control.multilink = std::mem::take(&mut rig.link);
+    let mut receive = || {
+        let mut buffer = [0; rusty_enet::MTU_MAX];
+        let (from, received) = control.receive(&mut buffer).unwrap()?;
+        let rusty_enet::PacketReceived::Complete(size) = received else {
+            panic!("not whole");
+        };
+        Some((from, buffer[..size].to_vec()))
+    };
+    let (one, two) = (b"\x80\x01one".as_slice(), b"\x80\x01two".as_slice());
+    let got = |data: &[u8]| Some((main_address, data.to_vec()));
+    let second = &rig.client;
+
+    main.send_to(one, to).unwrap();
+    second.send_to(one, to).unwrap();
+    assert_eq!(receive(), got(one));
+    assert_eq!(receive(), None);
+    second.send_to(two, to).unwrap();
+    assert_eq!(receive(), got(two), "the main path pauses");
+    main.send_to(two, to).unwrap();
+    assert_eq!(receive(), None);
+    // What the client repeats on the main path is ENet's business, as without a copy.
+    main.send_to(one, to).unwrap();
+    assert_eq!(receive(), got(one));
+    main.send_to(one, to).unwrap();
+    assert_eq!(receive(), got(one));
+
+    // Neither a connection nor direct input may come this way.
+    let mut connect = vec![0x8F, 0xFF, 0, 0, 2];
+    connect.resize(52, 0);
+    second.send_to(&connect, to).unwrap();
+    second
+        .send_to(&[0x0F, 0xFE, 0x49, 0x4E, 1, 0, 0, 0], to)
+        .unwrap();
+    assert_eq!(receive(), None);
+    // Another port of the proved address is a stranger to ENet.
+    let stranger = client("127.0.0.2:0");
+    stranger.send_to(one, to).unwrap();
+    assert_eq!(receive().unwrap().0, stranger.local_addr().unwrap());
+}
+
+/// At standby a sealed NEED from the proved address brings what was sent before it.
+#[test]
+fn need_brings_the_video_at_standby() {
+    let mut rig = Rig::new();
+    rig.mode = MultiLinkCopies::Standby;
+    rig.open();
+    let path = rig.session.second_path().unwrap();
+    let client = rig.client.try_clone().unwrap();
+    let need = |picture, flags| Payload::Need {
+        picture,
+        skip: 0,
+        flags,
+    };
+    rig.send_from(&client, need(1, 0));
+    for number in 1..=3 {
+        path.video(whole(number, 2), &[number as u8; 200], 100);
+    }
+    let mut buffer = [0; 2048];
+    client
+        .set_read_timeout(Some(Duration::from_millis(50)))
+        .unwrap();
+    assert!(client.recv(&mut buffer).is_err(), "at rest");
+    client.set_read_timeout(Some(WAIT)).unwrap();
+    rig.send_from(&client, need(2, NEED_VIDEO));
+    let got: Vec<u8> = (0..4)
+        .map(|_| {
+            assert_eq!(client.recv(&mut buffer).unwrap(), 100);
+            buffer[0]
+        })
+        .collect();
+    assert_eq!(got, [2, 2, 3, 3]);
 }
 
 /// With its thread stuck, a path takes what the queue holds and drops the rest at once.
@@ -236,12 +333,11 @@ fn a_stuck_path_drops_copies_instead_of_waiting() {
         "1000 batches of 56 KB to a stuck path: {:?} in all, slowest {slowest:?}",
         started.elapsed()
     );
-    // What fits in two picture times waits; the rest of the pictures is left out whole.
-    let allowed = CopyLimit::START as f64 / 8. / 30.;
+    // What fits in 40 ms waits; the rest of the pictures is left out whole.
+    let allowed = CopyLimit::START as f64 / 8. / 25.;
     let held = (allowed / batch.len() as f64) as usize;
     assert_eq!(path.counts().skipped_pictures, (1000 - held) as u64);
     assert_eq!(path.counts().dropped, ((1000 - held) * 40) as u64);
-    assert_eq!(lock(&path.inner.queue).data.len(), held);
 }
 
 fn whole(number: u32, data: usize) -> Picture {
@@ -251,26 +347,6 @@ fn whole(number: u32, data: usize) -> Picture {
         data,
         planned: 0,
     }
-}
-
-/// Too old, a picture goes whole, data and FEC, and so does what still comes of it.
-#[test]
-fn an_old_picture_is_dropped_whole_and_the_next_one_waits() {
-    let mut queue = Queue::default();
-    let now = Instant::now();
-    let later = now + Duration::from_millis(16);
-    queue.push(false, 1, now, &[1; 30], 10);
-    queue.push(true, 1, now, &[1; 10], 10);
-    queue.push(false, 1, now, &[1; 20], 10);
-    queue.picture = Some((1, now));
-    assert_eq!(queue.expire(now), (6, 1, 1));
-    assert!(queue.left_out);
-    queue.push(false, 2, later, &[2; 30], 10);
-    queue.picture = Some((2, later));
-    queue.left_out = false;
-    assert_eq!(queue.expire(now), (0, 0, 0));
-    assert_eq!(queue.waiting(), 30);
-    assert!(!queue.left_out);
 }
 
 /// Pauses and loss of one simulated path, applied to real arrivals. As an access point
@@ -355,7 +431,13 @@ fn collect(socket: UdpSocket, start: Instant) -> thread::JoinHandle<Vec<(Duratio
 fn frames_in_time(length: Duration, limit: u64, main_air: Air, second_air: Air) -> [f64; 3] {
     let (main, second) = (client("127.0.0.1:0"), client("127.0.0.2:0"));
     let main_peer = main.local_addr().unwrap();
-    let path = SecondPath::open(second.local_addr().unwrap(), None, false).unwrap();
+    let path = SecondPath::open(
+        second.local_addr().unwrap(),
+        None,
+        false,
+        MultiLinkCopies::All,
+    )
+    .unwrap();
     path.inner.limit_bps.store(limit, Ordering::Relaxed);
     let sender = ReplySocket::bind("127.0.0.1:0").unwrap();
     let start = Instant::now();
@@ -493,13 +575,259 @@ fn two_paths_carry_frames_through_pauses_and_loss() {
     }
 }
 
+/// A stream of 120 pictures a second at 72 Mbps and 20 % FEC, whose client reports as a
+/// real one does, over a main path in a noisy spell and a second one that carries
+/// `capacity` bits a second. An access point holds 100 ms and drops the rest.
+struct Spell {
+    frames: u32,
+    main: Vec<(Duration, Duration)>,
+    second: Vec<(Duration, Duration)>,
+}
+
+const FAST_DATA: usize = 62;
+const FAST_PARITY: usize = 13;
+const FAST_PERIOD: Duration = Duration::from_micros(8333);
+
+/// Pauses of 20 to 130 ms, about every `every`.
+fn short_pauses(seed: u64, length: Duration, every: Duration) -> Vec<(Duration, Duration)> {
+    let mut random = seed;
+    let mut at = Duration::ZERO;
+    let mut pauses = Vec::new();
+    loop {
+        at += every.mul_f64(0.5 + next(&mut random) as f64 / u64::MAX as f64);
+        if at >= length {
+            return pauses;
+        }
+        let end = at + Duration::from_millis(20 + next(&mut random) % 111);
+        pauses.push((at, end));
+        at = end;
+    }
+}
+
+fn after(pauses: &[(Duration, Duration)], at: Duration) -> Duration {
+    (pauses.iter())
+        .find(|(start, end)| (*start..*end).contains(&at))
+        .map_or(at, |(_, end)| *end)
+}
+
+impl Spell {
+    /// Percent of pictures whole within each of [`LIMITS`] on the main path and on both,
+    /// and the Mbps sent on the second.
+    fn run(&self, mode: MultiLinkCopies, capacity: f64) -> ([f64; 3], [f64; 3], f64) {
+        let (main, second) = (client("127.0.0.1:0"), client("127.0.0.2:0"));
+        let main_peer = main.local_addr().unwrap();
+        let peer = second.local_addr().unwrap();
+        let path = Arc::new(SecondPath::open(peer, None, false, mode).unwrap());
+        let sender = ReplySocket::bind("127.0.0.1:0").unwrap();
+        let start = Instant::now();
+        let main = collect(main, start);
+        // The second link: when each datagram gets through, known as it arrives.
+        let through = Arc::new(Mutex::new(Vec::new()));
+        let link = {
+            let (through, pauses) = (through.clone(), self.second.clone());
+            second
+                .set_read_timeout(Some(Duration::from_millis(500)))
+                .unwrap();
+            let _ = socket2::SockRef::from(&second).set_recv_buffer_size(4 << 20);
+            let done = start + FAST_PERIOD * self.frames + Duration::from_millis(300);
+            thread::spawn(move || {
+                let mut buffer = [0; 2048];
+                let mut busy = Duration::ZERO;
+                while Instant::now() < done {
+                    let Ok(size) = second.recv(&mut buffer) else {
+                        continue;
+                    };
+                    let at = start.elapsed();
+                    if busy.saturating_sub(at) > Duration::from_millis(100) {
+                        continue;
+                    }
+                    let air = Duration::from_secs_f64((size + OVERHEAD) as f64 * 8. / capacity);
+                    busy = after(&pauses, busy.max(at)) + air;
+                    let word =
+                        |at: usize| u32::from_le_bytes(buffer[at..at + 4].try_into().unwrap());
+                    lock(&through).push((busy, word(0), word(4)));
+                }
+            })
+        };
+        // The client: KEEPALIVE every 250 ms, NEED from 17 ms into a pause of the main path
+        // until 100 ms after it; each 5 ms to the host.
+        let client = {
+            let (through, path, pauses) = (through.clone(), path.clone(), self.main.clone());
+            let frames = self.frames;
+            let trip = Duration::from_millis(5);
+            path.need(Need {
+                picture: 0,
+                skip: 0,
+                flags: 0,
+            });
+            thread::spawn(move || {
+                let mut keepalive = Duration::ZERO;
+                let mut asked: Option<Duration> = None;
+                let mut read = 0;
+                let mut got = vec![0; frames as usize];
+                while start.elapsed() < FAST_PERIOD * frames {
+                    thread::sleep(Duration::from_millis(1));
+                    let now = start.elapsed();
+                    let then = now.saturating_sub(trip);
+                    let arrived = {
+                        let through = lock(&through);
+                        while let Some((at, frame, _)) = through.get(read)
+                            && *at <= then
+                        {
+                            got[*frame as usize] += 1;
+                            read += 1;
+                        }
+                        read as u32
+                    };
+                    let pause = pauses.iter().find(|(at, end)| {
+                        *at + Duration::from_millis(17) <= then
+                            && then < *end + Duration::from_millis(100)
+                    });
+                    if let Some((at, _)) = pause {
+                        if asked.is_none_or(|at| now >= at + Duration::from_millis(50)) {
+                            asked = Some(now);
+                            let mut picture = (at.as_secs_f64() / FAST_PERIOD.as_secs_f64()) as u32;
+                            while picture + 1 < frames && got[picture as usize] >= FAST_DATA {
+                                picture += 1;
+                            }
+                            path.need(Need {
+                                picture,
+                                skip: 0,
+                                flags: NEED_VIDEO,
+                            });
+                        }
+                    } else if asked.take().is_some() {
+                        path.need(Need {
+                            picture: (then.as_secs_f64() / FAST_PERIOD.as_secs_f64()) as u32,
+                            skip: 0,
+                            flags: 0,
+                        });
+                    }
+                    if now >= keepalive {
+                        keepalive = now + Duration::from_millis(250);
+                        let health = Health {
+                            received: arrived,
+                            ..Default::default()
+                        };
+                        path.report(health, mode);
+                    }
+                }
+            })
+        };
+        let mut batch = Batch::default();
+        let mut sent_at = Vec::new();
+        let mut slab = vec![0u8; (FAST_DATA + FAST_PARITY) * PACKET];
+        for frame in 0..self.frames {
+            let due = start + FAST_PERIOD * frame;
+            thread::sleep(due.saturating_duration_since(Instant::now()));
+            for (at, packet) in slab.chunks_exact_mut(PACKET).enumerate() {
+                packet[0..4].copy_from_slice(&frame.to_le_bytes());
+                packet[4..8].copy_from_slice(&(at as u32).to_le_bytes());
+            }
+            sent_at.push(start.elapsed());
+            for (index, chunk) in slab.chunks(25 * PACKET).enumerate() {
+                batch
+                    .send_slab(&sender, chunk, PACKET, chunk.len() / PACKET, main_peer)
+                    .unwrap();
+                let picture = Picture {
+                    number: frame,
+                    period: FAST_PERIOD,
+                    data: FAST_DATA.saturating_sub(index * 25),
+                    planned: FAST_DATA * PACKET,
+                };
+                path.video(picture, chunk, PACKET);
+            }
+        }
+        client.join().unwrap();
+        link.join().unwrap();
+        // Every arrival as (delay, frame, packet), on the main path and on both.
+        let delay = |at: Duration, frame: u32| at.saturating_sub(sent_at[frame as usize]);
+        let mut both: Vec<_> = (main.join().unwrap().into_iter())
+            .map(|(at, frame, packet)| (delay(after(&self.main, at), frame), frame, packet))
+            .collect();
+        let main = both.clone();
+        both.extend(
+            (lock(&through).iter()).map(|&(at, frame, packet)| (delay(at, frame), frame, packet)),
+        );
+        let whole = |mut arrivals: Vec<(Duration, u32, u32)>| {
+            arrivals.sort();
+            let mut packets = vec![0u128; sent_at.len()];
+            let mut whole = vec![None; sent_at.len()];
+            for (delay, frame, packet) in arrivals {
+                let frame = frame as usize;
+                packets[frame] |= 1 << packet;
+                if packets[frame].count_ones() as usize >= FAST_DATA {
+                    whole[frame].get_or_insert(delay);
+                }
+            }
+            LIMITS.map(|limit| {
+                let good = whole.iter().filter(|at| at.is_some_and(|at| at <= limit));
+                100. * good.count() as f64 / whole.len() as f64
+            })
+        };
+        println!("    {:?}", path.counts());
+        let seconds = (FAST_PERIOD * self.frames).as_secs_f64();
+        let mbps = path.counts().sent_bytes as f64 * 8. / seconds / 1e6;
+        (whole(main), whole(both), mbps)
+    }
+}
+
+/// Two picture times, and later ones that still save the pictures after them.
+const LIMITS: [Duration; 3] = [
+    Duration::from_micros(16_667),
+    Duration::from_millis(50),
+    Duration::from_millis(100),
+];
+
+/// The settings of `multi_link_copies` against each other, 20 s a case or
+/// `MULTILINK_SIM_SECONDS`.
+#[test]
+#[ignore = "a measurement of several minutes"]
+fn what_each_mode_is_worth() {
+    let seconds = std::env::var("MULTILINK_SIM_SECONDS")
+        .ok()
+        .and_then(|value| value.parse().ok())
+        .unwrap_or(20);
+    let length = Duration::from_secs(seconds);
+    let ms = Duration::from_millis;
+    let steady = |pause| {
+        (0..seconds)
+            .map(|second| (ms(second * 1000 + 500), ms(second * 1000 + 500 + pause)))
+            .collect::<Vec<_>>()
+    };
+    let frames = (length.as_secs_f64() / FAST_PERIOD.as_secs_f64()) as u32;
+    let noisy = short_pauses(22, length, ms(700));
+    let cases = [
+        ("100 ms each second", steady(100), Vec::new()),
+        ("300 ms each second", steady(300), Vec::new()),
+        ("noisy, both", short_pauses(21, length, ms(250)), noisy),
+    ];
+    println!("pictures whole within {LIMITS:?}: main, both; Mbps copied");
+    for (name, main, second) in cases {
+        let spell = Spell {
+            frames,
+            main,
+            second,
+        };
+        for capacity in [98., 60.] {
+            for mode in [MultiLinkCopies::All, MultiLinkCopies::Standby] {
+                let (main, both, mbps) = spell.run(mode, capacity * 1e6);
+                println!(
+                    "{name}, {capacity} Mbps, {mode:?}: {main:6.2?} % {both:6.2?} % {mbps:6.1}"
+                );
+                assert!((0..3).all(|at| both[at] >= main[at]));
+            }
+        }
+    }
+}
+
 /// What a copy costs the main path's thread: the queueing of one 64 KB batch.
 #[test]
 #[ignore = "a measurement, for release builds"]
 fn cost_of_a_copy() {
     let receiver = client("127.0.0.2:0");
     let peer = receiver.local_addr().unwrap();
-    let path = SecondPath::open(peer, None, false).unwrap();
+    let path = SecondPath::open(peer, None, false, MultiLinkCopies::All).unwrap();
     path.inner
         .limit_bps
         .store(CopyLimit::MAX, Ordering::Relaxed);

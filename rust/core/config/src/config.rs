@@ -18,7 +18,7 @@ pub use settings30::{DisplayAdjust, SETTINGS_30, TouchMode};
 pub use types::{
     BitrateAdaptation, DSU_DEFAULT_PORT, FEC_MAX_PERCENTAGE, KeyboardLayoutSetting,
     MAX_STREAM_RESOLUTION, MAX_STREAM_RESOLUTION_NATIVE, MAX_STREAM_RESOLUTION_RANGE,
-    MIC_PORT_OFFSET, PacketPacing, Ports, PrivacyCurtainMode, QuickSuspendMode,
+    MIC_PORT_OFFSET, MultiLinkCopies, PacketPacing, Ports, PrivacyCurtainMode, QuickSuspendMode,
     RemoveRemoteMonitor, UpdatesMode, WEBRTC_MEDIA_PORT, WEBRTC_PORT, parse_klid,
     parse_max_stream_resolution, parse_resolution,
 };

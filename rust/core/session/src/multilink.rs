@@ -11,6 +11,7 @@
 //!
 //! [`MediaCopy`] is what the media senders see of an open path.
 use crate::roaming::{GLOBAL_PER_SECOND, PENDING_LIFETIME, PREAUTH_PER_SECOND, Window};
+use butterpollo_config::config::MultiLinkCopies;
 use butterpollo_crypto::crypto::{PacketSealer, ecb_block};
 use rubylight_protocol::multilink::{
     DecodeError, KEY_BLOCK, Kind, PAYLOAD_BYTES, SESSION_TAG_BYTES, TAG_BLOCK, reason,
@@ -20,12 +21,12 @@ use std::net::{IpAddr, SocketAddr};
 use std::time::{Duration, Instant};
 
 pub use rubylight_protocol::multilink::{
-    DATAGRAM_BYTES, Datagram, Header, Payload, SDP_ATTRIBUTE, is_multilink,
+    DATAGRAM_BYTES, Datagram, Header, NEED_VIDEO, Payload, SDP_ATTRIBUTE, is_multilink,
 };
 
-/// Authentic datagrams handled per session and second. The client sends at most four
-/// KEEPALIVEs and four of OPEN or CONFIRM.
-pub const SESSION_PER_SECOND: u32 = 20;
+/// Authentic datagrams handled per session and second: four KEEPALIVEs and REPORTs, up to
+/// twenty NEEDs, and four of OPEN or CONFIRM, with room to spare.
+pub const SESSION_PER_SECOND: u32 = 40;
 /// How long a returned token keeps the path open, from when the host issued it.
 pub const PATH_LIFETIME: Duration =
     Duration::from_millis(rubylight_protocol::multilink::PATH_LIFETIME_MS);
@@ -42,7 +43,14 @@ pub trait MediaCopy: Send + Sync {
     fn counts(&self) -> Counts;
     /// What the client last reported of this path.
     fn health(&self) -> Health;
-    fn report(&self, health: Health);
+    /// The client's KEEPALIVE, and the setting now.
+    fn report(&self, health: Health, mode: MultiLinkCopies);
+    /// The client's REPORT.
+    fn client_report(&self, report: Report);
+    /// The last of them, if the client sends any.
+    fn worth(&self) -> Option<Report>;
+    /// The client's NEED.
+    fn need(&self, need: Need);
 }
 
 /// The picture a batch of video datagrams belongs to.
@@ -74,6 +82,10 @@ pub struct Counts {
     pub dropped_fec: u64,
     /// The path's present limit.
     pub limit_bps: u64,
+    /// Pictures kept and let go again, since nobody asked ([`MultiLinkCopies::Standby`]).
+    pub idle_pictures: u64,
+    /// Times the client began to ask for the video.
+    pub starts: u64,
 }
 
 /// How fast copies may leave: a second path is often slower than the main one (2.4 GHz
@@ -98,7 +110,8 @@ impl Default for CopyLimit {
 }
 
 impl CopyLimit {
-    pub const START: u64 = 40_000_000;
+    /// A 2.4 GHz link beside the main one was measured to carry this much steadily.
+    pub const START: u64 = 80_000_000;
     pub const MIN: u64 = 5_000_000;
     pub const MAX: u64 = 150_000_000;
     const WINDOW: Duration = Duration::from_secs(1);
@@ -107,10 +120,12 @@ impl CopyLimit {
         self.bps
     }
 
-    /// The client's `received` against `counts` now. Judged once a second: below 90 % in
-    /// two windows, or 50 % in one, the limit becomes 85 % of what arrived; above 97 % it
-    /// rises by a tenth, if it held anything back.
-    pub fn report(&mut self, now: Instant, counts: Counts, received: u32) -> u64 {
+    /// The client's `received` against `counts` now, judged once a second. In the second
+    /// bad window in a row the limit falls by at most 30 %: when less than 90 % arrived, to
+    /// 85 % of what did; when all arrived but `late`, to 80 % of what was sent, since loss
+    /// alone would keep the link's buffer full. One bad second changes nothing. When 97 %
+    /// arrived and the limit held something back, it rises by a quarter.
+    pub fn report(&mut self, now: Instant, counts: Counts, received: u32, late: bool) -> u64 {
         let Some((at, before, heard)) = self.window else {
             self.window = Some((now, counts, received));
             return self.bps;
@@ -123,25 +138,42 @@ impl CopyLimit {
         let sent = counts.sent.saturating_sub(before.sent);
         let bits = counts.sent_bytes.saturating_sub(before.sent_bytes) as f64 * 8.;
         let sent_bps = bits / elapsed.as_secs_f64();
-        // Audio and a still picture say nothing about what the link can carry.
+        let held_back = counts.skipped_pictures > before.skipped_pictures
+            || counts.late_pictures > before.late_pictures
+            || counts.dropped_fec > before.dropped_fec;
+        // Audio and a still picture say nothing about what the link can carry. But the
+        // limit itself may be what keeps every picture back: try again.
         if sent < 50 || sent_bps < Self::MIN as f64 / 2. {
             self.short = 0;
+            if held_back {
+                self.raise();
+            }
             return self.bps;
         }
         let arrived = f64::from(received.wrapping_sub(heard)) / sent as f64;
-        if arrived < 0.9 {
+        if late || arrived < 0.9 {
             self.short += 1;
-            if self.short >= 2 || arrived < 0.5 {
+            if self.short >= 2 {
                 self.short = 0;
-                self.bps = ((sent_bps * arrived * 0.85) as u64).clamp(Self::MIN, self.bps.max(Self::MIN));
+                let carried = if arrived < 0.9 {
+                    sent_bps * arrived * 0.85
+                } else {
+                    sent_bps * 0.8
+                };
+                let floor = (self.bps as f64 * 0.7).max(Self::MIN as f64);
+                self.bps = carried.max(floor).min(self.bps as f64) as u64;
             }
         } else {
             self.short = 0;
-            if arrived > 0.97 && counts.dropped > before.dropped {
-                self.bps = (self.bps + self.bps / 10).min(Self::MAX);
+            if arrived > 0.97 && held_back {
+                self.raise();
             }
         }
         self.bps
+    }
+
+    fn raise(&mut self) {
+        self.bps = (self.bps + self.bps / 4).min(Self::MAX);
     }
 }
 
@@ -152,6 +184,24 @@ pub struct Health {
     /// Copies that arrived before the main path's, or without one.
     pub first: u32,
     pub main: u32,
+}
+
+/// What the client says the path was worth (`Payload::Report`); the counters wrap.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Report {
+    pub main_lost: u32,
+    pub frames_saved: u32,
+    pub lag_us: u32,
+    pub pauses: u16,
+    pub both_pauses: u16,
+}
+
+/// The client's request for the video on this path (`Payload::Need`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Need {
+    pub picture: u32,
+    pub skip: u16,
+    pub flags: u16,
 }
 
 /// The multi-link key and session tag of one launch's `rikey`.
@@ -265,6 +315,10 @@ pub enum Action<K> {
         datagram: [u8; DATAGRAM_BYTES],
         health: Health,
     },
+    /// A REPORT from the open path. Not answered.
+    Report { id: K, report: Report },
+    /// A NEED from the open path. Answered only with video.
+    Need { id: K, need: Need },
     /// Stop the session's copies, then send `datagram`, if any.
     Close {
         id: K,
@@ -404,7 +458,7 @@ impl<K: Clone + PartialEq> Table<K> {
         let datagram = Datagram::decode(data).map_err(Refusal::Decode)?;
         if !matches!(
             datagram.header.kind,
-            Kind::Open | Kind::Confirm | Kind::Keepalive | Kind::Close
+            Kind::Open | Kind::Confirm | Kind::Keepalive | Kind::Close | Kind::Report | Kind::Need
         ) {
             return Err(Refusal::Direction);
         }
@@ -439,7 +493,11 @@ impl<K: Clone + PartialEq> Table<K> {
             Some(reason::DISABLED)
         } else if facts.main.to_canonical() == from.ip().to_canonical() {
             Some(reason::MAIN_PATH)
-        } else if matches!(payload, Payload::Keepalive { .. }) && !here {
+        } else if matches!(
+            payload,
+            Payload::Keepalive { .. } | Payload::Report { .. } | Payload::Need { .. }
+        ) && !here
+        {
             Some(reason::NOT_OPEN)
         } else {
             None
@@ -544,6 +602,34 @@ impl<K: Clone + PartialEq> Table<K> {
                     },
                 })
             }
+            Payload::Report {
+                main_lost,
+                frames_saved,
+                lag_us,
+                pauses,
+                both_pauses,
+            } => Ok(Action::Report {
+                id: entry.id.clone(),
+                report: Report {
+                    main_lost,
+                    frames_saved,
+                    lag_us,
+                    pauses,
+                    both_pauses,
+                },
+            }),
+            Payload::Need {
+                picture,
+                skip,
+                flags,
+            } => Ok(Action::Need {
+                id: entry.id.clone(),
+                need: Need {
+                    picture,
+                    skip,
+                    flags,
+                },
+            }),
             _ => Err(Refusal::Direction),
         }
     }

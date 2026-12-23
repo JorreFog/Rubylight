@@ -241,6 +241,53 @@ fn a_lost_accept_is_said_again_without_opening_twice() {
     ));
 }
 
+/// REPORT and NEED count only from the open path, and do not keep it open.
+#[test]
+fn reports_and_needs_count_from_the_open_path_only() {
+    let mut rig = Rig::new();
+    let report = Payload::Report {
+        main_lost: 1,
+        frames_saved: 2,
+        lag_us: 3,
+        pauses: 4,
+        both_pauses: 5,
+    };
+    let need = Payload::Need {
+        picture: 7,
+        skip: 8,
+        flags: NEED_VIDEO,
+    };
+    for payload in [report, need] {
+        assert!(matches!(
+            rig.send(second(), payload),
+            Ok(Action::Reply { .. })
+        ));
+    }
+    rig.open(second());
+    assert!(matches!(
+        rig.send(second(), need),
+        Ok(Action::Need {
+            need: Need { picture: 7, .. },
+            ..
+        })
+    ));
+    assert!(!matches!(
+        rig.send(address("203.0.113.9:1"), need),
+        Ok(Action::Need { .. })
+    ));
+    let Ok(Action::Report { report: heard, .. }) = rig.send(second(), report) else {
+        panic!("not taken");
+    };
+    assert_eq!((heard.main_lost, heard.pauses), (1, 4));
+    rig.now += PATH_LIFETIME;
+    for payload in [report, need] {
+        assert!(!matches!(
+            rig.send(second(), payload),
+            Ok(Action::Report { .. } | Action::Need { .. })
+        ));
+    }
+}
+
 #[test]
 fn forged_replayed_and_foreign_datagrams_are_dropped() {
     let mut rig = Rig::new();
@@ -447,10 +494,10 @@ fn the_limit_follows_what_arrives() {
             let sent = limit.bps().min(demand) / 4 / 8 / 1250;
             counts.sent += sent;
             counts.sent_bytes += sent * 1250;
-            counts.dropped += (demand / 4 / 8 / 1250).saturating_sub(sent);
+            counts.dropped_fec += (demand / 4 / 8 / 1250).saturating_sub(sent);
             received = received.wrapping_add(sent.min(capacity / 4 / 8 / 1250) as u32);
             now += Duration::from_millis(250);
-            limit.report(now, counts, received);
+            limit.report(now, counts, received, false);
         }
         limit.bps() / 1_000_000
     };
@@ -458,22 +505,26 @@ fn the_limit_follows_what_arrives() {
     assert!((14..=24).contains(&slow), "{slow} Mbps on a 20 Mbps link");
     let fast = run(200_000_000, 30);
     assert!(fast >= 86, "{fast} Mbps where all fits");
-    let dead = run(0, 5);
+    let dead = run(0, 30);
     assert_eq!(dead, CopyLimit::MIN / 1_000_000);
 }
 
-/// One pause shorter than half a second does not lower the limit.
+/// One bad second, even without a single arrival, does not lower the limit, and two do so
+/// by less than a third.
 #[test]
-fn a_single_pause_keeps_the_limit() {
+fn a_bad_second_keeps_the_limit() {
     let mut limit = CopyLimit::default();
     let mut counts = Counts::default();
     let start = Instant::now();
-    for (second, received) in [(0, 0), (1, 1000), (2, 1700), (3, 3000), (4, 4000)] {
-        counts.sent = second * 1000;
+    let mut run = |second: u64, received: u32| {
+        counts.sent = second * 8000;
         counts.sent_bytes = counts.sent * 1250;
-        limit.report(start + Duration::from_secs(second), counts, received);
-        assert_eq!(limit.bps(), CopyLimit::START, "second {second}");
+        limit.report(start + Duration::from_secs(second), counts, received, false)
+    };
+    for (second, received) in [(0, 0), (1, 8000), (2, 8000), (3, 24_000), (4, 25_000)] {
+        assert_eq!(run(second, received), CopyLimit::START, "second {second}");
     }
+    assert_eq!(run(5, 26_000), CopyLimit::START / 10 * 7);
 }
 
 /// Lost audio on its own must not close the path to video.
@@ -486,7 +537,33 @@ fn a_nearly_idle_path_keeps_the_limit() {
         counts.sent = second * 200;
         counts.sent_bytes = counts.sent * 200;
         let received = counts.sent as u32 / 3;
-        limit.report(start + Duration::from_secs(second), counts, received);
+        limit.report(start + Duration::from_secs(second), counts, received, false);
     }
     assert_eq!(limit.bps(), CopyLimit::START);
+}
+
+/// Copies that all arrive but late lower the limit; a limit under which no picture fits
+/// rises until one does.
+#[test]
+fn late_copies_lower_the_limit_and_a_shut_path_tries_again() {
+    let mut limit = CopyLimit::default();
+    let mut counts = Counts::default();
+    let start = Instant::now();
+    let mut run = |seconds: std::ops::Range<u64>, sent: u64, skipped: u64| {
+        for second in seconds {
+            counts.sent += sent;
+            counts.sent_bytes += sent * 1250;
+            counts.skipped_pictures += skipped;
+            limit.report(
+                start + Duration::from_secs(second),
+                counts,
+                counts.sent as u32,
+                sent > 0,
+            );
+        }
+        limit.bps()
+    };
+    let low = run(0..9, 4000, 0);
+    assert_eq!(low, 32_000_000);
+    assert!(run(9..13, 0, 120) > low * 2);
 }

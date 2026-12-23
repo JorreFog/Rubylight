@@ -233,7 +233,7 @@ impl Roaming {
 /// Whether `data` is an ENet datagram whose first command is CONNECT: sent before the
 /// host gave the client a peer ID (ENet's maximum, 0xFFF), uncompressed and without a
 /// checksum, as the host's ENet takes them.
-fn is_enet_connect(data: &[u8]) -> bool {
+pub(super) fn is_enet_connect(data: &[u8]) -> bool {
     const SENT_TIME: u16 = 1 << 15;
     const COMPRESSED: u16 = 1 << 14;
     const NO_PEER: u16 = 0x0FFF;

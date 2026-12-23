@@ -229,9 +229,12 @@ impl Media {
             for commit in host.socket_mut().roaming.take_commits() {
                 follow_roam(&h, &m, &mut host, &peers, &socket, commit);
             }
-            host.socket_mut()
-                .multilink
-                .handle(&h, &socket, loop_config.multi_link);
+            host.socket_mut().multilink.handle(
+                &h,
+                &socket,
+                loop_config.multi_link,
+                loop_config.multi_link_copies,
+            );
             // Release held ENet ACKs and timestamped PINGs right after input injection
             // so ACKs never sit behind lazy injector creation, QoS, clipboard, or feedback
             // work inside `poll_peer`.
@@ -825,8 +828,13 @@ fn poll_peer(
             .insert(&p.id, &s.launch.key, address);
         p.roaming = true;
     }
-    if !p.multilink && s.launch.multilink_offered.load(Ordering::Acquire) {
-        host.socket_mut().multilink.insert(&p.id, &s.launch.key);
+    if !p.multilink
+        && s.launch.multilink_offered.load(Ordering::Acquire)
+        && let Some(address) = host.peer(peer_id).address()
+    {
+        host.socket_mut()
+            .multilink
+            .insert(&p.id, &s.launch.key, address);
         p.multilink = true;
     }
     if !p.input_released && p.seen.elapsed() >= Duration::from_secs(1) {

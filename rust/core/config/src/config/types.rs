@@ -95,6 +95,16 @@ pub enum BitrateAdaptation {
     Delay,
 }
 
+/// What a client's second network path carries (`Config::multi_link_copies`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum MultiLinkCopies {
+    /// Every picture at once, as far as the path carries it.
+    #[default]
+    All,
+    /// Video only when the client asks, from what was sent shortly before on.
+    Standby,
+}
+
 /// Packet pacing (`Config::packet_pacing`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PacketPacing {
