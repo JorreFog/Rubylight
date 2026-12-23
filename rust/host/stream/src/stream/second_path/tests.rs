@@ -290,6 +290,7 @@ fn need_brings_the_video_at_standby() {
         picture,
         skip: 0,
         flags,
+        missing: 0,
     };
     rig.send_from(&client, need(1, 0));
     for number in 1..=3 {
@@ -659,6 +660,7 @@ impl Spell {
                 picture: 0,
                 skip: 0,
                 flags: 0,
+                missing: 0,
             });
             thread::spawn(move || {
                 let mut keepalive = Duration::ZERO;
@@ -694,6 +696,7 @@ impl Spell {
                                 picture,
                                 skip: 0,
                                 flags: NEED_VIDEO,
+                                missing: 0,
                             });
                         }
                     } else if asked.take().is_some() {
@@ -701,6 +704,7 @@ impl Spell {
                             picture: (then.as_secs_f64() / FAST_PERIOD.as_secs_f64()) as u32,
                             skip: 0,
                             flags: 0,
+                            missing: 0,
                         });
                     }
                     if now >= keepalive {

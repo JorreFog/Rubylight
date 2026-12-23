@@ -202,6 +202,7 @@ pub struct Need {
     pub picture: u32,
     pub skip: u16,
     pub flags: u16,
+    pub missing: u64,
 }
 
 /// The multi-link key and session tag of one launch's `rikey`.
@@ -622,12 +623,14 @@ impl<K: Clone + PartialEq> Table<K> {
                 picture,
                 skip,
                 flags,
+                missing,
             } => Ok(Action::Need {
                 id: entry.id.clone(),
                 need: Need {
                     picture,
                     skip,
                     flags,
+                    missing,
                 },
             }),
             _ => Err(Refusal::Direction),

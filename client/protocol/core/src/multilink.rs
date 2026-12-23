@@ -279,17 +279,24 @@ pub enum Payload {
     },
     /// `picture`: the first picture the client does not have whole, by its frame number on
     /// the wire. `skip`: how many of that picture's datagrams, from its first as sent, need
-    /// not come; 0 when unsure. `flags`: [`NEED_VIDEO`] while the main path is silent, 0
-    /// when it is well.
+    /// not come; 0 when unsure. `flags`: [`NEED_VIDEO`] while the main path is silent,
+    /// [`NEED_AGAIN`] when this path lost some of `picture`, 0 when all is well. `missing`,
+    /// with [`NEED_AGAIN`]: bit `i` is datagram `skip + i` of `picture`; 0 means all from
+    /// `skip` on.
     Need {
         picture: u32,
         skip: u16,
         flags: u16,
+        missing: u64,
     },
 }
 
 /// Flag of [`Payload::Need`]: send the video on this path now. Other bits are ignored.
 pub const NEED_VIDEO: u16 = 1;
+/// Flag of [`Payload::Need`]: this path lost the `missing` datagrams; send them again.
+pub const NEED_AGAIN: u16 = 2;
+/// How often the host sends one datagram again on this path, at most.
+pub const MOST_REPEATS: u8 = 2;
 
 impl Payload {
     pub fn kind(&self) -> Kind {
@@ -361,10 +368,13 @@ impl Payload {
                 picture,
                 skip,
                 flags,
-            } => words(
-                &mut out,
-                [picture, u32::from(skip) | u32::from(flags) << 16, 0, 0],
-            ),
+                missing,
+            } => {
+                out[0..4].copy_from_slice(&picture.to_le_bytes());
+                out[4..6].copy_from_slice(&skip.to_le_bytes());
+                out[6..8].copy_from_slice(&flags.to_le_bytes());
+                out[8..16].copy_from_slice(&missing.to_le_bytes());
+            }
         }
         out
     }
@@ -418,10 +428,11 @@ impl Payload {
                 pauses: u16_at(12),
                 both_pauses: u16_at(14),
             }),
-            Kind::Need => zero_from(8).then(|| Self::Need {
+            Kind::Need => Some(Self::Need {
                 picture: u32_at(0),
                 skip: u16_at(4),
                 flags: u16_at(6),
+                missing: u64_at(8),
             }),
         }
     }
@@ -522,7 +533,8 @@ mod tests {
         Payload::Need {
             picture: 9,
             skip: 0x0201,
-            flags: NEED_VIDEO,
+            flags: NEED_VIDEO | NEED_AGAIN,
+            missing: 0x0807_0605_0403_0201,
         },
     ];
 
@@ -567,19 +579,13 @@ mod tests {
         );
         assert_eq!(
             ALL[9].encode(),
-            [9, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            [9, 0, 0, 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 8]
         );
     }
 
     #[test]
     fn padding_must_be_zero() {
-        for (payload, at) in [
-            (ALL[0], 8),
-            (ALL[2], 15),
-            (ALL[6], 0),
-            (ALL[7], 4),
-            (ALL[9], 8),
-        ] {
+        for (payload, at) in [(ALL[0], 8), (ALL[2], 15), (ALL[6], 0), (ALL[7], 4)] {
             let mut plain = payload.encode();
             plain[at] = 1;
             assert_eq!(Payload::decode(payload.kind(), &plain), None, "{payload:?}");

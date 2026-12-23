@@ -74,7 +74,7 @@ AAD is bytes 0 to 19. Nonce: `type, direction (1 or 2), 0, 0, seq (4 bytes), 0, 
 | 7 CLOSE | none |
 | 8 CLOSED | `reason` u32 |
 | 9 REPORT | `main_lost` u32, `frames_saved` u32, `lag_us` u32, `pauses` u16, `both_pauses` u16 |
-| 11 NEED | `picture` u32, `skip` u16, `flags` u16 |
+| 11 NEED | `picture` u32, `skip` u16, `flags` u16, `missing` u64 |
 
 A receiver drops, without an answer, a datagram that is not exactly 52 bytes, has another version, an unknown type, nonzero reserved bytes, seq 0, an unknown session tag, a GCM tag that does not verify, nonzero padding, or (on both sides) a seq not above the last one accepted. Reordering therefore loses a datagram; every message is repeated, so that is harmless.
 
@@ -121,25 +121,27 @@ The host lowers the second path's limit while `lag_us` is over one picture time:
 
 *Phase 2.* With the host's setting `multi_link_copies` = `standby` the second path rests: audio copies, KEEPALIVE and STATUS, no video. The host keeps the video datagrams of the last 250 ms, as sent. When the main path falls silent the client asks for the video here:
 
-NEED (type 11, client to host): `picture` u32, `skip` u16, `flags` u16, then zeros.
+NEED (type 11, client to host): `picture` u32, `skip` u16, `flags` u16, `missing` u64.
 
 | Field | Meaning |
 |---|---|
 | `picture` | the first picture the client does not have whole, by its frame number on the wire (`frameIndex`) |
 | `skip` | how many datagrams of that picture, from its first in RTP order, need not come: those the client has without a gap from the start. 0 when unsure; it only costs duplicates |
-| `flags` | bit 0: send the video here now. 0: the main path is well. Other bits: 0 |
+| `flags` | bit 0 (1): send the video here now. Bit 1 (2): this path lost datagrams of `picture`; send them again. 0: all is well. Other bits: 0 |
+| `missing` | with bit 1: bit `i` set means datagram `skip + i` of `picture`, counted from its first in RTP order, FEC included. 0 means all from `skip` on. Without bit 1: 0 |
 
 **The client**
 
 1. sends NEED with flags 0 right after ACCEPT and after each KEEPALIVE while the main path is well. The first NEED tells the host that this client can ask. Until then the host copies all video, whatever the setting.
 2. sends NEED with bit 0 as soon as the main path is silent: no video datagram for about two picture times though pictures are due (tune it; an audio datagram that came here first is a good second sign). It repeats this every 50 to 100 ms while the main path is silent, with `picture` and `skip` brought up to date, counting what the second path brought.
 3. sends NEED with flags 0 at once when the main path has been well again for a short time (say 100 ms).
-4. sends NEED whatever the setting; with `all` the host ignores it, but for `picture`.
+4. asks again (bit 1, with bit 0 as well while the main path is silent) as soon as it sees a hole: this path keeps its order, so when a later datagram has come here and `picture` still lacks some, those are lost. Do not wait for a timeout. Name only what is needed to complete the picture: with FEC any missing datagrams do. Give a repeat one round trip and a few milliseconds before asking for it once more. This works with every setting, and at rest too.
+5. sends NEED whatever the setting; with `all` the host ignores it, but for `picture`.
 
 **The host**
 
-- on bit 0 sends what it has from `picture` on, oldest picture first and data before FEC, at a burst rate, then goes on with each new picture as it is sent. No answer but that.
-- sends each datagram at most **once** on this path, however often NEED comes. A repeated NEED only keeps the video coming, and drops waiting pictures before `picture`. A lost one is covered by the next.
+- on bit 0 sends what it has from `picture` on, oldest picture first and each picture's FEC right behind its data, at a burst rate, then goes on with each new picture as it is sent. No answer but that.
+- sends each datagram **once** on this path, however often NEED with bit 0 comes, and again only when bit 1 names it: at most **2** more times, from the last 250 ms, before anything else that waits. So this path never carries more than three times what the main path did. A repeated NEED without bit 1 only keeps the video coming, and drops waiting pictures before `picture`. A lost one is covered by the next.
 - rests again on flags 0, or 500 ms after the last NEED with bit 0.
 - when `picture` is older than what it kept, or a waiting picture gets older than 250 ms, drops everything that waits and goes on with the next new picture. The pictures between are missing then, and the client asks for recovery as always (over both paths, see [control copies](#control-copies)).
 
@@ -171,7 +173,7 @@ CLOSED is also the answer to a KEEPALIVE without an open path, and to any reques
 
 ## Limits on the host
 
-At most 40 authentic datagrams a second per session are handled. Each answer is the size of its request; REPORT has none. NEED brings video, but only to the open, proved path, and never more there than the main path got.
+At most 40 authentic datagrams a second per session are handled. Each answer is the size of its request; REPORT has none. NEED brings video, but only to the open, proved path: each datagram of the main path once, and at most twice again when named as lost.
 
 ## Security
 
@@ -179,7 +181,7 @@ At most 40 authentic datagrams a second per session are handled. Each answer is 
 |---|---|
 | Video sent to a victim | Copies go only to an address that returned a random challenge sealed under the session's key, and only while it keeps returning new tokens. |
 | Forged or replayed datagrams | Sealed under a key from the rikey (sent only in `/launch` over TLS); seq must increase. No answer. |
-| Amplification | Control answers are 1:1 in size and count. Media needs the proof above. |
+| Amplification | Control answers are 1:1 in size and count. Media needs the proof above, and goes at most three times (once, and two repeats a sealed, fresh NEED asked for) to that address only, at the path's pace. The address must have kept returning tokens within the last 3 s. |
 | Nonce reuse | Its own key; seq never repeats; copies are identical ciphertext, not a new encryption. |
 | Control injected from the second address | The same as on the main path: ENet's messages are sealed under the session's key and ordered by their own seq. Answers never go there. |
 | Someone takes over the address | Copies stop within 3 s. Video is only as secret as on the main path. |

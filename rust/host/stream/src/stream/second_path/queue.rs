@@ -432,6 +432,7 @@ mod tests {
                 picture,
                 skip,
                 flags,
+                missing: 0,
             };
             self.queue.need(self.now, need)
         }

@@ -256,6 +256,7 @@ fn reports_and_needs_count_from_the_open_path_only() {
         picture: 7,
         skip: 8,
         flags: NEED_VIDEO,
+        missing: 0,
     };
     for payload in [report, need] {
         assert!(matches!(
